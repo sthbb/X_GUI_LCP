@@ -1,0 +1,6 @@
+@mixin media-device($name, $devices: $devices) {
+  $n: map-get($devices, $name);
+  @media #{$n} {
+    @content;
+  }
+}

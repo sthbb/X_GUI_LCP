@@ -1,0 +1,161 @@
+{
+    "ctype": "c-page",
+    "body": [
+        {
+            "ctype": "tpl",
+            "tpl": "基本用法："
+        },
+        {
+            "ctype": "c-divider"
+        },
+        {
+            "ctype": "c-tag",
+            "label": "普通的标签",
+            "displayMode": "rounded",
+            "color": "inactive"
+        },
+        {
+            "ctype": "c-tag",
+            "label": "普通的标签",
+            "color": "processing"
+        },
+        {
+            "ctype": "c-tag",
+            "label": "可关闭",
+            "closable": true
+        },
+        {
+            "ctype": "c-divider"
+        },
+        {
+            "ctype": "tpl",
+            "tpl": "不同的模式:"
+        },
+        {
+            "ctype": "c-divider"
+        },
+        {
+            "ctype": "c-tag",
+            "label": "面性标签 ",
+            "icon": "vxe-icon-home",
+            "closable": true,
+            "color": "active",
+            "displayMode": "normal"
+        },
+        {
+            "ctype": "c-tag",
+            "label": "线性标签",
+            "icon": "vxe-icon-home",
+            "color": "inactive",
+            "displayMode": "rounded"
+        },
+        {
+            "ctype": "c-tag",
+            "label": "状态标签",
+            "icon": "vxe-icon-home",
+            "color": "active",
+            "closable": true,
+            "displayMode": "status"
+        },
+        {
+            "ctype": "c-tag",
+            "label": "#4096ff",
+            "displayMode": "rounded",
+            "color": "#4096ff"
+        },
+        {
+            "ctype": "c-tag",
+            "label": "#f70e47",
+            "displayMode": "rounded",
+            "color": "#f70e47"
+        },
+        {
+            "ctype": "c-divider"
+        },
+        {
+            "ctype": "tpl",
+            "tpl": "标签颜色："
+        },
+        {
+            "ctype": "c-divider"
+        },
+        {
+            "ctype": "c-tag",
+            "label": "active",
+            "displayMode": "normal",
+            "color": "active"
+        },
+        {
+            "ctype": "c-tag",
+            "label": "inactive",
+            "displayMode": "normal",
+            "color": "inactive"
+        },
+        {
+            "ctype": "c-tag",
+            "label": "error",
+            "displayMode": "normal",
+            "color": "error"
+        },
+        {
+            "ctype": "c-tag",
+            "label": "success",
+            "displayMode": "normal",
+            "color": "success"
+        },
+        {
+            "ctype": "c-tag",
+            "label": "processing",
+            "displayMode": "normal",
+            "color": "processing"
+        },
+        {
+            "ctype": "c-tag",
+            "label": "warning",
+            "displayMode": "normal",
+            "color": "warning"
+        },
+        {
+            "ctype": "c-divider"
+        },
+        {
+            "ctype": "tpl",
+            "tpl": "自定义样式："
+        },
+        {
+            "ctype": "c-divider"
+        },
+        {
+            "ctype": "c-tag",
+            "label": "面性标签",
+            "displayMode": "normal",
+            "color": "active"
+        },
+        {
+            "ctype": "c-tag",
+            "label": "线性标签",
+            "displayMode": "rounded",
+            "color": "inactive"
+        },
+        {
+            "ctype": "c-tag",
+            "label": "自定义样式1",
+            "displayMode": "normal",
+            "style": {
+                "backgroundColor": "#fff",
+                "border": "1px solid #ccc",
+                "color": "#666"
+            }
+        },
+        {
+            "ctype": "c-tag",
+            "label": "自定义样式2",
+            "displayMode": "rounded",
+            "style": {
+                "backgroundColor": "#2468f2",
+                "borderColor": "#2468f2",
+                "color": "#fff"
+            }
+        }
+    ]
+}

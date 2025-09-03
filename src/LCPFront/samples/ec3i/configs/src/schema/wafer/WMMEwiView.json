@@ -1,0 +1,1612 @@
+{
+  "ctype": "c-page",
+  "data": {
+    "EWI_STATE": "A",
+    "VENDER_ID": "AGB"
+  },
+  "toolbar": {
+    "ctype": "c-form",
+    "inline": true,
+    "labelWidth": 100,
+    "body": [
+      {
+        "ctype": "c-input-select",
+        "name": "facId",
+        "label": "tb_FAC_ID",
+        "clearable": true,
+        "labelField": "label",
+        "valueField": "value",
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": true,
+          "sendOn": false,
+          "url": "/api/Common/GetFactory"
+        }
+      },
+      {
+        "ctype": "c-input-select",
+        "label": "tb_eqp_type_kind",
+        "name": "EQP_TYPE",
+        "clearable": true,
+        "labelField": "ENUM_VAL",
+        "valueField": "ENUM_VAL",
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": true,
+          "sendOn": false,
+          "url": "/api/EqpManagement/GetAllEqpStation"
+        }
+      },
+      {
+        "ctype": "c-input-text",
+        "label": "colorset_cust",
+        "name": "VENDER_ID"
+      },
+      {
+        "ctype": "c-input-text",
+        "label": "tb_wafermap_type",
+        "name": "WAFER_TYPE"
+      },
+      {
+        "ctype": "c-input-select",
+        "label": "frm_item_approveState",
+        "name": "EWI_STATE",
+        "clearable": true,
+        "labelField": "label",
+        "valueField": "value",
+        "options": [
+          {
+            "label": "A",
+            "value": "A"
+          },
+          {
+            "label": "O1",
+            "value": "O1"
+          },
+          {
+            "label": "Y",
+            "value": "Y"
+          },
+          {
+            "label": "N",
+            "value": "N"
+          }
+        ]
+      },
+      {
+        "ctype": "c-input-text",
+        "label": "tb_strip_dieTrace_waferType",
+        "name": "DIE_TYPE"
+      },
+      {
+        "ctype": "c-input-text",
+        "label": "frm_item_strip_trace_column",
+        "name": "COLCT"
+      },
+      {
+        "ctype": "c-input-text",
+        "label": "tb_wafer_history_rowCt",
+        "name": "ROWCT"
+      },
+      {
+        "ctype": "c-input-text",
+        "label": "tb_fnloc",
+        "name": "FNLOC"
+      }
+    ],
+    "buttons": [
+      {
+        "ctype": "c-button",
+        "content": "a_Query",
+        "type": "primary",
+        "events": {
+          "click": {
+            "actions": [
+              {
+                "actionType": "component",
+                "componentId": "xTable",
+                "methodName": "setValue",
+                "data": {
+                  "eqpType": "${EQP_TYPE}",
+                  "facId": "${FAC_ID}",
+                  "venderId": "${VENDER_ID}",
+                  "waferType": "${WAFER_TYPE}",
+                  "dieType": "${DIE_TYPE}",
+                  "ewiState": "${EWI_STATE}",
+                  "rowct": "${ROWCT}",
+                  "colct": "${COLCT}",
+                  "fnloc": "${FNLOC}"
+                }
+              },
+              {
+                "actionType": "component",
+                "componentId": "xTable",
+                "methodName": "reload"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "ctype": "c-button",
+        "content": "a_add",
+        "events": {
+          "click": {
+            "actions": [
+              {
+                "actionType": "dialog",
+                "dialog": {
+                  "title": "新增",
+                  "body": [
+                    {
+                      "ctype": "c-form",
+                      "labelWidth": 110,
+                      "submitApi": {
+                        "atype": "restful",
+                        "method": "post",
+                        "init": false,
+                        "url": "/api/WaferMap/CreateEwi?",
+                        "reqData": {
+                          "EQP_TYPE": "${EQP_TYPE}",
+                          "FAC_ID": "${FAC_ID}",
+                          "VENDER_ID": "${VENDER_ID}",
+                          "WAFER_TYPE": "${WAFER_TYPE}",
+                          "DIE_TYPE": "${DIE_TYPE}",
+                          "ROWCT": "${ROWCT}",
+                          "COLCT": "${COLCT}",
+                          "FNLOC": "${FNLOC}",
+                          "EWI_STATE": "${EWI_STATE}",
+                          "EWI_VER": "${EWI_VER}",
+                          "REFP_INFO": "${REFP_INFO}",
+                          "REFP1_X": "${REFP1_X}",
+                          "REFP1_Y": "${REFP1_Y}",
+                          "REFP2_X": "${REFP2_X}",
+                          "REFP2_Y": "${REFP2_Y}",
+                          "FILE_ROT": "${FILE_ROT}",
+                          "FILE_NO": "${FILE_NO}",
+                          "FILE_VER": "${FILE_VER}",
+                          "CREATE_USER": "${CREATE_USER}",
+                          "CHECK_USER": "${CHECK_USER}",
+                          "CONFIRM_USER": "${CONFIRM_USER}",
+                          "EVENT_USER": "${EVENT_USER}",
+                          "CREATE_TIME": "${CREATE_TIME}",
+                          "CHECK_TIME": "${CHECK_TIME}",
+                          "CONFIRM_TIME": "${CONFIRM_TIME}",
+                          "EVENT_TIME": "${EVENT_TIME}",
+                          "REMARK": "${REMARK}",
+                          "pbMapPic": "${MapPic}",
+                          "pbMapRefpPic": "${MapRefpPic}",
+                          "pbRealMapPic": "${RealMapPic}",
+                          "pbRealRefpPic": "${RealRefpPic}"
+                        }
+                      },
+                      "body": [
+                        {
+                          "ctype": "c-grid",
+                          "columns": [
+                            {
+                              "lg": 4,
+                              "md": 6,
+                              "sm": 12,
+                              "xs": 12,
+                              "xl": 3,
+                              "body": [
+                                {
+                                  "ctype": "c-input-text",
+                                  "name": "FAC_ID",
+                                  "label": "tb_eqplv_facid"
+                                }
+                              ]
+                            },
+                            {
+                              "lg": 4,
+                              "md": 6,
+                              "sm": 12,
+                              "xs": 12,
+                              "xl": 3,
+                              "body": [
+                                {
+                                  "ctype": "c-input-text",
+                                  "name": "EQP_TYPE",
+                                  "label": "frm_item_recipe_download_eqpType"
+                                }
+                              ]
+                            },
+                            {
+                              "lg": 4,
+                              "md": 6,
+                              "sm": 12,
+                              "xs": 12,
+                              "xl": 3,
+                              "body": [
+                                {
+                                  "ctype": "c-input-text",
+                                  "name": "VENDER_ID",
+                                  "label": "colorset_cust"
+                                }
+                              ]
+                            },
+                            {
+                              "lg": 4,
+                              "md": 6,
+                              "sm": 12,
+                              "xs": 12,
+                              "xl": 3,
+                              "body": [
+                                {
+                                  "ctype": "c-input-select",
+                                  "name": "WAFER_TYPE",
+                                  "label": "tb_wafermap_type",
+                                  "labelField": "label",
+                                  "valueField": "value",
+                                  "options": [
+                                    {
+                                      "label": "WW",
+                                      "value": "WW"
+                                    },
+                                    {
+                                      "label": "BB",
+                                      "value": "BB"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "lg": 4,
+                              "md": 6,
+                              "sm": 12,
+                              "xs": 12,
+                              "xl": 3,
+                              "body": [
+                                {
+                                  "ctype": "c-input-text",
+                                  "name": "DIE_TYPE",
+                                  "label": "tb_die_type"
+                                }
+                              ]
+                            },
+                            {
+                              "lg": 4,
+                              "md": 6,
+                              "sm": 12,
+                              "xs": 12,
+                              "xl": 3,
+                              "body": [
+                                {
+                                  "ctype": "c-input-select",
+                                  "name": "FILE_ROT",
+                                  "label": "tb_file_angle",
+                                  "labelField": "label",
+                                  "valueField": "value",
+                                  "options": [
+                                    {
+                                      "value": "DOWN",
+                                      "label": "Down(0°)"
+                                    },
+                                    {
+                                      "value": "LEFT",
+                                      "label": "Left(90°)"
+                                    },
+                                    {
+                                      "value": "UP",
+                                      "label": "Up(180°)"
+                                    },
+                                    {
+                                      "value": "RIGHT",
+                                      "label": "Right(270°)"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "lg": 4,
+                              "md": 6,
+                              "sm": 12,
+                              "xs": 12,
+                              "xl": 3,
+                              "body": [
+                                {
+                                  "ctype": "c-input-text",
+                                  "name": "ROWCT",
+                                  "label": "frm_item_strip_trace_row"
+                                }
+                              ]
+                            },
+                            {
+                              "lg": 4,
+                              "md": 6,
+                              "sm": 12,
+                              "xs": 12,
+                              "xl": 3,
+                              "body": [
+                                {
+                                  "ctype": "c-input-text",
+                                  "name": "COLCT",
+                                  "label": "frm_item_strip_trace_column"
+                                }
+                              ]
+                            },
+                            {
+                              "lg": 4,
+                              "md": 6,
+                              "sm": 12,
+                              "xs": 12,
+                              "xl": 3,
+                              "body": [
+                                {
+                                  "ctype": "c-input-text",
+                                  "name": "REFP1_Y",
+                                  "label": "tb_refp1_y"
+                                }
+                              ]
+                            },
+                            {
+                              "lg": 4,
+                              "md": 6,
+                              "sm": 12,
+                              "xs": 12,
+                              "xl": 3,
+                              "body": [
+                                {
+                                  "ctype": "c-input-text",
+                                  "name": "REFP1_X",
+                                  "label": "tb_refp1_x"
+                                }
+                              ]
+                            },
+                            {
+                              "lg": 4,
+                              "md": 6,
+                              "sm": 12,
+                              "xs": 12,
+                              "xl": 3,
+                              "body": [
+                                {
+                                  "ctype": "c-input-text",
+                                  "name": "REFP2_Y",
+                                  "label": "tb_refp2_y"
+                                }
+                              ]
+                            },
+                            {
+                              "lg": 4,
+                              "md": 6,
+                              "sm": 12,
+                              "xs": 12,
+                              "xl": 3,
+                              "body": [
+                                {
+                                  "ctype": "c-input-text",
+                                  "name": "REFP2_X",
+                                  "label": "tb_refp2_x"
+                                }
+                              ]
+                            },
+                            {
+                              "lg": 4,
+                              "md": 6,
+                              "sm": 12,
+                              "xs": 12,
+                              "xl": 3,
+                              "body": [
+                                {
+                                  "ctype": "c-input-text",
+                                  "name": "REFP3_Y",
+                                  "label": "tb_refp3_y"
+                                }
+                              ]
+                            },
+                            {
+                              "lg": 4,
+                              "md": 6,
+                              "sm": 12,
+                              "xs": 12,
+                              "xl": 3,
+                              "body": [
+                                {
+                                  "ctype": "c-input-text",
+                                  "name": "REFP3_X",
+                                  "label": "tb_refp3_x"
+                                }
+                              ]
+                            },
+                            {
+                              "lg": 4,
+                              "md": 6,
+                              "sm": 12,
+                              "xs": 12,
+                              "xl": 3,
+                              "body": [
+                                {
+                                  "ctype": "c-input-text",
+                                  "name": "REFP4_Y",
+                                  "label": "tb_refp4_y"
+                                }
+                              ]
+                            },
+                            {
+                              "lg": 4,
+                              "md": 6,
+                              "sm": 12,
+                              "xs": 12,
+                              "xl": 3,
+                              "body": [
+                                {
+                                  "ctype": "c-input-text",
+                                  "name": "REFP4_X",
+                                  "label": "tb_refp4_x"
+                                }
+                              ]
+                            },
+                            {
+                              "lg": 4,
+                              "md": 6,
+                              "sm": 12,
+                              "xs": 12,
+                              "xl": 3,
+                              "body": [
+                                {
+                                  "ctype": "c-input-text",
+                                  "name": "REFP_INFO",
+                                  "label": "tb_refp_info"
+                                }
+                              ]
+                            },
+                            {
+                              "lg": 4,
+                              "md": 6,
+                              "sm": 12,
+                              "xs": 12,
+                              "xl": 3,
+                              "body": [
+                                {
+                                  "ctype": "c-input-text",
+                                  "name": "CREATE_USER",
+                                  "label": "colorset_Creator"
+                                }
+                              ]
+                            },
+                            {
+                              "lg": 4,
+                              "md": 6,
+                              "sm": 12,
+                              "xs": 12,
+                              "xl": 3,
+                              "body": [
+                                {
+                                  "ctype": "c-input-text",
+                                  "name": "CREATE_TIME",
+                                  "label": "tb_create_time"
+                                }
+                              ]
+                            },
+                            {
+                              "lg": 4,
+                              "md": 6,
+                              "sm": 12,
+                              "xs": 12,
+                              "xl": 3,
+                              "body": [
+                                {
+                                  "ctype": "c-input-text",
+                                  "name": "CHECK_USER",
+                                  "label": "frm_item_recipe_approve_recipeFirstUser"
+                                }
+                              ]
+                            },
+                            {
+                              "lg": 4,
+                              "md": 6,
+                              "sm": 12,
+                              "xs": 12,
+                              "xl": 3,
+                              "body": [
+                                {
+                                  "ctype": "c-input-text",
+                                  "name": "CHECK_TIME",
+                                  "label": "frm_item_recipe_approve_recipeFirstTime"
+                                }
+                              ]
+                            },
+                            {
+                              "lg": 4,
+                              "md": 6,
+                              "sm": 12,
+                              "xs": 12,
+                              "xl": 3,
+                              "body": [
+                                {
+                                  "ctype": "c-input-text",
+                                  "name": "CONFIRM_USER",
+                                  "label": "frm_item_recipe_approve_recipeSecondUser"
+                                }
+                              ]
+                            },
+                            {
+                              "lg": 4,
+                              "md": 6,
+                              "sm": 12,
+                              "xs": 12,
+                              "xl": 3,
+                              "body": [
+                                {
+                                  "ctype": "c-input-text",
+                                  "name": "CONFIRM_TIME",
+                                  "label": "frm_item_recipe_approve_recipeSecondTime"
+                                }
+                              ]
+                            },
+                            {
+                              "lg": 4,
+                              "md": 6,
+                              "sm": 12,
+                              "xs": 12,
+                              "xl": 3,
+                              "body": [
+                                {
+                                  "ctype": "c-input-select",
+                                  "name": "EWI_STATE",
+                                  "label": "tb_ewi_status",
+                                  "labelField": "label",
+                                  "valueField": "value",
+                                  "options": [
+                                    {
+                                      "label": "A",
+                                      "value": "A"
+                                    },
+                                    {
+                                      "label": "O1",
+                                      "value": "O1"
+                                    },
+                                    {
+                                      "label": "Y",
+                                      "value": "Y"
+                                    },
+                                    {
+                                      "label": "N",
+                                      "value": "N"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "lg": 4,
+                              "md": 6,
+                              "sm": 12,
+                              "xs": 12,
+                              "xl": 3,
+                              "body": [
+                                {
+                                  "ctype": "c-input-text",
+                                  "name": "FILE_NO",
+                                  "label": "tb_file_nu"
+                                }
+                              ]
+                            },
+                            {
+                              "lg": 4,
+                              "md": 6,
+                              "sm": 12,
+                              "xs": 12,
+                              "xl": 3,
+                              "body": [
+                                {
+                                  "ctype": "c-input-textarea",
+                                  "name": "REMARK",
+                                  "label": "tb_Audit_Reasons"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "ctype": "c-grid",
+                          "columns": [
+                            {
+                              "lg": 6,
+                              "md": 6,
+                              "sm": 12,
+                              "xs": 12,
+                              "xl": 3,
+                              "body": [
+                                {
+                                  "ctype": "c-input-upload",
+                                  "name": "RealMapPic",
+                                  "label": "tb_whole_wafer_pic"
+                                }
+                              ]
+                            },
+                            {
+                              "lg": 6,
+                              "md": 6,
+                              "sm": 12,
+                              "xs": 12,
+                              "xl": 3,
+                              "body": [
+                                {
+                                  "ctype": "c-input-upload",
+                                  "name": "RealRefpPic",
+                                  "label": "tb_location_map"
+                                }
+                              ]
+                            },
+                            {
+                              "lg": 6,
+                              "md": 6,
+                              "sm": 12,
+                              "xs": 12,
+                              "xl": 3,
+                              "body": [
+                                {
+                                  "ctype": "c-input-upload",
+                                  "name": "MapPic",
+                                  "label": "tb_full_map"
+                                }
+                              ]
+                            },
+                            {
+                              "lg": 6,
+                              "md": 6,
+                              "sm": 12,
+                              "xs": 12,
+                              "xl": 3,
+                              "body": [
+                                {
+                                  "ctype": "c-input-upload",
+                                  "name": "MapRefpPic",
+                                  "label": "tb_point_waferMap"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ],
+                      "buttons": [
+                        {
+                          "ctype": "c-action",
+                          "type": "primary",
+                          "actionType": "submit",
+                          "content": "tb_btncreate",
+                          "close": true,
+                          "reload": "xTable"
+                        },
+                        {
+                          "ctype": "c-action",
+                          "actionType": "closeDialog",
+                          "content": "btn_cancel"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "body": [
+    {
+      "id": "xTable",
+      "ctype": "c-crud",
+      "pageMode": "server",
+      "columns": [
+        {
+          "type": "index",
+          "label": "tb_menu_index",
+          "align": "center",
+          "width": 60
+        },
+        {
+          "prop": "FAC_ID",
+          "label": "tb_eqplv_facid"
+        },
+        {
+          "prop": "EQP_TYPE",
+          "label": "frm_item_recipe_download_eqpType"
+        },
+        {
+          "prop": "EWI_ID",
+          "label": "tb_mapping_wi_name"
+        },
+        {
+          "prop": "EWI_STATE",
+          "label": "tb_ewi_status"
+        },
+        {
+          "prop": "EWI_VER",
+          "label": "tb_ewi_ver"
+        },
+        {
+          "prop": "VENDER_ID",
+          "label": "frm_item_strip_dieTrace_custId"
+        },
+        {
+          "prop": "WAFER_TYPE",
+          "label": "tb_wafermap_type"
+        },
+        {
+          "prop": "DIE_TYPE",
+          "label": "tb_die_type"
+        },
+        {
+          "prop": "ROWCT",
+          "label": "frm_item_strip_trace_row"
+        },
+        {
+          "prop": "COLCT",
+          "label": "tb_wafer_history_rowCt"
+        },
+        {
+          "prop": "FNLOC",
+          "label": "tb_fnloc"
+        },
+        {
+          "prop": "REFP_INFO",
+          "label": "tb_refp_info"
+        },
+        {
+          "prop": "REFP1_Y",
+          "label": "tb_refp1_y"
+        },
+        {
+          "prop": "REFP1_X",
+          "label": "tb_refp1_x"
+        },
+        {
+          "prop": "REFP2_Y",
+          "label": "tb_refp2_y"
+        },
+        {
+          "prop": "REFP2_X",
+          "label": "tb_refp2_x"
+        },
+        {
+          "prop": "REFP3_Y",
+          "label": "tb_refp3_y"
+        },
+        {
+          "prop": "REFP3_X",
+          "label": "tb_refp3_x"
+        },
+        {
+          "prop": "REFP4_Y",
+          "label": "tb_refp4_y"
+        },
+        {
+          "prop": "REFP4_X",
+          "label": "tb_refp4_x"
+        },
+        {
+          "prop": "FILE_ROT",
+          "label": "tb_file_angle"
+        },
+        {
+          "prop": "FILE_NO",
+          "label": "tb_file_nu"
+        },
+        {
+          "prop": "FILE_VER",
+          "label": "tb_file_ver"
+        },
+        {
+          "prop": "CREATE_USER",
+          "label": "colorset_Creator"
+        },
+        {
+          "prop": "CREATE_TIME",
+          "label": "tb_create_time"
+        },
+        {
+          "prop": "CHECK_USER",
+          "label": "tb_check_user"
+        },
+        {
+          "prop": "CHECK_TIME",
+          "label": "tb_check_time"
+        },
+        {
+          "prop": "CONFIRM_USER",
+          "label": "tb_confirmator"
+        },
+        {
+          "prop": "CONFIRM_TIME",
+          "label": "tb_confirm_time"
+        },
+        {
+          "prop": "REMARK",
+          "label": "frm_item_recipe_download_remark"
+        },
+        {
+          "prop": "EVENT_USER",
+          "label": "tb_wafer_history_eventUser"
+        },
+        {
+          "prop": "EVENT_TIME",
+          "label": "tb_wafer_history_eventName"
+        },
+        {
+          "prop": "BPM_PROC_ID",
+          "label": "process_instance"
+        },
+        {
+          "prop": "Operation",
+          "align": "center",
+          "label": "a_action",
+          "render": [
+            {
+              "ctype": "c-button",
+              "isLink":true,
+              "content": "tb_check_details",
+              "events": {
+                "click": {
+                  "actions": [
+                    {
+                      "actionType": "dialog",
+                      "dialog": {
+                        "title": "",
+                        "data": {},
+                        "body": [
+                          {
+                            "ctype": "c-form",
+                            "initApi": {
+                              "atype": "restful",
+                              "method": "post",
+                              "init": true,
+                              "url": "/api/WaferMap/GetWaferEwiPic",
+                              "reqData": {
+                                "EQP_TYPE": "${EQP_TYPE}",
+                                "FAC_ID": "${FAC_ID}",
+                                "VENDER_ID": "${VENDER_ID}",
+                                "WAFER_TYPE": "${WAFER_TYPE}",
+                                "DIE_TYPE": "${DIE_TYPE}",
+                                "ROWCT": "${ROWCT}",
+                                "COLCT": "${COLCT}",
+                                "FNLOC": "${FNLOC}",
+                                "EWI_STATE": "${EWI_STATE}",
+                                "EWI_VER": "${EWI_VER}",
+                                "REFP_INFO": "${REFP_INFO}",
+                                "REFP1_X": "${REFP1_X}",
+                                "REFP1_Y": "${REFP1_Y}",
+                                "REFP2_X": "${REFP2_X}",
+                                "REFP2_Y": "${REFP2_Y}",
+                                "FILE_ROT": "${FILE_ROT}",
+                                "FILE_NO": "${FILE_NO}",
+                                "FILE_VER": "${FILE_VER}",
+                                "CREATE_USER": "${CREATE_USER}",
+                                "CHECK_USER": "${CHECK_USER}",
+                                "CONFIRM_USER": "${CONFIRM_USER}",
+                                "EVENT_USER": "${EVENT_USER}",
+                                "CREATE_TIME": "${CREATE_TIME}",
+                                "CHECK_TIME": "${CHECK_TIME}",
+                                "CONFIRM_TIME": "${CONFIRM_TIME}",
+                                "EVENT_TIME": "${EVENT_TIME}"
+                              },
+                              "repFormat": {
+                                "MapPic": "${MapPic}",
+                                "MapRefpPic": "${MapRefpPic}",
+                                "RealMapPic": "${RealMapPic}",
+                                "RealRefpPic": "${RealRefpPic}"
+                              }
+                            },
+                            "body": [
+                              {
+                                "ctype": "c-input-text",
+                                "disabled": true,
+                                "name": "FAC_ID",
+                                "label": "tb_eqplv_facid"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "disabled": true,
+                                "name": "EQP_TYPE",
+                                "label": "frm_item_recipe_download_eqpType"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "VENDER_ID",
+                                "disabled": true,
+                                "label": "colorset_cust"
+                              },
+                              {
+                                "ctype": "c-input-select",
+                                "name": "WAFER_TYPE",
+                                "label": "tb_wafermap_type",
+                                "disabled": true,
+                                "labelField": "label",
+                                "valueField": "value",
+                                "options": [
+                                  {
+                                    "label": "WW",
+                                    "value": "WW"
+                                  },
+                                  {
+                                    "label": "BB",
+                                    "value": "BB"
+                                  }
+                                ]
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "DIE_TYPE",
+                                "disabled": true,
+                                "label": "tb_die_type"
+                              },
+                              {
+                                "ctype": "c-input-select",
+                                "name": "FILE_ROT",
+                                "label": "tb_file_angle",
+                                "disabled": true,
+                                "labelField": "label",
+                                "valueField": "value",
+                                "options": [
+                                  {
+                                    "value": "DOWN",
+                                    "label": "Down(0°)"
+                                  },
+                                  {
+                                    "value": "LEFT",
+                                    "label": "Left(90°)"
+                                  },
+                                  {
+                                    "value": "UP",
+                                    "label": "Up(180°)"
+                                  },
+                                  {
+                                    "value": "RIGHT",
+                                    "label": "Right(270°)"
+                                  }
+                                ]
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "ROWCT",
+                                "disabled": true,
+                                "label": "frm_item_strip_trace_row"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "COLCT",
+                                "disabled": true,
+                                "label": "tb_wafer_history_rowCt"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "REFP1_Y",
+                                "disabled": true,
+                                "label": "tb_refp1_y"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "REFP1_X",
+                                "disabled": true,
+                                "label": "tb_refp1_x"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "REFP2_Y",
+                                "disabled": true,
+                                "label": "tb_refp2_y"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "REFP2_X",
+                                "disabled": true,
+                                "label": "tb_refp2_x"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "REFP3_Y",
+                                "disabled": true,
+                                "label": "tb_refp3_y"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "REFP3_X",
+                                "disabled": true,
+                                "label": "tb_refp3_x"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "REFP4_Y",
+                                "disabled": true,
+                                "label": "tb_refp4_y"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "REFP4_X",
+                                "disabled": true,
+                                "label": "tb_refp4_x"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "REFP_INFO",
+                                "disabled": true,
+                                "label": "tb_refp_info"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "CREATE_USER",
+                                "disabled": true,
+                                "label": "colorset_Creator"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "CREATE_TIME",
+                                "disabled": true,
+                                "label": "tb_create_time"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "CHECK_USER",
+                                "disabled": true,
+                                "label": "frm_item_recipe_approve_recipeFirstUser"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "CHECK_TIME",
+                                "disabled": true,
+                                "label": "frm_item_recipe_approve_recipeFirstTime"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "CONFIRM_USER",
+                                "disabled": true,
+                                "label": "frm_item_recipe_approve_recipeSecondUser"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "CONFIRM_TIME",
+                                "disabled": true,
+                                "label": "frm_item_recipe_approve_recipeSecondTime"
+                              },
+                              {
+                                "ctype": "c-input-select",
+                                "name": "EWI_STATE",
+                                "label": "tb_ewi_status",
+                                "disabled": true,
+                                "labelField": "label",
+                                "valueField": "value",
+                                "options": [
+                                  {
+                                    "label": "A",
+                                    "value": "A"
+                                  },
+                                  {
+                                    "label": "O1",
+                                    "value": "O1"
+                                  },
+                                  {
+                                    "label": "Y",
+                                    "value": "Y"
+                                  },
+                                  {
+                                    "label": "N",
+                                    "value": "N"
+                                  }
+                                ]
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "FILE_NO",
+                                "disabled": true,
+                                "label": "tb_file_nu"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "EWI_VER",
+                                "disabled": true,
+                                "label": "tb_ewi_ver"
+                              },
+                              {
+                                "ctype": "c-input-textarea",
+                                "name": "REMARK",
+                                "disabled": true,
+                                "label": "tb_Audit_Reasons"
+                              },
+                              {
+                                "ctype": "c-image",
+                                "name": "RealMapPic",
+                                "label": "tb_whole_wafer_pic",
+                                "urlFormate": "Base64"
+                              },
+                              {
+                                "ctype": "c-image",
+                                "name": "RealRefpPic",
+                                "label": "tb_location_map",
+                                "urlFormate": "Base64"
+                              },
+                              {
+                                "ctype": "c-image",
+                                "name": "MapPic",
+                                "label": "tb_full_map",
+                                "urlFormate": "Base64"
+                              },
+                              {
+                                "ctype": "c-image",
+                                "name": "MapRefpPic",
+                                "label": "tb_point_waferMap",
+                                "urlFormate": "Base64"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "ctype": "c-button",
+              "content": "btn_approve",
+              "events": {
+                "click": {
+                  "actions": [
+                    {
+                      "actionType": "dialog",
+                      "dialog": {
+                        "title": "",
+                        "body": [
+                          {
+                            "ctype": "c-form",
+                            "initApi": {
+                              "atype": "restful",
+                              "method": "post",
+                              "init": true,
+                              "url": "/api/WaferMap/GetWaferEwiPic?",
+                              "reqData": {
+                                "EQP_TYPE": "${EQP_TYPE}",
+                                "FAC_ID": "${FAC_ID}",
+                                "VENDER_ID": "${VENDER_ID}",
+                                "WAFER_TYPE": "${WAFER_TYPE}",
+                                "DIE_TYPE": "${DIE_TYPE}",
+                                "ROWCT": "${ROWCT}",
+                                "COLCT": "${COLCT}",
+                                "FNLOC": "${FNLOC}",
+                                "EWI_STATE": "${EWI_STATE}",
+                                "EWI_VER": "${EWI_VER}",
+                                "REFP_INFO": "${REFP_INFO}",
+                                "REFP1_X": "${REFP1_X}",
+                                "REFP1_Y": "${REFP1_Y}",
+                                "REFP2_X": "${REFP2_X}",
+                                "REFP2_Y": "${REFP2_Y}",
+                                "FILE_ROT": "${FILE_ROT}",
+                                "FILE_NO": "${FILE_NO}",
+                                "FILE_VER": "${FILE_VER}",
+                                "CREATE_USER": "${CREATE_USER}",
+                                "CHECK_USER": "${CHECK_USER}",
+                                "CONFIRM_USER": "${CONFIRM_USER}",
+                                "EVENT_USER": "${EVENT_USER}",
+                                "CREATE_TIME": "${CREATE_TIME}",
+                                "CHECK_TIME": "${CHECK_TIME}",
+                                "CONFIRM_TIME": "${CONFIRM_TIME}",
+                                "EVENT_TIME": "${EVENT_TIME}"
+                              },
+                              "repFormat": {
+                                "MapPic": "${MapPic}",
+                                "MapRefpPic": "${MapRefpPic}",
+                                "RealMapPic": "${RealMapPic}",
+                                "RealRefpPic": "${RealRefpPic}"
+                              }
+                            },
+                            "submitApi": {
+                              "atype": "restful",
+                              "method": "post",
+                              "init": false,
+                              "url": "/api/WaferMap/approveEwi?",
+                              "reqData": {
+                                "IsLock": false,
+                                "EQP_TYPE": "${EQP_TYPE}",
+                                "FAC_ID": "${FAC_ID}",
+                                "VENDER_ID": "${VENDER_ID}",
+                                "WAFER_TYPE": "${WAFER_TYPE}",
+                                "DIE_TYPE": "${DIE_TYPE}",
+                                "ROWCT": "${ROWCT}",
+                                "COLCT": "${COLCT}",
+                                "FNLOC": "${FNLOC}",
+                                "EWI_STATE": "${EWI_STATE}",
+                                "EWI_VER": "${EWI_VER}",
+                                "REFP_INFO": "${REFP_INFO}",
+                                "REFP1_X": "${REFP1_X}",
+                                "REFP1_Y": "${REFP1_Y}",
+                                "REFP2_X": "${REFP2_X}",
+                                "REFP2_Y": "${REFP2_Y}",
+                                "FILE_ROT": "${FILE_ROT}",
+                                "FILE_NO": "${FILE_NO}",
+                                "FILE_VER": "${FILE_VER}",
+                                "CREATE_USER": "${CREATE_USER}",
+                                "CHECK_USER": "${CHECK_USER}",
+                                "CONFIRM_USER": "${CONFIRM_USER}",
+                                "EVENT_USER": "${EVENT_USER}",
+                                "CREATE_TIME": "${CREATE_TIME}",
+                                "CHECK_TIME": "${CHECK_TIME}",
+                                "CONFIRM_TIME": "${CONFIRM_TIME}",
+                                "EVENT_TIME": "${EVENT_TIME}",
+                                "REMARK": "${REMARK}"
+                              }
+                            },
+                            "body": [
+                              {
+                                "ctype": "c-input-text",
+                                "name": "FAC_ID",
+                                "disabled": true,
+                                "label": "tb_eqplv_facid"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "EQP_TYPE",
+                                "disabled": true,
+                                "label": "frm_item_recipe_download_eqpType"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "VENDER_ID",
+                                "disabled": true,
+                                "label": "colorset_cust"
+                              },
+                              {
+                                "ctype": "c-input-select",
+                                "name": "WAFER_TYPE",
+                                "disabled": true,
+                                "label": "tb_wafermap_type",
+                                "labelField": "label",
+                                "valueField": "value",
+                                "options": [
+                                  {
+                                    "label": "WW",
+                                    "value": "WW"
+                                  },
+                                  {
+                                    "label": "BB",
+                                    "value": "BB"
+                                  }
+                                ]
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "DIE_TYPE",
+                                "disabled": true,
+                                "label": "tb_die_type"
+                              },
+                              {
+                                "ctype": "c-input-select",
+                                "name": "FILE_ROT",
+                                "label": "tb_file_angle",
+                                "disabled": true,
+                                "labelField": "label",
+                                "valueField": "value",
+                                "options": [
+                                  {
+                                    "value": "DOWN",
+                                    "label": "Down(0°)"
+                                  },
+                                  {
+                                    "value": "LEFT",
+                                    "label": "Left(90°)"
+                                  },
+                                  {
+                                    "value": "UP",
+                                    "label": "Up(180°)"
+                                  },
+                                  {
+                                    "value": "RIGHT",
+                                    "label": "Right(270°)"
+                                  }
+                                ]
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "ROWCT",
+                                "disabled": true,
+                                "label": "frm_item_strip_trace_row"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "COLCT",
+                                "disabled": true,
+                                "label": "tb_wafer_history_rowCt"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "REFP1_Y",
+                                "disabled": true,
+                                "label": "tb_refp1_y"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "REFP1_X",
+                                "disabled": true,
+                                "label": "tb_refp1_x"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "REFP2_Y",
+                                "disabled": true,
+                                "label": "tb_refp2_y"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "REFP2_X",
+                                "disabled": true,
+                                "label": "tb_refp2_x"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "REFP3_Y",
+                                "disabled": true,
+                                "label": "tb_refp3_y"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "REFP3_X",
+                                "disabled": true,
+                                "label": "tb_refp3_x"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "REFP4_Y",
+                                "disabled": true,
+                                "label": "tb_refp4_y"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "REFP4_X",
+                                "disabled": true,
+                                "label": "tb_refp4_x"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "REFP_INFO",
+                                "disabled": true,
+                                "label": "tb_refp_info"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "CREATE_USER",
+                                "disabled": true,
+                                "label": "colorset_Creator"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "CREATE_TIME",
+                                "disabled": true,
+                                "label": "tb_create_time"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "CHECK_USER",
+                                "disabled": true,
+                                "label": "frm_item_recipe_approve_recipeFirstUser"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "disabled": true,
+                                "name": "CHECK_TIME",
+                                "label": "frm_item_recipe_approve_recipeFirstTime"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "CONFIRM_USER",
+                                "disabled": true,
+                                "label": "frm_item_recipe_approve_recipeSecondUser"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "CONFIRM_TIME",
+                                "disabled": true,
+                                "label": "frm_item_recipe_approve_recipeSecondTime"
+                              },
+                              {
+                                "ctype": "c-input-select",
+                                "name": "EWI_STATE",
+                                "disabled": true,
+                                "label": "tb_ewi_status",
+                                "labelField": "label",
+                                "valueField": "value",
+                                "options": [
+                                  {
+                                    "label": "A",
+                                    "value": "A"
+                                  },
+                                  {
+                                    "label": "O1",
+                                    "value": "O1"
+                                  },
+                                  {
+                                    "label": "Y",
+                                    "value": "Y"
+                                  },
+                                  {
+                                    "label": "N",
+                                    "value": "N"
+                                  }
+                                ]
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "FILE_NO",
+                                "disabled": true,
+                                "label": "tb_file_nu"
+                              },
+                              {
+                                "name": "EWI_VER",
+                                "disabled": true,
+                                "label": "tb_ewi_ver"
+                              },
+                              {
+                                "ctype": "c-input-textarea",
+                                "name": "REMARK",
+                                "label": "tb_Audit_Reasons"
+                              },
+                              {
+                                "ctype": "c-image",
+                                "name": "RealMapPic",
+                                "label": "tb_whole_wafer_pic",
+                                "urlFormate": "Base64"
+                              },
+                              {
+                                "ctype": "c-image",
+                                "name": "RealRefpPic",
+                                "label": "tb_location_map",
+                                "urlFormate": "Base64"
+                              },
+                              {
+                                "ctype": "c-image",
+                                "name": "MapPic",
+                                "label": "tb_full_map",
+                                "urlFormate": "Base64"
+                              },
+                              {
+                                "ctype": "c-image",
+                                "name": "MapRefpPic",
+                                "label": "tb_point_waferMap",
+                                "urlFormate": "Base64"
+                              },
+                              {
+                                "ctype": "c-action",
+                                "content": "btn_recipe_setting_lock",
+                                "visibleOn": "${EWI_STATE!== 'N'}",
+                                "actionType": "ajax",
+                                "api": {
+                                  "atype": "restful",
+                                  "method": "post",
+                                  "init": false,
+                                  "url": "/api/WaferMap/approveEwi?",
+                                  "reqData": {
+                                    "IsLock": true,
+                                    "EQP_TYPE": "${EQP_TYPE}",
+                                    "FAC_ID": "${FAC_ID}",
+                                    "VENDER_ID": "${VENDER_ID}",
+                                    "WAFER_TYPE": "${WAFER_TYPE}",
+                                    "DIE_TYPE": "${DIE_TYPE}",
+                                    "ROWCT": "${ROWCT}",
+                                    "COLCT": "${COLCT}",
+                                    "FNLOC": "${FNLOC}",
+                                    "EWI_STATE": "${EWI_STATE}",
+                                    "EWI_VER": "${EWI_VER}",
+                                    "REFP_INFO": "${REFP_INFO}",
+                                    "REFP1_X": "${REFP1_X}",
+                                    "REFP1_Y": "${REFP1_Y}",
+                                    "REFP2_X": "${REFP2_X}",
+                                    "REFP2_Y": "${REFP2_Y}",
+                                    "FILE_ROT": "${FILE_ROT}",
+                                    "FILE_NO": "${FILE_NO}",
+                                    "FILE_VER": "${FILE_VER}",
+                                    "CREATE_USER": "${CREATE_USER}",
+                                    "CHECK_USER": "${CHECK_USER}",
+                                    "CONFIRM_USER": "${CONFIRM_USER}",
+                                    "EVENT_USER": "${EVENT_USER}",
+                                    "CREATE_TIME": "${CREATE_TIME}",
+                                    "CHECK_TIME": "${CHECK_TIME}",
+                                    "CONFIRM_TIME": "${CONFIRM_TIME}",
+                                    "EVENT_TIME": "${EVENT_TIME}",
+                                    "REMARK": "${REMARK}"
+                                  }
+                                }
+                              }
+                            ],
+                            "buttons": [
+                              {
+                                "ctype": "c-action",
+                                "actionType": "submit",
+                                "type": "primary",
+                                "visibleOn": "${EWI_STATE!== 'Y'}",
+                                "content": "btn_approve",
+                                "close": true,
+                                "reload": "xTable",
+                                "feedback": "成功"
+                              },
+                              {
+                                "ctype": "c-action",
+                                "actionType": "closeDialog",
+                                "content": "btn_cancel"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "ctype": "c-action",
+              "content": "btn_del",
+              "actionType": "ajax",
+              "api": {
+                "atype": "restful",
+                "method": "post",
+                "reqData": {
+                  "EQP_TYPE": "${EQP_TYPE}",
+                  "FAC_ID": "${FAC_ID}",
+                  "VENDER_ID": "${VENDER_ID}",
+                  "WAFER_TYPE": "${WAFER_TYPE}",
+                  "DIE_TYPE": "${DIE_TYPE}",
+                  "ROWCT": "${ROWCT}",
+                  "COLCT": "${COLCT}",
+                  "FNLOC": "${FNLOC}",
+                  "EWI_STATE": "${EWI_STATE}",
+                  "EWI_VER": "${EWI_VER}",
+                  "REFP_INFO": "${REFP_INFO}",
+                  "REFP1_X": "${REFP1_X}",
+                  "REFP1_Y": "${REFP1_Y}",
+                  "REFP2_X": "${REFP2_X}",
+                  "REFP2_Y": "${REFP2_Y}",
+                  "FILE_ROT": "${FILE_ROT}",
+                  "FILE_NO": "${FILE_NO}",
+                  "FILE_VER": "${FILE_VER}",
+                  "CREATE_USER": "${CREATE_USER}",
+                  "CHECK_USER": "${CHECK_USER}",
+                  "CONFIRM_USER": "${CONFIRM_USER}",
+                  "EVENT_USER": "${EVENT_USER}",
+                  "CREATE_TIME": "${CREATE_TIME}",
+                  "CHECK_TIME": "${CHECK_TIME}",
+                  "CONFIRM_TIME": "${CONFIRM_TIME}",
+                  "EVENT_TIME": "${EVENT_TIME}"
+                },
+                "url": "http://192.168.1.207:5001/api/WaferMAp/deleteEwi"
+              },
+              "confirm": {
+                "message": "${T('tb_menu_del_data')}"
+              },
+              "reload": "xTable"
+            }
+          ]
+        }
+      ],
+      "dataSource": {
+        "ctype": "api",
+        "atype": "restful",
+        "init": false,
+        "sendOn": true,
+        "method": "get",
+        "reqData": {
+          "eqpType": "${eqpType}",
+          "facId": "${facId}",
+          "venderId": "${venderId}",
+          "waferType": "${waferType}",
+          "dieType": "${dieType}",
+          "ewiState": "${ewiState}",
+          "rowct": "${rowct}",
+          "colct": "${colct}",
+          "fnloc": "${fnloc}",
+          "pageStart": "${pageSize*(currentPage-1)}",
+          "pageSize": "${pageSize}"
+        },
+        "repFormat": {
+          "total": "${recordsTotal}",
+          "records": "${list}"
+        },
+        "url": "/api/WaferMap/GetWaferEwi"
+      }
+    }
+  ]
+}

@@ -1,0 +1,594 @@
+{
+  "ctype": "c-page",
+  "id": "recipeApprovePage",
+  "data": {
+    "setAction": "EnableRecipe",
+    "RECIPE_VER": "102",
+    "RECIPE_STATE": "A",
+    "PROD_TYPE": "E"
+  },
+  "toolbar": {
+    "ctype": "c-form",
+    "inline": true,
+    "body": [
+      {
+        "ctype": "c-input-select",
+        "name": "FAC_ID",
+        "label": "tb_FAC_ID",
+        "clearable": true,
+        "labelField": "label",
+        "valueField": "value",
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": true,
+          "url": "/api/Common/GetFactory"
+        },
+        "events": {
+          "change": {
+            "actions": [
+              {
+                "actionType": "component",
+                "componentId": "recipeApprovePage",
+                "methodName": "setValue",
+                "dataMergeMode": "merge",
+                "data": {
+                  "myFacId": "${FAC_ID}"
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "ctype": "c-input-select",
+        "label": "tb_eqp_type_kind",
+        "name": "EQP_TYPE",
+        "clearable": true,
+        "labelField": "ENUM_VAL",
+        "valueField": "ENUM_VAL",
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": true,
+          "url": "/api/EqpManagement/GetAllEqpStation"
+        }
+      },
+      {
+        "ctype": "c-input-select",
+        "label": "tb_model_id",
+        "name": "modelId",
+        "clearable": true,
+        "labelField": "MODEL_ID",
+        "valueField": "MODEL_ID",
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": false,
+          "reqData": {
+            "eqpType": "${IF(ISEMPTY(EQP_TYPE),-1,EQP_TYPE)}"
+          },
+          "trackExpression": "${EQP_TYPE}",
+          "url": "/api/EqpManagement/GetAllEqpModel",
+          "repFormat": {
+            "list": "${records}"
+          }
+        }
+      },
+      {
+        "ctype": "c-input-select",
+        "label": "tb_menu_recipeid",
+        "name": "RECIPE_ID",
+        "clearable": true,
+        "labelField": "RECIPE_ID",
+        "valueField": "RECIPE_ID",
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": false,
+          "reqData": {
+            "modelId": "${IF(ISEMPTY(modelId),-1,modelId)}",
+            "eqpId": "${EQP_ID}"
+          },
+          "trackExpression": "${modelId}",
+          "url": "/api/Recipe/GetRecipeIDListFromDraft4Approve",
+          "repFormat": {
+            "list": "${records}"
+          }
+        }
+      },
+      {
+        "ctype": "c-input-select",
+        "label": "PROD_TYPE_Label",
+        "name": "PROD_TYPE",
+        "clearable": true,
+        "labelField": "label",
+        "valueField": "value",
+        "options": [
+          {
+            "label": "P",
+            "value": "P"
+          },
+          {
+            "label": "E",
+            "value": "E"
+          }
+        ]
+      },
+      {
+        "ctype": "c-input-select",
+        "label": "frm_item_recipe_approve_motherRecipeState",
+        "labelWidth": 90,
+        "name": "RECIPE_STATE",
+        "clearable": true,
+        "labelField": "label",
+        "valueField": "value",
+        "options": [
+          {
+            "label": "A",
+            "value": "A"
+          },
+          {
+            "label": "01",
+            "value": "01"
+          },
+          {
+            "label": "02",
+            "value": "02"
+          },
+          {
+            "label": "Y",
+            "value": "Y"
+          },
+          {
+            "label": "N",
+            "value": "N"
+          }
+        ]
+      },
+      {
+        "ctype": "c-input-select",
+        "label": "frm_item_recipe_approve_motherRecipeVer",
+        "labelWidth": 90,
+        "name": "RECIPE_VER",
+        "clearable": true,
+        "labelField": "RECIPE_VER",
+        "valueField": "RECIPE_VER",
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": false,
+          "method": "post",
+          "reqData": {
+            "EQP_ID": "${EQP_ID}",
+            "RECIPE_ID": "${RECIPE_ID}",
+            "MODEL_ID": "${modelId}"
+          },
+          "trackExpression": "${RECIPE_ID}",
+          "repFormat": {
+            "list": "${records}"
+          },
+          "url": "/api/Recipe/GetRecipeVerList"
+        }
+      },
+      {
+        "ctype": "c-input-select",
+        "label": "frm_item_recipe_approve_recipeType",
+        "name": "RECIPE_TYPE",
+        "clearable": true,
+        "labelField": "label",
+        "valueField": "value",
+        "options": [
+          {
+            "label": "母程序",
+            "value": "母程序"
+          },
+          {
+            "label": "子母程序",
+            "value": "子母程序"
+          },
+          {
+            "label": "子程序",
+            "value": "子程序"
+          }
+        ]
+      }
+    ],
+    "buttons": [
+      {
+        "ctype": "c-button",
+        "type": "primary",
+        "content": "a_Query",
+        "events": {
+          "click": {
+            "actions": [
+              {
+                "actionType": "component",
+                "componentId": "recipeApproveList",
+                "methodName": "setValue",
+                "dataMergeMode": "merge",
+                "data": {
+                  "EQP_ID": "ALL",
+                  "FAC_ID": "${FAC_ID}",
+                  "EQP_TYPE": "${EQP_TYPE}",
+                  "MODEL_ID": "${modelId}",
+                  "RECIPE_ID": "${RECIPE_ID}",
+                  "PROD_TYPE": "${PROD_TYPE}",
+                  "RECIPE_STATE": "${RECIPE_STATE}",
+                  "RECIPE_VER": "${RECIPE_VER}",
+                  "RECIPE_TYPE": "${RECIPE_TYPE}"
+                }
+              },
+              {
+                "actionType": "component",
+                "componentId": "FAC",
+                "methodName": "setValue",
+                "outputVar": "approveData"
+              },
+              {
+                "actionType": "component",
+                "componentId": "recipeApproveList",
+                "methodName": "reload"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "body": [
+    {
+      "id": "recipeApproveList",
+      "ctype": "c-crud",
+      "pageMode": "client",
+      "sortable": true,
+      "columns": [
+        {
+          "type": "index",
+          "label": "tb_menu_index",
+          "align": "center",
+          "width": 60
+        },
+        {
+          "prop": "RECIPE_ID",
+          "align": "center",
+          "label": "frm_item_recipe_download_recipeIds"
+        },
+        {
+          "prop": "RECIPE_VER",
+          "align": "center",
+          "label": "tb_recipe_version"
+        },
+        {
+          "prop": "RECIPE_STATE",
+          "align": "center",
+          "label": "frm_item_recipe_download_recipeState"
+        },
+        {
+          "prop": "UPLOAD_EQP_ID",
+          "align": "center",
+          "label": "tb_menu_uploadeqpid"
+        },
+        {
+          "prop": "MODEL_ID",
+          "align": "center",
+          "label": "tb_model_id"
+        },
+        {
+          "prop": "EQP_ID",
+          "align": "center",
+          "label": "tb_strip_trace_eqpId"
+        },
+        {
+          "prop": "PROD_ID",
+          "align": "center",
+          "label": "frm_item_recipe_download_prodId"
+        },
+        {
+          "prop": "PROD_TYPE",
+          "align": "center",
+          "label": "PROD_TYPE_Label"
+        },
+        {
+          "prop": "BYOFF_APPROVE_USER",
+          "align": "center",
+          "label": "frm_item_recipe_approve_recipeByoffUser"
+        },
+        {
+          "prop": "BYOFF_APPROVE_TIME",
+          "align": "center",
+          "label": "frm_item_recipe_approve_recipeByoffTime"
+        },
+        {
+          "prop": "UPDATE_USER",
+          "align": "center",
+          "label": "tb_up_user"
+        },
+        {
+          "prop": "UPDATE_TIME",
+          "align": "center",
+          "label": "tb_up_time"
+        },
+        {
+          "prop": "BPM_PROC_ID",
+          "align": "center",
+          "label": "process_instance"
+        },
+        {
+          "prop": "Operation",
+          "align": "center",
+          "label": "a_action",
+          "fixed": "right",
+          "width": 250,
+          "render": [
+            {
+              "ctype": "c-button",
+              "icon": "video-play",
+              "title": "btn_approval",
+              "link": true,
+              "disabled": "${IF((RECIPE_STATE == 'A' && !ISEMPTY(BPM_PROC_ID) || RECIPE_STATE == 'N'),true,false)}",
+              "events": {
+                "click": {
+                  "actions": [
+                    {
+                      "actionType": "toast",
+                      "args": {
+                        "type": "warning",
+                        "message": "${T('alert_fac_id_error')}"
+                      },
+                      "expression": "${ISEMPTY(myFacId)}",
+                      "stopAfterExpression": "${ISEMPTY(myFacId)}"
+                    },
+                    {
+                      "ctype": "c-action",
+                      "actionType": "ajax",
+                      "api": {
+                        "method": "get",
+                        "atype": "restful",
+                        "reqData": {
+                          "approveType": "Recipe",
+                          "templateId": "",
+                          "facId": "${myFacId}",
+                          "eqpType": "${EQP_TYPE}",
+                          "modelId": "${MODEL_ID}"
+                        },
+                        "url": "/api/Bpm/GetProcessBindList"
+                      },
+                      "outputVar": "bpmConfig"
+                    },
+                    {
+                      "actionType": "toast",
+                      "expression": "${evt.data.bpmConfig.data.RecordsTotal<1}",
+                      "stopAfterExpression": "${evt.data.bpmConfig.data.RecordsTotal<1}",
+                      "args": {
+                        "message": "${T('tb_bind_processid')}",
+                        "type": "warning"
+                      }
+                    },
+                    {
+                      "ctype": "c-action",
+                      "actionType": "ajax",
+                      "api": {
+                        "method": "post",
+                        "atype": "restful",
+                        "reqData": {
+                          "actionType": "toast",
+                          "approveType": "Recipe",
+                          "approveData": {
+                            "ALARM_ID": "${ALARM_ID}",
+                            "MODEL_ID": "${MODEL_ID}",
+                            "RECIPE_ID": "${RECIPE_ID}",
+                            "EQP_ID": "${EQP_ID}",
+                            "PROD_TYPE": "${PROD_TYPE}",
+                            "RECIPE_VER": "${RECIPE_VER}",
+                            "ALARM_LEVEL": "${ALARM_LEVEL}",
+                            "ALARM_TEXT": "${ALARM_TEXT}",
+                            "ALARM_CLEAR_CODE": "${ALARM_CLEAR_CODE}",
+                            "EVENT_TIME": "${STRTODATE(EVENT_TIME)}",
+                            "EVENT_USER": "${EVENT_USER}",
+                            "REPEAT_TIME": "${STRTODATE(REPEAT_TIME)}",
+                            "REPEAT_COUNT": "${REPEAT_COUNT}",
+                            "REPEAT_ACTION": "${REPEAT_ACTION}",
+                            "REPEAT_UNIT": "${REPEAT_UNIT}",
+                            "APPROVE_STATE": "${APPROVE_STATE}",
+                            "FIRST_AUDIT_USER": "${FIRST_AUDIT_USER}",
+                            "FIRST_AUDIT_TIME": "${STRTODATE(FIRST_AUDIT_TIME)}",
+                            "BPM_PROC_ID": "${BPM_PROC_ID}",
+                            "ALARM_VER": "${ALARM_VER}",
+                            "IsLock": false
+                          },
+                          "bpmConfig": "${evt.data.bpmConfig.data.List[0]}"
+                        },
+                        "url": "/api/Bpm/CreateBpmProcess"
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "ctype": "c-button",
+              "icon": "view",
+              "title": "btn_trace_proc",
+              "link": true,
+              "disabled": "${IF(!!BPM_PROC_ID),true,false)}",
+              "events": {
+                "click": {
+                  "actions": [
+                    {
+                      "actionType": "dialog",
+                      "dialog": {
+                        "title": "btn_trace_proc",
+                        "width": "1024",
+                        "body": [
+                          {
+                            "ctype": "custom-threeAuditSelect",
+                            "processId": "${BPM_PROC_ID}"
+                          }
+                        ]
+                      },
+                      "outputVar": "BPM_PROC_ID"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "ctype": "c-button",
+              "icon": "upload",
+              "title": "byoff_manage",
+              "link": true,
+              "events": {
+                "click": {
+                  "actions": [
+                    {
+                      "actionType": "dialog",
+                      "dialog": {
+                        "title": "byoff_manage",
+                        "width": "1024",
+                        "body": [
+                          {
+                            "ctype": "custom-byOffFile",
+                            "args": {
+                              "RECIPE_ID": "${evt.data.RECIPE_ID}",
+                              "EQP_ID": "ALL",
+                              "MODEL_ID": "${evt.data.modelId}",
+                              "PROD_TYPE": "${evt.data.PROD_TYPE}",
+                              "RECIPE_VER": "${evt.data.RECIPE_VER}",
+                              "BYOFF_APPROVE_TIME": "${evt.data.BYOFF_APPROVE_TIME}",
+                              "BYOFF_APPROVE_USER": "${evt.data.BYOFF_APPROVE_USER}",
+                              "F_APPROVE_TIME": "${evt.data.F_APPROVE_TIME}",
+                              "F_APPROVE_USER": "${evt.data.F_APPROVE_USER}",
+                              "PRIORITY": "${evt.data.PRIORITY}",
+                              "S_APPROVE_TIME": "${evt.data.S_APPROVE_TIME}",
+                              "S_APPROVE_USER": "${evt.data.S_APPROVE_USER}",
+                              "T_APPROVE_TIME": "${evt.data.T_APPROVE_TIME}",
+                              "T_APPROVE_USER": "${evt.data.T_APPROVE_USER}",
+                              "UPDATE_TIME": "${evt.data.UPDATE_TIME}",
+                              "UPDATE_USER": "${evt.data.UPDATE_USER}",
+                              "UPLOAD_EQP_ID": "${evt.data.UPLOAD_EQP_ID}"
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "ctype": "c-button",
+              "icon": "share",
+              "title": "审核配方信息",
+              "link": true,
+              "events": {
+                "click": {
+                  "actions": [
+                    {
+                      "actionType": "link",
+                      "args": {
+                        "href": "/dashboard/recipeApproveConfirm",
+                        "query": {
+                          "RECIPE_ID": "${RECIPE_ID}",
+                          "RECIPE_STATE": "${RECIPE_STATE}",
+                          "EQP_ID": "${EQP_ID}",
+                          "MODEL_ID": "${modelId}",
+                          "PROD_TYPE": "${PROD_TYPE}",
+                          "RECIPE_VER": "${RECIPE_VER}"
+                        }
+                      },
+                      "dialog": {
+                        "title": "approveRecipe"
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "ctype": "c-button",
+              "icon": "check",
+              "title": "一键审核",
+              "link": true,
+              "events": {
+                "click": {
+                  "actions": [
+                    {
+                      "actionType": "component",
+                      "componentId": "recipeApproveList",
+                      "methodName": "getSelectionRows",
+                      "outputVar": "selectedRow"
+                    },
+                    {
+                      "ctype": "c-action",
+                      "actionType": "ajax",
+                      "api": {
+                        "method": "post",
+                        "atype": "restful",
+                        "reqData": {
+                          "RECIPE_ID": "${RECIPE_ID}",
+                          "RECIPE_STATE": "${RECIPE_STATE}",
+                          "PROD_ID": "${PROD_ID}",
+                          "EQP_ID": "ALL",
+                          "BYOFF_APPROVE_TIME": "${BYOFF_APPROVE_TIME}",
+                          "BYOFF_APPROVE_USER": "${BYOFF_APPROVE_USER}",
+                          "F_APPROVE_TIME": "${F_APPROVE_TIME}",
+                          "F_APPROVE_USER": "${F_APPROVE_USER}",
+                          "PRIORITY": "${PRIORITY}",
+                          "S_APPROVE_TIME": "${S_APPROVE_TIME}",
+                          "S_APPROVE_USER": "${S_APPROVE_USER}",
+                          "T_APPROVE_TIME": "${T_APPROVE_TIME}",
+                          "T_APPROVE_USER": "${T_APPROVE_USER}",
+                          "UPDATE_TIME": "${UPDATE_TIME}",
+                          "UPDATE_USER": "${UPDATE_USER}",
+                          "EVENT_NAME": "ApproveRecipe",
+                          "NEW_RECIPE_STATE": "Y",
+                          "REMARK": "",
+                          "UPLOAD_EQP_ID": "${UPLOAD_EQP_ID}"
+                        },
+                        "repFormat": {
+                          "records": "${list}"
+                        },
+                        "url": "/api/Recipe/ApproveRecipe"
+                      },
+                      "confirm": {
+                        "message": "${T('alert_recipe_approve_0008')}"
+                      },
+                      "reload": "recipeApproveList"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "dataSource": {
+        "ctype": "api",
+        "atype": "restful",
+        "init": false,
+        "method": "post",
+        "reqData": {
+          "EQP_ID": "ALL",
+          "FAC_ID": "${FAC_ID}",
+          "MODEL_ID": "${MODEL_ID}",
+          "EQP_TYPE": "${EQP_TYPE}",
+          "PROD_TYPE": "${PROD_TYPE}",
+          "RECIPE_ID": "${RECIPE_ID}",
+          "RECIPE_VER": "${RECIPE_VER}",
+          "RECIPE_STATE": "${RECIPE_STATE}",
+          "RECIPE_ID": "${RECIPE_ID}",
+          "RECIPE_TYPE": "${RECIPE_TYPE}",
+          "CURR_PAGE": "${currentPage|default:1}",
+          "PAGE_SIZE": "${pageSize|default:10}"
+        },
+        "repFormat": {
+          "total": "${RecordsTotal}",
+          "records": "${list}"
+        },
+        "trackExpression": "${currentPage},${pageSize}",
+        "url": "/api/Recipe/QueryRecipeListApprove"
+      }
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+    "ctype": "c-page",
+    "data": {
+      "eqpType": "WireBond"
+    },
+    "toolbar": {
+      "ctype": "c-form",
+      "labelWidth": 100,
+      "inline": true,
+      "body": [
+        {
+          "ctype": "c-input-select",
+          "label": "tb_eqp_type_kind",
+          "name": "eqpType",
+          "clearable": true,
+          "labelField": "ENUM_ID",
+          "valueField": "ENUM_VAL",
+          "dataSource": {
+            "ctype": "api",
+            "atype": "restful",
+            "init": true,
+            "autoRefresh": false,
+            "url": "/api/EqpManagement/GetAllEqpStation"
+          }
+        },
+        {
+          "ctype": "c-input-select",
+          "label": "tb_model_id",
+          "name": "modelId",
+          "clearable": true,
+          "labelField": "MODEL_ID",
+          "valueField": "MODEL_ID",
+          "dataSource": {
+            "ctype": "api",
+            "atype": "restful",
+            "init": true,
+            "autoRefresh": true,
+            "reqData": {
+              "eqpType": "${eqpType}"
+            },
+            "repFormat": {
+              "list": "${records}"
+            },
+            "trackExpression": "${eqpType}",
+            "url": "/api/EqpManagement/GetAllEqpModel"
+          }
+        },
+        {
+          "ctype": "c-input-select",
+          "label": "frm_item_eqpId",
+          "name": "eqpId",
+          "clearable": true,
+          "labelField": "EQP_ID",
+          "valueField": "EQP_ID",
+          "dataSource": {
+            "ctype": "api",
+            "atype": "restful",
+            "init": false,
+            "autoRefresh": true,
+            "reqData": {
+              "eqpModel": "${modelId}",
+              "eqpType": "${eqpType}"
+            },
+            "repFormat": {
+              "list": "${records}"
+            },
+            "trackExpression": "${modelId}",
+            "url": "/api/EqpManagement/GetAllEqpInfo"
+          }
+        },
+        {
+          "ctype": "c-input-select",
+          "label": "FactoryId",
+          "name": "facId",
+          "clearable": true,
+          "labelField": "label",
+          "valueField": "value",
+          "dataSource": {
+            "ctype": "api",
+            "atype": "restful",
+            "init": true,
+            "url": "/api/Common/GetFactory"
+          }
+        },
+        {
+          "ctype": "c-datetime-select",
+          "label": "frm_item_strip_original_dateRange",
+          "name": "dateRange",
+          "format":"YYYY-MM-DD",
+          "dateMode":"daterange",
+          "clearable": false,
+          "rangeDays":730,
+          "value-format": "YYYY-MM-DD"
+        }
+      ],
+      "buttons": [
+        {
+          "ctype": "c-button",
+          "content": "a_Query",
+          "type": "primary",
+          "events": {
+            "click": {
+              "actions": [
+                {
+                  "actionType": "component",
+                  "componentId": "wbAlarm",
+                  "methodName": "setValue",
+                  "dataMergeMode": "merge",
+                  "data": {
+                    "eqpType": "${IF(ISEMPTY(eqpType),'',eqpType)}",
+                    "modelId": "${IF(ISEMPTY(modelId),'',modelId)}",
+                    "eqpId": "${IF(ISEMPTY(eqpId),'',eqpId)}",
+                    "facId": "${IF(ISEMPTY(facId),'',facId)}",
+                    "startTime":"${DATETOSTR(SPLIT(dateRange,',')[0])}",
+                    "endTime":"${DATETOSTR(SPLIT(dateRange,',')[1])}"
+                  }
+                },
+                {
+                  "actionType": "component",
+                  "componentId": "wbAlarm",
+                  "methodName": "reload"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "body": [
+      {
+        "id": "wbAlarm",
+        "ctype": "custom-wb-table",
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": false,
+          "sendOn": true,
+          "method": "get",
+          "reqData": {
+            "eqpType": "${eqpType}",
+            "modelId": "${modelId}",
+            "facId": "${facId}",
+            "eqpId": "${eqpId}",
+            "Page": "${currentPage}",
+            "Size": "${pageSize}",
+            "startTime": "${startTime}",
+            "endTime": "${endTime}"
+          },
+          "repFormat": {
+            "total": "${RecordsTotal}",
+            "records": "${List}"
+          },
+          "trackExpression": "${currentPage},${pageSize}",
+          "url": "/api/Ppc/GetWbAlarmList"
+        }
+      }
+    ]
+  }
+  

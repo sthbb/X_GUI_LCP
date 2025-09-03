@@ -1,0 +1,182 @@
+@use "sass:math";
+@function mix-color($color1, $color2, $number) {
+  $percentage1: math.percentage(math.div($number, 100));
+  $percentage2: math.percentage(calc(1 - math.div($number, 100)));
+  @return color-mix(in srgb, $color1 $percentage1, $color2 $percentage2);
+}
+
+$header-height: 70px;
+$iconmenu-width: 25px;
+$tags-height: 36px;
+
+.c-dashboard {
+  width: 100%;
+  height: 100%;
+}
+
+.c-header {
+  height: $header-height;
+  box-sizing: border-box; //border 内测不会影响 高度的设定
+  padding: 0 16px;
+  font-size: 22px;
+  letter-spacing: 2px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #fff;
+  background-size: cover !important;
+  background-position: center;
+  background-repeat: no-repeat;
+  background: var(--theme-header);
+
+  .c-header-menu {
+    cursor: pointer;
+    width: $iconmenu-width;
+    height: $iconmenu-width;
+  }
+
+  .c-header-logo {
+    height: 50px;
+
+    img {
+      height: 100%;
+    }
+
+
+  }
+
+  .version {
+    font-size: 13px;
+    align-self: flex-end;
+    margin-left: 8px;
+    margin-bottom: 1px;
+  }
+
+  .c-header-slot {}
+
+  .c-header-fullscreen,
+  .c-header-bpm,
+  .c-header-logout {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+
+    svg {
+      outline: none;
+    }
+  }
+
+  .c-header-bpm{
+    position: relative;
+    .unread-point{
+      position: absolute;
+      top: -2px;
+      right: 0px;
+      width: 6px;
+      height: 6px;
+      background: var(--el-color-danger);
+      border-radius: 50%;
+    }
+  }
+
+  .c-header-username {
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+
+    .el-dropdown {
+      span {
+        &:focus-visible {
+          outline: none;
+        }
+
+        margin-left: 4px;
+        color: white;
+        letter-spacing: 0;
+      }
+
+      .el-dropdown-link {
+        outline: none;
+      }
+    }
+
+    svg {
+      outline: none;
+      color: #fff;
+    }
+
+    .el-dropdown-link {
+      display: flex;
+      align-items: center;
+    }
+  }
+}
+
+.c-sub-container {
+  height: calc(100% - #{$header-height});
+  display: flex;
+
+  .c-sidebar {
+    height: 100%;
+    overflow-y: auto;
+    background: var(--theme-siderbar);
+    background-size: cover !important;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    .c-menu {
+      height: 100%;
+    }
+
+    .el-menu,
+    .el-sub-menu {
+      background-color: transparent;
+    }
+
+    .c-menu-item,
+    .c-submenu>.el-sub-menu__title {
+      &:not([class*="is-active"]) {
+        color: #fff;
+      }
+
+      &:hover {
+        background-color: mix-color(var(--theme-siderbar),
+            var(--el-color-primary),
+            90);
+      }
+    }
+
+    &::-webkit-scrollbar {
+      width: 0;
+    }
+  }
+
+  .c-main {
+    width: calc(100% - 200px);
+    height: 100%;
+    // background-color: mix-color(#8a8080, var(--el-bg-color), 20);
+    background-color: var(--theme-bg-layout);
+  }
+
+ .c-main-collapsed {
+    width: calc(100% - 64px);
+  }
+  
+  .c-content-tags {
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    padding-left: 5px;
+    padding-right: 5px;
+    height: $tags-height;
+    background-color: var(--el-bg-color);
+    border-bottom: calc(var(--theme-two-columns) - 10px) solid var(--el-color-primary);
+  }
+
+  .c-content-view {
+    padding: 12px;
+    box-sizing: border-box;
+    height: calc(100% - $tags-height);
+    color: var(--el-text-color-regular);
+  }
+}

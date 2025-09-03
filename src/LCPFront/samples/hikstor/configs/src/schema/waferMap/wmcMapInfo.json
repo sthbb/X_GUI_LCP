@@ -1,0 +1,224 @@
+{
+    "id": "cpage",
+    "ctype": "c-page",
+    "data": {
+        "WAFER_MAP_FILE_LINES": ""
+    },
+    "toolbar": {
+        "ctype": "c-form",
+        "inline": true,
+        "body": [
+            {
+                "ctype": "c-input-text",
+                "name": "custId",
+                "label": "tb_cust_id"
+            },
+            {
+                "ctype": "c-input-select",
+                "name": "ruleGroup",
+                "label": "tb_reg_group",
+                "label-width": 150,
+                "clearable": true,
+                "labelField": "label",
+                "valueField": "label",
+                "dataSource": {
+                    "ctype": "api",
+                    "atype": "restful",
+                    "init": true,
+                    "url": "/api/WmcRuleGroup/GetAllGroupIdList",
+                    "sendOn": false
+                }
+            },
+            {
+                "ctype": "c-datetime-select",
+                "label": "frm_item_strip_original_dateRange",
+                "name": "dateTimeRange"
+            },
+            {
+                "ctype": "c-button-toolbar",
+                "body": [
+                    {
+                        "ctype": "c-button",
+                        "content": "a_Query",
+                        "events": {
+                            "click": {
+                                "actions": [
+                                    {
+                                        "actionType": "toast",
+                                        "args": {
+                                            "type": "warning",
+                                            "message": "${T('tb_validator_cust_id')}"
+                                        },
+                                        "expression": "${ISEMPTY(custId)}",
+                                        "stopAfterExpression": "${ISEMPTY(custId)}"
+                                    },
+                                    {
+                                        "actionType": "toast",
+                                        "args": {
+                                            "type": "warning",
+                                            "message": "${T('tb_validator_rule_group')}"
+                                        },
+                                        "expression": "${ISEMPTY(ruleGroup)}",
+                                        "stopAfterExpression": "${ISEMPTY(ruleGroup)}"
+                                    },
+                                    {
+                                        "actionType": "toast",
+                                        "expression": "${ISEMPTY(dateTimeRange)}",
+                                        "args": {
+                                            "type": "warning",
+                                            "message": "${T('tb_menu_pe_setime')}"
+                                        },
+                                        "stopAfterExpression": "${ISEMPTY(dateTimeRange)}"
+                                    },
+                                    {
+                                        "actionType": "component",
+                                        "componentId": "cpage",
+                                        "methodName": "setValue",
+                                        "dataMergeMode": "override",
+                                        "data": {
+                                            "eachSource": ""
+                                        }
+                                    },
+                                    {
+                                        "actionType": "component",
+                                        "componentId": "RuleTable",
+                                        "methodName": "setValue",
+                                        "dataMergeMode": "merge",
+                                        "data": {
+                                            "custId": "${custId}",
+                                            "ruleId": "${ruleGroup}",
+                                            "startTime": "${IF(ISEMPTY(dateTimeRange),DATETOSTR(NOW()),DATETOSTR(SPLIT(dateTimeRange,',')[0]))}",
+                                            "endTime": "${IF(ISEMPTY(dateTimeRange),DATETOSTR(NOW()),DATETOSTR(SPLIT(dateTimeRange,',')[1]))}"
+                                        }
+                                    },
+                                    {
+                                        "actionType": "component",
+                                        "componentId": "RuleTable",
+                                        "methodName": "reload"
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "ctype": "c-action",
+                        "actionType": "reset",
+                        "content": "btn_reset"
+                    }
+                ]
+            }
+        ]
+    },
+    "body": [
+        {
+            "ctype": "c-grid-2d",
+            "cols": 2,
+            "gap": 10,
+            "grids": [
+                {
+                    "x": 1,
+                    "y": 1,
+                    "h": 1,
+                    "w": 1,
+                    "width": "300",
+                    "height": "auto",
+                    "body": [
+                        {
+                            "id": "RuleTable",
+                            "ctype": "c-crud",
+                            "events": {
+                                "rowclick": {
+                                    "actions": [
+                                        {
+                                            "actionType": "ajax",
+                                            "api": {
+                                                "atype": "restful",
+                                                "method": "get",
+                                                "reqData": {
+                                                    "custId": "${evt.event.CUST_ID}",
+                                                    "ruleId": "${ruleId}",
+                                                    "waferId": "${evt.event.WAFER_ID}",
+                                                    "mapFileId": "${evt.event.MAPFILE_ID}",
+                                                    "startTime": "${startTime}",
+                                                    "endTime": "${endTime}"
+                                                },
+                                                "url": "/api/WmcModify/GetWmcBeforeComparisonResult"
+                                            },
+                                            "outputVar": "MyData",
+                                            "reload": "formatViewer"
+                                        },
+                                        {
+                                            "actionType": "toast",
+                                            "args": {
+                                                "type": "warning",
+                                                "message": "${evt.data.MyData.data.Msg}"
+                                            },
+                                            "expression": "${IF(evt.data.MyData.data.IsOk,false,true)}"
+                                        },
+                                        {
+                                            "actionType": "component",
+                                            "componentId": "cpage",
+                                            "methodName": "setValue",
+                                            "dataMergeMode": "merge",
+                                            "data": {
+                                                "WAFER_MAP_FILE_LINES": "${evt.data.MyData.data.List[0].WAFER_MAP_FILE_LINES}"
+                                            }
+                                        },
+                                        {
+                                            "actionType": "component",
+                                            "componentId": "formatViewer",
+                                            "methodName": "searchEvent",
+                                            "args": {
+                                                "data": {
+                                                    "backwards": "false",
+                                                    "keyword": "${evt.event.WAFER_ID}"
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            },
+                            "columns": [
+                                {
+                                    "align": "center",
+                                    "prop": "WAFER_ID",
+                                    "label": "Wafer ID"
+                                }
+                            ],
+                            "dataSource": {
+                                "atype": "restful",
+                                "method": "get",
+                                "init": false,
+                                "reqData": {
+                                    "custId": "${custId|default:undefined}",
+                                    "ruleId": "${ruleId|default:undefined}",
+                                    "startTime": "${startTime}",
+                                    "endTime": "${endTime}"
+                                },
+                                "repFormat": {
+                                    "records": "${List}"
+                                },
+                                "url": "/api/WmcModify/GetAfterWmcWaferIdList"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "x": 2,
+                    "y": 1,
+                    "h": 11,
+                    "w": 1,
+                    "height": "auto",
+                    "body": [
+                        {
+                            "id": "formatViewer",
+                            "ctype": "c-format-viewer",
+                            "dataValue": "WAFER_MAP_FILE_LINES",
+                            "format": "xml"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

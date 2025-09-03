@@ -1,0 +1,336 @@
+{
+    "ctype": "c-page",
+    "data": {
+        "dateRange": [
+            "2020-01-01 00:00:00",
+            "2023-12-31 00:00:00"
+        ]
+    },
+    "toolbar": {
+        "ctype": "c-form",
+        "inline": true,
+        "body": [
+            {
+                "ctype": "c-input-select",
+                "label": "tb_eqp_type_kind",
+                "name": "EQP_TYPE",
+                "clearable": true,
+                "labelField": "ENUM_ID",
+                "valueField": "ENUM_VAL",
+                "dataSource": {
+                    "ctype": "api",
+                    "atype": "restful",
+                    "init": true,
+                    "url": "/api/EqpManagement/GetAllEqpStation"
+                }
+            },
+            {
+                "ctype": "c-input-select",
+                "label": "tb_addeqp_modelid",
+                "name": "MODEL_ID",
+                "clearable": true,
+                "labelField": "MODEL_ID",
+                "valueField": "MODEL_ID",
+                "dataSource": {
+                    "ctype": "api",
+                    "atype": "restful",
+                    "trackExpression": "${EQP_TYPE}",
+                    "reqData": {
+                        "eqpType": "${EQP_TYPE}"
+                    },
+                    "repFormat": {
+                        "list": "${records}"
+                    },
+                    "url": "/api/EqpManagement/GetAllEqpModel"
+                }
+            },
+            {
+                "ctype": "c-input-select",
+                "name": "eqpId",
+                "label": "frm_item_eqpId",
+                "clearable": true,
+                "labelField": "EQP_ID",
+                "valueField": "EQP_ID",
+                "dataSource": {
+                    "ctype": "api",
+                    "atype": "restful",
+                    "trackExpression": "${MODEL_ID}",
+                    "reqData": {
+                        "eqpType": "${EQP_TYPE}",
+                        "eqpModel": "${MODEL_ID}"
+                    },
+                    "repFormat": {
+                        "list": "${records}"
+                    },
+                    "url": "/api/EqpManagement/GetAllEqpInfo"
+                }
+            },
+            {
+                "ctype": "c-input-text",
+                "name": "lotId",
+                "label": "frm_item_strip_modifyRecords_lotId"
+            },
+            {
+                "ctype": "c-input-text",
+                "name": "stripId",
+                "label": "frm_item_strip_modifyRecords_stripId"
+            },
+            {
+                "ctype": "c-input-select",
+                "name": "currPass",
+                "label": "frm_item_strip_modifyRecords_currPass",
+                "clearable": true,
+                "options": [
+                    {
+                        "label": 1,
+                        "value": 1
+                    },
+                    {
+                        "label": 2,
+                        "value": 2
+                    },
+                    {
+                        "label": 3,
+                        "value": 3
+                    },
+                    {
+                        "label": 4,
+                        "value": 4
+                    },
+                    {
+                        "label": 5,
+                        "value": 5
+                    },
+                    {
+                        "label": 6,
+                        "value": 6
+                    },
+                    {
+                        "label": 7,
+                        "value": 7
+                    },
+                    {
+                        "label": 8,
+                        "value": 8
+                    },
+                    {
+                        "label": 9,
+                        "value": 9
+                    },
+                    {
+                        "label": 10,
+                        "value": 10
+                    }
+                ]
+            },
+            {
+                "ctype": "c-input-select",
+                "name": "eventName",
+                "label": "frm_item_strip_modifyRecords_eventName",
+                "clearable": true,
+                "labelField": "ENUM_VAL",
+                "valueField": "ENUM_VAL",
+                "dataSource": {
+                    "ctype": "api",
+                    "atype": "restful",
+                    "init": true,
+                    "reqData": {
+                        "enumId": "2DStripModifyEventName",
+                        "defaultFlag": "Label"
+                    },
+                    "url": "/api/StripMap/GetStripMapEnumDef"
+                }
+            },
+            {
+                "ctype": "c-datetime-select",
+                "name": "dateRange",
+                "label": "frm_item_strip_original_dateRange",
+                "dateMode": "datetimerange"
+            }
+        ],
+        "buttons": [
+            {
+                "ctype": "c-button",
+                "content": "a_Query",
+                "type": "primary",
+                "events": {
+                    "click": {
+                        "actions": [
+                            {
+                                "actionType": "component",
+                                "componentId": "XTable",
+                                "methodName": "setValue",
+                                "dataMergeMode": "merge",
+                                "data": {
+                                    "eqpType": "${EQP_TYPE}",
+                                    "modelId": "${MODEL_ID}",
+                                    "eqpId": "${eqpId}",
+                                    "lotId": "${lotId}",
+                                    "stripId": "${stripId}",
+                                    "currPass": "${currPass}",
+                                    "eventName": "${eventName}",
+                                    "dateRange": "${dateRange}"
+                                }
+                            },
+                            {
+                                "actionType": "component",
+                                "componentId": "XTable",
+                                "methodName": "reload"
+                            }
+                        ]
+                    }
+                }
+            }
+        ]
+    },
+    "body": [
+        {
+            "id": "XTable",
+            "ctype": "c-crud",
+            "pageMode": "server",
+            "events": {
+                "rowclick": {
+                    "actions": [
+                        {
+                            "actionType": "dialog",
+                            "dialog": {
+                                "title": "strip履历",
+                                "body": [
+                                    {
+                                        "ctype": "c-striphist-modal",
+                                        "name": "stripHistModal",
+                                        "stripId": "${evt.event.STRIP_ID}",
+                                        "lotId": "${evt.event.LOT_ID}"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                }
+            },
+            "columns": [
+                {
+                    "type": "index",
+                    "label": "tb_menu_index",
+                    "align": "center",
+                    "width": 60
+                },
+                {
+                    "prop": "STRIP_ID",
+                    "align": "center",
+                    "minWidth": 110,
+                    "label": "tb_strip_sum_stripId"
+                },
+                {
+                    "prop": "LOT_ID",
+                    "minWidth": 100,
+                    "align": "center",
+                    "label": "tb_strip_sum_lotId"
+                },
+                {
+                    "prop": "EQP_ID",
+                    "minWidth": 110,
+                    "align": "center",
+                    "label": "tb_strip_sum_eqpId"
+                },
+                {
+                    "prop": "GOOD_QTY",
+                    "minWidth": 110,
+                    "align": "center",
+                    "label": "tb_strip_sum_goodQty"
+                },
+                {
+                    "prop": "DUMMY_QTY",
+                    "minWidth": 110,
+                    "align": "center",
+                    "label": "tb_strip_sum_dummyQty"
+                },
+                {
+                    "prop": "REJECT_QTY",
+                    "minWidth": 110,
+                    "align": "center",
+                    "label": "tb_strip_sum_ngQty"
+                },
+                {
+                    "prop": "NODIE_QTY",
+                    "minWidth": 120,
+                    "align": "center",
+                    "label": "tb_strip_sum_noDieQty"
+                },
+                {
+                    "prop": "X_OUT_QTY",
+                    "minWidth": 120,
+                    "align": "center",
+                    "label": "tb_strip_sum_xOutQty"
+                },
+                {
+                    "prop": "CURR_PASS",
+                    "minWidth": 110,
+                    "align": "center",
+                    "label": "tb_strip_sum_currPass"
+                },
+                {
+                    "prop": "TOTAL_PASS",
+                    "minWidth": 110,
+                    "align": "center",
+                    "label": "tb_strip_sum_totalPass"
+                },
+                {
+                    "prop": "EQP_TYPE",
+                    "minWidth": 110,
+                    "align": "center",
+                    "label": "tb_strip_sum_currStation"
+                },
+                {
+                    "prop": "MES_STATE",
+                    "minWidth": 110,
+                    "align": "center",
+                    "label": "tb_strip_sum_mesState"
+                },
+                {
+                    "prop": "EVENT_USER",
+                    "minWidth": 110,
+                    "align": "center",
+                    "label": "tb_strip_sum_eventUser"
+                },
+                {
+                    "prop": "EVENT_NAME",
+                    "minWidth": 110,
+                    "align": "center",
+                    "label": "tb_strip_sum_eventName"
+                },
+                {
+                    "prop": "EVENT_TIME",
+                    "minWidth": 110,
+                    "align": "center",
+                    "label": "tb_strip_sum_eventTime"
+                }
+            ],
+            "dataSource": {
+                "ctype": "api",
+                "atype": "restful",
+                "method": "post",
+                "reqData": {
+                    "STRIP_ID": "${stripId}",
+                    "LOT_ID": "${lotId}",
+                    "EQP_TYPE": "${eqpType}",
+                    "MODEL_ID": "${modelId}",
+                    "EQP_ID": "${eqpId}",
+                    "CURR_PASS": "${currPass}",
+                    "EVENT_TIME_START": "${DATETOSTR(SPLIT(dateRange,',')[0])}",
+                    "EVENT_TIME_END": "${DATETOSTR(SPLIT(dateRange,',')[1])}",
+                    "EVENT_NAME": "${eventName}",
+                    "START": "${(currentPage-1)*pageSize}",
+                    "PAGE_SIZE": "${pageSize}",
+                    "CURR_PAGE": "${currentPage}"
+                },
+                "repFormat": {
+                    "total": "${recordsTotal}",
+                    "records": "${list}"
+                },
+                "trackExpression": "${currentPage},${pageSize}",
+                "url": "/api/StripMap/QueryStripHistModifyRecords"
+            }
+        }
+    ]
+}

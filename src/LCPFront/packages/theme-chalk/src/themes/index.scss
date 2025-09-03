@@ -1,0 +1,25 @@
+
+
+// @import './old/color.scss';
+// @import './dark/color.scss';
+// @import './common/mixin.scss';
+// $themes: (dark, old);
+// @each $theme in $themes {
+//     html.#{$theme} {
+//         @include set-common-theme()
+//     }
+//     .c-theme-contain-preview.#{$theme} {
+//         @include set-common-theme()
+//     }
+//     @include set-extal-theme(html,$theme);
+//     @include set-extal-theme(#{'.c-theme-contain-preview'},$theme);
+// }
+@use './var.scss';
+@use './old/index.scss' as old;
+@use './light/index.scss' as light;
+@use './dark/index.scss' as dark;
+@use './green/index.scss' as green;
+@use './industryBlue/index.scss' as industryBlue;
+@use './industryGreen/index.scss' as industryGreen;
+@use './xnebula/index.scss' as xnebula;
+

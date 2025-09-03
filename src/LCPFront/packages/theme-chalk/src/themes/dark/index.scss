@@ -1,0 +1,7 @@
+@import "./color.scss";
+@import "../common/mixin.scss";
+html.dark, .c-theme-contain-preview.dark {
+  @include set-common-theme();
+}
+@include set-extal-theme(html,dark);
+@include set-extal-theme(#{'.c-theme-contain-preview'},dark);

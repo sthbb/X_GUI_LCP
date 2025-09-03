@@ -1,0 +1,373 @@
+{
+    "ctype": "c-page",
+    "toolbar": {
+        "ctype": "c-form",
+        "inline": true,
+        "body": [
+            {
+                "ctype": "c-button-toolbar",
+                "body": [
+                    {
+                        "ctype": "c-button",
+                        "content": "a_add",
+                        "events": {
+                            "click": {
+                                "actions": [
+                                    {
+                                        "actionType": "dialog",
+                                        "dialog": {
+                                            "title": "a_add",
+                                            "body": [
+                                                {
+                                                    "ctype": "c-form",
+                                                    "submitApi": {
+                                                        "atype": "restful",
+                                                        "method": "post",
+                                                        "url": "/api/SystemManagement/SaveUserGroup",
+                                                        "reqData": {
+                                                            "GROUP_ID": "${GROUP_ID}",
+                                                            "GROUP_NAME": "${GROUP_NAME}",
+                                                            "FAC_ID": "${FAC_ID}",
+                                                            "GROUP_DESC": "${GROUP_DESC}"
+                                                        }
+                                                    },
+                                                    "body": [
+                                                        {
+                                                            "ctype": "c-input-text",
+                                                            "name": "GROUP_ID",
+                                                            "label": "tb_GROUP_ID",
+                                                            "rules": [
+                                                                {
+                                                                    "required": true,
+                                                                    "message": "tb_menu_ne_",
+                                                                    "trigger": "blur"
+                                                                }
+                                                            ]
+                                                        },
+                                                        {
+                                                            "ctype": "c-input-text",
+                                                            "name": "GROUP_NAME",
+                                                            "label": "tb_GROUP_NAME",
+                                                            "rules": [
+                                                                {
+                                                                    "required": true,
+                                                                    "message": "tb_menu_ne_",
+                                                                    "trigger": "blur"
+                                                                }
+                                                            ]
+                                                        },
+                                                        {
+                                                            "ctype": "c-input-text",
+                                                            "name": "FAC_ID",
+                                                            "label": "tb_FAC_ID"
+                                                        },
+                                                        {
+                                                            "ctype": "c-input-text",
+                                                            "name": "GROUP_DESC",
+                                                            "label": "tb_GROUP_DESC"
+                                                        },
+                                                        {
+                                                            "ctype": "c-button",
+                                                            "content": "保存",
+                                                            "actionType": "submit"
+                                                        },
+                                                        {
+                                                            "ctype": "c-button",
+                                                            "content": "取消",
+                                                            "actionType": "closeDialog"
+                                                        }
+                                                    ]
+                                                }
+                                            ]
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                ]
+            }
+        ]
+    },
+    "body": [
+        {
+            "id": "XTable",
+            "ctype": "c-crud",
+            "pageMode": "client",
+            "sortable": true,
+            "columns": [
+                {
+                    "type": "index",
+                    "label": "tb_menu_index",
+                    "align": "center",
+                    "width": 60,
+                    "fixed": "left"
+                },
+                {
+                    "prop": "GROUP_ID",
+                    "label": "tb_GROUP_ID"
+                },
+                {
+                    "prop": "GROUP_NAME",
+                    "label": "tb_GROUP_NAME"
+                },
+                {
+                    "prop": "FAC_ID",
+                    "label": "tb_FAC_ID"
+                },
+                {
+                    "prop": "FAC_TYPE",
+                    "label": "FAC_TYPE_Label"
+                },
+                {
+                    "prop": "GROUP_DESC",
+                    "label": "tb_GROUP_DESC"
+                },
+                {
+                    "prop": "Operation",
+                    "label": "tb_operation",
+                    "width": 180,
+                    "fixed": "left",
+                    "render": [
+                        {
+                            "ctype": "c-button",
+                            "content": "tb_menu_edit",
+                            "events": {
+                                "click": {
+                                    "actions": [
+                                        {
+                                            "actionType": "dialog",
+                                            "dialog": {
+                                                "title": "tb_menu_edit",
+                                                "body": [
+                                                    {
+                                                        "ctype": "c-form",
+                                                        "submitApi": {
+                                                            "atype": "restful",
+                                                            "method": "post",
+                                                            "url": "/api/SystemManagement/SaveUserGroup",
+                                                            "reqData": {
+                                                                "GROUP_ID": "${GROUP_ID}",
+                                                                "GROUP_NAME": "${GROUP_NAME}",
+                                                                "FAC_ID": "${FAC_ID}",
+                                                                "GROUP_DESC": "${GROUP_DESC}"
+                                                            }
+                                                        },
+                                                        "body": [
+                                                            {
+                                                                "ctype": "c-input-text",
+                                                                "name": "GROUP_ID",
+                                                                "label": "tb_GROUP_ID",
+                                                                "rules": [
+                                                                    {
+                                                                        "required": true,
+                                                                        "message": "tb_menu_ne_",
+                                                                        "trigger": "blur"
+                                                                    }
+                                                                ]
+                                                            },
+                                                            {
+                                                                "ctype": "c-input-text",
+                                                                "name": "GROUP_NAME",
+                                                                "label": "tb_GROUP_NAME",
+                                                                "rules": [
+                                                                    {
+                                                                        "required": true,
+                                                                        "message": "tb_menu_ne_",
+                                                                        "trigger": "blur"
+                                                                    }
+                                                                ]
+                                                            },
+                                                            {
+                                                                "ctype": "c-input-text",
+                                                                "name": "FAC_ID",
+                                                                "label": "tb_FAC_ID"
+                                                            },
+                                                            {
+                                                                "ctype": "c-input-text",
+                                                                "name": "GROUP_DESC",
+                                                                "label": "tb_GROUP_DESC"
+                                                            },
+                                                            {
+                                                                "ctype": "c-button",
+                                                                "content": "保存",
+                                                                "actionType": "submit"
+                                                            },
+                                                            {
+                                                                "ctype": "c-button",
+                                                                "content": "取消",
+                                                                "actionType": "closeDialog"
+                                                            }
+                                                        ]
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "ctype": "c-action",
+                            "content": "修改权限",
+                            "events": {
+                                "click": {
+                                    "actions": [
+                                        {
+                                            "actionType": "dialog",
+                                            "dialog": {
+                                                "title": "修改权限",
+                                                "body": [
+                                                    {
+                                                        "ctype": "c-form",
+                                                        "inline": true,
+                                                        "submitApi": {
+                                                            "atype": "restful",
+                                                            "method": "post",
+                                                            "url": "/api/SystemManagement/SaveUserGroup",
+                                                            "reqData": {
+                                                                "GROUP_ID": "${GROUP_ID}",
+                                                                "GROUP_NAME": "${GROUP_NAME}",
+                                                                "FAC_ID": "${FAC_ID}",
+                                                                "GROUP_DESC": "${GROUP_DESC}"
+                                                            }
+                                                        },
+                                                        "body": [
+                                                            {
+                                                                "ctype": "tpl",
+                                                                "tpl": "基本信息"
+                                                            },
+                                                            {
+                                                                "ctype": "tpl",
+                                                                "tpl": "<br />"
+                                                            },
+                                                            {
+                                                                "ctype": "c-input-text",
+                                                                "label": "tb_GROUP_ID",
+                                                                "disabled": true,
+                                                                "name": "GROUP_ID"
+                                                            },
+                                                            {
+                                                                "ctype": "c-input-text",
+                                                                "disabled": true,
+                                                                "label": "tb_GROUP_NAME",
+                                                                "name": "GROUP_NAME"
+                                                            },
+                                                            {
+                                                                "ctype": "c-input-text",
+                                                                "disabled": true,
+                                                                "label": "tb_FAC_ID",
+                                                                "name": "FAC_ID"
+                                                            },
+                                                            {
+                                                                "ctype": "tpl",
+                                                                "tpl": "<br />"
+                                                            },
+                                                            {
+                                                                "ctype": "tpl",
+                                                                "tpl": "权限管理"
+                                                            },
+                                                            {
+                                                                "ctype": "tpl",
+                                                                "tpl": "<br />"
+                                                            },
+                                                            {
+                                                                "ctype": "c-form",
+                                                                "inline": true,
+                                                                "initApi": {
+                                                                    "atype": "restful",
+                                                                    "method": "get",
+                                                                    "init": true,
+                                                                    "url": "/api/SystemManagement/getUserGroupPermission"
+                                                                },
+                                                                "body": [
+                                                                    {
+                                                                        "ctype": "c-button",
+                                                                        "content": "全部展开"
+                                                                    },
+                                                                    {
+                                                                        "ctype": "c-button",
+                                                                        "content": "折叠所有"
+                                                                    },
+                                                                    {
+                                                                        "ctype": "c-button",
+                                                                        "content": "重置更改"
+                                                                    },
+                                                                    {
+                                                                        "ctype": "c-button",
+                                                                        "content": "保存所有"
+                                                                    },
+                                                                    {
+                                                                        "ctype": "c-button",
+                                                                        "content": "关闭"
+                                                                    },
+                                                                    {
+                                                                        "ctype": "c-table",
+                                                                        "columns": [
+                                                                            {
+                                                                                "prop": "MENU_ID",
+                                                                                "label": "tb_menu_id"
+                                                                            },
+                                                                            {
+                                                                                "prop": "VIEW_TYPE",
+                                                                                "label": "tb_view_type"
+                                                                            },
+                                                                            {
+                                                                                "prop": "NAME",
+                                                                                "label": "tb_menu_name"
+                                                                            },
+                                                                            {
+                                                                                "prop": "CHECKED",
+                                                                                "label": "tb_is_show",
+                                                                                "render": [
+                                                                                    {
+                                                                                        "ctype": "c-switch"
+                                                                                    }
+                                                                                ]
+                                                                            }
+                                                                        ]
+                                                                    }
+                                                                ]
+                                                            }
+                                                        ]
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "ctype": "c-action",
+                            "content": "删除",
+                            "actionType": "ajax",
+                            "api": {
+                                "method": "post",
+                                "atype": "restful",
+                                "reqData": {
+                                    "GROUP_ID": "${GROUP_ID}"
+                                },
+                                "url": "/api/SystemManagement/DelGroup"
+                            },
+                            "confirm": {
+                                "message": "确认删除该数据？"
+                            }
+                        }
+                    ]
+                }
+            ],
+            "dataSource": {
+                "ctype": "api",
+                "atype": "restful",
+                "init": true,
+                "method": "get",
+                "repFormat": {
+                    "total": "${total}",
+                    "records": "${list}"
+                },
+                "url": "/api/SystemManagement/GetAllUserGroup"
+            }
+        }
+    ]
+}

@@ -1,0 +1,20 @@
+.c-select-pop-custom{
+    .label{
+        float:left
+    }
+    .label-right{
+        float: right;
+        &.tag{
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--el-color-danger);
+            color: #fff;
+            font-size: 12px;
+            border-radius: 50%;
+            margin-top: 7px;
+        }
+    }
+}

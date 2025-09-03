@@ -1,0 +1,1447 @@
+{
+  "ctype": "c-page",
+  "id": "paramScale",
+  "toolbar": {
+    "id": "searchForm",
+    "ctype": "c-form",
+    "inline": true,
+    "body": [
+      {
+        "ctype": "c-input-select",
+        "label": "tb_eqp_type_kind",
+        "name": "EQP_TYPE",
+        "clearable": true,
+        "labelField": "ENUM_VAL",
+        "valueField": "ENUM_VAL",
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": true,
+          "url": "/api/EqpManagement/GetAllEqpStation"
+        },
+        "rules": [
+          {
+            "required": true,
+            "message": "tb_menu_cn_eqptype",
+            "trigger": "change"
+          }
+        ]
+      },
+      {
+        "ctype": "c-input-select",
+        "label": "tb_model_id",
+        "name": "MODEL_ID",
+        "clearable": true,
+        "labelField": "MODEL_ID",
+        "valueField": "MODEL_ID",
+        "rules": [
+          {
+            "required": true,
+            "message": "tb_menu_cn_modelid",
+            "trigger": "change"
+          }
+        ],
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": false,
+          "reqData": {
+            "eqpType": "${IF(ISEMPTY(EQP_TYPE),-1,EQP_TYPE)}"
+          },
+          "trackExpression": "${EQP_TYPE}",
+          "url": "/api/EqpManagement/GetAllEqpModel",
+          "repFormat": {
+            "list": "${records}"
+          }
+        }
+      },
+      {
+        "ctype": "c-input-select",
+        "label": "frm_item_recipe_download_prodType",
+        "name": "PROD_TYPE",
+        "clearable": true,
+        "labelField": "label",
+        "valueField": "value",
+        "options": [
+          {
+            "label": "P",
+            "value": "P"
+          },
+          {
+            "label": "E",
+            "value": "E"
+          }
+        ]
+      },
+      {
+        "ctype": "c-input-select",
+        "label": "frm_item_recipe_download_recipeId",
+        "name": "RECIPE_ID",
+        "clearable": true,
+        "labelField": "RECIPE_ID",
+        "valueField": "RECIPE_ID",
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "reqData": {
+            "modelId": "${IF(ISEMPTY(MODEL_ID),-1,MODEL_ID)}"
+          },
+          "trackExpression": "${MODEL_ID}",
+          "url": "/api/EqpManagement/GetRecipeIDData",
+          "repFormat": {
+            "list": "${records}"
+          }
+        }
+      }
+    ],
+    "buttons": [
+      {
+        "ctype": "c-button",
+        "content": "a_Query",
+        "type": "primary",
+        "events": {
+          "click": {
+            "actions": [
+              {
+                "actionType": "toast",
+                "args": {
+                  "type": "warning",
+                  "message": "${T('tb_menu_cn_eqptype')}"
+                },
+                "expression": "${ISEMPTY(EQP_TYPE)}",
+                "stopAfterExpression": "${ISEMPTY(EQP_TYPE)}"
+              },
+              {
+                "actionType": "toast",
+                "args": {
+                  "type": "warning",
+                  "message": "${T('tb_menu_cn_modelid')}"
+                },
+                "expression": "${ISEMPTY(MODEL_ID)}",
+                "stopAfterExpression": "${ISEMPTY(MODEL_ID)}"
+              },
+              {
+                "actionType": "component",
+                "componentId": "xRecipeTree",
+                "methodName": "setValue",
+                "dataMergeMode": "merge",
+                "data": {
+                  "modelId": "${IF(ISEMPTY(MODEL_ID),'',MODEL_ID)}",
+                  "eqpType": "${EQP_TYPE}"
+                }
+              },
+              {
+                "actionType": "component",
+                "componentId": "xRecipeTree",
+                "methodName": "reload"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "ctype": "c-button",
+        "content": "tb_adds",
+        "events": {
+          "click": {
+            "actions": [
+              {
+                "actionType": "component",
+                "componentId": "xGrid",
+                "methodName": "getTableData",
+                "outputVar": "tableData"
+              },
+              {
+                "expression": "${evt.data.tableData.length<=0}",
+                "actionType": "toast",
+                "args": {
+                  "message": "${T('tb_no_data_please')}",
+                  "type": "warning"
+                },
+                "stopAfterExpression": "${evt.data.tableData.length<=0}"
+              },
+              {
+                "actionType": "dialog",
+                "dialog": {
+                  "title": "a_add",
+                  "data": {
+                    "MODEL_ID": "${MODEL_ID}",
+                    "RECIPE_ID": "${RECIPE_ID}",
+                    "EQP_ID": "ALL"
+                  },
+                  "body": [
+                    {
+                      "ctype": "c-form",
+                      "body": [
+                        {
+                          "ctype": "tpl",
+                          "tpl": "<div class='m-b-16 f-20'>基本信息</div>"
+                        },
+                        {
+                          "ctype": "c-grid",
+                          "columns": [
+                            {
+                              "body": {
+                                "ctype": "c-input-text",
+                                "name": "MODEL_ID",
+                                "label": "tb_addeqp_modelid",
+                                "rules": [
+                                  {
+                                    "required": true,
+                                    "message": "tb_menu_alarmnumberempty",
+                                    "trigger": "change"
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "body": {
+                                "ctype": "c-input-text",
+                                "name": "RECIPE_ID",
+                                "disabled": true,
+                                "label": "frm_item_recipe_download_recipeId",
+                                "rules": [
+                                  {
+                                    "required": true,
+                                    "message": "tb_menu_typenumbernoempty",
+                                    "trigger": "change"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "ctype": "c-grid",
+                          "columns": [
+                            {
+                              "body": {
+                                "ctype": "c-input-text",
+                                "name": "PARA_ID",
+                                "disabled": true,
+                                "label": "tb_menu_tx_paraid1"
+                              }
+                            },
+                            {
+                              "body": {
+                                "ctype": "c-input-text",
+                                "disabled": true,
+                                "name": "PARA_NAME",
+                                "label": "tb_menu_paraname"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "ctype": "c-grid",
+                          "columns": [
+                            {
+                              "body": {
+                                "ctype": "custom-input-select",
+                                "name": "PARA_GROUP",
+                                "targetName": "PARA_TYPE",
+                                "label": "tb_menu_parametergroup",
+                                "labelField": "PARA_GROUP",
+                                "valueField": "PARA_GROUP",
+                                "rules": [
+                                  {
+                                    "required": true,
+                                    "message": "tb_menu_ne_paragroup"
+                                  }
+                                ],
+                                "dataSource": {
+                                  "ctype": "api",
+                                  "atype": "restful",
+                                  "init": true,
+                                  "reqData": {
+                                    "eqpType": "${eqpType}",
+                                    "modelId": "${MODEL_ID}"
+                                  },
+                                  "url": "/api/EqpManagement/getEqpParamGroup"
+                                }
+                              }
+                            },
+                            {
+                              "body": {
+                                "ctype": "c-input-select",
+                                "name": "PARA_TYPE",
+                                "disabled": true,
+                                "label": "tb_enum_id"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "ctype": "c-grid",
+                          "columns": [
+                            {
+                              "lg": 6,
+                              "md": 6,
+                              "sm": 6,
+                              "xs": 6,
+                              "xl": 6,
+                              "body": {
+                                "ctype": "c-input-select",
+                                "name": "PROD_TYPE",
+                                "label": "frm_item_recipe_download_prodType",
+                                "labelField": "label",
+                                "defaultValue": "P",
+                                "rules": [
+                                  {
+                                    "required": true,
+                                    "message": "tb_menu_ne_prodtype",
+                                    "trigger": "change"
+                                  }
+                                ],
+                                "valueField": "value",
+                                "options": [
+                                  {
+                                    "label": "P",
+                                    "value": "P"
+                                  },
+                                  {
+                                    "label": "E",
+                                    "value": "E"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "ctype": "tpl",
+                          "tpl": "<div class='m-b-16 f-20'>其他信息</div>"
+                        },
+                        {
+                          "ctype": "c-grid",
+                          "columns": [
+                            {
+                              "body": {
+                                "ctype": "c-input-text",
+                                "name": "PARA_MODE",
+                                "label": "param_card_para_mode"
+                              }
+                            },
+                            {
+                              "body": {
+                                "ctype": "c-input-text",
+                                "name": "EQP_ID",
+                                "disabled": true,
+                                "label": "frm_item_eqpId"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "ctype": "c-grid",
+                          "columns": [
+                            {
+                              "body": {
+                                "ctype": "c-input-text",
+                                "name": "PARA_ATTR",
+                                "label": "tb_menu_Parameterproperties"
+                              }
+                            },
+                            {
+                              "body": {
+                                "ctype": "c-input-text",
+                                "name": "PARA_UNITS",
+                                "label": "tb_menu_parameterunit"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "ctype": "c-grid",
+                          "columns": [
+                            {
+                              "body": {
+                                "ctype": "c-input-text",
+                                "name": "TARGET",
+                                "label": "param_card_para_target"
+                              }
+                            },
+                            {
+                              "body": {
+                                "ctype": "c-input-text",
+                                "name": "LOWER_LIMIT",
+                                "label": "tb_menu_lowerlimit"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "ctype": "c-grid",
+                          "columns": [
+                            {
+                              "lg": 6,
+                              "md": 6,
+                              "sm": 6,
+                              "xs": 6,
+                              "xl": 6,
+                              "body": {
+                                "ctype": "c-input-text",
+                                "name": "UPPER_LIMIT",
+                                "label": "tb_menu_upperlimit"
+                              }
+                            }
+                          ]
+                        }
+                      ],
+                      "buttons": [
+                        {
+                          "ctype": "c-button",
+                          "content": "btn_save",
+                          "type": "primary",
+                          "close": true,
+                          "reload": "alarmScale",
+                          "events": {
+                            "click": {
+                              "actions": [
+                                {
+                                  "actionType": "component",
+                                  "componentId": "xGrid",
+                                  "methodName": "getTableData",
+                                  "outputVar": "tableData"
+                                },
+                                {
+                                  "expression": "${ISEMPTY(MODEL_ID)}",
+                                  "actionType": "toast",
+                                  "args": {
+                                    "message": "${T('tb_menu_cn_modelid')}",
+                                    "type": "warning"
+                                  },
+                                  "stopAfterExpression": "${ISEMPTY(MODEL_ID)}"
+                                },
+                                {
+                                  "expression": "${ISEMPTY(RECIPE_ID)}",
+                                  "actionType": "toast",
+                                  "args": {
+                                    "message": "${T('tb_recipe_id_cannot_empty')}",
+                                    "type": "warning"
+                                  },
+                                  "stopAfterExpression": "${ISEMPTY(RECIPE_ID)}"
+                                },
+                                {
+                                  "expression": "${ISEMPTY(PARA_GROUP)}",
+                                  "actionType": "toast",
+                                  "args": {
+                                    "message": "${T('tb_menu_ne_paragroup')}",
+                                    "type": "warning"
+                                  },
+                                  "stopAfterExpression": "${ISEMPTY(PARA_GROUP)}"
+                                },
+                                {
+                                  "expression": "${ISEMPTY(PROD_TYPE)}",
+                                  "actionType": "toast",
+                                  "args": {
+                                    "message": "${T('tb_menu_ne_prodtype')}",
+                                    "type": "warning"
+                                  },
+                                  "stopAfterExpression": "${ISEMPTY(PROD_TYPE)}"
+                                },
+                                {
+                                  "expression": "${evt.data.tableData.length<=0}",
+                                  "actionType": "toast",
+                                  "args": {
+                                    "message": "${T('tb_param_no_data')}",
+                                    "type": "warning"
+                                  },
+                                  "stopAfterExpression": "${evt.data.tableData.length<=0}"
+                                },
+                                {
+                                  "expression": "${ARRAYSOME(evt.data.tableData, item => item.PARA_ID ===PARA_ID)}",
+                                  "actionType": "toast",
+                                  "args": {
+                                    "message": "${T('tb_menu_ae_para')}",
+                                    "type": "warning"
+                                  },
+                                  "stopAfterExpression": "${ARRAYSOME(evt.data.tableData, item => item.PARA_ID ===PARA_ID)}"
+                                },
+                                {
+                                  "ctype": "c-action",
+                                  "actionType": "ajax",
+                                  "api": {
+                                    "atype": "restful",
+                                    "method": "post",
+                                    "reqData": {
+                                      "IsSupplement": false,
+                                      "importData": "${ARRAYMAP(evt.data.tableData,item => MERGE(item,{RECIPE_ID:RECIPE_ID,EQP_ID:EQP_ID,PROD_TYPE:PROD_TYPE})) }"
+                                    },
+                                    "url": "/api/EqpManagement/BatchInsertRecipeParamSpec"
+                                  },
+                                  "close": true,
+                                  "reload": "xTable"
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "ctype": "c-action",
+                          "actionType": "closeDialog",
+                          "content": "btn_cancel"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "ctype": "custom-input-file",
+        "name": "inputFile",
+        "label": "tb_specife_import",
+        "mapField": {
+          "配方编号": "RECIPE_ID",
+          "参数编号": "PARA_ID",
+          "参数名称": "PARA_NAME",
+          "参数模式": "PARA_MODE",
+          "目标值": "TARGET",
+          "参数下限": "LOWER_LIMIT",
+          "参数上限": "UPPER_LIMIT",
+          "设备型号": "MODEL_ID",
+          "设备编号": "EQP_ID",
+          "产品型号": "PROD_TYPE",
+          "参数组": "PARA_GROUP",
+          "参数类型": "PARA_TYPE",
+          "参数单位": "PARA_UNITS",
+          "更新用户": "UPDATE_USER",
+          "更新时间": "UPDATE_TIME"
+        }
+      },
+      {
+        "id": "outputFile",
+        "name": "outputFile",
+        "ctype": "c-output-file",
+        "label": "tb_specife_export",
+        "mapField": {
+          "RECIPE_ID": "配方编号",
+          "PARA_ID": "参数编号",
+          "PARA_NAME": "参数名称",
+          "PARA_ATTR": "参数属性",
+          "PARA_MODE": "参数模式",
+          "TARGET": "目标值",
+          "LOWER_LIMIT": "参数下限",
+          "UPPER_LIMIT": "参数上限",
+          "MODEL_ID": "设备型号",
+          "EQP_ID": "设备编号",
+          "RECIPE_VER": "配方版本",
+          "PROD_TYPE": "产品型号",
+          "PARA_GROUP": "参数组",
+          "PARA_TYPE": "参数类型",
+          "PARA_UNITS": "参数单位",
+          "UPDATE_USER": "更新用户",
+          "UPDATE_TIME": "更新时间"
+        },
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "method": "post",
+          "reqData": {
+            "EQP_TYPE": "${EQP_TYPE}",
+            "MODEL_ID": "${MODEL_ID}",
+            "EQP_ID": "${EQP_ID}",
+            "PROD_TYPE": "${PROD_TYPE}",
+            "RECIPE_ID": "${RECIPE_ID}",
+            "PARA_TYPE": "",
+            "PARA_GROUP": "${PARA_GROUP}",
+            "PARA_ID": "${PARA_ID}"
+          },
+          "url": "/api/EqpManagement/GetAllEqpParamScale"
+        }
+      }
+    ]
+  },
+  "body": [
+    {
+      "ctype": "c-grid-2d",
+      "cols": 12,
+      "gap": 16,
+      "style":{
+        "height":"calc(100% - 16px)"
+      },
+      "grids": [
+        {
+          "x": 1,
+          "y": 1,
+          "h": 2,
+          "w": 3,
+          "height": "100%",
+          "body": [
+            {
+              "id": "xRecipeTree",
+              "ctype": "c-crud",
+              "pageMode": "client",
+              "sortable": true,
+              "events": {
+                "rowclick": {
+                  "actions": [
+                    {
+                      "actionType": "component",
+                      "componentId": "searchForm",
+                      "methodName": "setValue",
+                      "dataMergeMode": "merge",
+                      "data": {
+                        "RECIPE_ID": "${evt.event.RECIPE_ID}",
+                        "EQP_ID": "${evt.event.EQP_ID}"
+                      }
+                    },
+                    {
+                      "actionType": "component",
+                      "componentId": "xTable",
+                      "methodName": "setValue",
+                      "dataMergeMode": "merge",
+                      "data": {
+                        "MODEL_ID": "${modelId}",
+                        "RECIPE_ID": "${evt.event.RECIPE_ID}",
+                        "EQP_ID": "${evt.event.EQP_ID}"
+                      }
+                    },
+                    {
+                      "actionType": "component",
+                      "componentId": "xTable",
+                      "methodName": "reload"
+                    },
+                    {
+                      "actionType": "component",
+                      "componentId": "xGrid",
+                      "methodName": "setValue",
+                      "dataMergeMode": "merge",
+                      "data": {
+                        "MODEL_ID": "${modelId}",
+                        "RECIPE_ID": "${evt.event.RECIPE_ID}"
+                      }
+                    },
+                    {
+                      "actionType": "component",
+                      "componentId": "xGrid",
+                      "methodName": "reload"
+                    },
+                    {
+                      "actionType": "component",
+                      "componentId": "paramScale",
+                      "methodName": "setValue",
+                      "dataMergeMode": "merge",
+                      "data": {
+                        "myRecipeId": "${evt.event.RECIPE_ID}",
+                        "myEqpId": "${evt.event.EQP_ID}"
+                      }
+                    }
+                  ]
+                }
+              },
+              "columns": [
+                {
+                  "type": "index",
+                  "label": "tb_menu_index",
+                  "align": "center",
+                  "width": 60
+                },
+                {
+                  "prop": "RECIPE_ID",
+                  "align": "center",
+                  "label": "frm_item_recipe_download_recipeId"
+                },
+                {
+                  "prop": "EQP_ID",
+                  "align": "center",
+                  "label": "frm_item_eqpId"
+                }
+              ],
+              "dataSource": {
+                "ctype": "api",
+                "atype": "restful",
+                "init": false,
+                "method": "get",
+                "reqData": {
+                  "eqpType": "${eqpType}",
+                  "modelId": "${modelId}"
+                },
+                "repFormat": {
+                  "records": "${records}"
+                },
+                "url": "/api/EqpManagement/GetRecipeIDData"
+              }
+            }
+          ]
+        },
+        {
+          "x": 4,
+          "y": 1,
+          "h": 1,
+          "w": 9,
+          "height": "50%",
+          "body": [
+            {
+              "id": "xTable",
+              "ctype": "c-crud",
+              "pageMode": "client",
+              "sortable": true,
+              "columns": [
+                {
+                  "type": "index",
+                  "label": "tb_menu_index",
+                  "align": "center",
+                  "width": 60
+                },
+                {
+                  "prop": "RECIPE_ID",
+                  "align": "center",
+                  "label": "frm_item_recipe_download_recipeId"
+                },
+                {
+                  "prop": "PARA_ID",
+                  "align": "center",
+                  "label": "tb_menu_tx_paraid1"
+                },
+                {
+                  "prop": "PARA_NAME",
+                  "align": "center",
+                  "label": "tb_menu_paraname"
+                },
+                {
+                  "prop": "PARA_MODE",
+                  "align": "center",
+                  "label": "tb_menu_paramode"
+                },
+                {
+                  "prop": "TARGET",
+                  "align": "center",
+                  "label": "param_card_para_target"
+                },
+                {
+                  "prop": "LOWER_LIMIT",
+                  "align": "center",
+                  "label": "tb_menu_lowerlimit"
+                },
+                {
+                  "prop": "UPPER_LIMIT",
+                  "align": "center",
+                  "label": "tb_menu_upperlimit"
+                },
+                {
+                  "prop": "MODEL_ID",
+                  "align": "center",
+                  "label": "tb_addeqp_modelid"
+                },
+                {
+                  "prop": "EQP_ID",
+                  "align": "center",
+                  "label": "frm_item_eqpId"
+                },
+                {
+                  "prop": "PROD_TYPE",
+                  "align": "center",
+                  "label": "frm_item_recipe_download_prodType"
+                },
+                {
+                  "prop": "PARA_GROUP",
+                  "align": "center",
+                  "label": "tb_menu_parametergroup"
+                },
+                {
+                  "prop": "PARA_TYPE",
+                  "align": "center",
+                  "label": "tb_enum_id"
+                },
+                {
+                  "prop": "PARA_ATTR",
+                  "align": "center",
+                  "label": "tb_menu_Parameterproperties"
+                },
+                {
+                  "prop": "PARA_UNITS",
+                  "align": "center",
+                  "label": "tb_menu_parameterunit"
+                },
+                {
+                  "prop": "UPDATE_USER",
+                  "align": "center",
+                  "label": "tb_menu_updateuser"
+                },
+                {
+                  "prop": "UPDATE_TIME",
+                  "align": "center",
+                  "label": "tb_strip_sum_eventTime"
+                },
+                {
+                  "prop": "Operation",
+                  "align": "center",
+                  "label": "a_action",
+                  "fixed": "right",
+                  "minWidth": 150,
+                  "render": [
+                    {
+                      "ctype": "c-button",
+                      "title": "tb_menu_edit",
+                      "icon": "Edit",
+                      "link": true,
+                      "events": {
+                        "click": {
+                          "actions": [
+                            {
+                              "actionType": "dialog",
+                              "dialog": {
+                                "title": "tb_edit_and_save",
+                                "body": {
+                                  "ctype": "c-form",
+                                  "submitApi": {
+                                    "atype": "restful",
+                                    "init": false,
+                                    "method": "post",
+                                    "reqData": {
+                                      "RECIPE_ID": "${RECIPE_ID}",
+                                      "MODEL_ID": "${MODEL_ID}",
+                                      "EQP_ID": "${EQP_ID}",
+                                      "PROD_TYPE": "${PROD_TYPE}",
+                                      "PARA_GROUP": "${PARA_GROUP}",
+                                      "PARA_TYPE": "${PARA_TYPE}",
+                                      "PARA_ID": "${PARA_ID}",
+                                      "PARA_ATTR": "${PARA_ATTR}",
+                                      "PARA_MODE": "${PARA_MODE}",
+                                      "PARA_UNITS": "${PARA_UNITS}",
+                                      "TARGET": "${TARGET}",
+                                      "LOWER_LIMIT": "${LOWER_LIMIT}",
+                                      "UPPER_LIMIT": "${UPPER_LIMIT}",
+                                      "RECIPE_VER": null,
+                                      "UPDATE_USER": "${UPDATE_USER}",
+                                      "UPDATE_TIME": "${DATETOSTR(NOW())}",
+                                      "PARA_NAME": "${PARA_NAME}"
+                                    },
+                                    "url": "/api/EqpManagement/SaveOrUpdateEqpParamScale"
+                                  },
+                                  "body": [
+                                    {
+                                      "ctype": "c-input-text",
+                                      "name": "RECIPE_ID",
+                                      "disabled": true,
+                                      "label": "frm_item_recipe_download_recipeId"
+                                    },
+                                    {
+                                      "ctype": "c-input-text",
+                                      "name": "PARA_ID",
+                                      "disabled": true,
+                                      "label": "tb_menu_tx_paraid1"
+                                    },
+                                    {
+                                      "ctype": "c-input-text",
+                                      "name": "PARA_NAME",
+                                      "disabled": true,
+                                      "label": "tb_menu_paraname"
+                                    },
+                                    {
+                                      "ctype": "c-input-select",
+                                      "name": "PARA_MODE",
+                                      "label": "tb_menu_paramode",
+                                      "labelField": "label",
+                                      "valueField": "value",
+                                      "options": [
+                                        {
+                                          "value": "Exact",
+                                          "label": "Exact"
+                                        },
+                                        {
+                                          "value": "Range",
+                                          "label": "Range"
+                                        },
+                                        {
+                                          "value": "None",
+                                          "label": "None"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "ctype": "c-input-text",
+                                      "name": "TARGET",
+                                      "label": "param_card_para_target"
+                                    },
+                                    {
+                                      "ctype": "c-input-text",
+                                      "name": "LOWER_LIMIT",
+                                      "label": "tb_menu_lowerlimit"
+                                    },
+                                    {
+                                      "ctype": "c-input-text",
+                                      "name": "UPPER_LIMIT",
+                                      "label": "tb_menu_upperlimit"
+                                    },
+                                    {
+                                      "ctype": "c-input-text",
+                                      "name": "MODEL_ID",
+                                      "label": "tb_addeqp_modelid"
+                                    },
+                                    {
+                                      "ctype": "c-input-text",
+                                      "name": "EQP_ID",
+                                      "label": "frm_item_eqpId"
+                                    },
+                                    {
+                                      "ctype": "c-input-select",
+                                      "name": "PROD_TYPE",
+                                      "label": "frm_item_recipe_download_prodType",
+                                      "labelField": "label",
+                                      "valueField": "value",
+                                      "rules": [
+                                        {
+                                          "required": true,
+                                          "message": "tb_menu_ne_prodtype"
+                                        }
+                                      ],
+                                      "options": [
+                                        {
+                                          "label": "P",
+                                          "value": "P"
+                                        },
+                                        {
+                                          "label": "E",
+                                          "value": "E"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "ctype": "custom-input-select",
+                                      "name": "PARA_GROUP",
+                                      "targetName": "PARA_TYPE",
+                                      "label": "tb_menu_parametergroup",
+                                      "labelField": "PARA_GROUP",
+                                      "valueField": "PARA_GROUP",
+                                      "rules": [
+                                        {
+                                          "required": true,
+                                          "message": "tb_menu_ne_paragroup"
+                                        }
+                                      ],
+                                      "dataSource": {
+                                        "ctype": "api",
+                                        "atype": "restful",
+                                        "init": true,
+                                        "reqData": {
+                                          "eqpType": "${eqpType}",
+                                          "modelId": "${MODEL_ID}"
+                                        },
+                                        "url": "/api/EqpManagement/getEqpParamGroup"
+                                      }
+                                    },
+                                    {
+                                      "ctype": "c-input-select",
+                                      "name": "PARA_TYPE",
+                                      "disabled": true,
+                                      "label": "tb_enum_id"
+                                    },
+                                    {
+                                      "ctype": "c-input-text",
+                                      "name": "PARA_ATTR",
+                                      "disabled": true,
+                                      "label": "tb_menu_Parameterproperties"
+                                    },
+                                    {
+                                      "ctype": "c-input-text",
+                                      "name": "PARA_UNITS",
+                                      "disabled": true,
+                                      "label": "tb_menu_parameterunit"
+                                    },
+                                    {
+                                      "ctype": "c-input-text",
+                                      "name": "UPDATE_USER",
+                                      "disabled": true,
+                                      "label": "tb_menu_updateuser"
+                                    },
+                                    {
+                                      "name": "UPDATE_TIME",
+                                      "ctype": "c-input-text",
+                                      "disabled": true,
+                                      "label": "tb_strip_sum_eventTime"
+                                    }
+                                  ],
+                                  "buttons": [
+                                    {
+                                      "ctype": "c-button",
+                                      "type": "primary",
+                                      "content": "btn_save",
+                                      "events": {
+                                        "click": {
+                                          "actions": [
+                                            {
+                                              "actionType": "toast",
+                                              "args": {
+                                                "type": "warning",
+                                                "message": "${T('tb_validator_target')}"
+                                              },
+                                              "expression": "${IF(PARA_MODE=='Exact',ISEMPTY(TARGET),false)}",
+                                              "stopAfterExpression": "${IF(PARA_MODE=='Exact',ISEMPTY(TARGET),false)}"
+                                            },
+                                            {
+                                              "actionType": "toast",
+                                              "args": {
+                                                "type": "warning",
+                                                "message": "${T('tb_validator_lower_limit')}"
+                                              },
+                                              "expression": "${IF(PARA_MODE=='Range',ISEMPTY(LOWER_LIMIT),false)}",
+                                              "stopAfterExpression": "${IF(PARA_MODE=='Range',ISEMPTY(LOWER_LIMIT),false)}"
+                                            },
+                                            {
+                                              "actionType": "toast",
+                                              "args": {
+                                                "type": "warning",
+                                                "message": "${T('tb_validator_upper_limit')}"
+                                              },
+                                              "expression": "${IF(PARA_MODE=='Range',ISEMPTY(UPPER_LIMIT),false)}",
+                                              "stopAfterExpression": "${IF(PARA_MODE=='Range',ISEMPTY(UPPER_LIMIT),false)}"
+                                            },
+                                            {
+                                              "actionType": "toast",
+                                              "args": {
+                                                "type": "warning",
+                                                "message": "${T('tb_menu_limit_beless')}"
+                                              },
+                                              "expression": "${IF(PARA_MODE=='Range',UPPER_LIMIT<LOWER_LIMIT,false)}",
+                                              "stopAfterExpression": "${IF(PARA_MODE=='Range',UPPER_LIMIT<LOWER_LIMIT,false)}"
+                                            },
+                                            {
+                                              "ctype": "c-action",
+                                              "actionType": "submit",
+                                              "reload": "xTable",
+                                              "close": true
+                                            }
+                                          ]
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "ctype": "c-action",
+                                      "actionType": "closeDialog",
+                                      "content": "btn_cancel"
+                                    }
+                                  ]
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "ctype": "c-action",
+                      "title": "a_del",
+                      "icon": "Delete",
+                      "link": true,
+                      "actionType": "ajax",
+                      "api": {
+                        "atype": "restful",
+                        "method": "post",
+                        "reqData": {
+                          "RECIPE_ID": "${RECIPE_ID}",
+                          "MODEL_ID": "${MODEL_ID}",
+                          "EQP_ID": "${EQP_ID}",
+                          "PARA_ID": "${PARA_ID}"
+                        },
+                        "url": "/api/EqpManagement/DeleteParamScale"
+                      },
+                      "confirm": {
+                        "message": "${T('tb_menu_del_data')}"
+                      },
+                      "reload": "xTable"
+                    }
+                  ]
+                }
+              ],
+              "dataSource": {
+                "ctype": "api",
+                "atype": "restful",
+                "init": false,
+                "method": "post",
+                "reqData": {
+                  "EQP_TYPE": "${EQP_TYPE}",
+                  "MODEL_ID": "${MODEL_ID}",
+                  "EQP_ID": "${EQP_ID}",
+                  "PROD_TYPE": "${PROD_TYPE}",
+                  "RECIPE_ID": "${RECIPE_ID}",
+                  "PARA_TYPE": "",
+                  "PARA_GROUP": "${PARA_GROUP}",
+                  "PARA_ID": "${PARA_ID}"
+                },
+                "repFormat": {
+                  "records": "${records}"
+                },
+                "url": "/api/EqpManagement/GetAllEqpParamScale"
+              }
+            }
+          ]
+        },
+        {
+          "x": 4,
+          "y": 2,
+          "h": 1,
+          "w": 9,
+          "height": "50%",
+          "body": [
+            {
+              "id": "xGrid",
+              "ctype": "c-crud",
+              "pageMode": "server",
+              "events": {
+                "rowdbclick": {
+                  "actions": [
+                    {
+                      "actionType": "component",
+                      "componentId": "xTable",
+                      "methodName": "getTableData",
+                      "outputVar": "tableData"
+                    },
+                    {
+                      "expression": "${ARRAYSOME(evt.data.tableData, item => item.PARA_ID ===evt.event.PARA_ID)}",
+                      "actionType": "toast",
+                      "args": {
+                        "message": "${T('tb_menu_ae_para')}",
+                        "type": "warning"
+                      }
+                    },
+                    {
+                      "stopExpression": "${ARRAYSOME(evt.data.tableData, item => item.PARA_ID ===evt.event.PARA_ID)}",
+                      "actionType": "dialog",
+                      "dialog": {
+                        "title": "tb_edit_and_save",
+                        "body": [
+                          {
+                            "ctype": "c-form",
+                            "submitApi": {
+                              "atype": "restful",
+                              "init": false,
+                              "method": "post",
+                              "reqData": {
+                                "RECIPE_ID": "${RECIPE_ID}",
+                                "MODEL_ID": "${MODEL_ID}",
+                                "EQP_ID": "${EQP_ID}",
+                                "PROD_TYPE": "${PROD_TYPE}",
+                                "PARA_GROUP": "${PARA_GROUP}",
+                                "PARA_TYPE": "${PARA_TYPE}",
+                                "PARA_ID": "${PARA_ID}",
+                                "PARA_ATTR": "${PARA_ATTR}",
+                                "PARA_MODE": "${PARA_MODE}",
+                                "PARA_UNITS": "${PARA_UNITS}",
+                                "TARGET": "${TARGET}",
+                                "LOWER_LIMIT": "${LOWER_LIMIT}",
+                                "UPPER_LIMIT": "${UPPER_LIMIT}",
+                                "RECIPE_VER": null,
+                                "UPDATE_USER": "${UPDATE_USER}",
+                                "UPDATE_TIME": "${DATETOSTR(NOW())}",
+                                "PARA_NAME": "${PARA_NAME}"
+                              },
+                              "url": "/api/EqpManagement/SaveOrUpdateEqpParamScale"
+                            },
+                            "body": [
+                              {
+                                "ctype": "c-input-text",
+                                "name": "RECIPE_ID",
+                                "disabled": true,
+                                "defaultValue": "${myRecipeId}",
+                                "label": "frm_item_recipe_download_recipeId"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "PARA_ID",
+                                "disabled": true,
+                                "defaultValue": "${evt.event.PARA_ID}",
+                                "label": "tb_menu_tx_paraid1"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "PARA_NAME",
+                                "disabled": true,
+                                "defaultValue": "${evt.event.PARA_NAME}",
+                                "label": "tb_menu_paraname"
+                              },
+                              {
+                                "ctype": "c-input-select",
+                                "name": "PARA_MODE",
+                                "label": "tb_menu_paramode",
+                                "labelField": "label",
+                                "valueField": "value",
+                                "defaultValue": "${evt.event.PARA_MODE}",
+                                "options": [
+                                  {
+                                    "value": "Exact",
+                                    "label": "Exact"
+                                  },
+                                  {
+                                    "value": "Range",
+                                    "label": "Range"
+                                  },
+                                  {
+                                    "value": "None",
+                                    "label": "None"
+                                  }
+                                ]
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "TARGET",
+                                "defaultValue": "${evt.event.TARGET}",
+                                "label": "param_card_para_target"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "LOWER_LIMIT",
+                                "defaultValue": "${evt.event.LOWER_LIMIT}",
+                                "label": "tb_menu_lowerlimit"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "UPPER_LIMIT",
+                                "defaultValue": "${evt.event.UPPER_LIMIT}",
+                                "label": "tb_menu_upperlimit"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "MODEL_ID",
+                                "disabled": true,
+                                "defaultValue": "${evt.event.MODEL_ID}",
+                                "label": "tb_addeqp_modelid",
+                                "rules": [
+                                  {
+                                    "required": true,
+                                    "message": "tb_menu_ne_modelid",
+                                    "trigger": "change"
+                                  }
+                                ]
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "EQP_ID",
+                                "defaultValue": "${myEqpId}",
+                                "label": "frm_item_eqpId"
+                              },
+                              {
+                                "ctype": "c-input-select",
+                                "name": "PROD_TYPE",
+                                "defaultValue": "${evt.event.PROD_TYPE}",
+                                "label": "frm_item_recipe_download_prodType",
+                                "labelField": "label",
+                                "valueField": "value",
+                                "options": [
+                                  {
+                                    "label": "P",
+                                    "value": "P"
+                                  },
+                                  {
+                                    "label": "E",
+                                    "value": "E"
+                                  }
+                                ],
+                                "rules": [
+                                  {
+                                    "required": true,
+                                    "message": "tb_menu_ne_prodtype",
+                                    "trigger": "change"
+                                  }
+                                ]
+                              },
+                              {
+                                "ctype": "custom-input-select",
+                                "name": "PARA_GROUP",
+                                "targetName": "PARA_TYPE",
+                                "label": "tb_menu_parametergroup",
+                                "labelField": "PARA_GROUP",
+                                "valueField": "PARA_GROUP",
+                                "rules": [
+                                  {
+                                    "required": true,
+                                    "message": "tb_menu_ne_paragroup"
+                                  }
+                                ],
+                                "dataSource": {
+                                  "ctype": "api",
+                                  "atype": "restful",
+                                  "init": true,
+                                  "reqData": {
+                                    "eqpType": "${eqpType}",
+                                    "modelId": "${MODEL_ID}"
+                                  },
+                                  "url": "/api/EqpManagement/getEqpParamGroup"
+                                }
+                              },
+                              {
+                                "ctype": "c-input-select",
+                                "name": "PARA_TYPE",
+                                "disabled": true,
+                                "label": "tb_enum_id"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "PARA_ATTR",
+                                "disabled": true,
+                                "defaultValue": "${evt.event.PARA_ATTR}",
+                                "label": "tb_menu_Parameterproperties"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "PARA_UNITS",
+                                "disabled": true,
+                                "defaultValue": "${evt.event.PARA_UNITS}",
+                                "label": "tb_menu_parameterunit"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "UPDATE_USER",
+                                "disabled": true,
+                                "label": "tb_menu_updateuser"
+                              },
+                              {
+                                "name": "UPDATE_TIME",
+                                "ctype": "c-input-text",
+                                "disabled": true,
+                                "label": "tb_strip_sum_eventTime"
+                              }
+                            ],
+                            "buttons": [
+                              {
+                                "ctype": "c-button",
+                                "type": "primary",
+                                "content": "btn_save",
+                                "events": {
+                                  "click": {
+                                    "actions": [
+                                      {
+                                        "actionType": "toast",
+                                        "args": {
+                                          "type": "warning",
+                                          "message": "${T('tb_validator_target')}"
+                                        },
+                                        "expression": "${IF(PARA_MODE=='Exact',ISEMPTY(TARGET),false)}",
+                                        "stopAfterExpression": "${IF(PARA_MODE=='Exact',ISEMPTY(TARGET),false)}"
+                                      },
+                                      {
+                                        "actionType": "toast",
+                                        "args": {
+                                          "type": "warning",
+                                          "message": "${T('tb_validator_lower_limit')}"
+                                        },
+                                        "expression": "${IF(PARA_MODE=='Range',ISEMPTY(LOWER_LIMIT),false)}",
+                                        "stopAfterExpression": "${IF(PARA_MODE=='Range',ISEMPTY(LOWER_LIMIT),false)}"
+                                      },
+                                      {
+                                        "actionType": "toast",
+                                        "args": {
+                                          "type": "warning",
+                                          "message": "${T('tb_validator_upper_limit')}"
+                                        },
+                                        "expression": "${IF(PARA_MODE=='Range',ISEMPTY(UPPER_LIMIT),false)}",
+                                        "stopAfterExpression": "${IF(PARA_MODE=='Range',ISEMPTY(UPPER_LIMIT),false)}"
+                                      },
+                                      {
+                                        "actionType": "toast",
+                                        "args": {
+                                          "type": "warning",
+                                          "message": "${T('tb_menu_limit_beless')}"
+                                        },
+                                        "expression": "${IF(PARA_MODE=='Range',UPPER_LIMIT<LOWER_LIMIT,false)}",
+                                        "stopAfterExpression": "${IF(PARA_MODE=='Range',UPPER_LIMIT<LOWER_LIMIT,false)}"
+                                      },
+                                      {
+                                        "ctype": "c-action",
+                                        "actionType": "submit",
+                                        "reload": "xTable",
+                                        "close": true
+                                      }
+                                    ]
+                                  }
+                                }
+                              },
+                              {
+                                "ctype": "c-action",
+                                "actionType": "closeDialog",
+                                "content": "btn_cancel"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              },
+              "columns": [
+                {
+                  "prop": "MODEL_ID",
+                  "align": "center",
+                  "label": "tb_addeqp_modelid"
+                },
+                {
+                  "prop": "PARA_NAME",
+                  "align": "center",
+                  "label": "tb_menu_paraname"
+                },
+                {
+                  "prop": "PARA_ID",
+                  "align": "center",
+                  "label": "tb_menu_tx_paraid1"
+                },
+                {
+                  "prop": "PARA_TYPE",
+                  "align": "center",
+                  "label": "tb_enum_id"
+                },
+                {
+                  "prop": "PARA_GROUP",
+                  "align": "center",
+                  "label": "tb_menu_parametergroup"
+                },
+                {
+                  "prop": "PARA_DESC",
+                  "align": "center",
+                  "label": "tb_menu_paradesc"
+                },
+                {
+                  "prop": "PARA_MODE",
+                  "align": "center",
+                  "label": "tb_menu_paramode"
+                },
+                {
+                  "prop": "PARA_UNITS",
+                  "align": "center",
+                  "label": "tb_menu_parameterunit"
+                },
+                {
+                  "prop": "TARGET",
+                  "align": "center",
+                  "label": "param_card_para_target"
+                },
+                {
+                  "prop": "LOWER_LIMIT",
+                  "align": "center",
+                  "label": "tb_menu_lowerlimit"
+                },
+                {
+                  "prop": "UPPER_LIMIT",
+                  "align": "center",
+                  "label": "tb_menu_upperlimit"
+                }
+              ],
+              "dataSource": {
+                "ctype": "api",
+                "atype": "restful",
+                "init": false,
+                "method": "get",
+                "reqData": {
+                  "modelId": "${MODEL_ID}",
+                  "currPage": "${currentPage}",
+                  "pagesize": "${pageSize}"
+                },
+                "repFormat": {
+                  "total": "${records.count}",
+                  "records": "${records.list}"
+                },
+                "trackExpression": "${currentPage},${pageSize}",
+                "url": "/api/EqpManagement/GetRecipeParamData"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

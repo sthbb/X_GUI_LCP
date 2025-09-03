@@ -1,0 +1,73 @@
+@use 'element-plus/dist/index.css';
+.el-color-picker{
+    .el-color-picker__color-inner{
+        > i{
+            margin: 0;
+        }
+    }
+}
+.el-form{
+    &:not(.el-form--inline){
+        .el-form-item__content{
+            .el-input, .el-select, .el-textarea{
+                width: 100%;
+            }
+        }
+    }
+    &.el-form--inline{
+        .el-form-item {
+            margin-right: 16px;
+            .el-input-number{
+                .el-input{
+                    width: 100%;
+                }
+            }
+        }
+    }
+    .el-form-item {
+        margin-bottom: 16px;
+    }
+    .el-form-item__label{
+        color: var(--theme-form-color);
+        font-size: 16px;
+    }
+}
+.el-divider--horizontal{
+    margin: 16px 0;
+}
+.el-table{
+    // color: var(--theme-table-body-color);
+    .cell{
+        padding: 0 calc(var(--table-row-padding) * 1px) !important;
+        .el-radio{
+            height: 14px;
+        }
+    }
+    .el-table__cell{
+        padding:calc(var(--table-column-padding) * 1px) 0 !important;
+    }
+    th.el-table__cell, th.el-table-fixed-column--left{
+        background-color: var(--theme-table-header-bg) !important;
+        color: var(--theme-table-header-color) !important;
+    }
+    .el-table__cell{
+        &.el-table-fixed-column--right, &.el-table-fixed-column--left{
+            // background: var(--el-fill-color-blank);
+            background: var(--theme-table-body-bg);
+        }
+    }
+    tr{
+        background-color: var(--theme-table-body-bg);
+    }
+}
+.el-dialog{
+    &:not(.is-fullscreen){
+        .el-dialog__body{
+            max-height:70vh;
+            overflow: auto;
+        }
+    }
+}
+.el-button [class*=el-icon]+span:empty{
+    margin-left: 0 !important;
+}

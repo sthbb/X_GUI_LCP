@@ -1,0 +1,841 @@
+{
+    "ctype": "c-page",
+    "id": "MainPage",
+    "data": {
+        "MyModel_ID": "",
+        "MyPROD_TYPE": "",
+        "MyPARA_ID": "",
+        "MyEQP_TYPE": ""
+    },
+    "toolbar": {
+        "ctype": "c-form",
+        "inline": true,
+        "body": [
+            {
+                "ctype": "c-input-select",
+                "label": "tb_eqp_type_kind",
+                "name": "EQP_TYPE",
+                "defaultValue": "PVD",
+                "clearable": true,
+                "labelField": "ENUM_ID",
+                "valueField": "ENUM_VAL",
+                "dataSource": {
+                    "ctype": "api",
+                    "atype": "restful",
+                    "init": true,
+                    "sendOn": false,
+                    "url": "/api/EqpManagement/GetAllEqpStation"
+                }
+            },
+            {
+                "ctype": "c-input-select",
+                "label": "tb_model_id",
+                "name": "MODEL_ID",
+                "clearable": true,
+                "labelField": "MODEL_ID",
+                "valueField": "MODEL_ID",
+                "dataSource": {
+                    "ctype": "api",
+                    "atype": "restful",
+                    "init": false,
+                    "sendOn": true,
+                    "reqData": {
+                        "eqpType": "${EQP_TYPE}"
+                    },
+                    "repFormat": {
+                        "list": "${records}"
+                    },
+                    "trackExpression": "${EQP_TYPE}",
+                    "url": "/api/EqpManagement/GetAllEqpModel"
+                }
+            },
+            {
+                "ctype": "c-input-select",
+                "name": "EQP_ID",
+                "label": "tb_eqp_id",
+                "clearable": true,
+                "labelField": "EQP_ID",
+                "valueField": "EQP_ID",
+                "dataSource": {
+                    "ctype": "api",
+                    "atype": "restful",
+                    "init": false,
+                    "sendOn": true,
+                    "reqData": {
+                        "eqpType": "${EQP_TYPE}",
+                        "eqpModel": "${MODEL_ID}"
+                    },
+                    "repFormat": {
+                        "list": "${records}"
+                    },
+                    "trackExpression": "${MODEL_ID}",
+                    "url": "/api/EqpManagement/GetAllEqpInfo"
+                }
+            },
+            {
+                "ctype": "c-input-select",
+                "name": "PROD_TYPE",
+                "label": "PROD_TYPE_Label",
+                "clearable": true,
+                "defaultValue": "P",
+                "labelField": "label",
+                "valueField": "value",
+                "options": [
+                    {
+                        "label": "P",
+                        "value": "P"
+                    },
+                    {
+                        "label": "E",
+                        "value": "E"
+                    }
+                ]
+            },
+            {
+                "ctype": "c-input-text",
+                "name": "PARA_ID",
+                "label": "tb_menu_paraid"
+            },
+            {
+                "ctype": "c-button-toolbar",
+                "body": [
+                    {
+                        "ctype": "c-button",
+                        "content": "a_Query",
+                        "events": {
+                            "click": {
+                                "actions": [
+                                    {
+                                        "actionType": "component",
+                                        "componentId": "MainPage",
+                                        "methodName": "setValue",
+                                        "dataMergeMode": "merge",
+                                        "data": {
+                                            "MyModel_ID": "${IF(ISEMPTY(MODEL_ID),'',MODEL_ID)}",
+                                            "MyPROD_TYPE": "${IF(ISEMPTY(PROD_TYPE),'',PROD_TYPE)}",
+                                            "MyPARA_ID": "${IF(ISEMPTY(PARA_ID),'',PARA_ID)}",
+                                            "MyEQP_TYPE": "${IF(ISEMPTY(EQP_TYPE),'',EQP_TYPE)}"
+                                        }
+                                    },
+                                    {
+                                        "actionType": "component",
+                                        "componentId": "RecipeTable",
+                                        "methodName": "setValue",
+                                        "dataMergeMode": "merge",
+                                        "data": {
+                                            "EQP_ID": "${EQP_ID}",
+                                            "MODEL_ID": "${MODEL_ID}",
+                                            "PROD_TYPE": "${PROD_TYPE}"
+                                        }
+                                    },
+                                    {
+                                        "actionType": "component",
+                                        "componentId": "RecipeTable",
+                                        "methodName": "reload"
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "ctype": "c-action",
+                        "actionType": "reset",
+                        "content": "btn_reset"
+                    }
+                ]
+            }
+        ]
+    },
+    "body": [
+        {
+            "ctype": "c-grid-2d",
+            "gap": 10,
+            "cols":3,
+            "style":{
+                "height":"100%"
+            },
+            "grids": [
+                {
+                    "x": 1,
+                    "y": 1,
+                    "h": 2,
+                    "w": 1,
+                    "body": [
+                        {
+                            "id": "RecipeTable",
+                            "ctype": "c-crud",
+                            "pageMode": "server",
+                            "events": {
+                                "rowdbclick": {
+                                    "actions": [
+                                        {
+                                            "actionType": "component",
+                                            "componentId": "ParamTable",
+                                            "methodName": "setValue",
+                                            "dataMergeMode": "merge",
+                                            "data": {
+                                                "EQP_ID": "${evt.event.EQP_ID}",
+                                                "PROD_TYPE": "${MyPROD_TYPE}",
+                                                "MODEL_ID": "${MyModel_ID}",
+                                                "EQP_TYPE": "${evt.event.EQP_TYPE}",
+                                                "PARA_GROUP": "${evt.event.PARA_GROUP}",
+                                                "PARA_TYPE": "${evt.event.PARA_TYPE}",
+                                                "RECIPE_ID": "${evt.event.RECIPE_ID}",
+                                                "RECIPE_VER": "${evt.event.RECIPE_VER}"
+                                            }
+                                        },
+                                        {
+                                            "actionType": "component",
+                                            "componentId": "RecipeParamTable",
+                                            "methodName": "setValue",
+                                            "dataMergeMode": "merge",
+                                            "data": {
+                                                "EQP_ID": "${evt.event.EQP_ID}",
+                                                "MODEL_ID": "${MyModel_ID}",
+                                                "PROD_TYPE": "${MyPROD_TYPE}",
+                                                "EQP_TYPE": "${MyEQP_TYPE}",
+                                                "RECIPE_ID": "${evt.event.RECIPE_ID}"
+                                            }
+                                        }
+                                    ]
+                                }
+                            },
+                            "columns": [
+                                {
+                                    "type": "index",
+                                    "label": "tb_menu_index",
+                                    "align": "center",
+                                    "width": 60
+                                },
+                                {
+                                    "align": "center",
+                                    "prop": "RECIPE_ID",
+                                    "label": "tb_menu_recipeid"
+                                },
+                                {
+                                    "align": "center",
+                                    "prop": "PROD_TYPE",
+                                    "label": "PROD_TYPE_Label"
+                                },
+                                {
+                                    "align": "center",
+                                    "prop": "RECIPE_VER",
+                                    "label": "tb_version"
+                                },
+                                {
+                                    "align": "center",
+                                    "prop": "LOGICAL_ID",
+                                    "label": "tb_menu_logicalid"
+                                }
+                            ],
+                            "dataSource": {
+                                "atype": "restful",
+                                "method": "post",
+                                "init": false,
+                                "reqData": {
+                                    "EQP_ID": "${EQP_ID}",
+                                    "MODEL_ID": "${MODEL_ID}",
+                                    "PROD_TYPE": "${PROD_TYPE}",
+                                    "Page": "${currentPage|default:1}",
+                                    "Size": "${pageSize|default:10}"
+                                },
+                                "repFormat": {
+                                    "total": "${total}",
+                                    "records": "${data}"
+                                },
+                                "trackExpression": "${currentPage},${pageSize}",
+                                "url": "/api/Recipe/GetRecipeDataTree"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "x": 2,
+                    "y": 1,
+                    "h": 1,
+                    "w": 2,
+                    "height": "300",
+                    "body": [
+                        {
+                            "id": "ParamTable",
+                            "ctype": "c-crud",
+                            "pageMode": "server",
+                            "events": {
+                                "rowdbclick": {
+                                    "actions": [
+                                        {
+                                            "actionType": "component",
+                                            "componentId": "RecipeParamTable",
+                                            "methodName": "getTableData",
+                                            "outputVar": "xGridData"
+                                        },
+                                        {
+                                            "actionType": "toast",
+                                            "expression": "${ARRAYSOME(evt.data.xGridData, item => item.PARA_ID == evt.event.PARA_ID)}",
+                                            "args": {
+                                                "type": "warning",
+                                                "message": "${T('tb_menu_ae_para')}"
+                                            },
+                                            "stopAfterExpression": "${ARRAYSOME(evt.data.xGridData, item => item.PARA_ID == evt.event.PARA_ID)}"
+                                        },
+                                        {
+                                            "actionType": "dialog",
+                                            "dialog": {
+                                                "title": "tb_menu_Add_Recipecomparisonparameterlist",
+                                                "body": [
+                                                    {
+                                                        "ctype": "c-form",
+                                                        "inline": true,
+                                                        "body": [
+                                                            {
+                                                                "ctype": "c-input-text",
+                                                                "name": "PARA_ID",
+                                                                "label": "tb_menu_parameter",
+                                                                "defaultValue": "${evt.event.PARA_ID}",
+                                                                "disabled": true
+                                                            },
+                                                            {
+                                                                "ctype": "c-input-text",
+                                                                "name": "EQP_ID",
+                                                                "defaultValue": "${evt.event.EQP_ID}",
+                                                                "visible": false
+                                                            },
+                                                            {
+                                                                "ctype": "c-input-text",
+                                                                "name": "MODEL_ID",
+                                                                "defaultValue": "${MyModel_ID}",
+                                                                "visible": false
+                                                            },
+                                                            {
+                                                                "ctype": "c-input-text",
+                                                                "name": "PROD_TYPE",
+                                                                "defaultValue": "${MyPROD_TYPE}",
+                                                                "visible": false
+                                                            },
+                                                            {
+                                                                "ctype": "c-input-text",
+                                                                "name": "RECIPE_ID",
+                                                                "defaultValue": "${evt.event.RECIPE_ID}",
+                                                                "visible": false
+                                                            },
+                                                            {
+                                                                "ctype": "c-input-text",
+                                                                "name": "PARA_NAME",
+                                                                "label": "tb_menu_paraname",
+                                                                "defaultValue": "${evt.event.PARA_NAME}",
+                                                                "disabled": true
+                                                            },
+                                                            {
+                                                                "ctype": "c-input-text",
+                                                                "name": "TARGET",
+                                                                "label": "tb_menu_target",
+                                                                "defaultValue": "${TARGET}"
+                                                            },
+                                                            {
+                                                                "ctype": "c-input-text",
+                                                                "name": "LOWER_LIMIT",
+                                                                "label": "tb_menu_lowerlimit",
+                                                                "defaultValue": "${LOWER_LIMIT}"
+                                                            },
+                                                            {
+                                                                "ctype": "c-input-text",
+                                                                "name": "UPPER_LIMIT",
+                                                                "label": "tb_menu_upperlimit",
+                                                                "defaultValue": "${UPPER_LIMIT}"
+                                                            },
+                                                            {
+                                                                "ctype": "c-input-select",
+                                                                "name": "PARA_MODE",
+                                                                "label": "tb_menu_paramode",
+                                                                "defaultValue": "${PARA_MODE}",
+                                                                "options": [
+                                                                    {
+                                                                        "label": "Exact",
+                                                                        "value": "Exact"
+                                                                    },
+                                                                    {
+                                                                        "label": "Range",
+                                                                        "value": "Range"
+                                                                    },
+                                                                    {
+                                                                        "label": "None",
+                                                                        "value": "None"
+                                                                    }
+                                                                ]
+                                                            },
+                                                            {
+                                                                "ctype": "c-input-text",
+                                                                "name": "PARA_UNITS",
+                                                                "label": "tb_PARAMETER_UNITS",
+                                                                "defaultValue": "${PARA_UNITS}"
+                                                            },
+                                                            {
+                                                                "ctype": "c-input-text",
+                                                                "name": "RECIPE_VER",
+                                                                "label": "tb_recipe_ver",
+                                                                "defaultValue": "${evt.event.RECIPE_VER}"
+                                                            },
+                                                            {
+                                                                "ctype": "tpl",
+                                                                "tpl": "<br/>"
+                                                            }
+                                                        ],
+                                                        "buttons": [
+                                                            {
+                                                                "ctype": "c-button",
+                                                                "content": "btn_save_sfm",
+                                                                "type": "primary",
+                                                                "events": {
+                                                                    "click": {
+                                                                        "actions": [
+                                                                            {
+                                                                                "actionType": "toast",
+                                                                                "args": {
+                                                                                    "type": "warning",
+                                                                                    "message": "${T('tb_validator_target')}"
+                                                                                },
+                                                                                "expression": "${IF(PARA_MODE=='Exact',ISEMPTY(TARGET),false)}",
+                                                                                "stopAfterExpression": "${IF(PARA_MODE=='Exact',ISEMPTY(TARGET),false)}"
+                                                                            },
+                                                                            {
+                                                                                "actionType": "toast",
+                                                                                "args": {
+                                                                                    "type": "warning",
+                                                                                    "message": "${T('tb_validator_lower_limit')}"
+                                                                                },
+                                                                                "expression": "${IF(PARA_MODE=='Range',ISEMPTY(LOWER_LIMIT),false)}",
+                                                                                "stopAfterExpression": "${IF(PARA_MODE=='Range',ISEMPTY(LOWER_LIMIT),false)}"
+                                                                            },
+                                                                            {
+                                                                                "actionType": "toast",
+                                                                                "args": {
+                                                                                    "type": "warning",
+                                                                                    "message": "${T('tb_validator_upper_limit')}"
+                                                                                },
+                                                                                "expression": "${IF(PARA_MODE=='Range',ISEMPTY(UPPER_LIMIT),false)}",
+                                                                                "stopAfterExpression": "${IF(PARA_MODE=='Range',ISEMPTY(UPPER_LIMIT),false)}"
+                                                                            },
+                                                                            {
+                                                                                "actionType": "toast",
+                                                                                "args": {
+                                                                                    "type": "warning",
+                                                                                    "message": "${T('tb_menu_limit_beless')}"
+                                                                                },
+                                                                                "expression": "${IF(PARA_MODE=='Range',UPPER_LIMIT<LOWER_LIMIT,false)}",
+                                                                                "stopAfterExpression": "${IF(PARA_MODE=='Range',UPPER_LIMIT<LOWER_LIMIT,false)}"
+                                                                            },
+                                                                            {
+                                                                                "actionType": "ajax",
+                                                                                "api": {
+                                                                                    "atype": "restful",
+                                                                                    "method": "post",
+                                                                                    "reqData": {
+                                                                                        "EQP_ID": "${EQP_ID}",
+                                                                                        "MODEL_ID": "${MODEL_ID}",
+                                                                                        "PROD_TYPE": "${PROD_TYPE}",
+                                                                                        "EQP_TYPE": "${EQP_TYPE}",
+                                                                                        "PARA_GROUP": "${PARA_GROUP}",
+                                                                                        "PARA_TYPE": "${PARA_TYPE}",
+                                                                                        "RECIPE_ID": "${RECIPE_ID}",
+                                                                                        "PARA_NAME": "${PARA_NAME}",
+                                                                                        "PARA_ID": "${PARA_ID}",
+                                                                                        "TARGET": "${TARGET}",
+                                                                                        "LOWER_LIMIT": "${LOWER_LIMIT}",
+                                                                                        "UPPER_LIMIT": "${UPPER_LIMIT}",
+                                                                                        "PARA_ATTR": "${PARA_ATTR}",
+                                                                                        "PARA_MODE": "${PARA_MODE}",
+                                                                                        "RECIPE_VER": "${RECIPE_VER}"
+                                                                                    },
+                                                                                    "url": "/api/EqpManagement/SaveOrUpdateEqpParamScale"
+                                                                                },
+                                                                                "outputVar": "MyMessage"
+                                                                            },
+                                                                            {
+                                                                                "actionType": "component",
+                                                                                "componentId": "RecipeParamTable",
+                                                                                "methodName": "reload"
+                                                                            },
+                                                                            {
+                                                                                "actionType": "closeDialog"
+                                                                            },
+                                                                            {
+                                                                                "actionType": "toast",
+                                                                                "args": "${evt.data.MyMessage.data.messgae}"
+                                                                            }
+                                                                        ]
+                                                                    }
+                                                                }
+                                                            },
+                                                            {
+                                                                "ctype": "c-action",
+                                                                "content": "tb_btn_cancel",
+                                                                "actionType": "closeDialog"
+                                                            }
+                                                        ]
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    ]
+                                }
+                            },
+                            "columns": [
+                                {
+                                    "type": "index",
+                                    "label": "tb_menu_index",
+                                    "align": "center",
+                                    "width": 60
+                                },
+                                {
+                                    "align": "center",
+                                    "prop": "PARA_ID",
+                                    "label": "tb_menu_parameter"
+                                },
+                                {
+                                    "align": "center",
+                                    "prop": "PARA_NAME",
+                                    "label": "tb_menu_paraname"
+                                },
+                                {
+                                    "align": "center",
+                                    "prop": "RECIPE_UNITS",
+                                    "label": "tb_PARAMETER_UNITS"
+                                },
+                                {
+                                    "align": "center",
+                                    "prop": "PARA_VALUE",
+                                    "label": "tb_menu_value"
+                                }
+                            ],
+                            "dataSource": {
+                                "atype": "restful",
+                                "method": "post",
+                                "init": false,
+                                "reqData": {
+                                    "EQP_ID": "${EQP_ID}",
+                                    "RECIPE_ID": "${RECIPE_ID}",
+                                    "RECIPE_VER": "${RECIPE_VER}",
+                                    "Page": "${currentPage|default:1}",
+                                    "Size": "${pageSize|default:10}"
+                                },
+                                "repFormat": {
+                                    "total": "${total}",
+                                    "records": "${data}"
+                                },
+                                "trackExpression": "${EQP_ID},${RECIPE_ID},${EQP_TYPE},${PROD_TYPE},${PARA_GROUP},${PARA_TYPE},${currentPage},${pageSize}",
+                                "url": "/api/Recipe/GetRecipePara"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "x": 2,
+                    "y": 2,
+                    "h": 1,
+                    "w": 2,
+                    "id": "grid2",
+                    "body": [
+                        {
+                            "id": "RecipeParamTable",
+                            "ctype": "c-crud",
+                            "pageMode": "client",
+                            "sortable": true,
+                            "columns": [
+                                {
+                                    "type": "index",
+                                    "label": "tb_menu_index",
+                                    "align": "center",
+                                    "width": 60
+                                },
+                                {
+                                    "align": "center",
+                                    "prop": "PARA_ID",
+                                    "label": "tb_menu_parameter"
+                                },
+                                {
+                                    "align": "center",
+                                    "prop": "PARA_NAME",
+                                    "label": "tb_menu_paraname"
+                                },
+                                {
+                                    "align": "center",
+                                    "prop": "TARGET",
+                                    "label": "tb_menu_target"
+                                },
+                                {
+                                    "align": "center",
+                                    "prop": "LOWER_LIMIT",
+                                    "label": "tb_menu_lowerlimit"
+                                },
+                                {
+                                    "align": "center",
+                                    "prop": "UPPER_LIMIT",
+                                    "label": "tb_menu_upperlimit"
+                                },
+                                {
+                                    "align": "center",
+                                    "prop": "PARA_MODE",
+                                    "label": "tb_menu_paramode"
+                                },
+                                {
+                                    "align": "center",
+                                    "prop": "PARA_UNITS",
+                                    "label": "tb_PARAMETER_UNITS"
+                                },
+                                {
+                                    "align": "center",
+                                    "prop": "RECIPE_VER",
+                                    "label": "tb_recipe_ver"
+                                },
+                                {
+                                    "align": "center",
+                                    "prop": "Operation",
+                                    "width": 170,
+                                    "label": "a_action",
+                                    "render": [
+                                        {
+                                            "ctype": "c-button",
+                                            "content": "tb_menu_edit",
+                                            "events": {
+                                                "click": {
+                                                    "actions": [
+                                                        {
+                                                            "actionType": "dialog",
+                                                            "dialog": {
+                                                                "title": "tb_menu_Add_Recipecomparisonparameterlist",
+                                                                "body": [
+                                                                    {
+                                                                        "ctype": "c-form",
+                                                                        "inline": true,
+                                                                        "body": [
+                                                                            {
+                                                                                "ctype": "c-input-text",
+                                                                                "name": "PARA_ID",
+                                                                                "label": "tb_menu_parameter",
+                                                                                "defaultValue": "${PARA_ID}",
+                                                                                "disabled": true
+                                                                            },
+                                                                            {
+                                                                                "ctype": "c-input-text",
+                                                                                "name": "PARA_NAME",
+                                                                                "label": "tb_menu_paraname",
+                                                                                "defaultValue": "${PARA_NAME}",
+                                                                                "disabled": true
+                                                                            },
+                                                                            {
+                                                                                "ctype": "c-input-text",
+                                                                                "name": "TARGET",
+                                                                                "label": "tb_menu_target",
+                                                                                "defaultValue": "${TARGET}"
+                                                                            },
+                                                                            {
+                                                                                "ctype": "c-input-text",
+                                                                                "name": "LOWER_LIMIT",
+                                                                                "label": "tb_menu_lowerlimit",
+                                                                                "defaultValue": "${LOWER_LIMIT}"
+                                                                            },
+                                                                            {
+                                                                                "ctype": "c-input-text",
+                                                                                "name": "UPPER_LIMIT",
+                                                                                "label": "tb_menu_upperlimit",
+                                                                                "defaultValue": "${UPPER_LIMIT}"
+                                                                            },
+                                                                            {
+                                                                                "ctype": "c-input-select",
+                                                                                "name": "PARA_MODE",
+                                                                                "label": "tb_menu_paramode",
+                                                                                "defaultValue": "${PARA_MODE}",
+                                                                                "options": [
+                                                                                    {
+                                                                                        "label": "Exact",
+                                                                                        "value": "Exact"
+                                                                                    },
+                                                                                    {
+                                                                                        "label": "Range",
+                                                                                        "value": "Range"
+                                                                                    },
+                                                                                    {
+                                                                                        "label": "None",
+                                                                                        "value": "None"
+                                                                                    }
+                                                                                ]
+                                                                            },
+                                                                            {
+                                                                                "ctype": "c-input-text",
+                                                                                "name": "PARA_UNITS",
+                                                                                "label": "tb_PARAMETER_UNITS",
+                                                                                "defaultValue": "${PARA_UNITS}"
+                                                                            },
+                                                                            {
+                                                                                "ctype": "c-input-text",
+                                                                                "name": "RECIPE_VER",
+                                                                                "label": "tb_recipe_ver",
+                                                                                "defaultValue": "${RECIPE_VER}"
+                                                                            },
+                                                                            {
+                                                                                "ctype": "tpl",
+                                                                                "tpl": "<br/>"
+                                                                            }
+                                                                        ],
+                                                                        "buttons": [
+                                                                            {
+                                                                                "ctype": "c-button",
+                                                                                "content": "btn_save_sfm",
+                                                                                "type": "primary",
+                                                                                "events": {
+                                                                                    "click": {
+                                                                                        "actions": [
+                                                                                            {
+                                                                                                "actionType": "toast",
+                                                                                                "args": {
+                                                                                                    "type": "warning",
+                                                                                                    "message": "${T('tb_validator_target')}"
+                                                                                                },
+                                                                                                "expression": "${IF(PARA_MODE=='Exact',ISEMPTY(TARGET),false)}",
+                                                                                                "stopAfterExpression": "${IF(PARA_MODE=='Exact',ISEMPTY(TARGET),false)}"
+                                                                                            },
+                                                                                            {
+                                                                                                "actionType": "toast",
+                                                                                                "args": {
+                                                                                                    "type": "warning",
+                                                                                                    "message": "${T('tb_validator_lower_limit')}"
+                                                                                                },
+                                                                                                "expression": "${IF(PARA_MODE=='Range',ISEMPTY(LOWER_LIMIT),false)}",
+                                                                                                "stopAfterExpression": "${IF(PARA_MODE=='Range',ISEMPTY(LOWER_LIMIT),false)}"
+                                                                                            },
+                                                                                            {
+                                                                                                "actionType": "toast",
+                                                                                                "args": {
+                                                                                                    "type": "warning",
+                                                                                                    "message": "${T('tb_validator_upper_limit')}"
+                                                                                                },
+                                                                                                "expression": "${IF(PARA_MODE=='Range',ISEMPTY(UPPER_LIMIT),false)}",
+                                                                                                "stopAfterExpression": "${IF(PARA_MODE=='Range',ISEMPTY(UPPER_LIMIT),false)}"
+                                                                                            },
+                                                                                            {
+                                                                                                "actionType": "toast",
+                                                                                                "args": {
+                                                                                                    "type": "warning",
+                                                                                                    "message": "${T('tb_menu_limit_beless')}"
+                                                                                                },
+                                                                                                "expression": "${IF(PARA_MODE=='Range',UPPER_LIMIT<LOWER_LIMIT,false)}",
+                                                                                                "stopAfterExpression": "${IF(PARA_MODE=='Range',UPPER_LIMIT<LOWER_LIMIT,false)}"
+                                                                                            },
+                                                                                            {
+                                                                                                "actionType": "ajax",
+                                                                                                "api": {
+                                                                                                    "atype": "restful",
+                                                                                                    "method": "post",
+                                                                                                    "reqData": {
+                                                                                                        "EQP_ID": "${EQP_ID}",
+                                                                                                        "MODEL_ID": "${MODEL_ID}",
+                                                                                                        "PROD_TYPE": "${PROD_TYPE}",
+                                                                                                        "EQP_TYPE": "${EQP_TYPE}",
+                                                                                                        "PARA_GROUP": "${PARA_GROUP}",
+                                                                                                        "PARA_TYPE": "${PARA_TYPE}",
+                                                                                                        "RECIPE_ID": "${RECIPE_ID}",
+                                                                                                        "PARA_NAME": "${PARA_NAME}",
+                                                                                                        "PARA_ID": "${PARA_ID}",
+                                                                                                        "TARGET": "${TARGET}",
+                                                                                                        "LOWER_LIMIT": "${LOWER_LIMIT}",
+                                                                                                        "UPPER_LIMIT": "${UPPER_LIMIT}",
+                                                                                                        "PARA_ATTR": "${PARA_ATTR}",
+                                                                                                        "PARA_MODE": "${PARA_MODE}",
+                                                                                                        "RECIPE_VER": "${RECIPE_VER}"
+                                                                                                    },
+                                                                                                    "url": "/api/EqpManagement/SaveOrUpdateEqpParamScale"
+                                                                                                },
+                                                                                                "close": true,
+                                                                                                "reload": "RecipeParamTable"
+                                                                                            },
+                                                                                            {
+                                                                                                "actionType": "component",
+                                                                                                "componentId": "RecipeParamTable",
+                                                                                                "methodName": "reload"
+                                                                                            },
+                                                                                            {
+                                                                                                "actionType": "closeDialog"
+                                                                                            }
+                                                                                        ]
+                                                                                    }
+                                                                                }
+                                                                            },
+                                                                            {
+                                                                                "ctype": "c-action",
+                                                                                "content": "tb_btn_cancel",
+                                                                                "actionType": "closeDialog"
+                                                                            }
+                                                                        ]
+                                                                    }
+                                                                ]
+                                                            }
+                                                        }
+                                                    ]
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "ctype": "c-button",
+                                            "content": "btn_del",
+                                            "confirm": {
+                                                "message": "确认删除该数据？"
+                                            },
+                                            "events": {
+                                                "click": {
+                                                    "actions": [
+                                                        {
+                                                            "actionType": "ajax",
+                                                            "api": {
+                                                                "atype": "restful",
+                                                                "method": "post",
+                                                                "reqData": {
+                                                                    "EQP_ID": "${EQP_ID}",
+                                                                    "MODEL_ID": "${MODEL_ID}",
+                                                                    "PARA_ID": "${PARA_ID}",
+                                                                    "RECIPE_ID": "${RECIPE_ID}"
+                                                                },
+                                                                "url": "/api/EqpManagement/DeleteParamScale"
+                                                            },
+                                                            "close": true
+                                                        },
+                                                        {
+                                                            "actionType": "component",
+                                                            "componentId": "RecipeParamTable",
+                                                            "methodName": "reload"
+                                                        }
+                                                    ]
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            ],
+                            "dataSource": {
+                                "atype": "restful",
+                                "method": "post",
+                                "init": false,
+                                "reqData": {
+                                    "EQP_ID": "${EQP_ID}",
+                                    "MODEL_ID": "${MODEL_ID}",
+                                    "PROD_TYPE": "${PROD_TYPE}",
+                                    "EQP_TYPE": "${EQP_TYPE}",
+                                    "PARA_GROUP": "${PARA_GROUP}",
+                                    "PARA_ID": "${MyPARA_ID}",
+                                    "PARA_TYPE": "${PARA_TYPE}",
+                                    "RECIPE_ID": "${RECIPE_ID}"
+                                },
+                                "repFormat": {
+                                    "total": "${total}",
+                                    "records": "${records}"
+                                },
+                                "trackExpression": "${EQP_ID},${RECIPE_ID},${EQP_TYPE},${MODEL_ID},${PROD_TYPE},${PARA_GROUP},${PARA_TYPE}",
+                                "url": "/api/EqpManagement/GetAllEqpParamScale"
+                            }
+                        }
+                    ]
+                }
+            ],
+            "trackExpression": "${EQP_ID},${MODEL_ID}"
+        }
+    ]
+}

@@ -1,0 +1,462 @@
+{
+  "ctype": "c-page",
+  "data": {
+    "dateRange": [
+      "2020-02-02 00:00:00",
+      "2023-12-02 00:00:00"
+    ]
+  },
+  "toolbar": {
+    "ctype": "c-form",
+    "inline": true,
+    "body": [
+      {
+        "ctype": "c-input-select",
+        "name": "EQP_TYPE",
+        "label": "frm_item_recipe_upload_eqpType",
+        "clearable": true,
+        "labelField": "ENUM_ID",
+        "valueField": "ENUM_VAL",
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": true,
+          "url": "/api/EqpManagement/GetAllEqpStation"
+        }
+      },
+      {
+        "ctype": "c-input-select",
+        "name": "MODEL_ID",
+        "label": "tb_addeqp_modelid",
+        "clearable": true,
+        "labelField": "MODEL_ID",
+        "valueField": "MODEL_ID",
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": false,
+          "trackExpression": "${EQP_TYPE}",
+          "reqData": {
+            "eqpType": "${EQP_TYPE}"
+          },
+          "url": "/api/EqpManagement/GetAllEqpModel"
+        }
+      },
+      {
+        "ctype": "c-input-select",
+        "name": "EQP_ID",
+        "label": "frm_item_eqpId",
+        "clearable": true,
+        "labelField": "EQP_ID",
+        "valueField": "EQP_ID",
+        "rules": [
+          {
+            "required": true,
+            "message": "Please input Activity name",
+            "trigger": "change"
+          }
+        ],
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": false,
+          "trackExpression": "${MODEL_ID}",
+          "reqData": {
+            "eqpType": "${EQP_TYPE}",
+            "eqpModel": "${MODEL_ID}"
+          },
+          "url": "/api/EqpManagement/GetAllEqpInfo"
+        }
+      },
+      {
+        "ctype": "c-input-text",
+        "name": "CARRIER_ID",
+        "label": "CarrierId"
+      },
+      {
+        "ctype": "c-input-text",
+        "name": "MES_USER",
+        "label": "tb_menu_user"
+      },
+      {
+        "ctype": "c-datetime-select",
+        "name": "dateRange",
+        "label": "frm_item_strip_original_dateRange",
+        "dateMode": "datetimerange"
+      }
+    ],
+    "buttons": [
+      {
+        "ctype": "c-button",
+        "type": "primary",
+        "content": "a_Query",
+        "events": {
+          "click": {
+            "actions": [
+              {
+                "actionType": "component",
+                "componentId": "XTable",
+                "methodName": "setValue",
+                "dataMergeMode": "merge",
+                "data": {
+                  "eqpId": "${EQP_ID}",
+                  "carrierId": "${CARRIER_ID}",
+                  "mesUser": "${MES_USER}",
+                  "dateRange": "${dateRange}"
+                }
+              },
+              {
+                "actionType": "component",
+                "componentId": "XTable",
+                "methodName": "reload"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "ctype": "c-button",
+        "content": "a_add",
+        "events": {
+          "click": {
+            "actions": [
+              {
+                "actionType": "dialog",
+                "dialog": {
+                  "title": "a_add",
+                  "body": [
+                    {
+                      "ctype": "c-form",
+                      "submitApi": {
+                        "atype": "restful",
+                        "method": "post",
+                        "url": "/api/Rms/CreateOrUpdateMesLogin",
+                        "reqData": {
+                          "CARRIER_ID": "${CARRIER_ID}",
+                          "EQP_ID": "${EQP_ID}",
+                          "MES_USER": "${MES_USER}",
+                          "MES_PASSWORD": "${MES_PASSWORD}"
+                        }
+                      },
+                      "body": [
+                        {
+                          "ctype": "c-input-select",
+                          "label": "tb_eqp_type_kind",
+                          "name": "EQP_TYPE",
+                          "clearable": true,
+                          "labelField": "ENUM_VAL",
+                          "valueField": "ENUM_VAL",
+                          "rules": [
+                            {
+                              "required": true,
+                              "message": "tb_menu_cn_eqptype",
+                              "trigger": "change"
+                            }
+                          ],
+                          "dataSource": {
+                            "ctype": "api",
+                            "atype": "restful",
+                            "init": true,
+                            "url": "/api/EqpManagement/GetAllEqpStation"
+                          }
+                        },
+                        {
+                          "ctype": "c-input-select",
+                          "label": "tb_model_id",
+                          "name": "MODEL_ID",
+                          "clearable": true,
+                          "labelField": "MODEL_ID",
+                          "valueField": "MODEL_ID",
+                          "rules": [
+                            {
+                              "required": true,
+                              "message": "tb_menu_cn_modelid",
+                              "trigger": "change"
+                            }
+                          ],
+                          "dataSource": {
+                            "ctype": "api",
+                            "atype": "restful",
+                            "init": false,
+                            "reqData": {
+                              "eqpType": "${IF(ISEMPTY(EQP_TYPE),-1,EQP_TYPE)}"
+                            },
+                            "trackExpression": "${EQP_TYPE}",
+                            "url": "/api/EqpManagement/GetAllEqpModel"
+                          }
+                        },
+                        {
+                          "ctype": "c-input-select",
+                          "label": "tb_eqp_id",
+                          "name": "EQP_ID",
+                          "clearable": true,
+                          "labelField": "EQP_ID",
+                          "valueField": "EQP_ID",
+                          "dataSource": {
+                            "ctype": "api",
+                            "atype": "restful",
+                            "init": false,
+                            "reqData": {
+                              "eqpType": "${IF(ISEMPTY(EQP_TYPE),-1,EQP_TYPE)}",
+                              "eqpModel": "${IF(ISEMPTY(MODEL_ID),-1,MODEL_ID)}"
+                            },
+                            "trackExpression": "${MODEL_ID}",
+                            "url": "/api/EqpManagement/GetAllEqpInfo"
+                          },
+                          "rules": [
+                            {
+                              "required": true,
+                              "message": "Please input Activity name",
+                              "trigger": "change"
+                            }
+                          ]
+                        },
+                        {
+                          "ctype": "c-input-text",
+                          "name": "CARRIER_ID",
+                          "label": "CarrierId",
+                          "rules": [
+                            {
+                              "required": true,
+                              "message": "Please input Activity name",
+                              "trigger": "blur"
+                            }
+                          ]
+                        },
+                        {
+                          "ctype": "c-input-text",
+                          "name": "MES_USER",
+                          "label": "tb_menu_MESUSER",
+                          "rules": [
+                            {
+                              "required": true,
+                              "message": "Please input Activity name",
+                              "trigger": "blur"
+                            }
+                          ]
+                        },
+                        {
+                          "ctype": "c-input-text",
+                          "name": "MES_PASSWORD",
+                          "label": "tb_menu_MESpassword",
+                          "rules": [
+                            {
+                              "required": true,
+                              "message": "Please input Activity name",
+                              "trigger": "blur"
+                            }
+                          ]
+                        }
+                      ],
+                      "buttons": [
+                        {
+                          "ctype": "c-action",
+                          "content": "保存",
+                          "type": "primary",
+                          "actionType": "submit",
+                          "close": true,
+                          "reload": "XTable"
+                        },
+                        {
+                          "ctype": "c-action",
+                          "actionType": "closeDialog",
+                          "content": "btn_cancel"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "body": [
+    {
+      "id": "XTable",
+      "ctype": "c-crud",
+      "pageMode": "server",
+      "columns": [
+        {
+          "type": "index",
+          "label": "tb_menu_index",
+          "align": "center",
+          "width": 60
+        },
+        {
+          "prop": "EQP_ID",
+          "label": "tb_menu_eqp"
+        },
+        {
+          "prop": "CARRIER_ID",
+          "label": "CarrierId"
+        },
+        {
+          "prop": "MES_USER",
+          "label": "tb_menu_MESUSER"
+        },
+        {
+          "prop": "EVENT_USER",
+          "label": "tb_menu_user"
+        },
+        {
+          "prop": "EVENT_TIME",
+          "label": "tb_menu_actiontime"
+        },
+        {
+          "prop": "Operation",
+          "label": "a_action",
+          "render": [
+            {
+              "ctype": "c-button",
+              "content": "tb_menu_edit",
+              "events": {
+                "click": {
+                  "actions": [
+                    {
+                      "actionType": "dialog",
+                      "dialog": {
+                        "title": "tb_menu_edit",
+                        "body": [
+                          {
+                            "ctype": "c-form",
+                            "submitApi": {
+                              "atype": "restful",
+                              "method": "post",
+                              "url": "/api/Rms/CreateOrUpdateMesLogin",
+                              "reqData": {
+                                "EQP_ID": "${EQP_ID}",
+                                "CARRIER_ID": "${CARRIER_ID}",
+                                "MES_USER": "${MES_USER}",
+                                "MES_PASSWORD": "${MES_PASSWORD}",
+                                "EVENT_TIME": "${EVENT_TIME}"
+                              }
+                            },
+                            "body": [
+                              {
+                                "ctype": "c-input-select",
+                                "name": "EQP_ID",
+                                "label": "tb_menu_eqp",
+                                "disabled": true,
+                                "rules": [
+                                  {
+                                    "required": true,
+                                    "message": "Please input Activity name",
+                                    "trigger": "change"
+                                  }
+                                ],
+                                "labelField": "label",
+                                "valueField": "value"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "CARRIER_ID",
+                                "label": "CarrierId",
+                                "disabled": true,
+                                "rules": [
+                                  {
+                                    "required": true,
+                                    "message": "Please input Activity name",
+                                    "trigger": "blur"
+                                  }
+                                ]
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "MES_USER",
+                                "label": "tb_menu_MESUSER",
+                                "rules": [
+                                  {
+                                    "required": true,
+                                    "message": "Please input Activity name",
+                                    "trigger": "blur"
+                                  }
+                                ]
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "MES_PASSWORD",
+                                "label": "tb_menu_MESpassword",
+                                "rules": [
+                                  {
+                                    "required": true,
+                                    "message": "Please input Activity name",
+                                    "trigger": "blur"
+                                  }
+                                ]
+                              }
+                            ],
+                            "buttons": [
+                              {
+                                "ctype": "c-action",
+                                "content": "保存",
+                                "type": "primary",
+                                "actionType": "submit",
+                                "close": true,
+                                "reload": "XTable"
+                              },
+                              {
+                                "ctype": "c-action",
+                                "actionType": "closeDialog",
+                                "content": "btn_cancel"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "ctype": "c-action",
+              "content": "删除",
+              "actionType": "ajax",
+              "api": {
+                "method": "post",
+                "atype": "restful",
+                "reqData": {
+                  "list": [
+                    {
+                      "EQP_ID": "${EQP_ID}",
+                      "CARRIER_ID": "${CARRIER_ID}"
+                    }
+                  ]
+                },
+                "url": "/api/Rms/DelMesLogin"
+              },
+              "confirm": {
+                "message": "确认删除该数据？"
+              },
+              "reload": "XTable"
+            }
+          ]
+        }
+      ],
+      "dataSource": {
+        "ctype": "api",
+        "atype": "restful",
+        "init": false,
+        "method": "get",
+        "reqData": {
+          "carrier_id": "${carrierId}",
+          "eqp_id": "${eqpId}",
+          "mes_user": "${mesUser}",
+          "begin_time": "${DATETOSTR(SPLIT(dateRange,',')[0])}",
+          "end_time": "${DATETOSTR(SPLIT(dateRange,',')[1])}",
+          "Page": "${currentPage}",
+          "Size": "${pageSize}"
+        },
+        "repFormat": {
+          "total": "${data.total}",
+          "records": "${data.data}"
+        },
+        "trackExpression": "${currentPage},${pageSize}",
+        "url": "/api/Rms/GetAllMesLogin"
+      }
+    }
+  ]
+}

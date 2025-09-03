@@ -1,0 +1,431 @@
+{
+  "ctype": "c-page",
+  "data": {
+    "eqpType": "DieBond"
+  },
+  "toolbar": {
+    "ctype": "c-form",
+    "inline": true,
+    "body": [
+      {
+        "ctype": "c-input-select",
+        "name": "eqpType",
+        "label": "tb_eqp_type_kind",
+        "clearable": true,
+        "labelField": "label",
+        "valueField": "value",
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": true,
+          "url": "/api/Common/GetAllEqpTypeInfo"
+        }
+      }
+    ],
+    "buttons": [
+      {
+        "ctype": "c-button",
+        "content": "a_Query",
+        "type": "primary",
+        "events": {
+          "click": {
+            "actions": [
+              {
+                "actionType": "toast",
+                "args": {
+                  "type": "warning",
+                  "message": "${T('tb_menu_cn_eqptype')}"
+                },
+                "expression": "${ISEMPTY(eqpType)}",
+                "stopAfterExpression": "${ISEMPTY(eqpType)}"
+              },
+              {
+                "actionType": "component",
+                "componentId": "XTable",
+                "methodName": "setValue",
+                "dataMergeMode": "merge",
+                "data": {
+                  "eqpType": "${eqpType}"
+                }
+              },
+              {
+                "actionType": "component",
+                "componentId": "XTable",
+                "methodName": "reload"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "ctype": "c-button",
+        "content": "a_add",
+        "events": {
+          "click": {
+            "actions": [
+              {
+                "actionType": "toast",
+                "args": {
+                  "type": "warning",
+                  "message": "${T('tb_menu_cn_eqptype')}"
+                },
+                "expression": "${ISEMPTY(eqpType)}",
+                "stopAfterExpression": "${ISEMPTY(eqpType)}"
+              },
+              {
+                "actionType": "dialog",
+                "dialog": {
+                  "id": "addDialog",
+                  "title": "a_add",
+                  "body": [
+                    {
+                      "ctype": "c-form",
+                      "submitApi": {
+                        "atype": "restful",
+                        "method": "post",
+                        "url": "/api/EqpManagement/SaveOrUpdateEqpStationInfo",
+                        "reqData": {
+                          "EQP_TYPE": "${eqpType}",
+                          "EQP_MODEL": "${EQP_MODEL}",
+                          "EQP_STATION": "${EQP_STATION}",
+                          "EQP_ID": "${EQP_ID}"
+                        }
+                      },
+                      "body": [
+                        {
+                          "ctype": "c-input-text",
+                          "name": "eqpType",
+                          "label": "tb_eqp_type_kind",
+                          "disabled": true
+                        },
+                        {
+                          "ctype": "c-input-select",
+                          "name": "EQP_MODEL",
+                          "label": "tb_addeqp_modelid",
+                          "clearable": true,
+                          "labelField": "MODEL_ID",
+                          "valueField": "MODEL_ID",
+                          "rules": [
+                            {
+                              "required": true,
+                              "message": "a_selectEmpty",
+                              "trigger": "change"
+                            }
+                          ],
+                          "dataSource": {
+                            "ctype": "api",
+                            "atype": "restful",
+                            "init": true,
+                            "reqData": {
+                              "eqpType": "${eqpType}"
+                            },
+                            "repFormat": {
+                              "list": "${records}"
+                            },
+                            "url": "/api/EqpManagement/GetAllEqpModel"
+                          }
+                        },
+                        {
+                          "ctype": "c-input-text",
+                          "name": "EQP_STATION",
+                          "label": "tb_eqp_station",
+                          "rules": [
+                            {
+                              "required": true,
+                              "message": "a_selectEmpty",
+                              "trigger": "blur"
+                            }
+                          ]
+                        },
+                        {
+                          "ctype": "c-input-select",
+                          "name": "EQP_ID",
+                          "label": "tb_addeqp_eqpid",
+                          "rules": [
+                            {
+                              "required": true,
+                              "message": "a_selectEmpty",
+                              "trigger": "change"
+                            }
+                          ],
+                          "dataSource": {
+                            "ctype": "api",
+                            "atype": "restful",
+                            "reqData": {
+                              "eqpType": "${eqpType}",
+                              "modelId": "${EQP_MODEL}"
+                            },
+                            "trackExpression": "${EQP_MODEL}",
+                            "url": "/api/Common/GetAllEqpIdInfo"
+                          }
+                        }
+                      ],
+                      "buttons": [
+                        {
+                          "ctype": "c-action",
+                          "content": "btn_save",
+                          "type": "primary",
+                          "close": true,
+                          "reload": "XTable",
+                          "actionType": "submit"
+                        },
+                        {
+                          "ctype": "c-action",
+                          "content": "btn_cancel",
+                          "actionType": "closeDialog"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "body": [
+    {
+      "id": "XTable",
+      "ctype": "c-crud",
+      "pageMode": "client",
+      "sortable": true,
+      "columns": [
+        {
+          "type": "index",
+          "label": "tb_menu_index",
+          "align": "center",
+          "width": 60,
+          "fixed": "left"
+        },
+        {
+          "prop": "EQP_TYPE",
+          "label": "tb_eqp_type_kind",
+          "align": "center",
+          "minWidth": 110,
+          "fixed": "left"
+        },
+        {
+          "prop": "EQP_MODEL",
+          "label": "tb_addeqp_modelid",
+          "align": "center",
+          "minWidth": 110,
+          "fixed": "left"
+        },
+        {
+          "prop": "EQP_STATION",
+          "label": "tb_eqp_station",
+          "align": "center",
+          "minWidth": 110,
+          "fixed": "left"
+        },
+        {
+          "prop": "EQP_ID",
+          "label": "tb_addeqp_eqpid",
+          "align": "center",
+          "minWidth": 110,
+          "fixed": "left"
+        },
+        {
+          "prop": "EDIT_STATE",
+          "align": "center",
+          "minWidth": 135,
+          "label": "EDIT_STATE_Label"
+        },
+        {
+          "prop": "EDIT_TIME",
+          "align": "center",
+          "minWidth": 110,
+          "label": "EVENT_TIME_Label"
+        },
+        {
+          "prop": "EDIT_USER",
+          "align": "center",
+          "minWidth": 105,
+          "label": "EDIT_USER_Label"
+        },
+        {
+          "prop": "EVENT",
+          "label": "EVENT_Label"
+        },
+        {
+          "prop": "EVENT_KEY",
+          "align": "center",
+          "minWidth": 105,
+          "label": "EVENT_KEY_Label"
+        },
+        {
+          "prop": "EVENT_TIME",
+          "align": "center",
+          "minWidth": 120,
+          "label": "EVENT_TIME_Label"
+        },
+        {
+          "prop": "EVENT_USER",
+          "align": "center",
+          "minWidth": 100,
+          "label": "EVENT_USER_Label"
+        },
+        {
+          "prop": "EVENT_MSG",
+          "align": "center",
+          "minWidth": 110,
+          "label": "EVENT_MSG_Label"
+        },
+        {
+          "prop": "CREATE_TIME",
+          "align": "center",
+          "minWidth": 110,
+          "label": "CREATE_TIME_Label"
+        },
+        {
+          "prop": "CREATE_USER",
+          "align": "center",
+          "minWidth": 110,
+          "label": "CREATE_USER_Label"
+        },
+        {
+          "prop": "Operation",
+          "label": "a_action",
+          "align": "center",
+          "fixed": "right",
+          "minWidth": 160,
+          "render": [
+            {
+              "ctype": "c-button",
+              "title": "tb_menu_edit",
+              "icon": "Edit",
+              "text": true,
+              "events": {
+                "click": {
+                  "actions": [
+                    {
+                      "actionType": "dialog",
+                      "dialog": {
+                        "id": "editDialog",
+                        "title": "tb_menu_edit",
+                        "body": [
+                          {
+                            "ctype": "c-form",
+                            "submitApi": {
+                              "atype": "restful",
+                              "method": "post",
+                              "url": "/api/EqpManagement/SaveOrUpdateEqpStationInfo",
+                              "reqData": {
+                                "EQP_TYPE": "${EQP_TYPE}",
+                                "EQP_MODEL": "${EQP_MODEL}",
+                                "EQP_STATION": "${EQP_STATION}",
+                                "EQP_ID": "${EQP_ID}"
+                              }
+                            },
+                            "body": [
+                              {
+                                "ctype": "c-input-text",
+                                "name": "EQP_TYPE",
+                                "disabled": true,
+                                "label": "tb_eqp_type_kind"
+                              },
+                              {
+                                "ctype": "c-input-select",
+                                "name": "EQP_MODEL",
+                                "label": "tb_addeqp_modelid",
+                                "disabled": true
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "EQP_STATION",
+                                "label": "tb_eqp_station",
+                                "rules": [
+                                  {
+                                    "required": true,
+                                    "message": "a_selectEmpty",
+                                    "trigger": "blur"
+                                  }
+                                ]
+                              },
+                              {
+                                "ctype": "c-input-select",
+                                "name": "EQP_ID",
+                                "label": "tb_addeqp_eqpid",
+                                "rules": [
+                                  {
+                                    "required": true,
+                                    "message": "a_selectEmpty",
+                                    "trigger": "change"
+                                  }
+                                ],
+                                "dataSource": {
+                                  "ctype": "api",
+                                  "atype": "restful",
+                                  "init": true,
+                                  "reqData": {
+                                    "eqpType": "${eqpType}",
+                                    "modelId": "${EQP_MODEL}"
+                                  },
+                                  "trackExpression": "${EQP_MODEL}",
+                                  "url": "/api/Common/GetAllEqpIdInfo"
+                                }
+                              }
+                            ],
+                            "buttons": [
+                              {
+                                "ctype": "c-action",
+                                "content": "btn_save",
+                                "type": "primary",
+                                "close": true,
+                                "reload": "XTable",
+                                "actionType": "submit"
+                              },
+                              {
+                                "ctype": "c-action",
+                                "content": "btn_cancel",
+                                "actionType": "closeDialog"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "ctype": "c-action",
+              "title": "a_del",
+              "icon": "Delete",
+              "text": true,
+              "actionType": "ajax",
+              "confirm": {
+                "message": "${T('tb_menu_del_data')}"
+              },
+              "api": {
+                "method": "post",
+                "atype": "restful",
+                "reqData": {
+                  "EQP_TYPE": "${EQP_TYPE}",
+                  "EQP_MODEL": "${EQP_MODEL}",
+                  "EQP_STATION": "${EQP_STATION}",
+                  "EQP_ID": "${EQP_ID}"
+                },
+                "url": "/api/EqpManagement/DeleteEqpStationInfo"
+              },
+              "reload": "XTable"
+            }
+          ]
+        }
+      ],
+      "dataSource": {
+        "ctype": "api",
+        "atype": "restful",
+        "init": false,
+        "method": "get",
+        "reqData": {
+          "eqpType": "${eqpType}"
+        },
+        "url": "/api/EqpManagement/GetAllEqpStationInfo"
+      }
+    }
+  ]
+}

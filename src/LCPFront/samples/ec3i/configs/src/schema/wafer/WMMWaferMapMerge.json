@@ -1,0 +1,153 @@
+{
+  "ctype": "c-page",
+  "id": "waferMapMerge",
+  "toolbar": [
+    {
+      "ctype": "c-form",
+      "inline": true,
+      "body": [
+        {
+          "ctype": "c-input-text",
+          "label": "WAFER_ID_Label",
+          "name": "WaferId",
+          "defaultValue": "Test003"
+        },
+        {
+          "ctype": "c-input-text",
+          "label": "cust_id",
+          "name": "CustId",
+          "defaultValue": "LSN"
+        },
+        {
+          "ctype": "c-input-select",
+          "label": "frm_item_rouleid",
+          "name": "ColorRule",
+          "defaultValue": "默认"
+        }
+      ],
+      "buttons": [
+        {
+          "ctype": "c-button",
+          "content": "a_Query",
+          "type": "primary",
+          "events": {
+            "click": {
+              "actions": [
+                {
+                  "actionType": "component",
+                  "componentId": "xTable",
+                  "methodName": "setValue",
+                  "dataMergeMode": "merge",
+                  "data": {
+                    "WaferId": "${WaferId}",
+                    "CustId": "${CustId}"
+                  }
+                },
+                {
+                  "actionType": "component",
+                  "componentId": "xTable",
+                  "methodName": "reload"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "ctype": "c-button",
+          "content": "a_Reset",
+          "type": "primary"
+        },
+        {
+          "ctype": "c-button",
+          "content": "tg_cubmit_color",
+          "type": "success"
+        }
+      ]
+    }
+  ],
+  "body": [
+    {
+        "ctype": "c-crud",
+        "id": "xTable",
+        "columns": [
+            {
+                "type": "index",
+                "label": "tb_menu_index",
+                "align": "center",
+                "width": 60
+              },
+              {
+                "prop": "WAFER_ID",
+                "label": "tb_wafer_lotLinkWafer_waferId"
+              },
+              {
+                "prop": "CUST_ID",
+                "label": "tb_wafer_lotLinkWafer_custId"
+              },
+              {
+                "prop": "FNLOC",
+                "label": "tb_wafer_lotLinkWafer_fnLoc"
+              },
+              {
+                "prop": "FNLOC",
+                "label": "tb_wafer_history_fnLoc"
+              },
+              {
+                "prop": "ROWCT",
+                "label": "tb_wafer_lotLinkWafer_rowCt"
+              },
+              {
+                "prop": "COLCT",
+                "label": "tb_wafer_lotLinkWafer_colCt"
+              },
+              {
+                "prop": "PRDCT",
+                "label": "tb_wafer_lotLinkWafer_prdCt"
+              },
+              {
+                "prop": "LOT_ID",
+                "label": "tb_wafer_lotLinkWafer_lotId"
+              },
+              {
+                "prop": "ROWCT",
+                "label": "tb_wafer_history_rowCt"
+              },
+              {
+                "prop": "COLCT",
+                "label": "tb_wafer_history_colCt"
+              },
+              {
+                "prop": "PRDCT",
+                "label": "tb_wafer_history_prdCt"
+              },
+              {
+                "prop": "LOT_ID",
+                "label": "tb_wafer_history_lotId"
+              },
+              {
+                "prop": "DEVICE_ID",
+                "label": "tb_wafer_lotLinkWafer_devuceId"
+              },
+              {
+                "prop": "MAPFILE_ID",
+                "label": "tb_wafer_lotLinkWafer_mapFileId"
+              }
+        ],
+        "dataSource": {
+            "ctype": "api",
+            "atype": "restful",
+            "init": false,
+            "sendOn": true,
+            "method": "get",
+            "reqData": {
+                "WaferId": "${WaferId}",
+                "CustId": "${CustId}"
+            },
+            "repFormat": {
+              "records": "${list}"
+            },
+            "url": "/api/WaferMap/GetWaferMapTopTwo"
+        }
+    }
+  ]
+}

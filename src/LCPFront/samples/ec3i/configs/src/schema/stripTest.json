@@ -1,0 +1,127 @@
+{
+  "ctype": "c-page",
+  "toolbar":{
+    "ctype": "c-form",
+    "inline": true,
+    "body": [
+      {
+        "ctype": "c-input-select",
+        "name": "custId",
+        "label": "frm_item_strip_dieTrace_custId",
+        "labelField": "CUST_ID",
+        "valueField": "CUST_ID",
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": true,
+          "autoRefresh": false,
+          "url": "/api/StripMap/GetWaferMapCustID"
+        }
+      },
+      {
+        "ctype": "c-input-text",
+        "name": "dieId",
+        "label": "frm_item_strip_dieTrace_dieId"
+      },
+      {
+        "ctype":"c-button-toolbar",
+        "body":[
+          {
+            "ctype": "c-button",
+            "content": "a_Query",
+            "action": ""
+          }
+        ]
+      }
+    ]
+  },
+  "body": [
+    {
+      "ctype": "c-crud",
+      "pageMode": "server",
+      "columns": [
+        {
+          "type": "index",
+          "label": "tb_menu_index",
+          "align": "center",
+          "width": 60
+        },
+        {
+          "prop": "DIE_ID",
+          "label": "tb_strip_dieTrace_dieId"
+        },
+        {
+          "prop": "STRIP_ID",
+          "label": "tb_strip_sum_stripId"
+        },
+        {
+          "prop": "SUBSTRATE_ID",
+          "label": "tb_strip_dieTrace_substrateId"
+        },
+        {
+          "prop": "LOT_ID",
+          "label": "tb_strip_dieTrace_lotId"
+        },
+        {
+          "prop": "WAFER_TYPE",
+          "label": "tb_strip_dieTrace_waferType"
+        },
+        {
+          "prop": "WAFER_LOT",
+          "label": "tb_strip_dieTrace_waferLot"
+        },
+        {
+          "prop": "WAFER_ID",
+          "label": "tb_strip_dieTrace_waferId"
+        },
+        {
+          "prop": "DB_EQP_ID",
+          "label": "tb_strip_dieTrace_dbEqpId"
+        },
+        {
+          "prop": "DB_CURR_PASS",
+          "label": "tb_strip_dieTrace_dbCurrPass"
+        },
+        {
+          "prop": "DB_TOTAL_PASS",
+          "label": "tb_strip_dieTrace_dbTotalPass"
+        },
+        {
+          "prop": "WAFER_X",
+          "label": "tb_strip_dieTrace_waferX"
+        },
+        {
+          "prop": "WAFER_Y",
+          "label": "tb_strip_dieTrace_waferY"
+        },
+        {
+          "prop": "STRIP_BLOCK",
+          "label": "tb_strip_dieTrace_stripBlock"
+        },
+        {
+          "prop": "STRIP_X",
+          "label": "tb_strip_dieTrace_stripX"
+        },
+        {
+          "prop": "STRIP_Y",
+          "label": "tb_strip_dieTrace_stripY"
+        },
+        {
+          "prop": "EVENT_TIME",
+          "label": "tb_strip_dieTrace_eventTime"
+        }
+      ],
+      "dataSource": {
+        "ctype": "api",
+        "atype": "restful",
+        "init": true,
+        "method": "get",
+        "repFormat": {
+          "total": "${recordsTotal}",
+          "records": "${list}"
+        },
+        "url": "/api/StripMap/QueryStripMapDieTrace?dieId=07602501010101&custId=LSN&start=${currentPage}&pageSize=${pageSize}"
+      }
+    }
+  ]
+}

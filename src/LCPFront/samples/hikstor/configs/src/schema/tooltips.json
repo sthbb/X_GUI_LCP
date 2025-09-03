@@ -1,0 +1,29 @@
+{
+    "ctype": "c-page",
+    "body": [
+        {
+            "ctype": "c-feedback",
+            "name": "toolTest",
+            "type": "warning",
+            "title": "Base",
+            "message": "提示文字"
+        },
+        {
+            "ctype": "c-feedback",
+            "name": "toolTest",
+            "type": "success",
+            "title": "提示信息位置",
+            "position": "bottom-right",
+            "message": "右下"
+        },
+        {
+            "ctype": "c-feedback",
+            "name": "toolTest",
+            "type": "error",
+            "title": "需要手动关闭",
+            "position": "bottom-left",
+            "message": "左下",
+            "duration": 0
+        }
+    ]
+}

@@ -1,0 +1,206 @@
+{
+  "ctype": "c-page",
+  "toolbar": {
+    "ctype": "c-form",
+    "inline": true,
+    "body": [
+      {
+        "ctype": "c-input-select",
+        "label": "tb_eqp_type_kind",
+        "name": "EQP_TYPE",
+        "clearable": true,
+        "labelField": "ENUM_VAL",
+        "valueField": "ENUM_VAL",
+        "rules": [
+          {
+            "required": true,
+            "message": "tb_menu_cn_eqptype",
+            "trigger": "change"
+          }
+        ],
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": true,
+          "url": "/api/EqpManagement/GetAllEqpStation"
+        }
+      },
+      {
+        "ctype": "c-input-select",
+        "label": "tb_model_id",
+        "name": "MODEL_ID",
+        "clearable": true,
+        "labelField": "MODEL_ID",
+        "valueField": "MODEL_ID",
+        "rules": [
+          {
+            "required": true,
+            "message": "tb_menu_cn_modelid",
+            "trigger": "change"
+          }
+        ],
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": false,
+          "reqData": {
+            "eqpType": "${IF(ISEMPTY(EQP_TYPE),-1,EQP_TYPE)}"
+          },
+          "trackExpression": "${EQP_TYPE}",
+          "url": "/api/EqpManagement/GetAllEqpModel",
+          "repFormat": {
+            "list": "${records}"
+          }
+        }
+      },
+      {
+        "ctype": "c-input-select",
+        "label": "tb_eqp_id",
+        "name": "EQP_ID",
+        "clearable": true,
+        "labelField": "EQP_ID",
+        "valueField": "EQP_ID",
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": false,
+          "reqData": {
+            "eqpType": "${IF(ISEMPTY(EQP_TYPE),-1,EQP_TYPE)}",
+            "eqpModel": "${IF(ISEMPTY(MODEL_ID),-1,MODEL_ID)}"
+          },
+          "trackExpression": "${MODEL_ID},${EQP_TYPE}",
+          "url": "/api/EqpManagement/GetAllEqpInfo",
+          "repFormat": {
+            "list": "${records}"
+          }
+        }
+      },
+      {
+        "ctype": "c-datetime-select",
+        "name": "dateTimeRange",
+        "label": "frm_item_strip_modifyRecords_dateRange"
+      }
+    ],
+    "buttons": [
+      {
+        "ctype": "c-button",
+        "content": "a_Query",
+        "type": "primary",
+        "events": {
+          "click": {
+            "actions": [
+              {
+                "actionType": "toast",
+                "args": {
+                  "type": "warning",
+                  "message": "${T('tb_menu_cn_eqptype')}"
+                },
+                "expression": "${ISEMPTY(EQP_TYPE)}",
+                "stopAfterExpression": "${ISEMPTY(EQP_TYPE)}"
+              },
+              {
+                "actionType": "toast",
+                "args": {
+                  "type": "warning",
+                  "message": "${T('tb_menu_cn_modelid')}"
+                },
+                "expression": "${ISEMPTY(MODEL_ID)}",
+                "stopAfterExpression": "${ISEMPTY(MODEL_ID)}"
+              },
+              {
+                "actionType": "toast",
+                "expression": "${ISEMPTY(dateTimeRange)}",
+                "args": {
+                  "type": "warning",
+                  "message": "${T('tb_menu_pe_setime')}"
+                },
+                "stopAfterExpression": "${ISEMPTY(dateTimeRange)}"
+              },
+              {
+                "actionType": "component",
+                "componentId": "alarmHist",
+                "methodName": "setValue",
+                "dataMergeMode": "merge",
+                "data": {
+                  "EQP_TYPE": "${EQP_TYPE}",
+                  "MODEL_ID": "${MODEL_ID}",
+                  "EQP_ID": "${EQP_ID}",
+                  "CURR_PAGE": "${currentPage}",
+                  "PAGE_SIZE": "${pageSize}",
+                  "EVENT_TIME_START": "${DATETOSTR(SPLIT(dateTimeRange,',')[0])}",
+                  "EVENT_TIME_END": "${DATETOSTR(SPLIT(dateTimeRange,',')[1])}"
+                }
+              },
+              {
+                "actionType": "component",
+                "componentId": "alarmHist",
+                "methodName": "reload"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "ctype": "c-action",
+        "actionType": "reset",
+        "content": "btn_reset"
+      }
+    ]
+  },
+  "body": [
+    {
+      "id": "alarmHist",
+      "ctype": "c-crud",
+      "pageMode": "client",
+      "columns": [
+        {
+          "type": "index",
+          "label": "tb_menu_index",
+          "align": "center",
+          "fixed": "left",
+          "width": 60
+        },
+        {
+          "prop": "EVENT_TIME",
+          "label": "tb_event_time"
+        },
+        {
+          "prop": "ALARM_ID",
+          "label": "tb_alarm_id"
+        },
+        {
+          "prop": "ALARM_LEVEL",
+          "label": "tb_alarm_level"
+        },
+        {
+          "prop": "ALARM_TEXT",
+          "label": "tb_alarm_text"
+        },
+        {
+          "prop": "ALARM_STATE",
+          "label": "tb_menu_Alarmstatus"
+        }
+      ],
+      "dataSource": {
+        "ctype": "api",
+        "atype": "restful",
+        "init": false,
+        "method": "post",
+        "reqData": {
+          "EQP_TYPE": "${EQP_TYPE}",
+          "MODEL_ID": "${MODEL_ID}",
+          "EQP_ID": "${EQP_ID}",
+          "CURR_PAGE": "${currentPage}",
+          "PAGE_SIZE": "${pageSize}",
+          "EVENT_TIME_START": "${EVENT_TIME_START}",
+          "EVENT_TIME_END": "${EVENT_TIME_END}"
+        },
+        "repFormat": {
+          "total": "${records.length}",
+          "records": "${records}"
+        },
+        "url": "/api/EqpManagement/GetAlarmHistList"
+      }
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "name": "hikstor_configs",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build:renderer": "pnpm --filter  @lcp/xrenderer run build",
+    "build:widgets": "pnpm --filter  @lcp/xwidgets run build",
+    "build:theme-chalk": "pnpm --filter @lcp/theme-chalk run build",
+    "build:bpm":"pnpm --filter BpmDesign run build",
+    "dev": "pnpm run build:theme-chalk && pnpm run build:renderer && pnpm run build:widgets && vite",
+    "dev:fast": "vite --debug",
+    "build": "pnpm run build:theme-chalk && pnpm run build:renderer && pnpm run build:widgets && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@element-plus/icons-vue": "^2.1.0",
+    "@fortawesome/fontawesome-free": "^6.4.0",
+    "@lcp/theme-chalk": "workspace:^",
+    "@lcp/xrenderer": "workspace:^",
+    "@lcp/xwidgets": "workspace:^0.0.0",
+    "BpmDesign": "workspace:^",
+    "@microsoft/signalr": "^7.0.10",
+    "@vueuse/core": "^9.13.0",
+    "ace-builds": "^1.24.1",
+    "axios": "^1.3.4",
+    "echarts": "^5.4.3",
+    "element-plus": "^2.3.7",
+    "konva": "^9.0.2",
+    "lodash": "^4.17.21",
+    "lodash-es": "^4.17.21",
+    "lodash-unified": "^1.0.3",
+    "moment": "^2.29.4",
+    "pinia": "^2.0.33",
+    "tinycolor2": "^1.6.0",
+    "universal-cookie": "^4.0.4",
+    "uuid": "^9.0.0",
+    "vue": "^3.2.47",
+    "vue-i18n": "9",
+    "vue-konva": "^3.0.2",
+    "vue-router": "^4.1.6",
+    "vue-types": "^5.0.2",
+    "vue3-ace-editor": "^2.2.3",
+    "vxe-table": "^4.5.9",
+    "xe-utils": "^3.5.7",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^4.1.0",
+    "@vue/runtime-core": "^3.3.4",
+    "vite": "^4.3.2"
+  }
+}

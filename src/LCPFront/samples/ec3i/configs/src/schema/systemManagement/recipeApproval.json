@@ -1,0 +1,263 @@
+{
+  "ctype": "c-page",
+  "data": {
+    "APPROVE_TYPE": "Recipe",
+    "FAC_ID": "0519"
+  },
+  "body": [
+    {
+      "ctype": "c-form",
+      "submitApi": {
+        "atype": "restful",
+        "method": "post",
+        "url": "/api/Recipe/SaveRecipeApproveConfig",
+        "reqData": {
+          "MODEL_ID": "${MODEL_ID}",
+          "EQP_TYPE": "${EQP_TYPE}",
+          "FAC_ID": "${FAC_ID}",
+          "APPROVE_TYPE": "${APPROVE_TYPE}",
+          "APPROVE_CONFIG": "${approvalSetting}"
+        }
+      },
+      "body": [
+        {
+          "ctype": "c-input-select",
+          "name": "APPROVE_TYPE",
+          "label": "approve_type",
+          "options": [
+            {
+              "label": "recipe",
+              "value": "Recipe"
+            },
+            {
+              "label": "EWI",
+              "value": "EWI"
+            },
+            {
+              "label": "alarm_repeat",
+              "value": "AlarmRepeat"
+            }
+          ],
+          "rules": [
+            {
+              "required": true,
+              "message": "please_choose_approve_type",
+              "trigger": "change"
+            }
+          ]
+        },
+        {
+          "ctype": "c-input-select",
+          "name": "FAC_ID",
+          "label": "factory",
+          "dataSource": {
+            "ctype": "api",
+            "atype": "restful",
+            "init": true,
+            "url": "/api/Common/GetFactory"
+          },
+          "rules": [
+            {
+              "required": true,
+              "message": "please_choose_factory",
+              "trigger": "change"
+            }
+          ]
+        },
+        {
+          "ctype": "c-input-select",
+          "name": "EQP_TYPE",
+          "label": "frm_item_recipe_upload_eqpType",
+          "labelField": "ENUM_ID",
+          "valueField": "ENUM_VAL",
+          "dataSource": {
+            "ctype": "api",
+            "atype": "restful",
+            "init": true,
+            "url": "/api/EqpManagement/GetAllEqpStation"
+          },
+          "rules": [
+            {
+              "required": true,
+              "message": "please_choose_recipe_upload_eqpType",
+              "trigger": "change"
+            }
+          ]
+        },
+        {
+          "ctype": "c-input-select",
+          "name": "MODEL_ID",
+          "label": "tb_eqp_type_num",
+          "labelField": "MODEL_ID",
+          "valueField": "MODEL_ID",
+          "dataSource": {
+            "ctype": "api",
+            "atype": "restful",
+            "init": false,
+            "reqData": {
+              "eqpType": "${EQP_TYPE}"
+            },
+            "trackExpression": "${EQP_TYPE}",
+            "url": "/api/EqpManagement/GetAllEqpModel"
+          },
+          "rules": [
+            {
+              "required": true,
+              "message": "please_choose_epq_num",
+              "trigger": "change"
+            }
+          ]
+        },
+        {
+          "ctype": "c-approval",
+          "name": "approvalSetting",
+          "label": "approval_setting",
+          "style": "width: 180px",
+          "approvers": {
+            "ctype": "api",
+            "atype": "restful",
+            "init": true,
+            "url": "/api/Recipe/GetAllApprover"
+          },
+          "dataSource": {
+            "ctype": "api",
+            "method": "get",
+            "init": true,
+            "atype": "restful",
+            "reqData": {
+              "modelId": "${MODEL_ID}",
+              "eqpType": "${EQP_TYPE}",
+              "facId": "${FAC_ID}",
+              "approveType": "${APPROVE_TYPE}"
+            },
+            "trackExpression": "${APPROVE_TYPE},${FAC_ID},${EQP_TYPE},${MODEL_ID}",
+            "repFormat": {
+              "records": "${list}"
+            },
+            "url": "/api/Recipe/GetApproveConfig"
+          }
+        }
+      ],
+      "buttons": [
+        {
+          "ctype": "c-action",
+          "content": "confirm",
+          "type": "primary",
+          "actionType": "submit"
+        },
+        {
+          "ctype": "c-button",
+          "content": "approval_history",
+          "events": {
+            "click": {
+              "actions": [
+                {
+                  "actionType": "dialog",
+                  "dialog": {
+                    "title": "approval_history",
+                    "body": [
+                      {
+                        "ctype": "c-crud",
+                        "pageMode": "server",
+                        "columns": [
+                          {
+                            "prop": "APPROVE_TYPE",
+                            "label": "approve_type"
+                          },
+                          {
+                            "prop": "FAC_ID",
+                            "label": "factory"
+                          },
+                          {
+                            "prop": "EQP_TYPE",
+                            "label": "frm_item_recipe_upload_eqpType"
+                          },
+                          {
+                            "prop": "MODEL_ID",
+                            "label": "tb_eqp_type_num"
+                          },
+                          {
+                            "prop": "EVENT_TIME",
+                            "label": "tb_strip_sum_eventTime"
+                          },
+                          {
+                            "prop": "EVENT_USER",
+                            "label": "tb_menu_operator"
+                          },
+                          {
+                            "label": "a_action",
+                            "prop": "APPROVE_CONFIG",
+                            "render": [
+                              {
+                                "ctype": "c-button",
+                                "content": "btn_recipe_setting_view",
+                                "events": {
+                                  "click": {
+                                    "actions": [
+                                      {
+                                        "actionType": "dialog",
+                                        "dialog": {
+                                          "title": "历史信息",
+                                          "body": [
+                                            {
+                                              "ctype": "c-form",
+                                              "name": "APPROVE_CONFIG",
+                                              "body": [
+                                                {
+                                                  "ctype": "c-approval",
+                                                  "name": "approvalConfig",
+                                                  "showState": false,
+                                                  "type": "see",
+                                                  "style": "width: 180px",
+                                                  "approvers": {
+                                                    "ctype": "api",
+                                                    "atype": "restful",
+                                                    "init": true,
+                                                    "url": "/api/Recipe/GetAllApprover"
+                                                  },
+                                                  "defaultValue": "${APPROVE_CONFIG | toJson}"
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      }
+                                    ]
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        ],
+                        "dataSource": {
+                          "ctype": "api",
+                          "method": "get",
+                          "init": true,
+                          "atype": "restful",
+                          "reqData": {
+                            "modelId": "${MODEL_ID}",
+                            "eqpType": "${EQP_TYPE}",
+                            "facId": "${FAC_ID}",
+                            "approveType": "${APPROVE_TYPE}",
+                            "page": "${currentPage}",
+                            "size": "${pageSize}"
+                          },
+                          "repFormat": {
+                            "records": "${list}",
+                            "total": "${total}"
+                          },
+                          "trackExpression": "${currentPage},${pageSize}",
+                          "url": "/api/Recipe/GetApproveConfigHistory"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

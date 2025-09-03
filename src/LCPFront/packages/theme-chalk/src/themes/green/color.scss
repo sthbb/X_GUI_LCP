@@ -1,0 +1,98 @@
+$colors: (
+  "white": #ffffff,
+  "black": #000000,
+  "primary": (
+    "base": #ffe420,
+  ),
+  "success": (
+    "base": #67c23a,
+  ),
+  "warning": (
+    "base": #e6a23c,
+  ),
+  "danger": (
+    "base": #f56c6c,
+  ),
+  "error": (
+    "base": #f56c6c,
+  ),
+  "info": (
+    "base": #909399,
+  ),
+);
+
+$bg-color: (
+  "page": #066506,
+  "": #306130,
+  "overlay": #1a451a,
+);
+
+$border-color: (
+  "base": #225907,
+  "darker": rgba(#225907, 0.35),
+  "dark": rgba(#225907, 0.3),
+  "": rgba(#225907, 0.25),
+  "light": rgba(#225907, 0.2),
+  "lighter": rgba(#225907, 0.5),
+  "extra-light": rgba(#225907, 0.1),
+);
+
+$box-shadow: (
+  "": (
+    0px 12px 32px 4px rgba(#225907, 0.36),
+    0px 8px 20px rgba(#225907, 0.72),
+  ),
+  "light": (
+    0px 0px 12px rgba(#225907, 0.72),
+  ),
+  "lighter": (
+    0px 0px 6px rgba(#225907, 0.72),
+  ),
+  "dark": (
+    0px 16px 48px 16px rgba(#225907, 0.72),
+    0px 12px 32px #225907,
+    0px 8px 16px -8px #225907,
+  ),
+);
+
+$fill-color: (
+  "base": #033903,
+  "darker": rgba(#033903, 0.2),
+  "dark": rgba(#033903, 0.16),
+  "": rgba(#033903, 0.12),
+  "light": rgba(#033903, 0.08),
+  "lighter": rgba(#033903, 0.04),
+  "extra-light": rgba(#033903, 0.02),
+  "blank": #306130,
+);
+
+$text-color: (
+  "base": #13e713,
+  "primary": rgba(#13e713, 0.95),
+  "regular": rgba(#13e713, 0.85),
+  "secondary": rgba(#13e713, 0.65),
+  "placeholder": rgba(#13e713, 0.55),
+  "disabled": rgba(#13e713, 0.4),
+);
+
+$mask-color: (
+  "": rgba(#087c08, 0.8),
+  "extra-light": rgba(#087c08, 0.3),
+);
+
+$button: (
+  "": rgba(#46F346, 0.5),
+);
+
+$empty: (
+  "0": #000000,
+  "1": #4b4b52,
+  "2": #36383d,
+  "3": #1e1e20,
+  "4": #262629,
+  "5": #202124,
+  "6": #212224,
+  "7": #1b1c1f,
+  "8": #1c1d1f,
+  "9": #18181a,
+);

@@ -1,0 +1,35 @@
+{
+    "ctype": "c-page",
+    "body": [
+      {
+        "ctype": "c-hbox",
+        "gap": "lg",
+        "valign":"bottom",
+        "align":"right",
+        "columns": [
+          {
+            "className": "b-a lter",
+            "body":"我是一个小小小小鸟,想要飞却怎么也飞不高。啊...啊啊..."
+          },
+          {
+            "className": "b-a bg-dark",
+            "body":"小白兔，白了又白。两只耳朵领起来, 蹦蹦跳跳割韭菜。略...略略..."
+          }
+        ]
+      },
+      {
+        "ctype": "c-hbox",
+        "gap": "xs",
+        "columns": [
+            {
+                "className": "b-a lter",
+              "body":"xxxxxxx--------我是一个小小小小鸟,想要飞却怎么也飞不高。啊...啊啊..."
+            },
+            {
+                "className": "b-a bg-dark",
+              "body":"xxxxxxx--------小白兔，白了又白。两只耳朵领起来, 蹦蹦跳跳割韭菜。略...略略..."
+            }
+          ]
+      }
+    ]
+  }

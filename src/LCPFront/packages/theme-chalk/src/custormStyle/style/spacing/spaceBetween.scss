@@ -1,0 +1,214 @@
+@use "sass:map";
+@use "sass:string";
+@import "../../variables.scss";
+@import "../../functions.scss";
+@import "../../mixins.scss";
+
+/* markdown
+
+---
+title: Space Between
+---
+
+
+| Class       | Properties               |
+| ----------- | ------------------------ |
+| space-x-px | margin-left: 1px |
+| space-x-px.space-x-reverse | margin-right: 1px |
+| space-x-0 | margin-left: 0 |
+| space-x-0.space-x-reverse | margin-right: 0 |
+| space-x-none | margin-left: 0 |
+| space-x-none.space-x-reverse | margin-right: 0 |
+| space-x-1 | margin-left: 4px |
+| space-x-1.space-x-reverse | margin-right: 4px |
+| space-x-2 | margin-left: 8px|
+| space-x-2.space-x-reverse | margin-right: 8px|
+| space-x-3 | margin-left: 12px |
+| space-x-3.space-x-reverse | margin-right: 12px |
+| space-x-4 | margin-left: 16px |
+| space-x-4.space-x-reverse | margin-right: 16px |
+| space-x-5 | margin-left: 20px |
+| space-x-5.space-x-reverse | margin-right: 20px |
+| space-x-6 | margin-left: 24px |
+| space-x-6.space-x-reverse | margin-right: 24px |
+| space-x-7 | margin-left: 28px |
+| space-x-7.space-x-reverse | margin-right: 28px |
+| space-x-8 | margin-left: 32px |
+| space-x-8.space-x-reverse | margin-right: 32px |
+| space-x-9 | margin-left:36px |
+| space-x-9.space-x-reverse | margin-right:36px |
+| space-x-10 | margin-left: 40px |
+| space-x-10.space-x-reverse | margin-right: 40px |
+| space-x-11 | margin-left: 44px |
+| space-x-11.space-x-reverse | margin-right: 44px |
+| space-x-12 | margin-left: 48px |
+| space-x-12.space-x-reverse | margin-right: 48px |
+| space-x-14 | margin-left: 56px |
+| space-x-14.space-x-reverse | margin-right: 56px |
+| space-x-16 | margin-left: 64px |
+| space-x-16.space-x-reverse | margin-right: 64px |
+| space-x-18 | margin-left: 72px |
+| space-x-18.space-x-reverse | margin-right: 72px |
+| space-x-20 | margin-left: 80px |
+| space-x-20.space-x-reverse | margin-right: 80px |
+| space-x-24 | margin-left: 96px |
+| space-x-24.space-x-reverse | margin-right: 96px |
+| space-x-28 | margin-left: 112px |
+| space-x-28.space-x-reverse | margin-right: 112px |
+| space-x-32 | margin-left: 128px |
+| space-x-32.space-x-reverse | margin-right: 128px |
+| space-x-36 | margin-left: 144px |
+| space-x-36.space-x-reverse | margin-right: 144px |
+| space-x-40 | margin-left: 160px |
+| space-x-40.space-x-reverse | margin-right: 160px |
+| space-x-44 | margin-left: 176px |
+| space-x-44.space-x-reverse | margin-right: 176px |
+| space-x-48 | margin-left: 192px |
+| space-x-48.space-x-reverse | margin-right: 192px |
+| space-x-52 | margin-left: 208px |
+| space-x-52.space-x-reverse | margin-right: 208px |
+| space-x-56 | margin-left: 224px |
+| space-x-56.space-x-reverse | margin-right: 224px |
+| space-x-60 | margin-left: 240px |
+| space-x-60.space-x-reverse | margin-right: 240px |
+| space-x-64 | margin-left: 256px |
+| space-x-64.space-x-reverse | margin-right: 256px |
+| space-x-72 | margin-left: 288px |
+| space-x-72.space-x-reverse | margin-right: 288px |
+| space-x-80 | margin-left: 320px |
+| space-x-80.space-x-reverse | margin-right: 320px |
+| space-x-96 | margin-left: 384px |
+| space-x-96.space-x-reverse | margin-right: 384px |
+| space-y-px | margin-top: 1px |
+| space-y-px.space-y-reverse | margin-bottom: 1px |
+| space-y-0 | margin-top: 0 |
+| space-y-0.space-y-reverse | margin-bottom: 0 |
+| space-y-none | margin-top: 0 |
+| space-y-none.space-y-reverse | margin-bottom: 0 |
+| space-y-1 | margin-top: 4px |
+| space-y-1.space-y-reverse | margin-bottom: 4px |
+| space-y-2 | margin-top: 8px|
+| space-y-2.space-y-reverse | margin-bottom: 8px|
+| space-y-3 | margin-top: 12px |
+| space-y-3.space-y-reverse | margin-bottom: 12px |
+| space-y-4 | margin-top: 16px |
+| space-y-4.space-y-reverse | margin-bottom: 16px |
+| space-y-5 | margin-top: 20px |
+| space-y-5.space-y-reverse | margin-bottom: 20px |
+| space-y-6 | margin-top: 24px |
+| space-y-6.space-y-reverse | margin-bottom: 24px |
+| space-y-7 | margin-top: 28px |
+| space-y-7.space-y-reverse | margin-bottom: 28px |
+| space-y-8 | margin-top: 32px |
+| space-y-8.space-y-reverse | margin-bottom: 32px |
+| space-y-9 | margin-top: 36px |
+| space-y-9.space-y-reverse | margin-bottom: 36px |
+| space-y-10 | margin-top: 40px |
+| space-y-10.space-y-reverse | margin-bottom: 40px |
+| space-y-11 | margin-top: 44px |
+| space-y-11.space-y-reverse | margin-bottom: 44px |
+| space-y-12 | margin-top: 48px |
+| space-y-12.space-y-reverse | margin-bottom: 48px |
+| space-y-14 | margin-top: 56px |
+| space-y-14.space-y-reverse | margin-bottom: 56px |
+| space-y-16 | margin-top: 64px |
+| space-y-16.space-y-reverse | margin-bottom: 64px |
+| space-y-18 | margin-top: 72px |
+| space-y-18.space-y-reverse | margin-bottom: 72px |
+| space-y-20 | margin-top: 80px |
+| space-y-20.space-y-reverse | margin-bottom: 80px |
+| space-y-24 | margin-top: 96px |
+| space-y-24.space-y-reverse | margin-bottom: 96px |
+| space-y-28 | margin-top: 112px |
+| space-y-28.space-y-reverse | margin-bottom: 112px |
+| space-y-32 | margin-top: 128px |
+| space-y-32.space-y-reverse | margin-bottom: 128px |
+| space-y-36 | margin-top: 144px |
+| space-y-36.space-y-reverse | margin-bottom: 144px |
+| space-y-40 | margin-top: 160px |
+| space-y-40.space-y-reverse | margin-bottom: 160px |
+| space-y-44 | margin-top: 176px |
+| space-y-44.space-y-reverse | margin-bottom: 176px |
+| space-y-48 | margin-top: 192px |
+| space-y-48.space-y-reverse | margin-bottom: 192px |
+| space-y-52 | margin-top: 208px |
+| space-y-52.space-y-reverse | margin-bottom: 208px |
+| space-y-56 | margin-top: 224px |
+| space-y-56.space-y-reverse | margin-bottom: 224px |
+| space-y-60 | margin-top: 240px |
+| space-y-60.space-y-reverse | margin-bottom: 240px |
+| space-y-64 | margin-top: 256px |
+| space-y-64.space-y-reverse | margin-bottom: 256px |
+| space-y-72 | margin-top: 288px |
+| space-y-72.space-y-reverse | margin-bottom: 288px |
+| space-y-80 | margin-top: 320px |
+| space-y-80.space-y-reverse | margin-bottom: 320px |
+| space-y-96 | margin-top: 384px |
+| space-y-96.space-y-reverse | margin-bottom: 384px |
+
+
+
+*/
+@mixin space-x-spacing($spacing: $spacing, $prefix: ".", $suffix: "") {
+  @each $name, $value in $spacing {
+    @if $name == default {
+      #{$prefix}space-x#{$suffix} {
+        & > :not([hidden]) ~ :not([hidden]) {
+          margin-left: $value;
+        }
+
+        // &.space-x-reverse > :not([hidden]) ~ :not([hidden]) {
+        //   margin-right: $value;
+        // }
+      }
+    } @else {
+      #{$prefix}space-x-#{"" + selector-escape($name)}#{$suffix} {
+        & > :not([hidden]) ~ :not([hidden]) {
+          margin-left: $value;
+        }
+
+        // &.space-x-reverse > :not([hidden]) ~ :not([hidden]) {
+        //   margin-right: $value;
+        // }
+      }
+    }
+  }
+}
+
+@mixin space-y-spacing($spacing: $spacing, $prefix: ".", $suffix: "") {
+  @each $name, $value in $spacing {
+    @if $name == default {
+      #{$prefix}space-y#{$suffix} {
+        & > :not([hidden]) ~ :not([hidden]) {
+          margin-top: $value;
+        }
+
+        &.space-y-reverse > :not([hidden]) ~ :not([hidden]) {
+          margin-bottom: $value;
+        }
+      }
+    } @else {
+      #{$prefix}space-y-#{"" + selector-escape($name)}#{$suffix} {
+        & > :not([hidden]) ~ :not([hidden]) {
+          margin-top: $value;
+        }
+
+        &.space-y-reverse > :not([hidden]) ~ :not([hidden]) {
+          margin-bottom: $value;
+        }
+      }
+    }
+  }
+}
+
+@mixin make-spaces($prefix: ".", $suffix: "") {
+  @include space-x-spacing($spacing, $prefix, $suffix);
+  @include space-y-spacing($spacing, $prefix, $suffix);
+}
+
+@include make-spaces();
+// @each $deivce in map-keys($devices) {
+//   @include media-device($deivce) {
+//     @include make-spaces("." + selector-escape($deivce + ":"));
+//   }
+// }

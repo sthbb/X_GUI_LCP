@@ -1,0 +1,162 @@
+{
+  "ctype": "c-page",
+  "toolbar": {
+    "ctype": "c-form",
+    "inline": true,
+    "body": [
+      {
+        "ctype": "c-input-text",
+        "label": "frm_item_strip_generate_lotId",
+        "name": "lotId"
+      }
+    ],
+    "buttons": [
+      {
+        "ctype": "c-button",
+        "content": "a_Query",
+        "events": {
+          "click": {
+            "actions": [
+              {
+                "actionType": "toast",
+                "args": {
+                  "message": "${t('Strip_Edit_Message_02')}",
+                  "type": "warning"
+                },
+                "expression": "${ISEMPTY(lotId)}",
+                "stopAfterExpression": "${ISEMPTY(lotId)}"
+              },
+              {
+                "actionType": "toast",
+                "args": {
+                  "message": "${t('Strip_Edit_Message_06')}",
+                  "type": "warning"
+                },
+                "expression": "${!CHECKLOTIDFORMAT(lotId)}",
+                "stopAfterExpression": "${!CHECKLOTIDFORMAT(lotId)}"
+              },
+              {
+                "actionType": "component",
+                "componentId": "XTable",
+                "methodName": "setValue",
+                "dataMergeMode": "merge",
+                "data": {
+                  "lotId": "${lotId}",
+                  "PAGE_SIZE": "${pageSize}",
+                  "START": "${currentPage}"
+                }
+              },
+              {
+                "actionType": "component",
+                "componentId": "XTable",
+                "methodName": "reload"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "body": [
+    {
+      "id": "XTable",
+      "ctype": "c-crud",
+      "pageMode": "server",
+      "events": {
+        "rowclick": {
+          "actions": [
+            {
+              "actionType": "dialog",
+              "dialog": {
+                "id": "dg",
+                "title": "Strip生成",
+                "width": "1500px",
+                "body": [
+                  {
+                    "ctype": "c-strip-generate-modal",
+                    "lotId": "${evt.event.LOT_ID}",
+                    "stripId": "${evt.event.STRIP_ID}",
+                    "eqpId": "${EQP_ID}"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "columns": [
+        {
+          "type": "index",
+          "label": "tb_menu_index",
+          "align": "center",
+          "width": 60
+        },
+        {
+          "prop": "STRIP_ID",
+          "label": "tb_strip_sum_stripId"
+        },
+        {
+          "prop": "LOT_ID",
+          "label": "tb_strip_sum_lotId"
+        },
+        {
+          "prop": "EQP_ID",
+          "label": "tb_strip_sum_eqpId"
+        },
+        {
+          "prop": "GOOD_QTY",
+          "label": "tb_strip_sum_goodQty"
+        },
+        {
+          "prop": "REJECT_QTY",
+          "label": "tb_strip_sum_ngQty"
+        },
+        {
+          "prop": "DUMMY_QTY",
+          "label": "tb_strip_sum_dummyQty"
+        },
+        {
+          "prop": "X_OUT_QTY",
+          "label": "tb_strip_sum_xOutQty"
+        },
+        {
+          "prop": "CURR_PASS",
+          "label": "tb_strip_sum_currPass"
+        },
+        {
+          "prop": "TOTAL_PASS",
+          "label": "tb_strip_sum_totalPass"
+        },
+        {
+          "prop": "EVENT_USER",
+          "label": "tb_strip_sum_eventUser"
+        },
+        {
+          "prop": "EVENT_NAME",
+          "label": "tb_strip_sum_eventName"
+        },
+        {
+          "prop": "EVENT_TIME",
+          "label": "tb_strip_sum_eventTime"
+        }
+      ],
+      "dataSource": {
+        "ctype": "api",
+        "atype": "restful",
+        "init": false,
+        "method": "post",
+        "reqData": {
+          "LOT_ID": "${lotId}",
+          "PAGE_SIZE": "${pageSize}",
+          "START": "${currentPage}"
+        },
+        "repFormat": {
+          "total": "${recordsTotal}",
+          "records": "${list}"
+        },
+        "trackExpression": "${currentPage},${pageSize}",
+        "url": "/api/StripMap/QueryStripGenerate"
+      }
+    }
+  ]
+}

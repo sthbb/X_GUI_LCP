@@ -1,0 +1,263 @@
+{
+  "ctype": "c-page",
+  "toolbar": {
+    "ctype": "c-form",
+    "inline": true,
+    "body": [
+      {
+        "ctype": "c-input-text",
+        "label": "keyword"
+      }
+    ],
+    "buttons": [
+      {
+        "ctype": "c-button",
+        "content": "a_Query",
+        "type": "primary",
+        "events": {
+          "click": {
+            "actions": [
+              {
+                "actionType": "component",
+                "componentId": "XTable",
+                "methodName": "setValue",
+                "dataMergeMode": "merge",
+                "data": {
+                  "codeOrName": "${keyword}"
+                }
+              },
+              {
+                "actionType": "component",
+                "componentId": "XTable",
+                "methodName": "reload"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "ctype": "c-action",
+        "actionType": "reset",
+        "content": "btn_reset"
+      },
+      {
+        "ctype": "c-button",
+        "content": "a_add",
+        "reload": "XTable",
+        "events": {
+          "click": {
+            "actions": [
+              {
+                "actionType": "dialog",
+                "dialog": {
+                  "title": "添加",
+                  "body": [
+                    {
+                      "ctype": "c-form",
+                      "submitApi": {
+                        "atype": "restful",
+                        "method": "post",
+                        "url": "/api/SystemManagement/SaveI18n",
+                        "reqData": {
+                          "KEY": "${KEY}",
+                          "CN": "${CN}",
+                          "EN": "${EN}",
+                          "KO": "${KO}"
+                        }
+                      },
+                      "body": [
+                        {
+                          "ctype": "c-input-text",
+                          "name": "KEY",
+                          "label": "i18n_key"
+                        },
+                        {
+                          "ctype": "c-input-text",
+                          "name": "CN",
+                          "label": "i18n_cn"
+                        },
+                        {
+                          "ctype": "c-input-text",
+                          "name": "EN",
+                          "label": "i18n_en"
+                        },
+                        {
+                          "ctype": "c-input-text",
+                          "name": "KO",
+                          "label": "i18n_ko"
+                        }
+                      ],
+                      "buttons": [
+                        {
+                          "ctype": "c-action",
+                          "content": "保存",
+                          "type": "primary",
+                          "actionType": "submit",
+                          "close": true,
+                          "reload": "XTable"
+                        },
+                        {
+                          "ctype": "c-action",
+                          "actionType": "closeDialog",
+                          "content": "btn_cancel"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "body": [
+    {
+      "id": "XTable",
+      "ctype": "c-crud",
+      "pageMode": "server",
+      "columns": [
+        {
+          "type": "index",
+          "label": "tb_menu_index",
+          "align": "center",
+          "width": 60
+        },
+        {
+          "prop": "KEY",
+          "align": "center",
+          "label": "i18n_key"
+        },
+        {
+          "prop": "CN",
+          "align": "center",
+          "label": "i18n_cn"
+        },
+        {
+          "prop": "EN",
+          "align": "center",
+          "label": "i18n_en"
+        },
+        {
+          "prop": "KO",
+          "align": "center",
+          "label": "i18n_ko"
+        },
+        {
+          "prop": "Operation",
+          "align": "center",
+          "label": "a_action",
+          "render": [
+            {
+              "ctype": "c-button",
+              "content": "tb_menu_edit",
+              "reload": "XTable",
+              "events": {
+                "click": {
+                  "actions": [
+                    {
+                      "actionType": "dialog",
+                      "dialog": {
+                        "title": "编辑",
+                        "body": [
+                          {
+                            "ctype": "c-form",
+                            "submitApi": {
+                              "atype": "restful",
+                              "method": "post",
+                              "url": "/api/SystemManagement/SaveI18n",
+                              "reqData": {
+                                "KEY": "${KEY}",
+                                "CN": "${CN}",
+                                "EN": "${EN}",
+                                "KO": "${KO}"
+                              }
+                            },
+                            "body": [
+                              {
+                                "ctype": "c-input-text",
+                                "name": "KEY",
+                                "label": "i18n_key"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "CN",
+                                "label": "i18n_cn"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "EN",
+                                "label": "i18n_en"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "KO",
+                                "label": "i18n_ko"
+                              }
+                            ],
+                            "buttons": [
+                              {
+                                "ctype": "c-action",
+                                "content": "保存",
+                                "type": "primary",
+                                "actionType": "submit",
+                                "close": true,
+                                "reload": "XTable"
+                              },
+                              {
+                                "ctype": "c-action",
+                                "actionType": "closeDialog",
+                                "content": "btn_cancel"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "ctype": "c-action",
+              "content": "删除",
+              "actionType": "ajax",
+              "api": {
+                "method": "post",
+                "atype": "restful",
+                "reqData": {
+                  "KEY": "${KEY}",
+                  "CN": "${CN}",
+                  "EN": "${EN}",
+                  "KO": "${KO}"
+                },
+                "url": "/api/SystemManagement/DelI18n"
+              },
+              "confirm": {
+                "message": "确认删除该数据？"
+              },
+              "reload": "XTable"
+            }
+          ]
+        }
+      ],
+      "dataSource": {
+        "ctype": "api",
+        "atype": "restful",
+        "init": true,
+        "method": "get",
+        "reqData": {
+          "codeOrName": "${codeOrName}",
+          "Page": "${currentPage}",
+          "Size": "${pageSize}"
+        },
+        "repFormat": {
+          "records": "${records}",
+          "total": "${records[0].TOTAL}"
+        },
+        "url": "/api/SystemManagement/GetI18nByPage"
+      }
+    }
+  ]
+}

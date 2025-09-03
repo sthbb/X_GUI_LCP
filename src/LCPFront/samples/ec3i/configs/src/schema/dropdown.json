@@ -1,0 +1,176 @@
+{
+    "ctype": "c-page",
+    "body": [
+        {
+            "ctype": "tpl",
+            "tpl": "<b>基本用法</b>"
+        },
+        {
+            "ctype": "c-divider"
+        },
+        {
+            "ctype": "c-dropdown",
+            "name": "dropdown",
+            "label": "下拉菜单",
+            "buttons": [
+                {
+                    "type": "button",
+                    "label": "按钮1",
+                    "disabled": true
+                },
+                {
+                    "type": "button",
+                    "label": "按钮2"
+                },
+                {
+                    "type": "button",
+                    "label": "按钮3"
+                }
+            ]
+        },
+        {
+            "ctype": "c-divider"
+        },
+        {
+            "ctype": "tpl",
+            "tpl": "<b>分组展示模式</b>"
+        },
+        {
+            "ctype": "c-divider"
+        },
+        {
+            "ctype": "c-dropdown",
+            "name": "dropdown",
+            "label": "下拉菜单",
+            "buttons": [
+                {
+                    "label": "RD",
+                    "icon": "fa fa-user",
+                    "children": [
+                        {
+                            "ctype": "c-button",
+                            "icon": "fa fa-user",
+                            "label": "前端FE"
+                        },
+                        {
+                            "ctype": "c-button",
+                            "label": "后端RD"
+                        }
+                    ]
+                },
+                {
+                    "label": "QA",
+                    "icon": "fa fa-user",
+                    "children": [
+                        {
+                            "ctype": "c-button",
+                            "label": "测试QA"
+                        },
+                        {
+                            "ctype": "c-button",
+                            "label": "交付测试DQA",
+                            "disabled": true
+                        },
+                        {
+                            "ctype": "c-divider"
+                        }
+                    ]
+                },
+                {
+                    "label": "Manager",
+                    "icon": "fa fa-user",
+                    "children": [
+                        {
+                            "ctype": "c-button",
+                            "label": "项目经理PM"
+                        },
+                        {
+                            "ctype": "c-button",
+                            "label": "项目管理中心PMO",
+                            "visibleOn": false
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "ctype": "c-divider"
+        },
+        {
+            "ctype": "tpl",
+            "tpl": "<b>设置图标</b>"
+        },
+        {
+            "ctype": "c-divider"
+        },
+        {
+            "ctype": "c-dropdown",
+            "name": "dropdown2",
+            "label": "下拉菜单",
+            "icon": "fa fa-home",
+            "buttons": [
+                {
+                    "ctype": "c-button",
+                    "label": "按钮1",
+                    "disabled": true
+                },
+                {
+                    "ctype": "c-button",
+                    "label": "按钮2"
+                },
+                {
+                    "ctype": "c-button",
+                    "icon": "fa fa-user",
+                    "label": "按钮3"
+                }
+            ]
+        },
+        {
+            "ctype": "c-divider"
+        },
+        {
+            "ctype": "tpl",
+            "tpl": "<b>设置右侧图标</b>"
+        },
+        {
+            "ctype": "c-divider"
+        },
+        {
+            "ctype": "c-dropdown",
+            "name": "dropdown2",
+            "label": "下拉菜单",
+            "rightIcon": "fa fa-ellipsis-v",
+            "buttons": [
+                {
+                    "ctype": "c-button",
+                    "label": "按钮1",
+                    "disabled": true
+                },
+                {
+                    "ctype": "c-button",
+                    "label": "按钮2"
+                },
+                {
+                    "ctype": "c-button",
+                    "icon": "fafa-user",
+                    "label": "按钮3"
+                }
+            ]
+        },
+        {
+            "ctype": "c-divider"
+        },
+        {
+            "ctype": "c-divider"
+        },
+        {
+            "ctype": "c-divider"
+        },
+        {
+            "ctype": "c-divider"
+        },
+        {
+            "ctype": "c-divider"
+        }
+    ]
+}

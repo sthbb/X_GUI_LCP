@@ -1,0 +1,121 @@
+@use './common.scss' as common;
+
+$valign: (
+  top:flex-start,
+  middle:center,
+  bottom:flex-end,
+  between:space-between
+);
+
+.c-grid-box {
+  display: flex !important;
+  flex-wrap: wrap;
+  // flex: 1; //暂时注释掉 若有需求后续考虑加一个是否撑满属性
+  box-sizing: border-box;
+
+  .c-grid-col {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+
+    @each $key, $value in $valign {
+      &.#{'c-grid-col-'+$key} {
+        justify-content: $value;
+      }
+    }
+  }
+
+  >div >.c-container-wrap,
+  >div >.c-container-wrap>.c-container-body {
+    height: 100%;
+  }
+
+}
+
+.c-grid-2d{
+  .c-container-wrap{
+    overflow: hidden;
+  }
+}
+
+@each $gridKey, $gridValue in common.$gaps {
+  .c-grid-#{$gridKey} {
+    margin-left: calc(#{$gridValue} /2 * -1);
+    margin-right: calc(#{$gridValue} / 2 * -1);
+
+    .c-grid-col {
+      padding-left: calc(#{$gridValue} / 2);
+      padding-right: calc(#{$gridValue} / 2);
+    }
+  }
+}
+
+$grid-col: (
+  1: 8.3333333333%,
+  2: 16.6666666667%,
+  3: 25%,
+  4: 33.3333333333%,
+  5: 41.6666666667%,
+  6: 50%,
+  7: 58.3333333333%,
+  8: 66.6666666667%,
+  9: 75%,
+  10: 83.3333333333%,
+  11: 91.6666666667%,
+  12: 100%,
+);
+// 手机端 xs
+@media (max-width: 768px) {
+  @each $colKey, $colValue in $grid-col {
+    .c-grid-col-xs#{$colKey} {
+      flex: 0 0 $colValue !important;
+      max-width: $colValue;
+      min-height: 1px;
+    }
+  }
+}
+
+// 768-992 sm
+@media screen and (min-width: 768px) {
+  @each $colKey, $colValue in $grid-col {
+    .c-grid-col-sm#{$colKey} {
+      flex: 0 0 $colValue !important;
+      max-width: $colValue;
+      min-height: 1px;
+    }
+  }
+}
+
+// 992-1200 md
+@media screen and (min-width: 992px) {
+  @each $colKey, $colValue in $grid-col {
+    .c-grid-col-md#{$colKey} {
+      flex: 0 0 $colValue !important;
+      max-width: $colValue;
+      min-height: 1px;
+    }
+  }
+}
+
+// 1200-1920 lg
+@media screen and (min-width: 1200px) {
+  @each $colKey, $colValue in $grid-col {
+    .c-grid-col-lg#{$colKey} {
+      flex: 0 0 $colValue !important;
+      max-width: $colValue;
+      min-height: 1px;
+    }
+  }
+}
+
+// >1920 大屏 xl
+@media screen and (min-width: 1920px) {
+  @each $colKey, $colValue in $grid-col {
+    .c-grid-col-xl#{$colKey} {
+      flex: 0 0 $colValue !important;
+      max-width: $colValue;
+      min-height: 1px;
+    }
+  }
+}

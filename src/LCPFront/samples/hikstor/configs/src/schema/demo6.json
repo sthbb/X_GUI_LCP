@@ -1,0 +1,373 @@
+{
+  "ctype": "c-page",
+  "body": [
+    {
+      "ctype": "c-form",
+      "inline": true,
+      "body": [
+        {
+          "ctype": "c-input-select",
+          "name": "ENUM_ID",
+          "label": "btn_enum_id",
+          "labelField": "label",
+          "valueField": "value",
+          "rules": [
+            {
+              "required": true,
+              "message": "Please input Activity name",
+              "trigger": "blur"
+            }
+          ],
+          "clearable": true,
+          "dataSource": {
+            "ctype": "api",
+            "atype": "restful",
+            "init": true,
+            "sendOn": false,
+            "url": "/api/SystemManagement/GetEnumIds"
+          }
+        },
+        {
+          "ctype": "c-button",
+          "content": "a_Query",
+          "events": {
+            "click": {
+              "actions": [
+                {
+                  "actionType": "component",
+                  "componentId": "XTable",
+                  "methodName": "setValue",
+                  "args": {
+                    "dataMergeMode": "merge",
+                    "data": {
+                      "enumId": "${ENUM_ID}"
+                    }
+                  }
+                },
+                {
+                  "actionType": "component",
+                  "componentId": "XTable",
+                  "methodName": "reload"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "ctype": "c-button",
+          "content": "a_add",
+          "events": {
+            "click": {
+              "actions": [
+                {
+                  "actionType": "dialog",
+                  "dialog": {
+                    "title": "a_add",
+                    "body": [
+                      {
+                        "ctype": "c-form",
+                        "inline": true,
+                        "submitApi": {
+                          "atype": "restful",
+                          "method": "post",
+                          "url": "/api/SystemManagement/SaveEnumDefVal",
+                          "reqData": {
+                            "ENUM_ID": "${ENUM_ID}",
+                            "ENUM_VAL": "${ENUM_VAL}",
+                            "ENUM_VAL_DESC": "${ENUM_VAL_DESC}",
+                            "DEFAULT_FLAG": "${DEFAULT_FLAG}",
+                            "DISPLAY_COLOR": "${DISPLAY_COLOR}",
+                            "SUPER": "${SUPER}",
+                            "SEQ": "${SEQ}",
+                            "ACTION_STR": "${ACTION_STR}"
+                          }
+                        },
+                        "body": [
+                          {
+                            "ctype": "c-input-select",
+                            "name": "ENUM_ID",
+                            "label": "tb_enum_id",
+                            "labelField": "label",
+                            "valueField": "value",
+                            "rules": [
+                              {
+                                "required": true,
+                                "message": "Please input Activity name",
+                                "trigger": "blur"
+                              }
+                            ],
+                            "clearable": true,
+                            "dataSource": {
+                              "ctype": "api",
+                              "atype": "restful",
+                              "init": true,
+                              "sendOn": false,
+                              "url": "/api/SystemManagement/GetEnumIds"
+                            }
+                          },
+                          {
+                            "ctype": "c-input-text",
+                            "name": "ENUM_VAL",
+                            "label": "tb_enum_val",
+                            "rules": [
+                              {
+                                "required": true,
+                                "message": "a_selectEmpty",
+                                "trigger": "blur"
+                              }
+                            ]
+                          },
+                          {
+                            "ctype": "c-input-text",
+                            "name": "ENUM_VAL_DESC",
+                            "label": "tb_enum_val_desc"
+                          },
+                          {
+                            "ctype": "c-input-text",
+                            "name": "DEFAULT_FLAG",
+                            "label": "tb_enum_default_flag"
+                          },
+                          {
+                            "ctype": "c-input-text",
+                            "name": "DISPLAY_COLOR",
+                            "label": "tb_enum_display_color"
+                          },
+                          {
+                            "ctype": "c-input-text",
+                            "name": "SUPER",
+                            "label": "tb_enum_super"
+                          },
+                          {
+                            "ctype": "c-input-text",
+                            "name": "SEQ",
+                            "label": "tb_enum_seq"
+                          },
+                          {
+                            "ctype": "c-input-text",
+                            "name": "ACTION_STR",
+                            "label": "tb_enum_action_str"
+                          },
+                          {
+                            "ctype": "c-button",
+                            "content": "保存",
+                            "actionType": "submit"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "XTable",
+      "ctype": "c-crud",
+      "pageMode": "server",
+      "columns": [
+        {
+          "type": "index",
+          "label": "tb_menu_index",
+          "align": "center",
+          "width": 60,
+          "fixed": "left"
+        },
+        {
+          "prop": "ENUM_ID",
+          "label": "tb_enum_id"
+        },
+        {
+          "prop": "ENUM_VAL",
+          "label": "tb_enum_val"
+        },
+        {
+          "prop": "ENUM_VAL_DESC",
+          "label": "tb_enum_val_desc"
+        },
+        {
+          "prop": "DEFAULT_FLAG",
+          "label": "tb_enum_default_flag"
+        },
+        {
+          "prop": "DISPLAY_COLOR",
+          "label": "tb_enum_display_color"
+        },
+        {
+          "prop": "SUPER",
+          "label": "tb_enum_super"
+        },
+        {
+          "prop": "SEQ",
+          "label": "tb_enum_seq"
+        },
+        {
+          "prop": "ACTION_STR",
+          "label": "tb_enum_action_str"
+        },
+        {
+          "prop": "Operation",
+          "label": "tb_operation",
+          "width": 180,
+          "fixed": "left",
+          "render": [
+            {
+              "ctype": "c-button",
+              "content": "修改",
+              "events": {
+                "click": {
+                  "actions": [
+                    {
+                      "actionType": "dialog",
+                      "dialog": {
+                        "title": "修改",
+                        "body": [
+                          {
+                            "ctype": "c-form",
+                            "inline": true,
+                            "submitApi": {
+                              "atype": "restful",
+                              "method": "post",
+                              "url": "/api/SystemManagement/EditEnumDefVal",
+                              "reqData": {
+                                "ENUM_ID": "${ENUM_ID}",
+                                "ENUM_VAL": "${ENUM_VAL}",
+                                "ENUM_VAL_DESC": "${ENUM_VAL_DESC}",
+                                "DEFAULT_FLAG": "${DEFAULT_FLAG}",
+                                "DISPLAY_COLOR": "${DISPLAY_COLOR}",
+                                "SUPER": "${SUPER}",
+                                "SEQ": "${SEQ}",
+                                "ACTION_STR": "${ACTION_STR}"
+                              }
+                            },
+                            "body": [
+                              {
+                                "ctype": "tpl",
+                                "tpl": "${ENUM_ID}"
+                              },
+                              {
+                                "ctype": "c-input-select",
+                                "name": "ENUM_ID",
+                                "label": "tb_enum_id",
+                                "labelField": "label",
+                                "valueField": "value",
+                                "rules": [
+                                  {
+                                    "required": true,
+                                    "message": "Please input Activity name",
+                                    "trigger": "change"
+                                  }
+                                ],
+                                "dataSource": {
+                                  "ctype": "api",
+                                  "atype": "restful",
+                                  "init": true,
+                                  "sendOn": true,
+                                  "url": "/api/SystemManagement/GetEnumIds"
+                                }
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "ENUM_VAL",
+                                "label": "tb_enum_val",
+                                "rules": [
+                                  {
+                                    "required": true,
+                                    "message": "a_selectEmpty",
+                                    "trigger": "blur"
+                                  }
+                                ]
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "ENUM_VAL_DESC",
+                                "label": "tb_enum_val_desc"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "DEFAULT_FLAG",
+                                "label": "tb_enum_default_flag"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "DISPLAY_COLOR",
+                                "label": "tb_enum_display_color"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "SUPER",
+                                "label": "tb_enum_super"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "SEQ",
+                                "label": "tb_enum_seq"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "ACTION_STR",
+                                "label": "tb_enum_action_str"
+                              },
+                              {
+                                "ctype": "c-button",
+                                "content": "保存",
+                                "actionType": "submit"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "ctype": "c-action",
+              "content": "删除",
+              "actionType": "ajax",
+              "api": {
+                "method": "post",
+                "atype": "restful",
+                "reqData": {
+                  "ENUM_ID": "${ENUM_ID}",
+                  "ENUM_VAL": "${ENUM_VAL}",
+                  "ENUM_VAL_DESC": "${ENUM_VAL_DESC}",
+                  "DEFAULT_FLAG": "${DEFAULT_FLAG}",
+                  "DISPLAY_COLOR": "${DISPLAY_COLOR}",
+                  "SUPER": "${SUPER}",
+                  "SEQ": "${SEQ}",
+                  "ACTION_STR": "${ACTION_STR}"
+                },
+                "url": "/api/SystemManagement/DelEnumDefVal"
+              },
+              "confirm": {
+                "message": "确认删除该数据？"
+              }
+            }
+          ]
+        }
+      ],
+      "dataSource": {
+        "ctype": "api",
+        "atype": "restful",
+        "init": true,
+        "sendOn": true,
+        "method": "get",
+        "reqData": {
+          "enumId": "${enumId}",
+          "start": "${currentPage-1}",
+          "slen": "${pageSize}"
+        },
+        "repFormat": {
+          "total": "${recordsTotal}",
+          "records": "${list}"
+        },
+        "trackExpression": "${currentPage},${pageSize}",
+        "url": "/api/SystemManagement/GetEnumDefValFull"
+      }
+    }
+  ]
+}

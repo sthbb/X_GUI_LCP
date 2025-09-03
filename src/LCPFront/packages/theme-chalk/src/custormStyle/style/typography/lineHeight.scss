@@ -1,0 +1,64 @@
+@use "sass:map";
+@use "sass:string";
+@import "../../variables.scss";
+@import "../../functions.scss";
+@import "../../mixins.scss";
+
+/* markdown
+
+---
+title: Line Height
+---
+
+| Class       | Properties               |
+| ----------- | ------------------------ |
+| leading-3 | line-height: 12px |
+| leading-4 | line-height: 16px |
+| leading-5 | line-height: 20px |
+| leading-6 | line-height: 24px |
+| leading-7 | line-height: 28px |
+| leading-8 | line-height: 32px |
+| leading-9 | line-height: 36px |
+| leading-10 | line-height: 40px |
+| leading-none | line-height: 1 |
+| leading-tight | line-height: 1.25 |
+| leading-snug | line-height: 1.375 |
+| leading-normal | line-height: 1.5 |
+| leading-relaxed | line-height: 1.625 |
+| leading-loose | line-height: 2 |
+
+
+*/
+@mixin make-line-height($prefix: ".") {
+  @each $name,
+    $value
+      in (
+        "3": 12px,
+        "4": 16px,
+        "5": 20px,
+        "6": 24px,
+        "7": 28px,
+        "8": 32px,
+        "9": 36px,
+        "10": 40px,
+        "none": 1,
+        "tight": 1.25,
+        "snug": 1.375,
+        "normal": 1.5,
+        "relaxed": 1.625,
+        "loose": 2
+      )
+  {
+    #{$prefix}leading-#{$name} {
+      line-height: $value;
+    }
+  }
+}
+
+@include make-line-height();
+// @each $deivce in map-keys($devices) {
+//   @include media-device($deivce) {
+//     @include make-line-height("." + selector-escape($deivce + ":"));
+//   }
+// }
+

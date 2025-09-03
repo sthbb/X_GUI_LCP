@@ -1,0 +1,428 @@
+{
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiTUFOVUFMIiwiVXNlcklEIjoiTUFOVUFMIiwiVXNlclBlcm1pc3Npb24iOiIiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOlsiYWRtaW4iLCJ1c2VyIiwiTWFuYWdlciJdLCJqdGkiOiI5YTQzNWY5MC03NWIxLTQzNzItYjViOC1mODJjMDhiZjJmZTIiLCJpYXQiOiIyMDIzLzkvMTIgODo0ODoxNyIsIm5iZiI6MTY5NDQ3OTY5NywiZXhwIjoxNjk0NDk0MDk3LCJpc3MiOiJ3dXhpeGlueGlhbmcuY29tIiwiYXVkIjoiV2ViQXBpIn0.-VprfOg-t1BD9J4WeJDP3EMF_1AKIFW6GnLT-eWJlxQ",
+  "user_name": "manual",
+  "user_id": "MANUAL",
+  "router": [
+    { "id": 1, "path": "home", "view": "home", "i18n": "mu_home" },
+    {
+      "id": 1003,
+      "path": "menu_mgmt",
+      "view": "systemManagement/menuManagement",
+      "i18n": "mu_menu_mgmt"
+    },
+    {
+      "id": 1005,
+      "path": "permission_mgmt",
+      "view": "systemManagement/permissionManagement",
+      "i18n": "mu_permissiom_mgmt"
+    },
+    {
+      "id": 1009,
+      "path": "i18n_mgmt",
+      "view": "systemManagement/i18nManagement",
+      "i18n": "mu_i18n_mgmt"
+    },
+    {
+      "id": 1010,
+      "path": "log_mgmt",
+      "view": "systemManagement/logManagement",
+      "i18n": "mu_log_mgmt"
+    },
+    {
+      "id": 2302,
+      "path": "eqpStateReport",
+      "view": "eqp/eqpStateReport",
+      "i18n": "mu_eqpStateReport"
+    },
+    {
+      "id": 2222,
+      "path": "groupPermissionManagement",
+      "view": "systemManagement/groupPermissionManagement",
+      "i18n": "mu_grouppermissiom_mgmt"
+    },
+    {
+      "id": 2223,
+      "path": "approverManager",
+      "view": "systemManagement/approverManager",
+      "i18n": "approverManager"
+    },
+    {
+      "id": 2262,
+      "path": "enumParaConfig",
+      "view": "systemManagement/enumTypeMgmt",
+      "i18n": "enumParaConfig"
+    },
+    {
+      "id": 2323,
+      "path": "recipeUpload",
+      "view": "recipeManagement/recipeUpload",
+      "i18n": "mu_recipeUpload"
+    },
+    {
+      "id": 2326,
+      "path": "RecipeApprove",
+      "view": "recipeManagement/recipeApprove",
+      "i18n": "mu_recipeapprove"
+    },
+    {
+      "id": 2330,
+      "path": "recipeApproveHistory",
+      "view": "rms/recipeApproveHistory",
+      "i18n": "mu_recipeapprovehistory"
+    },
+    {
+      "id": 2331,
+      "path": "paramCheckHistory",
+      "view": "rms/paramCheckHistory",
+      "i18n": "mu_paramcheckhistory"
+    },
+    {
+      "id": 2347,
+      "path": "warmUpRuleManagement",
+      "view": "rms/warmUpRuleManagement",
+      "i18n": "mu_warmUpRuleManagement"
+    },
+    {
+      "id": 2348,
+      "path": "warmUpRule_model ",
+      "view": "mdm/warmUpRuleModelView",
+      "i18n": "mu_warmUpRule_Model"
+    },
+    {
+      "id": 2349,
+      "path": "recipeManagementHistory",
+      "view": "rms/recipeManagementHistory",
+      "i18n": "mu_recipeManagementHistory"
+    },
+    {
+      "id": 2542,
+      "path": "fabEqpJobList",
+      "view": "board/FabEqp",
+      "i18n": "mu_eqpJobList"
+    },
+    {
+      "id": 2562,
+      "path": "port_model",
+      "view": "mdm/eqpPortModelView",
+      "i18n": "mu_portMgmt_Model"
+    },
+    {
+      "id": 2563,
+      "path": "chamber_model",
+      "view": "mdm/chamberModelView",
+      "i18n": "mu_chamber_Model"
+    },
+    {
+      "id": 2502,
+      "path": "alarmHist",
+      "view": "eqp/alarmHist",
+      "i18n": "mu_alarmhist"
+    },
+    {
+      "id": 2522,
+      "path": "eqp_model",
+      "view": "eqp/eqpInfoModelView",
+      "i18n": "mu_eqpMgmt_Model"
+    }
+  ],
+  "menus": [
+    {
+      "id": 1,
+      "url": "home",
+      "icon": "el-icon-s-home",
+      "name": "首页",
+      "index": 1,
+      "i18n_key": "mu_home",
+      "subs": []
+    },
+    {
+      "id": 2422,
+      "icon": "fa fa-area-chart",
+      "name": "EPT",
+      "index": 10,
+      "i18n_key": "EPT",
+      "subs": [
+        {
+          "MENU_ID": 2302,
+          "INDEX": 0,
+          "NAME": "设备状态报告",
+          "I18N_KEY": "mu_eqpStateReport",
+          "URL": "eqpStateReport",
+          "ICON": "fa fa-bars",
+          "PARENT_ID": 2422,
+          "VIEW_URL": "eqp/eqpStateReport",
+          "IS_SHOW": true,
+          "UPDATE_DATE": "0001-01-01 00:00:00"
+        },
+        {
+          "MENU_ID": 2542,
+          "INDEX": 2,
+          "NAME": "作业显示",
+          "I18N_KEY": "mu_eqpJobList",
+          "URL": "fabEqpJobList",
+          "ICON": "fa fa-address-card-o",
+          "PARENT_ID": 2422,
+          "VIEW_URL": "board/FabEqp",
+          "IS_SHOW": true,
+          "UPDATE_DATE": "0001-01-01 00:00:00"
+        }
+      ]
+    },
+    {
+      "id": 1099,
+      "icon": "fa fa-archive",
+      "name": "MDM",
+      "index": 13,
+      "i18n_key": "mu_mdm",
+      "subs": [
+        {
+          "MENU_ID": 2522,
+          "INDEX": 1,
+          "NAME": "设备信息建模",
+          "I18N_KEY": "mu_eqpMgmt_Model",
+          "URL": "eqp_model",
+          "ICON": "el-icon-data-board",
+          "PARENT_ID": 1099,
+          "VIEW_URL": "eqp/eqpInfoModelView",
+          "IS_SHOW": true,
+          "UPDATE_DATE": "0001-01-01 00:00:00"
+        },
+        {
+          "MENU_ID": 2563,
+          "INDEX": 2,
+          "NAME": "CHAMBER建模",
+          "I18N_KEY": "mu_chamber_Model",
+          "URL": "chamber_model",
+          "ICON": "fa fa-life-bouy",
+          "PARENT_ID": 1099,
+          "VIEW_URL": "mdm/chamberModelView",
+          "IS_SHOW": true,
+          "UPDATE_DATE": "0001-01-01 00:00:00"
+        },
+        {
+          "MENU_ID": 2562,
+          "INDEX": 3,
+          "NAME": "PORT信息建模",
+          "I18N_KEY": "mu_portMgmt_Model",
+          "URL": "port_model",
+          "ICON": "fa fa-sun-o",
+          "PARENT_ID": 1099,
+          "VIEW_URL": "mdm/eqpPortModelView",
+          "IS_SHOW": true,
+          "UPDATE_DATE": "0001-01-01 00:00:00"
+        },
+        {
+          "MENU_ID": 2348,
+          "INDEX": 4,
+          "NAME": "WarmUp建模",
+          "I18N_KEY": "mu_warmUpRule_Model",
+          "URL": "warmUpRule_model ",
+          "ICON": "fa fa-compass",
+          "PARENT_ID": 1099,
+          "VIEW_URL": "mdm/warmUpRuleModelView",
+          "IS_SHOW": true,
+          "UPDATE_DATE": "0001-01-01 00:00:00"
+        }
+      ]
+    },
+    {
+      "id": 2322,
+      "icon": "fa fa-american-sign-language-interpreting",
+      "name": "Recipe管理",
+      "index": 17,
+      "i18n_key": "mu_rms",
+      "subs": [
+        {
+          "MENU_ID": 2323,
+          "INDEX": 1,
+          "NAME": "Recipe上传",
+          "I18N_KEY": "mu_recipeUpload",
+          "URL": "recipeUpload",
+          "ICON": "fa fa-cloud-upload",
+          "PARENT_ID": 2322,
+          "VIEW_URL": "recipeManagement/recipeUpload",
+          "IS_SHOW": true,
+          "REMARKS": "程序上传管理",
+          "UPDATE_DATE": "0001-01-01 00:00:00"
+        },
+        {
+          "MENU_ID": 2326,
+          "INDEX": 3,
+          "NAME": "Recipe审核",
+          "I18N_KEY": "mu_recipeapprove",
+          "URL": "RecipeApprove",
+          "ICON": "fa fa-codiepie",
+          "PARENT_ID": 2322,
+          "VIEW_URL": "recipeManagement/recipeApprove",
+          "IS_SHOW": true,
+          "REMARKS": "NULL",
+          "UPDATE_DATE": "0001-01-01 00:00:00"
+        },
+        {
+          "MENU_ID": 2347,
+          "INDEX": 8,
+          "NAME": "WarmUp管理 ",
+          "I18N_KEY": "mu_warmUpRuleManagement",
+          "URL": "warmUpRuleManagement",
+          "ICON": "fa fa-adjust",
+          "PARENT_ID": 2322,
+          "VIEW_URL": "rms/warmUpRuleManagement",
+          "IS_SHOW": true,
+          "UPDATE_DATE": "0001-01-01 00:00:00"
+        }
+      ]
+    },
+    {
+      "id": 2362,
+      "icon": "fa fa-calendar",
+      "name": "履历",
+      "index": 19,
+      "i18n_key": "mu_rms_hist",
+      "subs": [
+        {
+          "MENU_ID": 2330,
+          "INDEX": 1,
+          "NAME": "Recipe履历",
+          "I18N_KEY": "mu_recipeapprovehistory",
+          "URL": "recipeApproveHistory",
+          "ICON": "fa fa-file-text-o",
+          "PARENT_ID": 2362,
+          "VIEW_URL": "rms/recipeApproveHistory",
+          "IS_SHOW": true,
+          "REMARKS": "NULL",
+          "UPDATE_DATE": "0001-01-01 00:00:00"
+        },
+        {
+          "MENU_ID": 2331,
+          "INDEX": 3,
+          "NAME": "参数比对履历",
+          "I18N_KEY": "mu_paramcheckhistory",
+          "URL": "paramCheckHistory",
+          "ICON": "fa fa-file-excel-o",
+          "PARENT_ID": 2362,
+          "VIEW_URL": "rms/paramCheckHistory",
+          "IS_SHOW": true,
+          "REMARKS": "NULL",
+          "UPDATE_DATE": "0001-01-01 00:00:00"
+        },
+        {
+          "MENU_ID": 2349,
+          "INDEX": 4,
+          "NAME": "参数管理履历",
+          "I18N_KEY": "mu_recipeManagementHistory",
+          "URL": "recipeManagementHistory",
+          "ICON": "fa fa-file-archive-o",
+          "PARENT_ID": 2362,
+          "VIEW_URL": "rms/recipeManagementHistory",
+          "IS_SHOW": true,
+          "UPDATE_DATE": "0001-01-01 00:00:00"
+        },
+        {
+          "MENU_ID": 2502,
+          "INDEX": 5,
+          "NAME": "报警履历",
+          "I18N_KEY": "mu_alarmhist",
+          "URL": "alarmHist",
+          "ICON": "fa fa-file-audio-o",
+          "PARENT_ID": 2362,
+          "VIEW_URL": "eqp/alarmHist",
+          "IS_SHOW": true,
+          "UPDATE_DATE": "0001-01-01 00:00:00"
+        }
+      ]
+    },
+    {
+      "id": 1002,
+      "icon": "el-icon-s-tools",
+      "name": "系统管理",
+      "index": 9999,
+      "i18n_key": "mu_system_mgmt",
+      "subs": [
+        {
+          "MENU_ID": 1003,
+          "INDEX": 0,
+          "NAME": "菜单管理",
+          "I18N_KEY": "mu_menu_mgmt",
+          "URL": "menu_mgmt",
+          "ICON": "fa fa-address-card-o",
+          "PARENT_ID": 1002,
+          "VIEW_URL": "systemManagement/menuManagement",
+          "IS_SHOW": true,
+          "UPDATE_DATE": "0001-01-01 00:00:00"
+        },
+        {
+          "MENU_ID": 2262,
+          "INDEX": 1,
+          "NAME": "枚举配置",
+          "I18N_KEY": "enumParaConfig",
+          "URL": "enumParaConfig",
+          "ICON": "fa fa-align-left",
+          "PARENT_ID": 1002,
+          "VIEW_URL": "systemManagement/enumTypeMgmt",
+          "IS_SHOW": true,
+          "UPDATE_DATE": "0001-01-01 00:00:00"
+        },
+        {
+          "MENU_ID": 2223,
+          "INDEX": 2,
+          "NAME": "程序审核人员分配",
+          "I18N_KEY": "approverManager",
+          "URL": "approverManager",
+          "ICON": "fa fa-user-md",
+          "PARENT_ID": 1002,
+          "VIEW_URL": "systemManagement/approverManager",
+          "IS_SHOW": true,
+          "UPDATE_DATE": "0001-01-01 00:00:00"
+        },
+        {
+          "MENU_ID": 2222,
+          "INDEX": 3,
+          "NAME": "用户组管理",
+          "I18N_KEY": "mu_grouppermissiom_mgmt",
+          "URL": "groupPermissionManagement",
+          "ICON": "fa fa-group",
+          "PARENT_ID": 1002,
+          "VIEW_URL": "systemManagement/groupPermissionManagement",
+          "IS_SHOW": true,
+          "UPDATE_DATE": "0001-01-01 00:00:00"
+        },
+        {
+          "MENU_ID": 1005,
+          "INDEX": 4,
+          "NAME": "用户管理",
+          "I18N_KEY": "mu_permissiom_mgmt",
+          "URL": "permission_mgmt",
+          "ICON": "fa fa-user",
+          "PARENT_ID": 1002,
+          "VIEW_URL": "systemManagement/permissionManagement",
+          "IS_SHOW": true,
+          "UPDATE_DATE": "0001-01-01 00:00:00"
+        },
+        {
+          "MENU_ID": 1009,
+          "INDEX": 5,
+          "NAME": "多语言管理",
+          "I18N_KEY": "mu_i18n_mgmt",
+          "URL": "i18n_mgmt",
+          "ICON": "fa fa-meetup",
+          "PARENT_ID": 1002,
+          "VIEW_URL": "systemManagement/i18nManagement",
+          "IS_SHOW": true,
+          "UPDATE_DATE": "0001-01-01 00:00:00"
+        },
+        {
+          "MENU_ID": 1010,
+          "INDEX": 6,
+          "NAME": "日志管理",
+          "I18N_KEY": "mu_log_mgmt",
+          "URL": "log_mgmt",
+          "ICON": "fa fa-file-text-o",
+          "PARENT_ID": 1002,
+          "VIEW_URL": "systemManagement/logManagement",
+          "IS_SHOW": true,
+          "UPDATE_DATE": "0001-01-01 00:00:00"
+        }
+      ]
+    }
+  ]
+}

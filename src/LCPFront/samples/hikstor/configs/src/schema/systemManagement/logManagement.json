@@ -1,0 +1,148 @@
+{
+  "ctype": "c-page",
+  "toolbar": {
+    "ctype": "c-form",
+    "inline": true,
+    "body": [
+      {
+        "id": "selectId",
+        "ctype": "c-input-select",
+        "name": "logId",
+        "labelField": "label",
+        "valueField": "value",
+        "clearable": true,
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": true,
+          "url": "/api/LogFile/GetFileList"
+        },
+        "events": {
+          "change": {
+            "actions": [
+              {
+                "actionType": "component",
+                "componentId": "XTable",
+                "methodName": "setValue",
+                "dataMergeMode": "merge",
+                "data": {
+                  "logId": "${logId}"
+                }
+              },
+              {
+                "actionType": "component",
+                "componentId": "XTable",
+                "methodName": "reload"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "buttons": [
+      {
+        "ctype": "c-button",
+        "type": "danger",
+        "content": "a_del",
+        "events": {
+          "click": {
+            "actions": [
+              {
+                "actionType": "ajax",
+                "api": {
+                  "method": "get",
+                  "atype": "restful",
+                  "reqData": {
+                    "logFileName": "${logId}"
+                  },
+                  "url": "/api/LogFile/DelLogFile"
+                }
+              },
+              {
+                "actionType": "component",
+                "componentId": "XTable",
+                "methodName": "reload"
+              },
+              {
+                "actionType": "component",
+                "componentId": "selectId",
+                "methodName": "reload"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "body": [
+    {
+      "id": "XTable",
+      "ctype": "c-crud",
+      "pageMode": "client",
+      "columns": [
+        {
+          "type": "index",
+          "label": "tb_menu_index",
+          "align": "center",
+          "width": 60,
+          "fixed": "left"
+        },
+        {
+          "prop": "Category",
+          "label": "tb_log_category"
+        },
+        {
+          "prop": "Content",
+          "label": "tb_log_content"
+        },
+        {
+          "prop": "Loglevel",
+          "label": "tb_log_loglevel"
+        },
+        {
+          "prop": "Loglevel",
+          "label": "tb_log_loglevel"
+        },
+        {
+          "prop": "Operation",
+          "label": "a_action",
+          "width": 180,
+          "fixed": "right",
+          "align": "center",
+          "render": {
+            "ctype": "c-button",
+            "content": "tg_sfm_showDetail",
+            "events": {
+              "click": {
+                "actions": [
+                  {
+                    "actionType": "dialog",
+                    "dialog": {
+                      "title": "tg_sfm_showDetail",
+                      "body": [
+                        {
+                          "ctype": "tpl",
+                          "tpl": "${Content}"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "dataSource": {
+        "ctype": "api",
+        "atype": "restful",
+        "init": true,
+        "method": "get",
+        "reqData": {
+          "logFileName": "${logId}"
+        },
+        "url": "/api/LogFile/GetLogData"
+      }
+    }
+  ]
+}

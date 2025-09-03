@@ -1,0 +1,277 @@
+{
+  "ctype": "c-page",
+  "data": {
+    "EQP_TYPE": "DieBond",
+    "FAC_ID": "CZHY-C",
+    "dateTimeRange": [
+      "2020-01-01 00:00:00",
+      "2023-12-30 00:00:00"
+    ],
+    "setAction": "EnableRecipe"
+  },
+  "toolbar": {
+    "ctype": "c-form",
+    "inline": true,
+    "body": [
+      {
+        "ctype": "c-input-select",
+        "label": "tb_menu_eqpfactory1",
+        "name": "FAC_ID",
+        "clearable": true,
+        "labelField": "label",
+        "valueField": "value",
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": true,
+          "sendOn": false,
+          "url": "/api/Common/GetFactory"
+        }
+      },
+      {
+        "ctype": "c-input-select",
+        "label": "tb_eqp_type_kind",
+        "name": "EQP_TYPE",
+        "clearable": true,
+        "labelField": "ENUM_ID",
+        "valueField": "ENUM_VAL",
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": true,
+          "sendOn": false,
+          "url": "/api/EqpManagement/GetAllEqpStation"
+        }
+      },
+      {
+        "ctype": "c-input-select",
+        "label": "tb_model_id",
+        "name": "MODEL_ID",
+        "clearable": true,
+        "labelField": "label",
+        "valueField": "value",
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": false,
+          "sendOn": true,
+          "reqData": {
+            "facId": "${IF(ISEMPTY(FAC_ID),-1,FAC_ID)}",
+            "eqpType": "${IF(ISEMPTY(EQP_TYPE),-1,EQP_TYPE)}"
+          },
+          "trackExpression": "${FAC_ID},${EQP_TYPE}",
+          "url": "/api/Common/GetEqpModelByTypeByFacId"
+        }
+      },
+      {
+        "ctype": "c-input-select",
+        "label": "tb_eqp_id",
+        "name": "EQP_ID",
+        "clearable": true,
+        "labelField": "label",
+        "valueField": "value",
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": false,
+          "sendOn": true,
+          "reqData": {
+            "facId": "${IF(ISEMPTY(FAC_ID),-1,FAC_ID)}",
+            "eqpType": "${IF(ISEMPTY(EQP_TYPE),-1,EQP_TYPE)}",
+            "modelId": "${IF(ISEMPTY(MODEL_ID),-1,MODEL_ID)}"
+          },
+          "repFormat": {
+            "list": "${list}"
+          },
+          "trackExpression": "${FAC_ID},${EQP_TYPE},${MODEL_ID}",
+          "url": "/api/Common/GetEqpId"
+        }
+      },
+      {
+        "ctype": "c-input-text",
+        "label": "tb_alarm_id",
+        "name": "ALARM_ID"
+      },
+      {
+        "ctype": "c-input-select",
+        "label": "tb_menu_Alarm level",
+        "name": "ALARM_LEVEL",
+        "clearable": true,
+        "labelField": "label",
+        "valueField": "value",
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": true,
+          "sendOn": false,
+          "repFormat": {
+            "list": "${list}"
+          },
+          "url": "/api/Common/GetEqpAlarmLevel"
+        }
+      },
+      {
+        "ctype": "c-datetime-select",
+        "name": "dateTimeRange",
+        "label": "frm_item_strip_modifyRecords_dateRange",
+        "dateMode": "datetimerange"
+      }
+    ],
+    "buttons": [
+      {
+        "ctype": "c-button",
+        "type": "primary",
+        "content": "a_Query",
+        "events": {
+          "click": {
+            "actions": [
+              {
+                "actionType": "toast",
+                "expression": "${ISEMPTY(FAC_ID)}",
+                "args": {
+                  "type": "warning",
+                  "message": "${T('please_choose_factory')}"
+                },
+                "stopAfterExpression": "${ISEMPTY(FAC_ID)}"
+              },
+              {
+                "actionType": "toast",
+                "expression": "${ISEMPTY(EQP_TYPE)}",
+                "args": {
+                  "type": "warning",
+                  "message": "${T('rms_tip_equipment_station')}"
+                },
+                "stopAfterExpression": "${ISEMPTY(EQP_TYPE)}"
+              },
+              {
+                "actionType": "toast",
+                "expression": "${ISEMPTY(dateTimeRange)}",
+                "args": {
+                  "type": "warning",
+                  "message": "${T('tb_menu_pe_setime')}"
+                },
+                "stopAfterExpression": "${ISEMPTY(dateTimeRange)}"
+              },
+              {
+                "actionType": "component",
+                "componentId": "recipeDownloadHist",
+                "methodName": "setValue",
+                "dataMergeMode": "merge",
+                "data": {
+                  "facId": "${IF(ISEMPTY(FAC_ID),'',FAC_ID)}",
+                  "eqpType": "${EQP_TYPE}",
+                  "modelId": "${MODEL_ID}",
+                  "eqpId": "${EQP_ID}",
+                  "startTime": "${ DATETOSTR(SPLIT(dateTimeRange,',')[0])}",
+                  "endTime": "${ DATETOSTR(SPLIT(dateTimeRange,',')[1])}",
+                  "alarmId": "${ALARM_ID}",
+                  "alarmLevel": "${ALARM_LEVEL}"
+                }
+              },
+              {
+                "actionType": "component",
+                "componentId": "recipeDownloadHist",
+                "methodName": "reload"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "ctype": "c-output-file",
+        "content": "tb_menu_exportdata",
+        "fileName": "导出文件",
+        "name": "outputFile",
+        "label": "数据导出",
+        "type": "csv",
+        "requireParams": [
+          "dateTimeRange"
+        ],
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "method": "get",
+          "init": true,
+          "reqData": {
+            "facId": "${IF(ISEMPTY(FAC_ID),'',FAC_ID)}",
+            "eqpType": "${EQP_TYPE}",
+            "modelId": "${MODEL_ID}",
+            "eqpId": "${EQP_ID}",
+            "startTime": "${ DATETOSTR(SPLIT(dateTimeRange,',')[0])}",
+            "endTime": "${ DATETOSTR(SPLIT(dateTimeRange,',')[1])}",
+            "alarmId": "${ALARM_ID}",
+            "alarmLevel": "${ALARM_LEVEL}"
+          },
+          "url": "/api/Ept/GetEqpAlarmReporChart"
+        }
+      }
+    ]
+  },
+  "body": [
+    {
+      "id": "recipeDownloadHist",
+      "ctype": "c-crud",
+      "pageMode": "client",
+      "sortable": true,
+      "columns": [
+        {
+          "type": "index",
+          "label": "tb_menu_index",
+          "align": "center",
+          "width": 60
+        },
+        {
+          "prop": "ALARM_ID",
+          "label": "tb_menu_Alarmid1"
+        },
+        {
+          "prop": "EQP_ID",
+          "label": "tb_strip_trace_eqpId"
+        },
+        {
+          "prop": "ALARM_LEVEL",
+          "label": "tb_menu_Alarm level"
+        },
+        {
+          "prop": "ALARM_TEXT",
+          "label": "tb_menu_Alarm information"
+        },
+        {
+          "prop": "ALARM_STATE",
+          "label": "tb_menu_Alarmstatus1"
+        },
+        {
+          "prop": "EVENT_TIME",
+          "label": "tb_event_time"
+        },
+        {
+          "prop": "ALARM_DUR",
+          "label": "tb_menu_duration"
+        }
+      ],
+      "dataSource": {
+        "ctype": "api",
+        "atype": "restful",
+        "init": false,
+        "sendOn": true,
+        "method": "get",
+        "reqData": {
+          "facId": "${facId}",
+          "eqpType": "${eqpType}",
+          "modelId": "${modelId}",
+          "eqpId": "${eqpId}",
+          "startTime": "${ startTime}",
+          "endTime": "${ endTime}",
+          "alarmId": "${alarmId}",
+          "alarmLevel": "${alarmLevel}",
+          "currentPage": "${currentPage}",
+          "pageSize": "${pageSize}"
+        },
+        "repFormat": {
+          "records": "${alarm}"
+        },
+        "url": "/api/Ept/GetEqpAlarmReportByEqp"
+      }
+    }
+  ]
+}

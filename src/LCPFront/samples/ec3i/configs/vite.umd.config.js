@@ -1,0 +1,73 @@
+import { defineConfig } from "vite";
+import vue from "@vitejs/plugin-vue";
+import { resolve } from "path";
+
+// https://vitejs.dev/config/
+export default defineConfig({
+  plugins: [vue()],
+  define: {
+    "process.env": {},
+  },
+  // 打包配置
+  build: {
+    lib: {
+      entry: resolve(__dirname, "./src/libs.js"), // 设置入口文件
+      // name: "vite-lib", // 起个名字，安装、引入用
+      //fileName: (format) => `vite-lib.${format}.js`, // 打包后的文件名
+    },
+    sourcemap: true, // 输出.map文件
+    rollupOptions: {
+      // 确保外部化处理那些你不想打包进库的依赖
+      external: ["vue", "element-plus"],
+      output: [
+        {
+          //input: ["./src/index.js"],
+          // 在 UMD 构建模式下为这些外部化的依赖提供一个全局变量
+          format: "umd",
+          name: "lcp",
+          entryFileNames: "lcp_lib.umd.js",
+          globals: {
+            vue: "Vue",
+            "element-plus": "ElementPlus",
+            // "ant-design-vue": "ant-design-vue",
+          },
+        },
+      ],
+    },
+  },
+  //设置反向代理，跨域
+  server: {
+    fs: {
+      strict: false,
+    },
+    // host: '0.0.0.0',//设置地址：http://localhost
+    //port: 4500, // 设置服务启动端口号
+    // open: true, // 设置服务启动时是否自动打开浏览器
+    // cors: true, // 允许跨域
+    proxy: {
+      "/api": {
+        // target: "http://192.168.1.163:5001/", //代理的地址 V2
+        // target: "http://192.168.1.163:5009/", // V3
+        target: "http://192.168.1.163:5009/", //
+        // target: "http://localhost:5006/", //
+        changeOrigin: true,
+        //rewrite: (path) => path.replace(/^\/api/, '')//这里的/需要转义
+        //rewrite: (path) => path.replace(/^\/api\//, '/newapi/new')//这里的/需要转义
+        rewrite: (path) => path.replace(/^\/api\//, "/api/"), //这里的/需要转义
+      },
+      "/signalr": {
+        target: "http://192.168.1.163:5009/", // V3
+        changeOrigin: true,
+        ws: true,
+      },
+    },
+  },
+  resolve: {
+    alias: {
+      "@": resolve(__dirname, "./src"),
+      // "@codemirror": resolve(__dirname, "node_modules/@codemirror"),
+      // "@lezer": resolve(__dirname, "node_modules/@lezer"),
+      //"#": resolve(__dirname, "../../../packages/BPMDesign/packages"),
+    },
+  },
+});

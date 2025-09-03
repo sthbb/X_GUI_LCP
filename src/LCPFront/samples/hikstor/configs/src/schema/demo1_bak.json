@@ -1,0 +1,105 @@
+{
+    "ctype": "c-form",
+    "data": {
+      "user": "no one",
+      "items": ["A", "B", "C"]
+    },
+    "title": "Hello Demo",
+    "body": [
+      {
+        "ctype": "tpl",
+        "wrapper": "div",
+        "tpl": "<span>User: ${user}</span>"
+      },
+      {
+        "ctype": "tpl",
+        "wrapper": "div",
+        "tpl": "<% if (data.items && data.items.length) { %>Array: <% data.items.forEach(function(item) { %> <span class='label label-default'><%= item %></span> <% });} %>"
+      },
+      {
+        "ctype": "c-input-text",
+        "name": "user"
+      },
+      {
+        "ctype": "c-table",
+        "columns": [
+          {
+            "type": "selection",
+            "align": "center"
+          },
+          {
+            "type": "index",
+            "label": "tb_menu_index",
+            "align": "center",
+            "width": 60
+          },
+          {
+            "prop": "EQP_ID",
+            "label": "设备编号"
+          },
+          {
+            "prop": "EQP_ID",
+            "label": "设备编号"
+          },
+          {
+            "prop": "EQP_OBJ_ID",
+            "label": "tb_eqp_obj_id"
+          },
+          {
+            "prop": "MODEL_ID",
+            "label": "设备型号"
+          },
+          {
+            "prop": "EQP_TYPE",
+            "label": "设备工站"
+          },
+          {
+            "prop": "UPPER_EQP_ID",
+            "label": "上游设备编号"
+          },
+          {
+            "prop": "UPPER_EQP_OBJ_ID",
+            "label": "上游设备对象编号"
+          },
+          {
+            "prop": "FAC_ID",
+            "label": "工厂编号"
+          },
+          {
+            "prop": "AREA_ID",
+            "label": "区域编号"
+          }
+        ],
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful"
+        }
+      },
+      {
+        "ctype": "c-form",
+        "canAccessSuperData": true,
+        "data": {
+          "user2": "two user"
+        },
+        "body": [
+          {
+            "ctype": "c-input-text",
+            "name": "user"
+          },
+          {
+            "ctype": "c-input-text",
+            "name": "user2"
+          },
+          {
+            "ctype": "tpl",
+            "tpl": "${user}<br />"
+          },
+          {
+            "ctype": "tpl",
+            "tpl": "${user2}<br />"
+          }
+        ]
+      }
+    ]
+  }
+  

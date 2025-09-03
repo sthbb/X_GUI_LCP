@@ -1,0 +1,525 @@
+{
+  "ctype": "c-page",
+  "toolbar": {
+    "ctype": "c-form",
+    "inline": true,
+    "id": "submitForm",
+    "body": [
+      {
+        "ctype": "c-input-select",
+        "label": "tb_eqp_type_kind",
+        "name": "EQP_TYPE",
+        "clearable": true,
+        "labelField": "ENUM_VAL",
+        "valueField": "ENUM_VAL",
+        "rules": [
+          {
+            "required": true,
+            "message": "tb_menu_cn_eqptype",
+            "trigger": "change"
+          }
+        ],
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": true,
+          "url": "/api/EqpManagement/GetAllEqpStation"
+        }
+      },
+      {
+        "ctype": "c-input-select",
+        "label": "tb_model_id",
+        "name": "MODEL_ID",
+        "clearable": true,
+        "labelField": "MODEL_ID",
+        "valueField": "MODEL_ID",
+        "rules": [
+          {
+            "required": true,
+            "message": "tb_menu_cn_modelid",
+            "trigger": "change"
+          }
+        ],
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": false,
+          "reqData": {
+            "eqpType": "${IF(ISEMPTY(EQP_TYPE),-1,EQP_TYPE)}"
+          },
+          "trackExpression": "${EQP_TYPE}",
+          "url": "/api/EqpManagement/GetAllEqpModel",
+          "repFormat": {
+            "list": "${records}"
+          }
+        }
+      },
+      {
+        "ctype": "c-input-select",
+        "label": "tb_eqp_id",
+        "name": "EQP_ID",
+        "clearable": true,
+        "labelField": "EQP_ID",
+        "valueField": "EQP_ID",
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": false,
+          "reqData": {
+            "eqpType": "${IF(ISEMPTY(EQP_TYPE),-1,EQP_TYPE)}",
+            "eqpModel": "${IF(ISEMPTY(MODEL_ID),-1,MODEL_ID)}"
+          },
+          "trackExpression": "${MODEL_ID},${EQP_TYPE}",
+          "url": "/api/EqpManagement/GetAllEqpInfo",
+          "repFormat": {
+            "list": "${records}"
+          }
+        }
+      },
+      {
+        "ctype": "c-input-select",
+        "label": "frm_item_recipe_downloadByVer_recipeState",
+        "name": "RECIPE_STATE",
+        "clearable": true,
+        "labelField": "label",
+        "valueField": "value",
+        "options": [
+          {
+            "label": "Y",
+            "value": "Y"
+          },
+          {
+            "label": "A",
+            "value": "A"
+          },
+          {
+            "label": "N",
+            "value": "N"
+          }
+        ]
+      },
+      {
+        "ctype": "c-input-select",
+        "label": "frm_item_recipe_download_recipeIds",
+        "name": "RECIPE_ID",
+        "clearable": true,
+        "labelField": "RECIPE_ID",
+        "valueField": "RECIPE_ID",
+        "rules": [
+          {
+            "required": true,
+            "message": "tb_recipe_id_cannot_empty",
+            "trigger": "change"
+          }
+        ],
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": false,
+          "reqData": {
+            "eqpId": "${IF(ISEMPTY(EQP_ID),'ALL',EQP_ID)}",
+            "modelId": "${IF(ISEMPTY(MODEL_ID),-1,MODEL_ID)}"
+          },
+          "trackExpression": "${MODEL_ID},${EQP_ID}",
+          "url": "/api/Recipe/InitComboRecipeList",
+          "repFormat": {
+            "list": "${records}"
+          }
+        }
+      }
+    ],
+    "buttons": [
+      {
+        "ctype": "c-button",
+        "content": "a_Query",
+        "type": "primary",
+        "events": {
+          "click": {
+            "actions": [
+              {
+                "actionType": "toast",
+                "args": {
+                  "type": "warning",
+                  "message": "${T('tb_menu_cn_eqptype')}"
+                },
+                "expression": "${ISEMPTY(EQP_TYPE)}",
+                "stopAfterExpression": "${ISEMPTY(EQP_TYPE)}"
+              },
+              {
+                "actionType": "toast",
+                "args": {
+                  "type": "warning",
+                  "message": "${T('tb_menu_cn_modelid')}"
+                },
+                "expression": "${ISEMPTY(MODEL_ID)}",
+                "stopAfterExpression": "${ISEMPTY(MODEL_ID)}"
+              },
+              {
+                "actionType": "toast",
+                "args": {
+                  "type": "warning",
+                  "message": "${T('alert_recipe_download_004')}"
+                },
+                "expression": "${ISEMPTY(RECIPE_ID)}",
+                "stopAfterExpression": "${ISEMPTY(RECIPE_ID)}"
+              },
+              {
+                "actionType": "component",
+                "componentId": "xTable",
+                "methodName": "setValue",
+                "dataMergeMode": "merge",
+                "data": {
+                  "eqpType": "${EQP_TYPE}",
+                  "modelId": "${MODEL_ID}",
+                  "eqpId": "${EQP_ID}",
+                  "recipeId": "${RECIPE_ID}",
+                  "recipeState": "${RECIPE_STATE}"
+                }
+              },
+              {
+                "actionType": "component",
+                "componentId": "xTable",
+                "methodName": "reload"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "body": [
+    {
+      "id": "xTable",
+      "ctype": "c-crud",
+      "pageMode": "client",
+      "sortable": true,
+      "events": {
+        "rowclick": {
+          "actions": [
+            {
+              "actionType": "component",
+              "componentId": "targetForm",
+              "methodName": "setValue",
+              "dataMergeMode": "merge",
+              "data": {
+                "eqpType": "${eqpType}",
+                "modelId": "${evt.event.MODEL_ID}",
+                "rowData": "${evt.event}",
+                "isDownloadBtn": true
+              }
+            }
+          ]
+        }
+      },
+      "columns": [
+        {
+          "type": "index",
+          "label": "tb_menu_index",
+          "align": "center",
+          "width": 60
+        },
+        {
+          "prop": "RECIPE_ID",
+          "label": "frm_item_recipe_download_recipeId"
+        },
+        {
+          "prop": "EQP_ID",
+          "label": "frm_item_recipe_download_eqpId"
+        },
+        {
+          "prop": "MODEL_ID",
+          "label": "frm_item_recipe_download_modelId"
+        },
+        {
+          "prop": "PROD_TYPE",
+          "label": "frm_item_recipe_download_prodType"
+        },
+        {
+          "prop": "RECIPE_VER",
+          "label": "frm_item_recipe_download_recipeVer"
+        },
+        {
+          "prop": "PROD_ID",
+          "label": "frm_item_recipe_download_prodId"
+        },
+        {
+          "prop": "PROC_PKG_ID",
+          "label": "frm_item_recipe_download_pkgId"
+        },
+        {
+          "prop": "UPLOAD_EQP_ID",
+          "label": "frm_item_recipe_download_uploadEqpId"
+        },
+        {
+          "prop": "RECIPE_STATE",
+          "label": "frm_item_recipe_download_recipeState"
+        },
+        {
+          "prop": "REMARK",
+          "label": "frm_item_recipe_download_remark"
+        },
+        {
+          "prop": "UPDATE_USER",
+          "label": "frm_item_recipe_download_updateUser"
+        },
+        {
+          "prop": "UPDATE_TIME",
+          "label": "frm_item_recipe_download_updateTime"
+        },
+        {
+          "prop": "Operation",
+          "align": "center",
+          "fixed": "right",
+          "label": "a_action",
+          "render": [
+            {
+              "ctype": "c-button",
+              "icon": "Tools",
+              "text": "plain",
+              "title": "btn_viewParam",
+              "events": {
+                "click": {
+                  "actions": [
+                    {
+                      "actionType": "dialog",
+                      "dialog": {
+                        "title": "tb_check_details",
+                        "body": [
+                          {
+                            "ctype": "c-form",
+                            "initApi": {
+                              "atype": "restful",
+                              "method": "post",
+                              "init": true,
+                              "url": "/api/Recipe/GetRecipeParaCheckInfo",
+                              "reqData": {
+                                "MODEL_ID": "${MODEL_ID}",
+                                "EQP_ID": "${EQP_ID}",
+                                "PROD_TYPE": "${PROD_TYPE}",
+                                "RECIPE_ID": "${RECIPE_ID}",
+                                "RECIPE_VER": "${RECIPE_VER}"
+                              },
+                              "repFormat": {
+                                "total": "${recordsTotal}",
+                                "eachData": "${list}"
+                              }
+                            },
+                            "body": [
+                              {
+                                "ctype": "c-grid-2d",
+                                "className": "grid-2d-test",
+                                "cols": 1,
+                                "gap": 10,
+                                "grids": [
+                                  {
+                                    "x": 1,
+                                    "y": 1,
+                                    "h": 1,
+                                    "w": 1,
+                                    "height": "auto",
+                                    "width": 300,
+                                    "body": [
+                                      {
+                                        "ctype": "c-input-text",
+                                        "disabled": true,
+                                        "name": "MODEL_ID",
+                                        "label": "tb_eqp_type_num"
+                                      },
+                                      {
+                                        "ctype": "c-input-text",
+                                        "disabled": true,
+                                        "name": "EQP_ID",
+                                        "label": "frm_item_eqpId"
+                                      },
+                                      {
+                                        "ctype": "c-input-text",
+                                        "name": "PROD_TYPE",
+                                        "label": "frm_item_recipe_download_prodType",
+                                        "disabled": true
+                                      },
+                                      {
+                                        "ctype": "c-input-textarea",
+                                        "name": "RECIPE_ID",
+                                        "label": "frm_item_recipe_download_recipeId",
+                                        "disabled": true
+                                      },
+                                      {
+                                        "ctype": "c-input-text",
+                                        "name": "RECIPE_VER",
+                                        "label": "frm_item_recipe_download_recipeVer",
+                                        "disabled": true
+                                      },
+                                      {
+                                        "ctype": "c-input-textarea",
+                                        "name": "REMARK",
+                                        "label": "frm_item_recipe_download_remark",
+                                        "disabled": true
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "x": 2,
+                                    "y": 1,
+                                    "h": 1,
+                                    "w": 1,
+                                    "height": "auto",
+                                    "width": "auto",
+                                    "body": [
+                                      {
+                                        "ctype": "custom-recipe-card",
+                                        "infoList": "${eachData}"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "dataSource": {
+        "ctype": "api",
+        "atype": "restful",
+        "init": false,
+        "method": "get",
+        "reqData": {
+          "eqpType": "${IF(ISEMPTY(eqpType),-1,eqpType)}",
+          "modelId": "${modelId}",
+          "eqpId": "${IF(ISEMPTY(eqpId),'ALL',eqpId)}",
+          "recipeId": "${recipeId}",
+          "recipeState": "${recipeState}"
+        },
+        "repFormat": {
+          "total": "${recordsTotal}",
+          "records": "${records}"
+        },
+        "url": "/api/Recipe/GetRecipeList4Download8Ver"
+      }
+    },
+    {
+      "ctype": "c-divider"
+    },
+    {
+      "ctype": "c-form",
+      "inline": true,
+      "id": "targetForm",
+      "body": [
+        {
+          "ctype": "c-input-select",
+          "label": "tb_eqp_type_kind",
+          "name": "eqpType",
+          "disabled": true,
+          "clearable": true
+        },
+        {
+          "ctype": "c-input-select",
+          "label": "tb_model_id",
+          "name": "modelId",
+          "disabled": true,
+          "clearable": true
+        },
+        {
+          "ctype": "c-input-select",
+          "label": "tb_eqp_id",
+          "name": "eqpId",
+          "clearable": true,
+          "labelField": "EQP_ID",
+          "valueField": "EQP_ID",
+          "rules": [
+            {
+              "required": true,
+              "message": "tb_validator_eqp_id",
+              "trigger": "change"
+            }
+          ],
+          "dataSource": {
+            "ctype": "api",
+            "atype": "restful",
+            "init": false,
+            "sendOn": true,
+            "reqData": {
+              "eqpType": "${IF(ISEMPTY(eqpType),-1,eqpType)}",
+              "eqpModel": "${IF(ISEMPTY(modelId),-1,modelId)}"
+            },
+            "trackExpression": "${modelId},${eqpType}",
+            "url": "/api/EqpManagement/GetAllEqpInfo",
+            "repFormat": {
+              "list": "${records}"
+            }
+          }
+        }
+      ],
+      "buttons": [
+        {
+          "ctype": "c-button",
+          "visible": "${isDownloadBtn}",
+          "content": "btn_recipe_download_action",
+          "events": {
+            "click": {
+              "actions": [
+                {
+                  "actionType": "toast",
+                  "expression": "${ISEMPTY(eqpId)}",
+                  "args": {
+                    "type": "warning",
+                    "message": "${T('alert_recipe_download_007')}"
+                  },
+                  "stopAfterExpression": "${ISEMPTY(eqpId)}"
+                },
+                {
+                  "actionType": "ajax",
+                  "api": {
+                    "atype": "restful",
+                    "init": false,
+                    "method": "post",
+                    "reqData": {
+                      "EQP_ID": "${rowData.EQP_ID}",
+                      "RECIPE_ID": "${rowData.RECIPE_ID}",
+                      "PROD_TYPE": "${rowData.PROD_TYPE}",
+                      "RECIPE_VER": "${rowData.RECIPE_VER}",
+                      "DOWN_EQP_ID": "${eqpId}",
+                      "MODEL_ID": "${modelId}",
+                      "UPLOAD_EQP_ID": "${rowData.UPLOAD_EQP_ID}"
+                    },
+                    "url": "/api/Recipe/DownloadRecipeAction"
+                  },
+                  "confirm": {
+                    "message": "${T('alert_recipe_download_008')}"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "outputFile",
+          "name": "outputFile",
+          "visible": "${isDownloadBtn}",
+          "ctype": "custom-outputRecipe-file",
+          "label": "btn_export_recipe_body_data",
+          "dataSource": {
+            "ctype": "api",
+            "atype": "restful",
+            "method": "post",
+            "reqData": {
+              "MODEL_ID": "${modelId}",
+              "EQP_ID": "${rowData.EQP_ID}",
+              "RECIPE_ID": "${rowData.RECIPE_ID}",
+              "RECIPE_VER": "${rowData.RECIPE_VER}",
+              "PROD_TYPE": "${rowData.PROD_TYPE}"
+            },
+            "url": "/api/Ppc/exportRecipeBodyData"
+          }
+        }
+      ]
+    }
+  ]
+}

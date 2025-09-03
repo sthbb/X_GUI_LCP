@@ -1,0 +1,574 @@
+{
+  "ctype": "c-page",
+  "toolbar": [
+    {
+      "ctype": "c-form",
+      "inline": true,
+      "body": [
+        {
+          "ctype": "c-grid",
+          "valign": "top",
+          "align": "left",
+          "gap": "sm",
+          "columns": [
+            {
+              "body": [
+                {
+                  "ctype": "c-flex",
+                  "items": [
+                    {
+                      "ctype": "c-button-toolbar",
+                      "body": [
+                        {
+                          "ctype": "c-input-text",
+                          "label": "frm_item_strip_lotMerget_Lot_left",
+                          "name": "lotIdFrom"
+                        },
+                        {
+                          "ctype": "c-button-toolbar",
+                          "body": [
+                            {
+                              "ctype": "c-button",
+                              "content": "a_Query",
+                              "type": "primary",
+                              "events": {
+                                "click": {
+                                  "actions": [
+                                    {
+                                      "actionType": "toast",
+                                      "args": {
+                                        "message": "${t('Strip_Edit_Message_02')}",
+                                        "type": "warning"
+                                      },
+                                      "expression": "${ISEMPTY(lotIdFrom)}",
+                                      "stopAfterExpression": "${ISEMPTY(lotIdFrom)}"
+                                    },
+                                    {
+                                      "actionType": "toast",
+                                      "args": {
+                                        "message": "${t('Strip_Edit_Message_03')}",
+                                        "type": "warning"
+                                      },
+                                      "expression": "${!CHECKLOTIDFORMAT(lotIdFrom)}",
+                                      "stopAfterExpression": "${!CHECKLOTIDFORMAT(lotIdFrom)}"
+                                    },
+                                    {
+                                      "actionType": "component",
+                                      "componentId": "XTable",
+                                      "methodName": "setValue",
+                                      "dataMergeMode": "merge",
+                                      "data": {
+                                        "lotIdFrom": "${lotIdFrom}"
+                                      }
+                                    },
+                                    {
+                                      "actionType": "component",
+                                      "componentId": "XTable",
+                                      "methodName": "reload"
+                                    }
+                                  ]
+                                }
+                              }
+                            },
+                            {
+                              "ctype": "c-button",
+                              "content": "btn_strip_lotMerget_sglMerget",
+                              "events": {
+                                "click": {
+                                  "actions": [
+                                    {
+                                      "actionType": "toast",
+                                      "args": {
+                                        "message": "${t('Strip_Edit_Message_02')}",
+                                        "type": "warning"
+                                      },
+                                      "expression": "${ISEMPTY(lotIdFrom)||ISEMPTY(lotIdTo)}",
+                                      "stopAfterExpression": "${ISEMPTY(lotIdFrom)||ISEMPTY(lotIdTo)}"
+                                    },
+                                    {
+                                      "actionType": "toast",
+                                      "args": {
+                                        "message": "${t('Strip_Edit_Message_03')}",
+                                        "type": "warning"
+                                      },
+                                      "expression": "${!CHECKLOTIDFORMAT(lotIdFrom) || !CHECKLOTIDFORMAT(lotIdTo)}",
+                                      "stopAfterExpression": "${!CHECKLOTIDFORMAT(lotIdFrom) || !CHECKLOTIDFORMAT(lotIdTo)}"
+                                    },
+                                    {
+                                      "actionType": "toast",
+                                      "args": {
+                                        "message": "${t('alert_strip_map_lotMerget_005')}",
+                                        "type": "warning"
+                                      },
+                                      "expression": "${lotIdFrom==lotIdTo}",
+                                      "stopAfterExpression": "${lotIdFrom==lotIdTo}"
+                                    },
+                                    {
+                                      "actionType": "component",
+                                      "componentId": "XTable",
+                                      "methodName": "getSingleSelection",
+                                      "outputVar": "selectedRow"
+                                    },
+                                    {
+                                      "actionType": "toast",
+                                      "args": {
+                                        "message": "${t('alert_strip_map_lotMerget_003')}",
+                                        "type": "warning"
+                                      },
+                                      "expression": "${COUNT(evt.data.selectedRow)<=0}",
+                                      "stopAfterExpression": "${COUNT(evt.data.selectedRow)<=0}"
+                                    },
+                                    {
+                                      "actionType": "ajax",
+                                      "api": {
+                                        "method": "get",
+                                        "atype": "restful",
+                                        "reqData": {
+                                          "fromLotId": "${lotIdFrom}",
+                                          "stripId": "${evt.data.selectedRow.STRIP_ID}",
+                                          "toLotId": "${lotIdTo}"
+                                        },
+                                        "url": "/api/StripMap/StripLotMerge"
+                                      },
+                                      "outputVar": "result"
+                                    },
+                                    {
+                                      "actionType": "toast",
+                                      "args": {
+                                        "type": "${IF(evt.data.result.data.IsOk,'success','warning')}",
+                                        "message": "${evt.data.result.data.Msg}"
+                                      }
+                                    },
+                                    {
+                                      "actionType": "component",
+                                      "componentId": "XTable",
+                                      "methodName": "reload"
+                                    },
+                                    {
+                                      "actionType": "component",
+                                      "componentId": "XGrid",
+                                      "methodName": "reload"
+                                    }
+                                  ]
+                                }
+                              }
+                            },
+                            {
+                              "ctype": "c-button",
+                              "content": "btn_strip_lotMerget_allMerget",
+                              "events": {
+                                "click": {
+                                  "actions": [
+                                    {
+                                      "actionType": "toast",
+                                      "args": {
+                                        "message": "${t('Strip_Edit_Message_02')}",
+                                        "type": "warning"
+                                      },
+                                      "expression": "${ISEMPTY(lotIdFrom)||ISEMPTY(lotIdTo)}",
+                                      "stopAfterExpression": "${ISEMPTY(lotIdFrom)||ISEMPTY(lotIdTo)}"
+                                    },
+                                    {
+                                      "actionType": "toast",
+                                      "args": {
+                                        "message": "${t('Strip_Edit_Message_03')}",
+                                        "type": "warning"
+                                      },
+                                      "expression": "${!CHECKLOTIDFORMAT(lotIdFrom) || !CHECKLOTIDFORMAT(lotIdTo)}",
+                                      "stopAfterExpression": "${!CHECKLOTIDFORMAT(lotIdFrom) || !CHECKLOTIDFORMAT(lotIdTo)}"
+                                    },
+                                    {
+                                      "actionType": "toast",
+                                      "args": {
+                                        "message": "${t('alert_strip_map_lotMerget_005')}",
+                                        "type": "warning"
+                                      },
+                                      "expression": "${lotIdFrom==lotIdTo}",
+                                      "stopAfterExpression": "${lotIdFrom==lotIdTo}"
+                                    },
+                                    {
+                                      "actionType": "ajax",
+                                      "api": {
+                                        "method": "get",
+                                        "atype": "restful",
+                                        "reqData": {
+                                          "fromLotId": "${lotIdFrom}",
+                                          "toLotId": "${lotIdTo}"
+                                        },
+                                        "url": "/api/StripMap/StripLotMergeAll"
+                                      },
+                                      "outputVar": "result"
+                                    },
+                                    {
+                                      "actionType": "toast",
+                                      "args": {
+                                        "type": "${IF(evt.data.result.data.IsOk,'success','warning')}",
+                                        "message": "${evt.data.result.data.Msg}"
+                                      }
+                                    },
+                                    {
+                                      "actionType": "component",
+                                      "componentId": "XTable",
+                                      "methodName": "reload"
+                                    },
+                                    {
+                                      "actionType": "component",
+                                      "componentId": "XGrid",
+                                      "methodName": "reload"
+                                    }
+                                  ]
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "body": [
+                {
+                  "ctype": "c-flex",
+                  "items": [
+                    {
+                      "ctype": "c-button-toolbar",
+                      "body": [
+                        {
+                          "ctype": "c-input-text",
+                          "label": "frm_item_strip_lotMerget_Lot_left",
+                          "name": "lotIdTo"
+                        }
+                      ]
+                    },
+                    {
+                      "ctype": "c-button-toolbar",
+                      "body": [
+                        {
+                          "ctype": "c-button",
+                          "content": "a_Query",
+                          "type": "primary",
+                          "events": {
+                            "click": {
+                              "actions": [
+                                {
+                                  "actionType": "toast",
+                                  "args": {
+                                    "message": "${t('Strip_Edit_Message_02')}",
+                                    "type": "warning"
+                                  },
+                                  "expression": "${ISEMPTY(lotIdTo)}",
+                                  "stopAfterExpression": "${ISEMPTY(lotIdTo)}"
+                                },
+                                {
+                                  "actionType": "toast",
+                                  "args": {
+                                    "message": "${t('Strip_Edit_Message_03')}",
+                                    "type": "warning"
+                                  },
+                                  "expression": "${!CHECKLOTIDFORMAT(lotIdTo)}",
+                                  "stopAfterExpression": "${!CHECKLOTIDFORMAT(lotIdTo)}"
+                                },
+                                {
+                                  "actionType": "component",
+                                  "componentId": "XGrid",
+                                  "methodName": "setValue",
+                                  "dataMergeMode": "merge",
+                                  "data": {
+                                    "lotIdTo": "${lotIdTo}"
+                                  }
+                                },
+                                {
+                                  "actionType": "component",
+                                  "componentId": "XGrid",
+                                  "methodName": "reload"
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "body": [
+    {
+      "ctype": "c-grid",
+      "valign": "top",
+      "align": "left",
+      "gap": "sm",
+      "columns": [
+        {
+          "valign": "top",
+          "body": [
+            {
+              "id": "XTable",
+              "ctype": "c-crud",
+              "pageMode": "client",
+              "sortable": true,
+              "columns": [
+                {
+                  "type": "single",
+                  "align": "center",
+                  "fixed": "left",
+                  "idProp": "STRIP_ID"
+                },
+                {
+                  "type": "index",
+                  "label": "tb_menu_index",
+                  "align": "center",
+                  "width": 60,
+                  "fixed": "left"
+                },
+                {
+                  "prop": "STRIP_ID",
+                  "minWidth": 110,
+                  "align": "center",
+                  "label": "tb_strip_sum_stripId",
+                  "fixed": "left"
+                },
+                {
+                  "prop": "LOT_ID",
+                  "minWidth": 110,
+                  "align": "center",
+                  "label": "tb_strip_sum_lotId"
+                },
+                {
+                  "prop": "EQP_ID",
+                  "minWidth": 110,
+                  "align": "center",
+                  "label": "tb_strip_sum_eqpId"
+                },
+                {
+                  "prop": "GOOD_QTY",
+                  "minWidth": 110,
+                  "align": "center",
+                  "label": "tb_strip_sum_goodQty"
+                },
+                {
+                  "prop": "DUMMY_QTY",
+                  "minWidth": 110,
+                  "align": "center",
+                  "label": "tb_strip_sum_dummyQty"
+                },
+                {
+                  "prop": "REJECT_QTY",
+                  "minWidth": 110,
+                  "align": "center",
+                  "label": "tb_strip_sum_ngQty"
+                },
+                {
+                  "prop": "X_OUT_QTY",
+                  "minWidth": 120,
+                  "align": "center",
+                  "label": "tb_strip_sum_xOutQty"
+                },
+                {
+                  "prop": "CURR_PASS",
+                  "minWidth": 110,
+                  "align": "center",
+                  "label": "tb_strip_sum_currPass"
+                },
+                {
+                  "prop": "TOTAL_PASS",
+                  "minWidth": 110,
+                  "align": "center",
+                  "label": "tb_strip_sum_totalPass"
+                },
+                {
+                  "prop": "EQP_TYPE",
+                  "minWidth": 110,
+                  "align": "center",
+                  "label": "tb_strip_sum_currStation"
+                },
+                {
+                  "prop": "FILE_NAME",
+                  "minWidth": 110,
+                  "align": "center",
+                  "label": "FILE_NAME_Label"
+                },
+                {
+                  "prop": "MES_STATE",
+                  "minWidth": 110,
+                  "align": "center",
+                  "label": "tb_strip_sum_mesState"
+                },
+                {
+                  "prop": "EVENT_USER",
+                  "minWidth": 110,
+                  "align": "center",
+                  "label": "tb_strip_sum_eventUser"
+                },
+                {
+                  "prop": "EVENT_NAME",
+                  "minWidth": 110,
+                  "align": "center",
+                  "label": "tb_strip_sum_eventName"
+                },
+                {
+                  "prop": "EVENT_TIME",
+                  "minWidth": 110,
+                  "align": "center",
+                  "label": "tb_strip_sum_eventTime"
+                }
+              ],
+              "dataSource": {
+                "ctype": "api",
+                "atype": "restful",
+                "method": "get",
+                "reqData": {
+                  "lotId": "${lotIdFrom}"
+                },
+                "repFormat": {
+                  "total": "${recordsTotal}",
+                  "records": "${list}"
+                },
+                "trackExpression": "${currentPage},${pageSize}",
+                "url": "/api/StripMap/QueryStripMapLotMerget"
+              }
+            }
+          ]
+        },
+        {
+          "valign": "top",
+          "body": [
+            {
+              "id": "XGrid",
+              "ctype": "c-crud",
+              "pageMode": "client",
+              "sortable": true,
+              "columns": [
+                {
+                  "type": "selection",
+                  "align": "center",
+                  "fixed": "left"
+                },
+                {
+                  "type": "index",
+                  "label": "tb_menu_index",
+                  "align": "center",
+                  "width": 60,
+                  "fixed": "left"
+                },
+                {
+                  "prop": "STRIP_ID",
+                  "minWidth": 110,
+                  "align": "center",
+                  "label": "tb_strip_sum_stripId",
+                  "fixed": "left"
+                },
+                {
+                  "prop": "LOT_ID",
+                  "minWidth": 110,
+                  "align": "center",
+                  "label": "tb_strip_sum_lotId"
+                },
+                {
+                  "prop": "EQP_ID",
+                  "minWidth": 110,
+                  "align": "center",
+                  "label": "tb_strip_sum_eqpId"
+                },
+                {
+                  "prop": "GOOD_QTY",
+                  "minWidth": 110,
+                  "align": "center",
+                  "label": "tb_strip_sum_goodQty"
+                },
+                {
+                  "prop": "DUMMY_QTY",
+                  "minWidth": 110,
+                  "align": "center",
+                  "label": "tb_strip_sum_dummyQty"
+                },
+                {
+                  "prop": "REJECT_QTY",
+                  "minWidth": 110,
+                  "align": "center",
+                  "label": "tb_strip_sum_ngQty"
+                },
+                {
+                  "prop": "X_OUT_QTY",
+                  "minWidth": 120,
+                  "align": "center",
+                  "label": "tb_strip_sum_xOutQty"
+                },
+                {
+                  "prop": "CURR_PASS",
+                  "minWidth": 110,
+                  "align": "center",
+                  "label": "tb_strip_sum_currPass"
+                },
+                {
+                  "prop": "TOTAL_PASS",
+                  "minWidth": 110,
+                  "align": "center",
+                  "label": "tb_strip_sum_totalPass"
+                },
+                {
+                  "prop": "EQP_TYPE",
+                  "minWidth": 110,
+                  "align": "center",
+                  "label": "tb_strip_sum_currStation"
+                },
+                {
+                  "prop": "FILE_NAME",
+                  "minWidth": 110,
+                  "align": "center",
+                  "label": "FILE_NAME_Label"
+                },
+                {
+                  "prop": "MES_STATE",
+                  "minWidth": 110,
+                  "align": "center",
+                  "label": "tb_strip_sum_mesState"
+                },
+                {
+                  "prop": "EVENT_USER",
+                  "minWidth": 110,
+                  "align": "center",
+                  "label": "tb_strip_sum_eventUser"
+                },
+                {
+                  "prop": "EVENT_NAME",
+                  "minWidth": 110,
+                  "align": "center",
+                  "label": "tb_strip_sum_eventName"
+                },
+                {
+                  "prop": "EVENT_TIME",
+                  "minWidth": 110,
+                  "align": "center",
+                  "label": "tb_strip_sum_eventTime"
+                }
+              ],
+              "dataSource": {
+                "ctype": "api",
+                "atype": "restful",
+                "method": "get",
+                "sendOn": "${!ISEMPTY(lotIdTo)}",
+                "reqData": {
+                  "lotId": "${lotIdTo}"
+                },
+                "repFormat": {
+                  "total": "${recordsTotal}",
+                  "records": "${list}"
+                },
+                "url": "/api/StripMap/QueryStripMapLotMerget"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

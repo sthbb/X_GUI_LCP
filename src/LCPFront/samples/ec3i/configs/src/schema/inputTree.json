@@ -1,0 +1,245 @@
+{
+    "ctype": "c-page",
+    "body": [
+        {
+            "ctype": "tpl",
+            "tpl": "<b>基本用法</b>"
+        },
+        {
+            "ctype": "c-divider"
+        },
+        {
+            "ctype": "c-input-tree",
+            "name": "tree",
+            "label": "Tree",
+            "options": [
+                {
+                    "label": "Folder A",
+                    "value": 1,
+                    "children": [
+                        {
+                            "label": "file A",
+                            "value": 2
+                        },
+                        {
+                            "label": "Folder B",
+                            "value": 3,
+                            "children": [
+                                {
+                                    "label": "file b1",
+                                    "value": 3.1
+                                },
+                                {
+                                    "label": "file b2",
+                                    "value": 3.2
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "label": "file C",
+                    "value": 4
+                },
+                {
+                    "label": "file D",
+                    "value": 5
+                }
+            ]
+        },
+        {
+            "ctype": "c-divider"
+        },
+        {
+            "ctype": "tpl",
+            "tpl": "<b>是否显示展开线</b>"
+        },
+        {
+            "ctype": "c-divider"
+        },
+        {
+            "ctype": "c-input-tree",
+            "name": "tree1",
+            "label": "Tree",
+            "showOutLine": true,
+            "options": [
+                {
+                    "label": "Folder A",
+                    "value": 1,
+                    "children": [
+                        {
+                            "label": "file A",
+                            "value": 2
+                        },
+                        {
+                            "label": "Folder B",
+                            "value": 3,
+                            "children": [
+                                {
+                                    "label": "file b1",
+                                    "value": 3.1
+                                },
+                                {
+                                    "label": "file b2",
+                                    "value": 3.2
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "label": "file C",
+                    "value": 4
+                },
+                {
+                    "label": "file D",
+                    "value": 5
+                }
+            ]
+        },
+        {
+            "ctype": "c-divider"
+        },
+        {
+            "ctype": "tpl",
+            "tpl": "<b>选中父节点是否自动选中子节点</b>"
+        },
+        {
+            "ctype": "c-divider"
+        },
+        {
+            "ctype": "tpl",
+            "tpl": "${tree2}"
+        },
+        {
+            "ctype": "tpl",
+            "tpl": "默认自动选中子节点"
+        },
+        {
+            "ctype": "c-input-tree",
+            "name": "tree2",
+            "label": "Tree",
+            "multiple": true,
+            "options": [
+                {
+                    "label": "A",
+                    "value": "a"
+                },
+                {
+                    "label": "B",
+                    "value": "b",
+                    "children": [
+                        {
+                            "label": "B-1",
+                            "value": "b-1"
+                        },
+                        {
+                            "label": "B-2",
+                            "value": "b-2"
+                        },
+                        {
+                            "label": "B-3",
+                            "value": "b-3"
+                        }
+                    ]
+                },
+                {
+                    "label": "C",
+                    "value": "c"
+                }
+            ]
+        },
+        {
+            "type": "divider"
+        },
+        {
+            "ctype": "tpl",
+            "tpl": "不自动选中子节点"
+        },
+        {
+            "ctype": "c-input-tree",
+            "name": "tree3",
+            "label": "Tree",
+            "multiple": true,
+            "autoCheckChildren": false,
+            "options": [
+                {
+                    "label": "A",
+                    "value": "a"
+                },
+                {
+                    "label": "B",
+                    "value": "b",
+                    "children": [
+                        {
+                            "label": "B-1",
+                            "value": "b-1"
+                        },
+                        {
+                            "label": "B-2",
+                            "value": "b-2"
+                        },
+                        {
+                            "label": "B-3",
+                            "value": "b-3"
+                        }
+                    ]
+                },
+                {
+                    "label": "C",
+                    "value": "c"
+                }
+            ]
+        },
+        {
+            "type": "divider"
+        },
+        {
+            "ctype": "tpl",
+            "tpl": "默认展开"
+        },
+        {
+            "type": "divider"
+        },
+        {
+            "ctype": "tpl",
+            "tpl": "默认是展开所有子节点的，如果不想默认展开，则配置'initiallyOpen': false"
+        },
+        {
+            "ctype": "c-input-tree",
+            "name": "tree4",
+            "multiple": true,
+            "autoCheckChildren": false,
+            "label": "默认不自动带上子节点的值",
+            "initiallyOpen": true,
+            "options": [
+                {
+                    "label": "A",
+                    "value": "a"
+                },
+                {
+                    "label": "B",
+                    "value": "b",
+                    "children": [
+                        {
+                            "label": "B-1",
+                            "value": "b-1"
+                        },
+                        {
+                            "label": "B-2",
+                            "value": "b-2"
+                        },
+                        {
+                            "label": "B-3",
+                            "value": "b-3"
+                        }
+                    ]
+                },
+                {
+                    "label": "C",
+                    "value": "c"
+                }
+            ]
+        }
+    ]
+}

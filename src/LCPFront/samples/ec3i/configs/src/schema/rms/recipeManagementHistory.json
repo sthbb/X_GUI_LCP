@@ -1,0 +1,218 @@
+{
+  "ctype": "c-page",
+  "toolbar": {
+    "ctype": "c-form",
+    "inline": true,
+    "body": [
+      {
+        "ctype": "c-input-text",
+        "label": "tb_addeqp_modelid",
+        "name": "MODEL_ID"
+      },
+      {
+        "ctype": "c-input-text",
+        "label": "tb_menu_paraid",
+        "name": "PARA_ID"
+      },
+      {
+        "ctype": "c-input-text",
+        "label": "tb_enum_id",
+        "name": "PARA_TYPE"
+      },
+      {
+        "ctype": "c-input-text",
+        "label": "tb_menu_parametergroup",
+        "name": "PARA_GROUP"
+      },
+      {
+        "ctype": "c-datetime-select",
+        "name": "dateTimeRange",
+        "label": "frm_item_strip_modifyRecords_dateRange",
+        "dateMode": "datetimerange"
+      }
+    ],
+    "buttons": [
+      {
+        "ctype": "c-button",
+        "type": "primary",
+        "content": "a_Query",
+        "events": {
+          "click": {
+            "actions": [
+              {
+                "actionType": "toast",
+                "expression": "${ISEMPTY(dateTimeRange)}",
+                "args": {
+                  "type": "warning",
+                  "message": "${T('tb_menu_pe_setime')}"
+                }
+              },
+              {
+                "stopExpression": "${ISEMPTY(dateTimeRange)}",
+                "actionType": "component",
+                "componentId": "xTable",
+                "methodName": "setValue",
+                "dataMergeMode": "merge",
+                "data": {
+                  "modelId": "${MODEL_ID}",
+                  "paraId": "${PARA_ID}",
+                  "paraType": "${IF(ISEMPTY(PARA_TYPE),'',PARA_TYPE)}",
+                  "paraGroup": "${IF(ISEMPTY(PARA_GROUP),'',PARA_GROUP)}",
+                  "END_DATE": "${DATETOSTR(SPLIT(dateTimeRange,',')[1])}",
+                  "BEGIN_DATE": "${DATETOSTR(SPLIT(dateTimeRange,',')[0])}"
+                }
+              },
+              {
+                "actionType": "component",
+                "componentId": "xTable",
+                "methodName": "reload"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "ctype": "c-output-file",
+        "name": "outputFile",
+        "content": "tb_menu_exportdata",
+        "fileName": "导出文件",
+        "label": "tb_menu_exportdata",
+        "type": "xlsx",
+        "requireParams": [
+          "dateTimeRange"
+        ],
+        "dataName": "data",
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "method": "post",
+          "init": false,
+          "reqData": {
+            "PARA_ID": "${PARA_ID}",
+            "PARA_TYPE": "${PARA_TYPE}",
+            "PARA_GROUP": "${PARA_GROUP}",
+            "MODEL_ID": "${MODEL_ID}",
+            "BEGIN_DATE": "${DATETOSTR(SPLIT(dateTimeRange,',')[0],'YYYY-MM-DD HH:MM:SS')}",
+            "END_DATE": "${DATETOSTR(SPLIT(dateTimeRange,',')[1],'YYYY-MM-DD HH:MM:SS')}"
+          },
+          "url": "/api/Rms/GetRecipeParamHistExportData"
+        },
+        "mapField": {
+          "MODEL_ID": "tb_addeqp_modelid",
+          "PARA_ID": "tb_menu_paraid",
+          "PARA_TYPE": "tb_enum_id",
+          "PARA_NAME": "tb_menu_paraname",
+          "PARA_UNITS": "Unit",
+          "TARGET": "tb_menu_target",
+          "LOWER_LIMIT": "tb_menu_lower",
+          "UPPER_LIMIT": "tb_menu_upper",
+          "PRIORITY": "tb_menu_priority",
+          "PARA_GROUP": "tb_menu_parametergroup",
+          "PARA_DESC": "tb_menu_paradesc",
+          "EVENT_USER": "tb_menu_operator",
+          "EVENT_TIME": "tb_event_time",
+          "EVENT_NAME": "tb_event_name"
+        }
+      }
+    ]
+  },
+  "body": [
+    {
+      "id": "xTable",
+      "ctype": "c-crud",
+      "pageMode": "server",
+      "columns": [
+        {
+          "type": "index",
+          "label": "tb_menu_index",
+          "align": "center",
+          "width": 60
+        },
+        {
+          "prop": "MODEL_ID",
+          "label": "tb_addeqp_modelid"
+        },
+        {
+          "prop": "PARA_ID",
+          "label": "tb_menu_paraid"
+        },
+        {
+          "prop": "PARA_TYPE",
+          "label": "tb_enum_id"
+        },
+        {
+          "prop": "PARA_NAME",
+          "label": "tb_menu_paraname"
+        },
+        {
+          "prop": "PARA_DESC",
+          "label": "tb_menu_paradesc"
+        },
+        {
+          "prop": "PARA_UNITS",
+          "label": "Unit"
+        },
+        {
+          "prop": "TARGET",
+          "label": "tb_menu_target"
+        },
+        {
+          "prop": "LOWER_LIMIT",
+          "label": "tb_menu_lower"
+        },
+        {
+          "prop": "UPPER_LIMIT",
+          "label": "tb_menu_upper"
+        },
+        {
+          "prop": "PRIORITY",
+          "visible": false,
+          "label": "tb_menu_priority"
+        },
+        {
+          "prop": "UNIT_PROPORTION",
+          "visible": false,
+          "label": "tb_menu_paradesc"
+        },
+        {
+          "prop": "PARA_GROUP",
+          "label": "tb_menu_parametergroup"
+        },
+        {
+          "prop": "EVENT_NAME",
+          "label": "tb_event_name"
+        },
+        {
+          "prop": "EVENT_USER",
+          "label": "tb_menu_operator"
+        },
+        {
+          "prop": "EVENT_TIME",
+          "label": "tb_event_time"
+        }
+      ],
+      "dataSource": {
+        "ctype": "api",
+        "atype": "restful",
+        "init": false,
+        "method": "post",
+        "reqData": {
+          "MODEL_ID": "${modelId}",
+          "PARA_ID": "${paraId}",
+          "PARA_TYPE": "${paraType}",
+          "PARA_GROUP": "${paraGroup}",
+          "END_DATE": "${END_DATE}",
+          "BEGIN_DATE": "${BEGIN_DATE}",
+          "Page": "${currentPage}",
+          "Size": "${pageSize}"
+        },
+        "repFormat": {
+          "total": "${total}",
+          "records": "${data}"
+        },
+        "trackExpression": "${currentPage},${pageSize}",
+        "url": "/api/Rms/GetRecipeParamHist"
+      }
+    }
+  ]
+}

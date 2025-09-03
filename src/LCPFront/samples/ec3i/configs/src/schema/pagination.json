@@ -1,0 +1,15 @@
+{
+    "ctype": "c-page",
+    "body": [
+        {
+            "ctype": "c-pagination",
+            "layout":["sizes","prev","pager","next"],
+            "total":100,
+            "page-sizes":[10, 20, 30, 40, 50, 100],
+            "default-current-page":2,
+            "default-page-size":20,
+            "current-page":1,
+            "page-size":10        
+        }
+    ]
+}

@@ -1,0 +1,245 @@
+{
+  "ctype": "c-page",
+  "toolbar": [
+    {
+      "ctype": "c-form",
+      "inline": true,
+      "body": [
+        {
+          "ctype": "c-input-text",
+          "label": "标题",
+          "name": "title"
+        },
+        {
+          "ctype": "c-input-text",
+          "label": "内容",
+          "name": "body"
+        }
+      ],
+      "buttons": [
+        {
+          "ctype": "c-button",
+          "content": "查询",
+          "type": "primary",
+          "events": {
+            "click": {
+              "actions": [
+                {
+                  "actionType": "toast",
+                  "args": "${__rendererData | json}"
+                },
+                {
+                  "actionType": "component",
+                  "methodName": "setValue",
+                  "componentId": "postTable",
+                  "dataMergeMode": "merge",
+                  "data": {
+                    "title1": "${title}",
+                    "body1": "${body}"
+                  }
+                },
+                {
+                  "actionType": "component",
+                  "methodName": "reload",
+                  "componentId": "postTable"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ctype": "c-divider"
+    },
+    {
+      "ctype": "c-button-toolbar",
+      "body": {
+        "ctype": "c-action",
+        "content": "新增",
+        "actionType": "dialog",
+        "dialog": {
+          "title": "增",
+          "body": {
+            "ctype": "c-form",
+            "submitApi": {
+              "atype": "restful",
+              "method": "post",
+              "url": "https://jsonplaceholder.typicode.com/posts",
+              "reqData": {
+                "&": "$$"
+              }
+            },
+            "body": [
+              {
+                "ctype": "c-input-text",
+                "label": "标题",
+                "rules": [
+                  {
+                    "required": true,
+                    "message": "必填"
+                  }
+                ],
+                "name": "title"
+              },
+              {
+                "ctype": "c-input-text",
+                "label": "内容",
+                "rules": [
+                  {
+                    "required": true,
+                    "message": "必填"
+                  }
+                ],
+                "name": "body"
+              }
+            ],
+            "buttons": [
+              {
+                "ctype": "c-action",
+                "actionType": "closeDialog",
+                "content": "关闭"
+              },
+              {
+                "ctype": "c-action",
+                "actionType": "submit",
+                "content": "提交",
+                "close": true
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "body": [
+    {
+      "id": "postTable",
+      "ctype": "c-crud",
+      "pageMode": "client",
+      "sortable": true,
+      "columns": [
+        {
+          "type": "selection"
+        },
+        {
+          "type": "index"
+        },
+        {
+          "prop": "id",
+          "label": "id"
+        },
+        {
+          "prop": "userId",
+          "label": "用户Id"
+        },
+        {
+          "prop": "title",
+          "label": "标题"
+        },
+        {
+          "prop": "body",
+          "label": "内容"
+        },
+        {
+          "prop": "id",
+          "label": "操作",
+          "width": 180,
+          "align": "center",
+          "render": [
+            {
+              "ctype": "c-action",
+              "content": "修改",
+              "actionType": "dialog",
+              "dialog": {
+                "title": "改",
+                "body": {
+                  "ctype": "c-form",
+                  "initApi": {
+                    "atype": "restful",
+                    "init": true,
+                    "method": "get",
+                    "url": "https://jsonplaceholder.typicode.com/posts/${id}",
+                    "repFormat": {
+                      "&": "$$"
+                    }
+                  },
+                  "submitApi": {
+                    "atype": "restful",
+                    "method": "post",
+                    "url": "https://jsonplaceholder.typicode.com/posts",
+                    "reqData": {
+                      "&": "$$"
+                    }
+                  },
+                  "body": [
+                    {
+                      "ctype": "c-input-text",
+                      "label": "标题",
+                      "rules": [
+                        {
+                          "required": true,
+                          "message": "必填"
+                        }
+                      ],
+                      "name": "title"
+                    },
+                    {
+                      "ctype": "c-input-text",
+                      "label": "内容",
+                      "rules": [
+                        {
+                          "required": true,
+                          "message": "必填"
+                        }
+                      ],
+                      "name": "body"
+                    }
+                  ],
+                  "buttons": [
+                    {
+                      "ctype": "c-action",
+                      "actionType": "closeDialog",
+                      "content": "关闭"
+                    },
+                    {
+                      "ctype": "c-action",
+                      "actionType": "submit",
+                      "content": "提交",
+                      "close": true
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "ctype": "c-action",
+              "content": "删除",
+              "confirm": {
+                "message": "确认删除该数据？"
+              },
+              "actionType": "ajax",
+              "api": {
+                "atype": "restful",
+                "method": "get",
+                "init": true,
+                "url": "https://jsonplaceholder.typicode.com/posts?id=${id}"
+              },
+              "reload": "postTable"
+            }
+          ]
+        }
+      ],
+      "dataSource": {
+        "atype": "restful",
+        "method": "get",
+        "init": true,
+        "reqData": {
+          "title": "${title1|default:undefined}",
+          "body": "${body1|default:undefined}"
+        },
+        "url": "https://jsonplaceholder.typicode.com/posts"
+      }
+    }
+  ]
+}

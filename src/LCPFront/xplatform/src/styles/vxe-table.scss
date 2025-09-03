@@ -1,0 +1,23 @@
+// cover some vxe-table styles
+@import '~vxe-table/styles/variable.scss';
+
+// 修改样式变量
+// .def-vxe-table .vxe-table--body-wrapper{height: 498px;}
+// .def-vxe-table-side .vxe-table--body-wrapper{height: 1044px;}
+// .def-vxe-table-side-pg .vxe-table--body-wrapper{height: 1090px;}
+//表头内容居中
+.vxe-header--column {text-align: center !important;} 
+.bgTransparent{background-color: white}
+.content{
+    overflow-y: auto !important;
+}
+.vxe-form{padding-left:5px;}
+// .el-main .el-header .el-footer{
+//     padding: 0px !important;
+// }
+
+// .vxe-select{width:220px !important; }
+// .el-select{width:220px !important; }
+@import '~vxe-table/styles/table.scss';
+
+

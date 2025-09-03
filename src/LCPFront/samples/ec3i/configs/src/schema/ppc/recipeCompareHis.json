@@ -1,0 +1,248 @@
+{
+  "ctype": "c-page",
+  "data":{
+    "eqpType":"WireBond",
+    "modelId":"RAPID",
+    "eqpId":"D1500-0818"
+  },
+  "toolbar": {
+    "ctype": "c-form",
+    "inline": true,
+    "body": [
+      {
+        "ctype": "c-input-select",
+        "label": "tb_eqp_type_kind",
+        "name": "eqpType",
+        "clearable": true,
+        "labelField": "ENUM_ID",
+        "valueField": "ENUM_VAL",
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": true,
+          "autoRefresh": false,
+          "url": "/api/EqpManagement/GetAllEqpStation"
+        }
+      },
+      {
+        "ctype": "c-input-select",
+        "label": "tb_model_id",
+        "name": "modelId",
+        "clearable": true,
+        "labelField": "MODEL_ID",
+        "valueField": "MODEL_ID",
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": true,
+          "autoRefresh": true,
+          "reqData": {
+            "eqpType": "${eqpType}"
+          },
+          "repFormat": {
+            "list": "${records}"
+          },
+          "trackExpression": "${eqpType}",
+          "url": "/api/EqpManagement/GetAllEqpModel"
+        }
+      },
+      {
+        "ctype": "c-input-select",
+        "label": "tb_eqp_id",
+        "name": "eqpId",
+        "clearable": true,
+        "labelField": "EQP_ID",
+        "valueField": "EQP_ID",
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": true,
+          "autoRefresh": true,
+          "reqData": {
+            "eqpModel": "${modelId}",
+            "eqpType": "${eqpType}"
+          },
+          "repFormat": {
+            "list": "${records}"
+          },
+          "trackExpression": "${modelId}",
+          "url": "/api/EqpManagement/GetAllEqpInfo"
+        }
+      },
+      {
+        "ctype": "c-input-select",
+        "label": "tb_compare_result",
+        "name": "isResult",
+        "clearable": true,
+        "labelField": "label",
+        "valueField": "value",
+        "options":[
+            {"value":"Y","label":"Y"},
+            {"value":"N","label":"N"},
+            {"value":"A","label":"A"}
+        ]
+      },
+      {
+        "ctype": "c-datetime-select",
+        "label": "frm_item_strip_original_dateRange",
+        "name": "dateRange",
+        "format":"YYYY-MM-DD",
+        "dateMode":"daterange",
+        "clearable": false,
+        "rangeDays":730,
+        "value-format": "YYYY-MM-DD"
+      }
+    ],
+    "buttons": [
+      {
+        "ctype": "c-button",
+        "content": "a_Query",
+        "type": "primary",
+        "events": {
+          "click": {
+            "actions": [
+              {
+                "actionType": "component",
+                "componentId": "recipeCompareHis",
+                "methodName": "setValue",
+                "dataMergeMode": "merge",
+                "data": {
+                  "modelId": "${modelId}",
+                  "eqpId": "${eqpId}",
+                  "isResult": "${isResult}",
+                  "startTime":"${DATETOSTR(SPLIT(dateRange,',')[0])}",
+                  "endTime":"${DATETOSTR(SPLIT(dateRange,',')[1])}"
+                }
+              },
+              {
+                "actionType": "component",
+                "componentId": "recipeCompareHis",
+                "methodName": "reload"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "body": [
+    {
+      "id": "recipeCompareHis",
+      "ctype": "c-crud",
+      "pageMode": "server",
+      "events": {
+        "rowdbclick": {
+          "actions": [
+            {
+              "actionType": "dialog",
+              "dialog": {
+                "title":"vxm_dialog_ppc_compare",
+                "width":1400,
+                "body":[
+                  {
+                    "ctype":"custom-recipe-compare-detail"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "columns": [
+        {
+          "type": "index",
+          "label": "tb_menu_index",
+          "align": "center",
+          "width": 60
+        },
+        {
+          "prop": "TIME_KEY",
+          "align": "center",
+          "label": "time_keyword"
+        },
+        {
+          "prop": "RECIPE_ID",
+          "align": "center",
+          "label": "tb_recipe_id"
+        },
+        {
+          "prop": "RECIPE_VER",
+          "align": "center",
+          "label": "frm_item_recipeVer"
+        },
+        {
+          "prop": "RECIPE_STATE",
+          "align": "center",
+          "label": "frm_item_recipeState"
+        },
+        {
+          "prop": "EQP_TYPE",
+          "align": "center",
+          "label": "tb_strip_trace_modelId"
+        },
+        {
+          "prop": "MODEL_ID",
+          "align": "center",
+          "label": "tg_eqp_model"
+        },
+        {
+          "prop": "EQP_ID",
+          "align": "center",
+          "label": "tb_strip_trace_eqpId"
+        },
+        {
+          "prop": "PROD_ID",
+          "align": "center",
+          "label": "frm_item_recipe_download_prodId"
+        },
+        {
+          "prop": "PROD_TYPE",
+          "align": "center",
+          "label": "frm_item_recipe_download_prodType"
+        },
+        {
+          "prop": "UPLOAD_EQP_ID",
+          "align": "center",
+          "label": "tb_menu_uploadeqpid"
+        },
+        {
+          "prop": "UPDATE_USER",
+          "align": "center",
+          "label": "tb_menu_updateuser"
+        },
+        {
+          "prop": "EVENT_TIME",
+          "align": "center",
+          "label": "tb_event_time"
+        },
+        {
+          "prop": "CUST_ID",
+          "align": "center",
+          "label": "tb_wafer_lotLinkWafer_custId"
+        }
+      ],
+      "dataSource": {
+        "ctype": "api",
+        "atype": "restful",
+        "init": false,
+        "sendOn": true,
+        "method": "get",
+        "reqData": {
+          "modelId": "${modelId}",
+          "eqpId": "${eqpId}",
+          "isResult": "${isResult}",
+          "startTime": "${startTime}",
+          "endTime": "${endTime}",
+          "Page": "${currentPage}",
+          "Size": "${pageSize}"
+        },
+        "repFormat": {
+          "total": "${total}",
+          "records": "${data}"
+        },
+        "trackExpression": "${currentPage},${pageSize}",
+        "url": "/api/Rms/GetRecipeParamCheckHistList"
+      }
+    }
+  ]
+}

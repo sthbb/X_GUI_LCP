@@ -1,0 +1,199 @@
+{
+  "ctype": "c-page",
+  "data": {
+    "lotId": "AHX2219M026.003"
+  },
+  "body": [
+    {
+      "ctype": "c-form",
+      "inline": true,
+      "submitApi": {
+        "atype": "restful",
+        "method": "get",
+        "url": "/api/StripMap/QueryStripMapSum",
+        "reqData": {
+          "lotId": "${lotId}"
+        }
+      },
+      "body": [
+        {
+          "ctype": "c-input-text",
+          "name": "lotId",
+          "label": "frm_item_strip_sum_lotId",
+          "rules": [
+            {
+              "required": true,
+              "message": "批次编号不能为空",
+              "trigger": "blur"
+            }
+          ]
+        },
+        {
+          "ctype": "c-button",
+          "content": "a_Query",
+          "events": {
+            "click": {
+              "actions": [
+                {
+                  "actionType": "component",
+                  "componentId": "XTable",
+                  "methodName": "setValue",
+                  "args": {
+                    "dataMergeMode": "merge",
+                    "data": {
+                      "lotId": "${lotId}"
+                    }
+                  }
+                },
+                {
+                  "actionType": "component",
+                  "componentId": "XTable",
+                  "methodName": "reload"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "ctype": "c-button",
+          "content": "frm_item_strip_sum_singleStripOut",
+          "events": {}
+        },
+        {
+          "ctype": "c-button",
+          "content": "frm_item_strip_sum_stripOut",
+          "events": {}
+        }
+      ]
+    },
+    {
+      "ctype": "c-divider"
+    },
+    {
+      "id": "XTable",
+      "ctype": "c-crud",
+      "pageMode": "none",
+      "columns": [
+        {
+          "type": "selection",
+          "align": "center"
+        },
+        {
+          "type": "index",
+          "label": "tb_menu_index",
+          "align": "center",
+          "width": 60
+        },
+        {
+          "prop": "STRIP_ID",
+          "label": "tb_strip_sum_stripId"
+        },
+        {
+          "prop": "LOT_ID",
+          "label": "tb_strip_sum_lotId"
+        },
+        {
+          "prop": "EQP_ID",
+          "label": "tb_strip_sum_eqpId"
+        },
+        {
+          "prop": "GOOD_QTY",
+          "label": "tb_strip_sum_goodQty"
+        },
+        {
+          "prop": "DUMMY_QTY",
+          "label": "tb_strip_sum_dummyQty"
+        },
+        {
+          "prop": "REJECT_QTY",
+          "label": "tb_strip_sum_ngQty"
+        },
+        {
+          "prop": "NODIE_QTY",
+          "label": "tb_strip_sum_noDieQty"
+        },
+        {
+          "prop": "X_OUT_QTY",
+          "label": "tb_strip_sum_xOutQty"
+        },
+        {
+          "prop": "CURR_PASS",
+          "label": "tb_strip_sum_currPass"
+        },
+        {
+          "prop": "TOTAL_PASS",
+          "label": "tb_strip_sum_totalPass"
+        },
+        {
+          "prop": "EQP_TYPE",
+          "label": "tb_strip_sum_currStation"
+        },
+        {
+          "prop": "MES_STATE",
+          "label": "tb_strip_sum_mesState"
+        },
+        {
+          "prop": "EVENT_USER",
+          "label": "tb_strip_sum_eventUser"
+        },
+        {
+          "prop": "EVENT_NAME",
+          "label": "tb_strip_sum_eventName"
+        },
+        {
+          "prop": "EVENT_TIME",
+          "label": "tb_strip_sum_eventTime"
+        }
+      ],
+      "dataSource": {
+        "ctype": "api",
+        "atype": "restful",
+        "init": false,
+        "sendOn": true,
+        "method": "get",
+        "reqData": {
+          "lotId": "${lotId}"
+        },
+        "repFormat": {
+          "records": "${list}"
+        },
+        "trackExpression": "${currentPage},${pageSize}",
+        "url": "/api/StripMap/QueryStripMapSum"
+      }
+    },
+    {
+      "ctype": "divider"
+    },
+    {
+      "ctype": "c-form",
+      "inline": true,
+      "body": [
+        {
+          "ctype": "c-input-text",
+          "name": "goodQty",
+          "label": "tb_strip_sum_goodQty"
+        },
+        {
+          "ctype": "c-input-text",
+          "name": "rejectQty",
+          "label": "tb_strip_sum_ngQty"
+        },
+        {
+          "ctype": "c-input-text",
+          "name": "nodieQty",
+          "label": "tb_strip_sum_noDieQty"
+        },
+        {
+          "ctype": "c-input-text",
+          "name": "XOutQty",
+          "label": "tb_strip_sum_xOutQty"
+        },
+        {
+          "ctype": "c-input-text",
+          "name": "dummyQty",
+          "label": "tb_strip_sum_dummyQty"
+        }
+      ]
+    }
+  ]
+}

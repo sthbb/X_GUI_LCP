@@ -1,0 +1,277 @@
+{
+  "ctype": "c-page",
+  "toolbar": {
+    "ctype": "c-form",
+    "inline": true,
+    "labelWidth": 100,
+    "body": [
+      {
+        "ctype": "c-input-text",
+        "name": "stripId",
+        "label": "frm_trace_stripid"
+      },
+      {
+        "ctype": "c-input-text",
+        "labelWidth": 30,
+        "name": "row",
+        "label": "X"
+      },
+      {
+        "ctype": "c-input-text",
+        "labelWidth": 30,
+        "name": "column",
+        "label": "Y"
+      },
+      {
+        "ctype": "c-input-select",
+        "name": "material",
+        "label": "MatInfo",
+        "labelField": "label",
+        "valueField": "value",
+        "clearable": true,
+        "options": [
+          {
+            "value": "批号",
+            "label": "批号"
+          },
+          {
+            "label": "编码",
+            "value": "编码"
+          },
+          {
+            "label": "料号",
+            "value": "料号"
+          },
+          {
+            "label": "供应商编码",
+            "value": "供应商编码"
+          }
+        ]
+      },
+      {
+        "ctype": "c-input-text",
+        "name": "materialInfo"
+      }
+    ],
+    "buttons": [
+      {
+        "ctype": "c-button",
+        "content": "a_Query",
+        "type": "primary",
+        "events": {
+          "click": {
+            "actions": [
+              {
+                "actionType": "toast",
+                "args": {
+                  "message": "${t('alert_stripXML_Message_01')}",
+                  "type": "warning"
+                },
+                "expression": "${ISEMPTY(stripId)}",
+                "stopAfterExpression": "${ISEMPTY(stripId)}"
+              },
+              {
+                "actionType": "toast",
+                "args": {
+                  "message": "${t('Strip_Edit_Message_03')}",
+                  "type": "warning"
+                },
+                "expression": "${!CHECKSTRIPIDFORMAT(stripId)}",
+                "stopAfterExpression": "${!CHECKSTRIPIDFORMAT(stripId)}"
+              },
+              {
+                "actionType": "toast",
+                "args": {
+                  "message": "${t('plh_Input_materialInfo')}",
+                  "type": "warning"
+                },
+                "expression": "${!ISEMPTY(material) && ISEMPTY(materialInfo)}",
+                "stopAfterExpression": "${!ISEMPTY(material) && ISEMPTY(materialInfo)}"
+              },
+              {
+                "actionType": "component",
+                "componentId": "XTable",
+                "methodName": "setValue",
+                "dataMergeMode": "merge",
+                "data": {
+                  "stripId": "${stripId}",
+                  "row": "${row}",
+                  "column": "${column}",
+                  "material": "${material}",
+                  "materialInfo": "${materialInfo}"
+                }
+              },
+              {
+                "actionType": "component",
+                "componentId": "XTable",
+                "methodName": "reload"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "outputFile",
+        "name": "outputFile",
+        "ctype": "c-output-file",
+        "label": "btn_strip_dieTrace_export",
+        "mapField": {
+          "SN": "基板编号",
+          "ROW": "X",
+          "COLUMN": "Y",
+          "DIEID": "Die编号",
+          "LINE_NAME": "线别",
+          "UNIT_LOCATION": "零件位置",
+          "NODE": "模组位置",
+          "GANTRY_ID": "悬臂或轨道",
+          "FEEDER_SEAT": "料站",
+          "MATER_LOT": "物资批号",
+          "MATER_CODE": "物资编码",
+          "MATER_SPEC": "物资规格",
+          "MATER_PN": "物资料号",
+          "MATER_VALIDITY": "物资有效期",
+          "SUPPLIER_CODING": "供应商编码",
+          "MATER_QTY": "物资数量",
+          "SUPPLY_OP": "操作员工号",
+          "COMPLETION_TIME": "完成时间",
+          "DP_NUMBER": "马达",
+          "NOZLE_TYPE": "吸嘴"
+        },
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "method": "get",
+          "reqData": {
+            "stripId": "${stripId}",
+            "row": "${row}",
+            "column": "${column}",
+            "material": "${material}",
+            "materialInfo": "${materialInfo}",
+            "page": 1,
+            "size": 10
+          },
+          "repFormat": {
+            "records": "${list}"
+          },
+          "url": "/api/StripMap/ExportSmtDieTraceList"
+        }
+      }
+    ]
+  },
+  "body": [
+    {
+      "id": "XTable",
+      "ctype": "c-crud",
+      "pageMode": "server",
+      "columns": [
+        {
+          "type": "index",
+          "label": "tb_menu_index",
+          "align": "center",
+          "width": 60
+        },
+        {
+          "prop": "SN",
+          "label": "SN_Label"
+        },
+        {
+          "prop": "ROW",
+          "label": "X"
+        },
+        {
+          "prop": "COLUMN",
+          "label": "Y"
+        },
+        {
+          "prop": "DIEID",
+          "label": "DIEID_Label"
+        },
+        {
+          "prop": "LINE_NAME",
+          "label": "LINE_NAME_Label"
+        },
+        {
+          "prop": "UNIT_LOCATION",
+          "label": "UNIT_LOCATION_Label"
+        },
+        {
+          "prop": "NODE",
+          "label": "NODE_Label"
+        },
+        {
+          "prop": "GANTRY_ID",
+          "label": "GANTRY_ID_Label"
+        },
+        {
+          "prop": "FEEDER_SEAT",
+          "label": "FEEDER_SEAT_Label"
+        },
+        {
+          "prop": "MATER_LOT",
+          "label": "MATER_LOT_Label"
+        },
+        {
+          "prop": "MATER_CODE",
+          "label": "MATER_CODE_Label"
+        },
+        {
+          "prop": "MATER_SPEC",
+          "label": "MATER_SPEC_Label"
+        },
+        {
+          "prop": "MATER_PN",
+          "label": "MATER_PN_Label"
+        },
+        {
+          "prop": "MATER_VALIDITY",
+          "label": "MATER_VALIDITY_Label"
+        },
+        {
+          "prop": "SUPPLIER_CODING",
+          "label": "SUPPLIER_CODING_Label"
+        },
+        {
+          "prop": "MATER_QTY",
+          "label": "MATER_QTY_Label"
+        },
+        {
+          "prop": "SUPPLY_OP",
+          "label": "SUPPLY_OP_Label"
+        },
+        {
+          "prop": "COMPLETION_TIME",
+          "label": "COMPLETION_TIME_Label"
+        },
+        {
+          "prop": "DP_NUMBER",
+          "label": "DP_NUMBER_Label"
+        },
+        {
+          "prop": "NOZLE_TYPE",
+          "label": "NOZLE_TYPE_Label"
+        }
+      ],
+      "dataSource": {
+        "ctype": "api",
+        "atype": "restful",
+        "init": false,
+        "method": "get",
+        "reqData": {
+          "stripId": "${stripId}",
+          "row": "${row}",
+          "column": "${column}",
+          "material": "${material}",
+          "materialInfo": "${materialInfo}",
+          "page": "${currentPage}",
+          "size": "${pageSize}"
+        },
+        "repFormat": {
+          "total": "${total}",
+          "records": "${list}"
+        },
+        "trackExpression": "${currentPage},${pageSize}",
+        "url": "/api/StripMap/GetSmtDieTraceList"
+      }
+    }
+  ]
+}

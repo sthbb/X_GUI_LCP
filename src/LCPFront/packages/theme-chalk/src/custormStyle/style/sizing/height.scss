@@ -1,0 +1,167 @@
+@use "sass:map";
+@use "sass:string";
+@import "../../variables.scss";
+@import "../../functions.scss";
+@import "../../mixins.scss";
+
+/* markdown
+
+---
+title: Height
+---
+
+| Class       | Properties               |
+| ----------- | ------------------------ |
+| h-px | height: 1px |
+| h-0 | height: 0 |
+| h-none | height: 0 |
+| h-0\.5 | height: 2px |
+| h-1 | height: 4px |
+| h-1\.5 | height: 6px |
+| h-2 | height: 8px |
+| h-2\.5 | height: 10px|
+| h-3 | height: 12px |
+| h-3\.5 | height: 14px |
+| h-4 | height: 16px |
+| h-5 | height: 20px |
+| h-6 | height: 24px |
+| h-7 | height: 28px |
+| h-8 | height: 32px |
+| h-9 | height: 36px |
+| h-10 | height: 40px |
+| h-11 | height: 44px |
+| h-12 | height: 48px |
+| h-14 | height: 56px |
+| h-16 | height: 64px |
+| h-18 | height: 72px |
+| h-20 | height: 80px |
+| h-24 | height: 96px |
+| h-28 | height: 112px |
+| h-32 | height: 128px |
+| h-36 | height: 144px |
+| h-40 | height: 160px |
+| h-44 | height: 176px |
+| h-48 | height: 192px |
+| h-52 | height: 208px |
+| h-56 | height: 224px |
+| h-60 | height: 240px |
+| h-64 | height: 256px |
+| h-72 | height: 288px |
+| h-80 | height: 320px |
+| h-96 | height: 383px |
+| h-auto | height: auto |
+| h-1\/2 | height: 50% |
+| h-1\/3 | height: 33.333333% |
+| h-2\/3 | height: 66.666667% |
+| h-1\/4 | height: 25% |
+| h-2\/4 | height: 50% |
+| h-3\/4 | height: 75% |
+| h-1\/5 | height: 20% |
+| h-2\/5 | height: 40% |
+| h-3\/5 | height: 60% |
+| h-4\/5 | height: 80% |
+| h-1\/6 | height: 16.666667% |
+| h-2\/6 | height: 33.333333% |
+| h-3\/6 | height: 50% |
+| h-4\/6 | height: 66.666667% |
+| h-5\/6 | height: 83.333333% |
+| h-full | height: 100% |
+| h-screen | height: 100vh |
+| min-h-0 | min-height: 0px |
+| min-h-full | min-height: 100% |
+| min-h-screen | min-height: 100vh |
+| max-h-px | max-height: 1px |
+| max-h-0 | max-height: 0 |
+| max-h-none | max-height: 0 |
+| max-h-0\.5 | max-height: 2px |
+| max-h-1 | max-height: 4px |
+| max-h-1\.5 | max-height: 6px |
+| max-h-2 | max-height: 8px |
+| max-h-2\.5 | max-height: 10px|
+| max-h-3 | max-height: 12px |
+| max-h-3\.5 | max-height: 14px |
+| max-h-4 | max-height: 16px |
+| max-h-5 | max-height: 20px |
+| max-h-6 | max-height: 24px |
+| max-h-7 | max-height: 28px |
+| max-h-8 | max-height: 32px |
+| max-h-9 | max-height: 36px |
+| max-h-10 | max-height: 40px |
+| max-h-11 | max-height: 44px |
+| max-h-12 | max-height: 48px |
+| max-h-14 | max-height: 56px |
+| max-h-16 | max-height: 64px |
+| max-h-18 | max-height: 72px |
+| max-h-20 | max-height: 80px |
+| max-h-24 | max-height: 96px |
+| max-h-28 | max-height: 112px |
+| max-h-32 | max-height: 128px |
+| max-h-36 | max-height: 144px |
+| max-h-40 | max-height: 160px |
+| max-h-44 | max-height: 176px |
+| max-h-48 | max-height: 192px |
+| max-h-52 | max-height: 208px |
+| max-h-56 | max-height: 224px |
+| max-h-60 | max-height: 240px |
+| max-h-64 | max-height: 256px |
+| max-h-72 | max-height: 288px |
+| max-h-80 | max-height: 320px |
+| max-h-96 | max-height: 384px |
+| max-h-full | max-height: 100% |
+| max-h-screen | max-height: 100vh |
+
+
+*/
+
+@mixin height-sizing($map: $heights, $prefix: ".") {
+  @each $name, $value in $map {
+    @if $name == default {
+      #{$prefix}h {
+        height: $value;
+      }
+    } @else {
+      #{$prefix}h-#{"" + selector-escape($name)} {
+        height: $value;
+      }
+    }
+  }
+}
+
+@mixin max-height-sizing($map: $maxHeights, $prefix: ".") {
+  @each $name, $value in $map {
+    @if $name == default {
+      #{$prefix}max-h {
+        max-height: $value;
+      }
+    } @else {
+      #{$prefix}max-h-#{"" + selector-escape($name)} {
+        max-height: $value;
+      }
+    }
+  }
+}
+
+@mixin make-heights($prefix: ".") {
+  @include height-sizing($heights, $prefix);
+
+  #{$prefix}min-h-0 {
+    min-height: 0px;
+  }
+
+  #{$prefix}min-h-full {
+    min-height: 100%;
+  }
+
+  #{$prefix}min-h-screen {
+    min-height: 100vh;
+  }
+
+  @include max-height-sizing($maxHeights, $prefix);
+}
+
+@include make-heights();
+// @each $deivce in map-keys($devices) {
+//   @include media-device($deivce) {
+//     @include make-heights("." + selector-escape($deivce + ":"));
+//   }
+// }

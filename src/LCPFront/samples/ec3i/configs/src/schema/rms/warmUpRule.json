@@ -1,0 +1,378 @@
+{
+  "ctype": "c-page",
+  "toolbar": {
+    "ctype": "c-form",
+    "inline": true,
+    "body": [
+      {
+        "ctype": "c-input-select",
+        "label": "tb_eqp_type_kind",
+        "name": "EQP_TYPE",
+        "clearable": true,
+        "labelField": "ENUM_ID",
+        "valueField": "ENUM_VAL",
+        "rules": [
+          {
+            "required": true,
+            "message": "tb_menu_cn_modelid",
+            "trigger": "change"
+          }
+        ],
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": true,
+          "url": "/api/EqpManagement/GetAllEqpStation"
+        }
+      },
+      {
+        "ctype": "c-input-select",
+        "label": "tb_addeqp_modelid",
+        "name": "MODEL_ID",
+        "clearable": true,
+        "labelField": "MODEL_ID",
+        "valueField": "MODEL_ID",
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "trackExpression": "${EQP_TYPE}",
+          "reqData": {
+            "eqpType": "${EQP_TYPE}"
+          },
+          "url": "/api/EqpManagement/GetAllEqpModel"
+        }
+      },
+      {
+        "ctype": "c-input-select",
+        "name": "eqpId",
+        "label": "frm_item_eqpId",
+        "clearable": true,
+        "labelField": "EQP_ID",
+        "valueField": "EQP_ID",
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "trackExpression": "${MODEL_ID}",
+          "reqData": {
+            "eqpType": "${EQP_TYPE}",
+            "eqpModel": "${MODEL_ID}"
+          },
+          "url": "/api/EqpManagement/GetAllEqpInfo"
+        }
+      }
+    ],
+    "buttons": [
+      {
+        "ctype": "c-button",
+        "content": "a_Query",
+        "type": "primary",
+        "events": {
+          "click": {
+            "actions": [
+              {
+                "actionType": "component",
+                "componentId": "XTable",
+                "methodName": "setValue",
+                "dataMergeMode": "merge",
+                "data": {
+                  "eqpId": "${eqpId}"
+                }
+              },
+              {
+                "actionType": "component",
+                "componentId": "XTable",
+                "methodName": "reload"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "ctype": "c-button",
+        "content": "a_add",
+        "events": {
+          "click": {
+            "actions": [
+              {
+                "actionType": "dialog",
+                "dialog": {
+                  "title": "a_add",
+                  "body": [
+                    {
+                      "ctype": "c-form",
+                      "submitApi": {
+                        "atype": "restful",
+                        "method": "post",
+                        "url": "/api/Rms/CreateOrUpdateEqpCHRule",
+                        "reqData": {
+                          "EQP_ID": "${EQP_ID}",
+                          "CHAMBER_ID": "${CHAMBER_ID}",
+                          "RULE_ID": "${RULE_ID}"
+                        }
+                      },
+                      "body": [
+                        {
+                          "ctype": "c-input-select",
+                          "label": "tb_eqp_type_kind",
+                          "name": "EQP_TYPE",
+                          "clearable": true,
+                          "labelField": "ENUM_VAL",
+                          "valueField": "ENUM_VAL",
+                          "rules": [
+                            {
+                              "required": true,
+                              "message": "tb_menu_cn_eqptype",
+                              "trigger": "change"
+                            }
+                          ],
+                          "dataSource": {
+                            "ctype": "api",
+                            "atype": "restful",
+                            "init": true,
+                            "url": "/api/EqpManagement/GetAllEqpStation"
+                          }
+                        },
+                        {
+                          "ctype": "c-input-select",
+                          "label": "tb_model_id",
+                          "name": "MODEL_ID",
+                          "clearable": true,
+                          "labelField": "MODEL_ID",
+                          "valueField": "MODEL_ID",
+                          "rules": [
+                            {
+                              "required": true,
+                              "message": "tb_menu_cn_modelid",
+                              "trigger": "change"
+                            }
+                          ],
+                          "dataSource": {
+                            "ctype": "api",
+                            "atype": "restful",
+                            "init": false,
+                            "reqData": {
+                              "eqpType": "${IF(ISEMPTY(EQP_TYPE),-1,EQP_TYPE)}"
+                            },
+                            "trackExpression": "${EQP_TYPE}",
+                            "url": "/api/EqpManagement/GetAllEqpModel"
+                          }
+                        },
+                        {
+                          "ctype": "c-input-select",
+                          "label": "tb_eqp_id",
+                          "name": "EQP_ID",
+                          "clearable": true,
+                          "labelField": "EQP_ID",
+                          "valueField": "EQP_ID",
+                          "dataSource": {
+                            "ctype": "api",
+                            "atype": "restful",
+                            "init": false,
+                            "reqData": {
+                              "eqpType": "${IF(ISEMPTY(EQP_TYPE),-1,EQP_TYPE)}",
+                              "eqpModel": "${IF(ISEMPTY(MODEL_ID),-1,MODEL_ID)}"
+                            },
+                            "trackExpression": "${MODEL_ID}",
+                            "url": "/api/EqpManagement/GetAllEqpInfo"
+                          },
+                          "rules": [
+                            {
+                              "required": true,
+                              "message": "Please input Activity name",
+                              "trigger": "change"
+                            }
+                          ]
+                        },
+                        {
+                          "ctype": "c-input-select",
+                          "name": "CHAMBER_ID",
+                          "label": "Chamber",
+                          "labelField": "CHAMBER_ID",
+                          "valueField": "CHAMBER_ID",
+                          "rules": [
+                            {
+                              "required": true,
+                              "message": "Please input Activity name",
+                              "trigger": "blur"
+                            }
+                          ],
+                          "clearable": true,
+                          "dataSource": {
+                            "ctype": "api",
+                            "atype": "restful",
+                            "init": false,
+                            "autoRefresh": true,
+                            "reqData": {
+                              "eqpId": "${EQP_ID}"
+                            },
+                            "trackExpression": "${EQP_ID}",
+                            "url": "/api/Recipe/GetChamberListByEqpId"
+                          }
+                        },
+                        {
+                          "ctype": "c-input-select",
+                          "name": "RULE_ID",
+                          "label": "tb_menu_Rule",
+                          "labelField": "label",
+                          "valueField": "value",
+                          "rules": [
+                            {
+                              "required": true,
+                              "message": "Please input Activity name",
+                              "trigger": "blur"
+                            }
+                          ],
+                          "clearable": true,
+                          "dataSource": {
+                            "ctype": "api",
+                            "atype": "restful",
+                            "init": true,
+                            "reqData": {
+                              "isChamber": true,
+                              "isDummy": ""
+                            },
+                            "url": "/api/Rms/InitComboChRuleSpec"
+                          }
+                        },
+                        {
+                          "ctype": "tpl",
+                          "tpl": "<br>"
+                        }
+                      ],
+                      "buttons": [
+                        {
+                          "ctype": "c-action",
+                          "content": "保存",
+                          "actionType": "submit",
+                          "type": "primary",
+                          "close": true,
+                          "reload": "XTable"
+                        },
+                        {
+                          "ctype": "c-action",
+                          "content": "取消",
+                          "actionType": "closeDialog"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "body": [
+    {
+      "id": "XTable",
+      "ctype": "c-crud",
+      "pageMode": "server",
+      "columns": [
+        {
+          "type": "index",
+          "label": "tb_menu_index",
+          "align": "center",
+          "width": 60
+        },
+        {
+          "prop": "EQP_ID",
+          "label": "tb_menu_eqp"
+        },
+        {
+          "align": "center",
+          "prop": "CHAMBER_ID",
+          "label": "Chamber"
+        },
+        {
+          "align": "center",
+          "prop": "RULE_ID",
+          "label": "tb_menu_Rule"
+        },
+        {
+          "align": "center",
+          "prop": "IS_ACTIVE",
+          "label": "tb_menu_enable",
+          "render": [
+            {
+              "ctype": "c-switch",
+              "name": "IS_ACTIVE",
+              "trueValue": "true",
+              "falseValue": "false",
+              "events": {
+                "change": {
+                  "actions": [
+                    {
+                      "actionType": "ajax",
+                      "api": {
+                        "method": "post",
+                        "atype": "restful",
+                        "reqData": {
+                          "EQP_ID": "${EQP_ID}",
+                          "CHAMBER_ID": "${CHAMBER_ID}",
+                          "RULE_ID": "${RULE_ID}",
+                          "EVENT_NAME": "Update",
+                          "EVENT_TIME": "${DATETOSTR(NOW())}",
+                          "IS_ACTIVE": "${IS_ACTIVE}"
+                        },
+                        "url": "/api/Rms/CreateOrUpdateEqpCHRule"
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "align": "center",
+          "prop": "Operation",
+          "label": "a_action",
+          "render": [
+            {
+              "ctype": "c-action",
+              "content": "删除",
+              "actionType": "ajax",
+              "confirm": {
+                "message": "确认删除该数据？"
+              },
+              "api": {
+                "method": "post",
+                "atype": "restful",
+                "reqData": {
+                  "list": [
+                    {
+                      "CHAMBER_ID": "${CHAMBER_ID}",
+                      "EQP_ID": "${EQP_ID}",
+                      "RULE_ID": "${RULE_ID}"
+                    }
+                  ]
+                },
+                "url": "/api/Rms/DeleteEqpCHRule"
+              },
+              "reload": "XTable"
+            }
+          ]
+        }
+      ],
+      "dataSource": {
+        "ctype": "api",
+        "atype": "restful",
+        "init": false,
+        "method": "get",
+        "reqData": {
+          "eqp_id": "${eqpId}",
+          "Page": "${currentPage}",
+          "Size": "${pageSize}"
+        },
+        "repFormat": {
+          "total": "${data.total}",
+          "records": "${data.data}"
+        },
+        "trackExpression": "${currentPage},${pageSize}",
+        "url": "/api/Rms/GetAllEqpCHRules"
+      }
+    }
+  ]
+}

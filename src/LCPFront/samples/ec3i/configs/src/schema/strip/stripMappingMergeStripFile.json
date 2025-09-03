@@ -1,0 +1,8 @@
+{
+    "ctype": "c-page",
+    "body": [
+        {
+            "ctype": "c-stripmap-merge-stripfile"
+        }
+    ]
+}

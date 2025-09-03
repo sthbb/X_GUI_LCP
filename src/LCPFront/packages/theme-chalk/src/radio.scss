@@ -1,0 +1,39 @@
+.c-radio {
+
+  &.block-box {
+    .el-form-item__content {
+      display: block;
+    }
+  }
+
+  // display: inline-block;
+  .c-radio-label {
+    font-weight: 400;
+    margin-bottom: 0.5rem;
+    margin-right: 10px;
+    line-height: 1.5;
+    position: relative;
+    font-size: 14px;
+    color: #5c5f66;
+  }
+
+
+  .m-r-30 {
+    margin-right: 30px;
+  }
+
+  .vertical-align {
+    display: grid;
+  }
+
+  .main-box {
+    display: flex;
+  }
+
+  .sub-box {
+    display: flex;
+    width: 100px;
+    flex: 1;
+    height: auto;
+  }
+}

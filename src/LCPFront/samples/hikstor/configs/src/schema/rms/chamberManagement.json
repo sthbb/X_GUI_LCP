@@ -1,0 +1,365 @@
+{
+  "ctype": "c-page",
+  "toolbar": {
+    "ctype": "c-form",
+    "labelWidth": 110,
+    "inline": true,
+    "body": [
+      {
+        "ctype": "c-input-select",
+        "name": "EQP_TYPE",
+        "label": "frm_item_recipe_upload_eqpType",
+        "clearable": true,
+        "labelField": "ENUM_ID",
+        "valueField": "ENUM_VAL",
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": true,
+          "url": "/api/EqpManagement/GetAllEqpStation"
+        }
+      },
+      {
+        "ctype": "c-input-select",
+        "name": "MODEL_ID",
+        "label": "tb_addeqp_modelid",
+        "clearable": true,
+        "labelField": "MODEL_ID",
+        "valueField": "MODEL_ID",
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "trackExpression": "${EQP_TYPE}",
+          "reqData": {
+            "eqpType": "${EQP_TYPE}"
+          },
+          "url": "/api/EqpManagement/GetAllEqpModel"
+        }
+      },
+      {
+        "ctype": "c-input-select",
+        "name": "EQP_ID",
+        "label": "frm_item_eqpId",
+        "clearable": true,
+        "labelField": "EQP_ID",
+        "valueField": "EQP_ID",
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "trackExpression": "${MODEL_ID}",
+          "reqData": {
+            "eqpType": "${EQP_TYPE}",
+            "eqpModel": "${MODEL_ID}"
+          },
+          "url": "/api/EqpManagement/GetAllEqpInfo"
+        }
+      },
+      {
+        "ctype": "c-input-text",
+        "name": "CHAMBER_ID",
+        "label": "tb_menu_chamberid",
+        "label-width": 110
+      }
+    ],
+    "buttons": [
+      {
+        "ctype": "c-button",
+        "content": "a_Query",
+        "type": "primary",
+        "events": {
+          "click": {
+            "actions": [
+              {
+                "actionType": "component",
+                "componentId": "XTable",
+                "methodName": "setValue",
+                "dataMergeMode": "merge",
+                "data": {
+                  "eqpId": "${EQP_ID}",
+                  "chamberId": "${CHAMBER_ID}"
+                }
+              },
+              {
+                "actionType": "component",
+                "componentId": "XTable",
+                "methodName": "reload"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "ctype": "c-button",
+        "content": "a_add",
+        "events": {
+          "click": {
+            "actions": [
+              {
+                "actionType": "dialog",
+                "dialog": {
+                  "title": "a_add",
+                  "body": [
+                    {
+                      "ctype": "c-form",
+                      "labelWidth": 120,
+                      "submitApi": {
+                        "atype": "restful",
+                        "method": "post",
+                        "url": "/api/Recipe/InsertChamber",
+                        "reqData": {
+                          "CHAMBER_ID": "${CHAMBER_ID}",
+                          "EQP_ID": "${EQP_ID}",
+                          "CHAMBER_NAME": "${CHAMBER_NAME}"
+                        }
+                      },
+                      "data": {
+                        "CHAMBER_ID": "CH0"
+                      },
+                      "body": [
+                        {
+                          "ctype": "c-input-text",
+                          "name": "EQP_ID",
+                          "label": "tb_menu_eqp",
+                          "disabled": true,
+                          "rules": [
+                            {
+                              "required": true,
+                              "message": "Please input Activity name",
+                              "trigger": "change"
+                            }
+                          ]
+                        },
+                        {
+                          "ctype": "c-input-text",
+                          "name": "CHAMBER_ID",
+                          "label": "tb_menu_chamberid",
+                          "disabled": true,
+                          "rules": [
+                            {
+                              "required": true,
+                              "message": "Please input Activity name",
+                              "trigger": "blur"
+                            }
+                          ]
+                        },
+                        {
+                          "ctype": "c-input-text",
+                          "name": "CHAMBER_NAME",
+                          "label": "tb_menu_chambername",
+                          "rules": [
+                            {
+                              "required": true,
+                              "message": "Please input Activity name",
+                              "trigger": "blur"
+                            }
+                          ]
+                        }
+                      ],
+                      "buttons": [
+                        {
+                          "ctype": "c-action",
+                          "content": "保存",
+                          "actionType": "submit",
+                          "type": "primary",
+                          "close": true,
+                          "reload": "XTable"
+                        },
+                        {
+                          "ctype": "c-action",
+                          "actionType": "closeDialog",
+                          "content": "btn_cancel"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "body": [
+    {
+      "id": "XTable",
+      "ctype": "c-crud",
+      "pageMode": "server",
+      "columns": [
+        {
+          "type": "index",
+          "label": "tb_menu_index",
+          "align": "center",
+          "width": 60,
+          "fixed": "left"
+        },
+        {
+          "prop": "EQP_ID",
+          "label": "frm_item_recipe_upload_eqpId",
+          "fixed": "left"
+        },
+        {
+          "prop": "CHAMBER_ID",
+          "label": "tb_menu_chamberid",
+          "fixed": "left"
+        },
+        {
+          "prop": "CHAMBER_NAME",
+          "label": "CHAMBER名称",
+          "fixed": "left"
+        },
+        {
+          "prop": "EVENT_USER",
+          "label": "tb_menu_updateuser",
+          "fixed": "left"
+        },
+        {
+          "prop": "EVENT_NAME",
+          "label": "tb_menu_eventaction"
+        },
+        {
+          "prop": "EVENT_TIME",
+          "label": "tb_event_time"
+        },
+        {
+          "prop": "Operation",
+          "label": "a_action",
+          "minWidth": 100,
+          "align": "center",
+          "fixed": "right",
+          "render": [
+            {
+              "ctype": "c-button",
+              "content": "tb_menu_edit",
+              "events": {
+                "click": {
+                  "actions": [
+                    {
+                      "actionType": "dialog",
+                      "dialog": {
+                        "title": "tb_menu_edit",
+                        "body": [
+                          {
+                            "ctype": "c-form",
+                            "submitApi": {
+                              "atype": "restful",
+                              "method": "post",
+                              "url": "/api/Recipe/SaveChamber",
+                              "reqData": {
+                                "CHAMBER_ID": "${CHAMBER_ID}",
+                                "EQP_ID": "${EQP_ID}",
+                                "CHAMBER_NAME": "${CHAMBER_NAME}"
+                              }
+                            },
+                            "body": [
+                              {
+                                "ctype": "c-input-text",
+                                "label-width": 120,
+                                "name": "EQP_ID",
+                                "label": "tb_menu_eqp",
+                                "disabled": true,
+                                "rules": [
+                                  {
+                                    "required": true,
+                                    "message": "Please input Activity name",
+                                    "trigger": "change"
+                                  }
+                                ]
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "CHAMBER_ID",
+                                "label-width": 120,
+                                "label": "tb_menu_chamberid",
+                                "disabled": true,
+                                "rules": [
+                                  {
+                                    "required": true,
+                                    "message": "Please input Activity name",
+                                    "trigger": "blur"
+                                  }
+                                ]
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "label-width": 120,
+                                "name": "CHAMBER_NAME",
+                                "label": "tb_menu_chambername",
+                                "rules": [
+                                  {
+                                    "required": true,
+                                    "message": "Please input Activity name",
+                                    "trigger": "blur"
+                                  }
+                                ]
+                              }
+                            ],
+                            "buttons": [
+                              {
+                                "ctype": "c-action",
+                                "content": "保存",
+                                "type": "primary",
+                                "actionType": "submit",
+                                "close": true,
+                                "reload": "XTable"
+                              },
+                              {
+                                "ctype": "c-action",
+                                "actionType": "closeDialog",
+                                "content": "btn_cancel"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "ctype": "c-action",
+              "content": "删除",
+              "actionType": "ajax",
+              "api": {
+                "method": "post",
+                "atype": "restful",
+                "reqData": {
+                  "EQP_ID": "${EQP_ID}",
+                  "CHAMBER_ID": "${CHAMBER_ID}",
+                  "EVENT_NAME": "${EVENT_NAME}",
+                  "EVENT_TIME": "${EVENT_TIME}",
+                  "EVENT_USER": "${EVENT_USER}",
+                  "CHAMBER_NAME": "${CHAMBER_NAME}"
+                },
+                "url": "/api/Recipe/DelChamber"
+              },
+              "confirm": {
+                "message": "确认删除该数据？"
+              },
+              "reload": "XTable"
+            }
+          ]
+        }
+      ],
+      "dataSource": {
+        "ctype": "api",
+        "atype": "restful",
+        "init": false,
+        "method": "post",
+        "reqData": {
+          "EQP_ID": "${eqpId}",
+          "CHAMBER_ID": "${chamberId}",
+          "CURR_PAGE": "${currentPage}",
+          "PAGE_SIZE": "${pageSize}"
+        },
+        "repFormat": {
+          "total": "${recordsTotal}",
+          "records": "${list}"
+        },
+        "trackExpression": "${currentPage},${pageSize}",
+        "url": "/api/Recipe/GetChamberList"
+      }
+    }
+  ]
+}

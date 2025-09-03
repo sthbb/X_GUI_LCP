@@ -1,0 +1,605 @@
+{
+  "ctype": "c-page",
+  "toolbar": {
+    "ctype": "c-form",
+    "inline": true,
+    "body": [
+      {
+        "ctype": "c-input-select",
+        "label": "tb_eqp_type_kind",
+        "name": "EQP_TYPE",
+        "clearable": true,
+        "labelField": "ENUM_VAL",
+        "valueField": "ENUM_VAL",
+        "rules": [
+          {
+            "required": true,
+            "message": "tb_menu_cn_eqptype",
+            "trigger": "change"
+          }
+        ],
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": true,
+          "url": "/api/EqpManagement/GetAllEqpStation"
+        }
+      },
+      {
+        "ctype": "c-input-select",
+        "label": "tb_model_id",
+        "name": "MODEL_ID",
+        "clearable": true,
+        "labelField": "MODEL_ID",
+        "valueField": "MODEL_ID",
+        "rules": [
+          {
+            "required": true,
+            "message": "tb_menu_cn_modelid",
+            "trigger": "change"
+          }
+        ],
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": false,
+          "reqData": {
+            "eqpType": "${IF(ISEMPTY(EQP_TYPE),-1,EQP_TYPE)}"
+          },
+          "trackExpression": "${EQP_TYPE}",
+          "url": "/api/EqpManagement/GetAllEqpModel",
+          "repFormat": {
+            "list": "${records}"
+          }
+        }
+      },
+      {
+        "ctype": "c-input-select",
+        "label": "tb_eqp_id",
+        "name": "EQP_ID",
+        "clearable": true,
+        "labelField": "EQP_ID",
+        "valueField": "EQP_ID",
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": false,
+          "reqData": {
+            "eqpType": "${IF(ISEMPTY(EQP_TYPE),-1,EQP_TYPE)}",
+            "eqpModel": "${IF(ISEMPTY(MODEL_ID),-1,MODEL_ID)}"
+          },
+          "trackExpression": "${EQP_TYPE},${MODEL_ID}",
+          "url": "/api/EqpManagement/GetAllEqpInfo",
+          "repFormat": {
+            "list": "${records}"
+          }
+        }
+      },
+      {
+        "ctype": "c-input-text",
+        "label": "tb_alarm_id",
+        "name": "ALARM_ID"
+      },
+      {
+        "ctype": "c-input-text",
+        "label": "tb_menu_Alarmlevel",
+        "name": "ALARM_LEVEL"
+      }
+    ],
+    "buttons": [
+      {
+        "ctype": "c-button",
+        "content": "a_Query",
+        "type": "primary",
+        "events": {
+          "click": {
+            "actions": [
+              {
+                "actionType": "toast",
+                "args": {
+                  "type": "warning",
+                  "message": "${T('tb_menu_cn_eqptype')}"
+                },
+                "expression": "${ISEMPTY(EQP_TYPE)}",
+                "stopAfterExpression": "${ISEMPTY(EQP_TYPE)}"
+              },
+              {
+                "actionType": "toast",
+                "args": {
+                  "type": "warning",
+                  "message": "${T('tb_menu_cn_modelid')}"
+                },
+                "expression": "${ISEMPTY(MODEL_ID)}",
+                "stopAfterExpression": "${ISEMPTY(MODEL_ID)}"
+              },
+              {
+                "actionType": "component",
+                "componentId": "alarmInfo",
+                "methodName": "setValue",
+                "dataMergeMode": "merge",
+                "data": {
+                  "eqpType": "${IF(ISEMPTY(EQP_TYPE),'',EQP_TYPE)}",
+                  "modelId": "${IF(ISEMPTY(MODEL_ID),'',MODEL_ID)}",
+                  "eqpId": "${IF(ISEMPTY(EQP_ID),'',EQP_ID)}",
+                  "alarmId": "${IF(ISEMPTY(ALARM_ID),'',ALARM_ID)}",
+                  "alarmLevel": "${IF(ISEMPTY(ALARM_LEVEL),'',ALARM_LEVEL)}"
+                }
+              },
+              {
+                "actionType": "component",
+                "componentId": "alarmInfo",
+                "methodName": "reload"
+              },
+              {
+                "actionType": "component",
+                "componentId": "alarmScale",
+                "methodName": "setValue",
+                "dataMergeMode": "merge",
+                "data": {
+                  "eqpType": "",
+                  "modelId": "${MODEL_ID}",
+                  "eqpId": ""
+                }
+              },
+              {
+                "actionType": "component",
+                "componentId": "alarmScale",
+                "methodName": "reload"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "ctype": "c-action",
+        "actionType": "reset",
+        "content": "btn_reset"
+      },
+      {
+        "ctype": "c-button",
+        "content": "btn_add",
+        "events": {
+          "click": {
+            "actions": [
+              {
+                "actionType": "dialog",
+                "dialog": {
+                  "title": "a_add",
+                  "data": {
+                    "MODEL_ID": "${MODEL_ID}",
+                    "EQP_ID": "ALL"
+                  },
+                  "body": [
+                    {
+                      "ctype": "c-form",
+                      "labelWidth": 100,
+                      "submitApi": {
+                        "atype": "restful",
+                        "init": false,
+                        "method": "post",
+                        "reqData": {
+                          "isNew": true,
+                          "MODEL_ID": "${MODEL_ID}",
+                          "EQP_ID": "ALL",
+                          "PARA_MODE": "${PARA_MODE}",
+                          "ALARM_ID": "${ALARM_ID}",
+                          "ALARM_LEVEL": "${ALARM_LEVEL}",
+                          "ALARM_TEXT": "${ALARM_TEXT}",
+                          "EVENT_TIME": "${EVENT_TIME}",
+                          "EVENT_USER": "${EVENT_USER}"
+                        },
+                        "url": "/api/EqpManagement/SaveOrUpdateAlarmSpec"
+                      },
+                      "body": [
+                        {
+                          "ctype": "c-input-text",
+                          "name": "ALARM_ID",
+                          "label": "tb_alarm_id",
+                          "rules": [
+                            {
+                              "required": true,
+                              "message": "tb_menu_alarmnumberempty",
+                              "trigger": "change"
+                            }
+                          ]
+                        },
+                        {
+                          "ctype": "c-input-text",
+                          "name": "MODEL_ID",
+                          "disabled": true,
+                          "label": "tb_type_id",
+                          "rules": [
+                            {
+                              "required": true,
+                              "message": "tb_menu_typenumbernoempty",
+                              "trigger": "change"
+                            }
+                          ]
+                        },
+                        {
+                          "ctype": "c-input-text",
+                          "name": "EQP_ID",
+                          "disabled": true,
+                          "label": "frm_item_eqpId"
+                        },
+                        {
+                          "ctype": "c-input-select",
+                          "name": "ALARM_LEVEL",
+                          "label": "tb_alarm_level",
+                          "labelField": "label",
+                          "valueField": "value",
+                          "rules": [
+                            {
+                              "required": true,
+                              "message": "a_selectEmpty",
+                              "trigger": "change"
+                            }
+                          ],
+                          "options": [
+                            {
+                              "label": "C",
+                              "value": "C"
+                            },
+                            {
+                              "label": "N",
+                              "value": "N"
+                            }
+                          ]
+                        },
+                        {
+                          "ctype": "c-input-text",
+                          "name": "ALARM_TEXT",
+                          "label": "tb_alarm_text"
+                        },
+                        {
+                          "ctype": "c-input-text",
+                          "name": "EVENT_TIME",
+                          "defaultValue": "${DATETOSTR(NOW())}",
+                          "disabled": true,
+                          "label": "tb_menu_edittime"
+                        },
+                        {
+                          "ctype": "c-input-text",
+                          "name": "EVENT_USER",
+                          "disabled": true,
+                          "label": "tb_menu_Edituser"
+                        }
+                      ],
+                      "buttons": [
+                        {
+                          "ctype": "c-action",
+                          "actionType": "submit",
+                          "content": "btn_save",
+                          "type": "primary",
+                          "close": true,
+                          "reload": "alarmScale"
+                        },
+                        {
+                          "ctype": "c-action",
+                          "actionType": "closeDialog",
+                          "content": "btn_cancel"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "body": [
+    {
+      "ctype": "c-grid",
+      "columns": [
+        {
+          "lg": 6,
+          "md": 6,
+          "sm": 6,
+          "xs": 6,
+          "xl": 6,
+          "valign": "top",
+          "body": [
+            {
+              "ctype": "tpl",
+              "tpl": "<div class='m-b-10'><label class='m-b-10'>报警明细</label><label style='font-size:0.7em;padding-left:20px;color:red;'>报警明细仅限删除操作 按设备编号</label></div>"
+            },
+            {
+              "id": "alarmInfo",
+              "ctype": "c-crud",
+              "pageMode": "server",
+              "columns": [
+                {
+                  "type": "index",
+                  "label": "tb_menu_index",
+                  "align": "center",
+                  "width": 60
+                },
+                {
+                  "prop": "ALARM_ID",
+                  "align": "center",
+                  "label": "tb_alarm_id",
+                  "canAccessSuperData": false
+                },
+                {
+                  "prop": "EQP_ID",
+                  "align": "center",
+                  "label": "frm_item_eqpId",
+                  "canAccessSuperData": false
+                },
+                {
+                  "prop": "ALARM_LEVEL",
+                  "align": "center",
+                  "label": "tb_alarm_level"
+                },
+                {
+                  "prop": "ALARM_TEXT",
+                  "align": "center",
+                  "label": "tb_alarm_text"
+                },
+                {
+                  "prop": "ALARM_STATE",
+                  "align": "center",
+                  "label": "tb_menu_Alarmstatus"
+                },
+                {
+                  "prop": "EVENT_TIME",
+                  "align": "center",
+                  "label": "tb_event_time"
+                }
+              ],
+              "dataSource": {
+                "ctype": "api",
+                "atype": "restful",
+                "init": false,
+                "method": "post",
+                "reqData": {
+                  "EQP_TYPE": "${IF(ISEMPTY(eqpType),'',eqpType)}",
+                  "MODEL_ID": "${IF(ISEMPTY(modelId),'',modelId)}",
+                  "EQP_ID": "${IF(ISEMPTY(eqpId),'',eqpId)}",
+                  "ALARM_ID": "${IF(ISEMPTY(alarmId),'',alarmId)}",
+                  "ALARM_LEVEL": "${IF(ISEMPTY(alarmlevel),'',alarmlevel)}",
+                  "CURR_PAGE": "${currentPage}",
+                  "PAGE_SIZE": "${pageSize}"
+                },
+                "url": "/api/EqpManagement/GetAlarmSpecDefine"
+              }
+            }
+          ]
+        },
+        {
+          "lg": 6,
+          "md": 6,
+          "sm": 6,
+          "xs": 6,
+          "xl": 6,
+          "valign": "top",
+          "body": [
+            {
+              "ctype": "tpl",
+              "tpl": "<div class='m-b-10'><label>报警规格</label><label style='font-size:0.7em;padding-left:20px;color:red;'>报警规格新增，修改及删除操作 按设备型号</label></div>"
+            },
+            {
+              "id": "alarmScale",
+              "ctype": "c-crud",
+              "pageMode": "client",
+              "sortable": true,
+              "columns": [
+                {
+                  "type": "index",
+                  "label": "tb_menu_index",
+                  "align": "center",
+                  "width": 60
+                },
+                {
+                  "prop": "MODEL_ID",
+                  "align": "center",
+                  "label": "tb_type_id"
+                },
+                {
+                  "prop": "ALARM_ID",
+                  "align": "center",
+                  "label": "tb_alarm_id"
+                },
+                {
+                  "prop": "EQP_ID",
+                  "align": "center",
+                  "label": "frm_item_eqpId"
+                },
+                {
+                  "prop": "ALARM_LEVEL",
+                  "align": "center",
+                  "label": "tb_alarm_level"
+                },
+                {
+                  "prop": "ALARM_TEXT",
+                  "align": "center",
+                  "label": "tb_alarm_text"
+                },
+                {
+                  "prop": "EVENT_TIME",
+                  "align": "center",
+                  "label": "tb_menu_edittime"
+                },
+                {
+                  "prop": "EVENT_USER",
+                  "align": "center",
+                  "label": "tb_menu_Edituser"
+                },
+                {
+                  "prop": "Operation",
+                  "align": "center",
+                  "fixed": "right",
+                  "label": "a_action",
+                  "minWidth": 170,
+                  "render": [
+                    {
+                      "ctype": "c-button",
+                      "title": "tb_menu_edit",
+                      "icon": "Edit",
+                      "text": true,
+                      "events": {
+                        "click": {
+                          "actions": [
+                            {
+                              "actionType": "dialog",
+                              "dialog": {
+                                "title": "tb_menu_edit",
+                                "body": [
+                                  {
+                                    "ctype": "c-form",
+                                    "submitApi": {
+                                      "atype": "restful",
+                                      "init": false,
+                                      "method": "post",
+                                      "reqData": {
+                                        "isNew": false,
+                                        "MODEL_ID": "${MODEL_ID}",
+                                        "EQP_ID": "ALL",
+                                        "PARA_MODE": "${PARA_MODE}",
+                                        "ALARM_ID": "${ALARM_ID}",
+                                        "ALARM_LEVEL": "${ALARM_LEVEL}",
+                                        "ALARM_TEXT": "${ALARM_TEXT}",
+                                        "EVENT_TIME": "${DATETOSTR(NOW())}",
+                                        "EVENT_USER": "${EVENT_USER}"
+                                      },
+                                      "url": "/api/EqpManagement/SaveOrUpdateAlarmSpec"
+                                    },
+                                    "body": [
+                                      {
+                                        "ctype": "c-input-text",
+                                        "name": "ALARM_ID",
+                                        "disabled": true,
+                                        "label": "tb_alarm_id",
+                                        "rules": [
+                                          {
+                                            "required": true,
+                                            "message": "tb_menu_alarmnumberempty",
+                                            "trigger": "change"
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "ctype": "c-input-text",
+                                        "name": "MODEL_ID",
+                                        "disabled": true,
+                                        "label": "tb_type_id",
+                                        "rules": [
+                                          {
+                                            "required": true,
+                                            "message": "tb_menu_typenumbernoempty",
+                                            "trigger": "change"
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "ctype": "c-input-text",
+                                        "name": "eqpId",
+                                        "disabled": true,
+                                        "defaultValue": "ALL",
+                                        "label": "frm_item_eqpId"
+                                      },
+                                      {
+                                        "ctype": "c-input-select",
+                                        "name": "ALARM_LEVEL",
+                                        "label": "tb_alarm_level",
+                                        "labelField": "label",
+                                        "valueField": "value",
+                                        "options": [
+                                          {
+                                            "label": "C",
+                                            "value": "C"
+                                          },
+                                          {
+                                            "label": "N",
+                                            "value": "N"
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "ctype": "c-input-text",
+                                        "name": "ALARM_TEXT",
+                                        "label": "tb_alarm_text"
+                                      },
+                                      {
+                                        "ctype": "c-input-text",
+                                        "name": "EVENT_TIME",
+                                        "disabled": true,
+                                        "defaultValue": "${DATETOSTR(NOW())}",
+                                        "label": "tb_menu_edittime"
+                                      },
+                                      {
+                                        "ctype": "c-input-text",
+                                        "name": "EVENT_USER",
+                                        "disabled": true,
+                                        "label": "tb_menu_Edituser"
+                                      }
+                                    ],
+                                    "buttons": [
+                                      {
+                                        "ctype": "c-action",
+                                        "actionType": "submit",
+                                        "content": "btn_save",
+                                        "type": "primary",
+                                        "close": true,
+                                        "reload": "alarmScale"
+                                      },
+                                      {
+                                        "ctype": "c-action",
+                                        "actionType": "closeDialog",
+                                        "content": "btn_cancel"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "ctype": "c-action",
+                      "title": "a_del",
+                      "icon": "Delete",
+                      "text": true,
+                      "actionType": "ajax",
+                      "api": {
+                        "atype": "restful",
+                        "method": "post",
+                        "reqData": {
+                          "MODEL_ID": "${MODEL_ID}",
+                          "ALARM_ID": "${ALARM_ID}",
+                          "EQP_ID": "${EQP_ID}"
+                        },
+                        "url": "/api/EqpManagement/DeleteAlarmSpec"
+                      },
+                      "confirm": {
+                        "message": "${T('tb_menu_del_data')}"
+                      },
+                      "reload": "alarmScale"
+                    }
+                  ]
+                }
+              ],
+              "dataSource": {
+                "ctype": "api",
+                "atype": "restful",
+                "init": false,
+                "method": "get",
+                "reqData": {
+                  "eqpType": "",
+                  "modelId": "${modelId}",
+                  "eqpId": ""
+                },
+                "url": "/api/EqpManagement/GetAlarmSpec"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

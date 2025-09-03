@@ -1,0 +1,224 @@
+{
+  "ctype": "c-page",
+  "toolbar": {
+    "ctype": "c-form",
+    "inline": true,
+    "body": [
+      {
+        "ctype": "c-input-select",
+        "name": "custId",
+        "label": "tb_cust_id",
+        "labelField": "CUST_ID",
+        "valueField": "CUST_ID",
+        "rules": [
+          {
+            "required": true,
+            "message": "tb_menu_cn_custid",
+            "trigger": "blur"
+          }
+        ],
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": true,
+          "autoRefresh": false,
+          "url": "/api/StripMap/GetWaferMapCustID"
+        }
+      },
+      {
+        "ctype": "c-input-text",
+        "name": "dieId",
+        "label": "frm_item_strip_dieTrace_dieId",
+        "rules": [
+          {
+            "required": true,
+            "message": "alert_strip_map_dieTrace_001",
+            "trigger": "blur"
+          }
+        ]
+      }
+    ],
+    "buttons": [
+      {
+        "ctype": "c-button",
+        "content": "a_Query",
+        "type": "primary",
+        "events": {
+          "click": {
+            "actions": [
+              {
+                "actionType": "toast",
+                "args": {
+                  "message": "${t('tb_menu_cn_custid')}",
+                  "type": "warning"
+                },
+                "expression": "${ISEMPTY(custId)}",
+                "stopAfterExpression": "${ISEMPTY(custId)}"
+              },
+              {
+                "actionType": "toast",
+                "args": {
+                  "message": "${t('alert_strip_map_dieTrace_001')}",
+                  "type": "warning"
+                },
+                "expression": "${ISEMPTY(dieId)}",
+                "stopAfterExpression": "${ISEMPTY(dieId)}"
+              },
+              {
+                "actionType": "component",
+                "componentId": "XTable",
+                "methodName": "setValue",
+                "dataMergeMode": "merge",
+                "data": {
+                  "custId": "${custId}",
+                  "dieId": "${dieId}"
+                }
+              },
+              {
+                "actionType": "component",
+                "componentId": "XTable",
+                "methodName": "reload"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "ctype": "c-output-file",
+        "content": "tb_menu_exportdata",
+        "name": "outputFile",
+        "fileName": "导出文件",
+        "label": "数据导出",
+        "type": "csv",
+        "mapField": {
+          "DIE_ID": "追溯编码",
+          "STRIP_ID": "基板编号",
+          "SUBSTRATE_ID": "来料基板号",
+          "LOT_ID": "批次编号",
+          "WAFER_TYPE": "芯片型号",
+          "WAFER_LOT": "芯片批次",
+          "WAFER_ID": "芯片刻号",
+          "DB_EQP_ID": "DB机台号",
+          "DB_CURR_PASS": "DB当前工步",
+          "DB_TOTAL_PASS": "DB总工步",
+          "WAFER_X": "芯片X坐标",
+          "WAFER_Y": "芯片Y坐标",
+          "STRIP_BLOCK": "基板Block",
+          "STRIP_X": "基板X坐标",
+          "STRIP_Y": "基板Y坐标",
+          "EVENT_TIME": "触发时间"
+        },
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "method": "get",
+          "reqData": {
+            "dieId": "${dieId}",
+            "custId": "${custId}"
+          },
+          "repFormat": {
+            "records": "${list}"
+          },
+          "url": "/api/StripMap/ExportStripMapDieTrace"
+        }
+      }
+    ]
+  },
+  "body": [
+    {
+      "id": "XTable",
+      "ctype": "c-crud",
+      "pageMode": "server",
+      "columns": [
+        {
+          "type": "index",
+          "label": "tb_menu_index",
+          "align": "center",
+          "width": 60
+        },
+        {
+          "prop": "DIE_ID",
+          "label": "tb_strip_dieTrace_dieId"
+        },
+        {
+          "prop": "STRIP_ID",
+          "label": "tb_strip_sum_stripId"
+        },
+        {
+          "prop": "SUBSTRATE_ID",
+          "label": "tb_strip_dieTrace_substrateId"
+        },
+        {
+          "prop": "LOT_ID",
+          "label": "tb_strip_dieTrace_lotId"
+        },
+        {
+          "prop": "WAFER_TYPE",
+          "label": "tb_strip_dieTrace_waferType"
+        },
+        {
+          "prop": "WAFER_LOT",
+          "label": "tb_strip_dieTrace_waferLot"
+        },
+        {
+          "prop": "WAFER_ID",
+          "label": "tb_strip_dieTrace_waferId"
+        },
+        {
+          "prop": "DB_EQP_ID",
+          "label": "tb_strip_dieTrace_dbEqpId"
+        },
+        {
+          "prop": "DB_CURR_PASS",
+          "label": "tb_strip_dieTrace_dbCurrPass"
+        },
+        {
+          "prop": "DB_TOTAL_PASS",
+          "label": "tb_strip_dieTrace_dbTotalPass"
+        },
+        {
+          "prop": "WAFER_X",
+          "label": "tb_strip_dieTrace_waferX"
+        },
+        {
+          "prop": "WAFER_Y",
+          "label": "tb_strip_dieTrace_waferY"
+        },
+        {
+          "prop": "STRIP_BLOCK",
+          "label": "tb_strip_dieTrace_stripBlock"
+        },
+        {
+          "prop": "STRIP_X",
+          "label": "tb_strip_dieTrace_stripX"
+        },
+        {
+          "prop": "STRIP_Y",
+          "label": "tb_strip_dieTrace_stripY"
+        },
+        {
+          "prop": "EVENT_TIME",
+          "label": "tb_strip_dieTrace_eventTime"
+        }
+      ],
+      "dataSource": {
+        "ctype": "api",
+        "atype": "restful",
+        "init": false,
+        "method": "get",
+        "reqData": {
+          "dieId": "${dieId}",
+          "custId": "${custId}",
+          "start": "${currentPage-1}",
+          "pageSize": "${pageSize}"
+        },
+        "repFormat": {
+          "total": "${recordsTotal}",
+          "records": "${list}"
+        },
+        "trackExpression": "${currentPage},${pageSize}",
+        "url": "/api/StripMap/QueryStripMapDieTrace"
+      }
+    }
+  ]
+}

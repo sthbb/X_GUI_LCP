@@ -1,0 +1,514 @@
+{
+  "ctype": "c-page",
+  "toolbar": {
+    "ctype": "c-form",
+    "inline": true,
+    "body": [
+      {
+        "ctype": "c-input-select",
+        "label": "tb_eqp_type_kind",
+        "name": "EQP_TYPE",
+        "clearable": true,
+        "labelField": "ENUM_VAL",
+        "valueField": "ENUM_VAL",
+        "rules": [
+          {
+            "required": true,
+            "message": "tb_menu_cn_eqptype",
+            "trigger": "change"
+          }
+        ],
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": true,
+          "url": "/api/EqpManagement/GetAllEqpStation"
+        }
+      },
+      {
+        "ctype": "c-input-select",
+        "label": "tb_model_id",
+        "name": "MODEL_ID",
+        "clearable": true,
+        "labelField": "MODEL_ID",
+        "valueField": "MODEL_ID",
+        "rules": [
+          {
+            "required": true,
+            "message": "tb_menu_cn_modelid",
+            "trigger": "change"
+          }
+        ],
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": false,
+          "reqData": {
+            "eqpType": "${IF(ISEMPTY(EQP_TYPE),-1,EQP_TYPE)}"
+          },
+          "trackExpression": "${EQP_TYPE}",
+          "url": "/api/EqpManagement/GetAllEqpModel",
+          "repFormat": {
+            "list": "${records}"
+          }
+        }
+      }
+    ],
+    "buttons": [
+      {
+        "ctype": "c-button",
+        "content": "a_Query",
+        "type": "primary",
+        "events": {
+          "click": {
+            "actions": [
+              {
+                "actionType": "toast",
+                "args": {
+                  "type": "warning",
+                  "message": "${T('tb_menu_cn_eqptype')}"
+                },
+                "expression": "${ISEMPTY(EQP_TYPE)}",
+                "stopAfterExpression": "${ISEMPTY(EQP_TYPE)}"
+              },
+              {
+                "actionType": "toast",
+                "args": {
+                  "type": "warning",
+                  "message": "${T('tb_menu_cn_modelid')}"
+                },
+                "expression": "${ISEMPTY(MODEL_ID)}",
+                "stopAfterExpression": "${ISEMPTY(MODEL_ID)}"
+              },
+              {
+                "actionType": "component",
+                "componentId": "gridDevice",
+                "methodName": "setValue",
+                "dataMergeMode": "merge",
+                "data": {
+                  "EQP_TYPE": "${EQP_TYPE}",
+                  "MODEL_ID": "${MODEL_ID}"
+                }
+              },
+              {
+                "actionType": "component",
+                "componentId": "gridDevice",
+                "methodName": "reload"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "body": [
+    {
+      "id": "gridDevice",
+      "ctype": "c-crud",
+      "pageMode": "client",
+      "sortable": true,
+      "columns": [
+        {
+          "type": "selection",
+          "align": "center"
+        },
+        {
+          "type": "index",
+          "label": "tb_menu_index",
+          "align": "center",
+          "width": 60
+        },
+        {
+          "prop": "EQP_ID",
+          "label": "tb_eqp_id",
+          "width": 110
+        },
+        {
+          "prop": "EQP_OBJ_ID",
+          "label": "tb_eqp_obj_id",
+          "width": 140
+        },
+        {
+          "prop": "MODEL_ID",
+          "label": "tb_eqp_type_num",
+          "width": 110
+        },
+        {
+          "prop": "EQP_TYPE",
+          "label": "tb_eqp_type_kind",
+          "width": 110
+        },
+        {
+          "prop": "UPPER_EQP_ID",
+          "label": "tb_upper_eqp_id",
+          "width": 140
+        },
+        {
+          "prop": "UPPER_EQP_OBJ_ID",
+          "label": "tb_upper_eqp_obj_id",
+          "width": 165
+        },
+        {
+          "prop": "FAC_ID",
+          "label": "FactoryId",
+          "width": 110
+        },
+        {
+          "prop": "AREA_ID",
+          "label": "tb_area_id",
+          "width": 110
+        },
+        {
+          "prop": "Operation",
+          "label": "a_action",
+          "fixed": "right",
+          "width": 150,
+          "render": [
+            {
+              "ctype": "c-button",
+              "content": "mu_eqp_config",
+              "events": {
+                "click": {
+                  "actions": [
+                    {
+                      "actionType": "dialog",
+                      "dialog": {
+                        "title": "mu_eqp_config",
+                        "body": [
+                          {
+                            "ctype": "c-button",
+                            "content": "a_add",
+                            "events": {
+                              "click": {
+                                "actions": [
+                                  {
+                                    "actionType": "dialog",
+                                    "dialog": {
+                                      "title": "tb_menu_addsave",
+                                      "body": [
+                                        {
+                                          "ctype": "c-form",
+                                          "submitApi": {
+                                            "atype": "restful",
+                                            "init": false,
+                                            "method": "post",
+                                            "reqData": {
+                                              "EQP_ID": "${EQP_ID}",
+                                              "CONFIG_TYPE": "${CONFIG_TYPE}",
+                                              "CONFIG_ITEM": "${CONFIG_ITEM}",
+                                              "CONFIG_VAL": "${CONFIG_VAL}",
+                                              "CONFIG_DESC": "${CONFIG_DESC}"
+                                            },
+                                            "url": "/api/EqpManagement/SaveOrUpdateEqpConfig"
+                                          },
+                                          "body": [
+                                            {
+                                              "ctype": "c-input-text",
+                                              "name": "EQP_ID",
+                                              "disabled": true,
+                                              "label": "tb_eqp_id"
+                                            },
+                                            {
+                                              "ctype": "c-input-select",
+                                              "name": "CONFIG_TYPE",
+                                              "label": "tb_addeqp_configtype",
+                                              "labelField": "label",
+                                              "valueField": "value",
+                                              "options": [
+                                                {
+                                                  "label": "SECS",
+                                                  "value": "SECS"
+                                                },
+                                                {
+                                                  "label": "MODBUS_TCP",
+                                                  "value": "MODBUS_TCP"
+                                                },
+                                                {
+                                                  "label": "TCP",
+                                                  "value": "TCP"
+                                                }
+                                              ],
+                                              "rules": [
+                                                {
+                                                  "required": true,
+                                                  "message": "a_selectEmpty",
+                                                  "trigger": "change"
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "ctype": "c-input-select",
+                                              "name": "CONFIG_ITEM",
+                                              "label": "tb_config_item",
+                                              "labelField": "label",
+                                              "valueField": "value",
+                                              "options": [
+                                                {
+                                                  "label": "DEVICE",
+                                                  "value": "DEVICE"
+                                                },
+                                                {
+                                                  "label": "IP",
+                                                  "value": "IP"
+                                                },
+                                                {
+                                                  "label": "PORT",
+                                                  "value": "PORT"
+                                                }
+                                              ],
+                                              "rules": [
+                                                {
+                                                  "required": true,
+                                                  "message": "a_selectEmpty",
+                                                  "trigger": "change"
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "ctype": "c-input-text",
+                                              "name": "CONFIG_VAL",
+                                              "label": "tb_config_info"
+                                            },
+                                            {
+                                              "ctype": "c-input-text",
+                                              "name": "CONFIG_DESC",
+                                              "label": "tb_config_desc"
+                                            }
+                                          ],
+                                          "buttons": [
+                                            {
+                                              "ctype": "c-action",
+                                              "actionType": "submit",
+                                              "content": "btn_save",
+                                              "type": "primary",
+                                              "close": true,
+                                              "reload": "eqpConfig"
+                                            },
+                                            {
+                                              "ctype": "c-action",
+                                              "actionType": "closeDialog",
+                                              "content": "btn_cancel"
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  }
+                                ]
+                              }
+                            }
+                          },
+                          {
+                            "id": "eqpConfig",
+                            "ctype": "c-crud",
+                            "pageMode": "client",
+                            "sortable": true,
+                            "dataSource": {
+                              "ctype": "api",
+                              "atype": "restful",
+                              "init": true,
+                              "method": "get",
+                              "reqData": {
+                                "eqpId": "${EQP_ID}"
+                              },
+                              "url": "/api/EqpManagement/GetAllEqpConfig",
+                              "repFormat": {
+                                "records": "${records}"
+                              }
+                            },
+                            "columns": [
+                              {
+                                "label": "tb_eqp_id",
+                                "prop": "EQP_ID"
+                              },
+                              {
+                                "label": "tb_addeqp_configtype",
+                                "prop": "CONFIG_TYPE"
+                              },
+                              {
+                                "label": "tb_config_item",
+                                "prop": "CONFIG_TYPE"
+                              },
+                              {
+                                "label": "tb_config_info",
+                                "prop": "CONFIG_VAL"
+                              },
+                              {
+                                "label": "tb_config_desc",
+                                "prop": "CONFIG_DESC"
+                              },
+                              {
+                                "prop": "Operation",
+                                "fixed": "right",
+                                "label": "a_action",
+                                "render": [
+                                  {
+                                    "ctype": "c-button",
+                                    "title": "tb_menu_edit",
+                                    "icon": "Edit",
+                                    "text": true,
+                                    "events": {
+                                      "click": {
+                                        "actions": [
+                                          {
+                                            "actionType": "dialog",
+                                            "dialog": {
+                                              "title": "tb_edit_and_save1",
+                                              "data": {
+                                                "eqpType": "${EQP_TYPE}",
+                                                "&": "$$"
+                                              },
+                                              "body": {
+                                                "ctype": "c-form",
+                                                "submitApi": {
+                                                  "atype": "restful",
+                                                  "init": false,
+                                                  "method": "post",
+                                                  "reqData": {
+                                                    "EQP_ID": "${EQP_ID}",
+                                                    "CONFIG_TYPE": "${CONFIG_TYPE}",
+                                                    "CONFIG_ITEM": "${CONFIG_ITEM}",
+                                                    "CONFIG_VAL": "${CONFIG_VAL}",
+                                                    "CONFIG_DESC": "${CONFIG_DESC}"
+                                                  },
+                                                  "url": "/api/EqpManagement/SaveOrUpdateEqpConfig"
+                                                },
+                                                "body": [
+                                                  {
+                                                    "ctype": "c-input-text",
+                                                    "name": "EQP_ID",
+                                                    "label": "tb_eqp_id",
+                                                    "disabled": true
+                                                  },
+                                                  {
+                                                    "ctype": "c-input-select",
+                                                    "name": "CONFIG_TYPE",
+                                                    "label": "tb_addeqp_configtype",
+                                                    "labelField": "label",
+                                                    "valueField": "value",
+                                                    "disabled": true,
+                                                    "options": [
+                                                      {
+                                                        "label": "SECS",
+                                                        "value": "SECS"
+                                                      },
+                                                      {
+                                                        "label": "MODBUS_TCP",
+                                                        "value": "MODBUS_TCP"
+                                                      },
+                                                      {
+                                                        "label": "TCP",
+                                                        "value": "TCP"
+                                                      }
+                                                    ]
+                                                  },
+                                                  {
+                                                    "ctype": "c-input-select",
+                                                    "name": "CONFIG_ITEM",
+                                                    "label": "tb_config_item",
+                                                    "labelField": "label",
+                                                    "valueField": "value",
+                                                    "disabled": true,
+                                                    "options": [
+                                                      {
+                                                        "label": "DEVICE",
+                                                        "value": "DEVICE"
+                                                      },
+                                                      {
+                                                        "label": "IP",
+                                                        "value": "IP"
+                                                      },
+                                                      {
+                                                        "label": "PORT",
+                                                        "value": "PORT"
+                                                      }
+                                                    ]
+                                                  },
+                                                  {
+                                                    "ctype": "c-input-text",
+                                                    "name": "CONFIG_VAL",
+                                                    "label": "tb_config_info"
+                                                  },
+                                                  {
+                                                    "ctype": "c-input-text",
+                                                    "name": "CONFIG_DESC",
+                                                    "label": "tb_config_desc"
+                                                  }
+                                                ],
+                                                "buttons": [
+                                                  {
+                                                    "ctype": "c-action",
+                                                    "actionType": "submit",
+                                                    "content": "btn_save",
+                                                    "close": true,
+                                                    "type": "primary",
+                                                    "reload": "eqpConfig"
+                                                  },
+                                                  {
+                                                    "ctype": "c-action",
+                                                    "actionType": "closeDialog",
+                                                    "content": "btn_cancel"
+                                                  }
+                                                ]
+                                              }
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "ctype": "c-action",
+                                    "title": "a_del",
+                                    "icon": "Delete",
+                                    "text": true,
+                                    "actionType": "ajax",
+                                    "api": {
+                                      "atype": "restful",
+                                      "method": "post",
+                                      "reqData": {
+                                        "EQP_ID": "${EQP_ID}",
+                                        "CONFIG_ITEM": "${CONFIG_ITEM}",
+                                        "CONFIG_TYPE": "${CONFIG_TYPE}"
+                                      },
+                                      "url": "/api/EqpManagement/DeleteEqpConfig"
+                                    },
+                                    "confirm": {
+                                      "message": "tb_menu_del_data"
+                                    },
+                                    "reload": "eqpConfig"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "dataSource": {
+        "ctype": "api",
+        "atype": "restful",
+        "init": false,
+        "method": "get",
+        "reqData": {
+          "eqpType": "${EQP_TYPE}",
+          "eqpModel": "${MODEL_ID}",
+          "currentPage": "${currentPage}",
+          "pageSize": "${pageSize}"
+        },
+        "trackExpression": "${EQP_TYPE},${MODEL_ID}",
+        "url": "/api/EqpManagement/GetAllEqpInfo",
+        "repFormat": {
+          "records": "${records}"
+        }
+      }
+    }
+  ]
+}

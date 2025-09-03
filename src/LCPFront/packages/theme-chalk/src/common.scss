@@ -1,0 +1,187 @@
+@use 'sass:map';
+@use "./reset.scss";
+@use "./scroll.scss";
+
+$gaps: () !default;
+$gaps: map.deep-merge(
+  (
+    xs: 12px,
+    sm: 16px,
+    base: 20px,
+    md: 24px,
+    lg: 28px,
+  ),
+  $gaps
+);
+
+
+@each $gapKey, $gapValue in $gaps {
+  #{'.c-gap-'+ $gapKey} {
+    padding:#{$gapValue} !important;
+  }
+}
+
+.c-gap-none{
+  padding: 0 !important;
+}
+
+.c-h-right {
+  justify-content: flex-end;
+}
+
+.c-h-center {
+  justify-content: center;
+}
+
+.c-h-between {
+  justify-content: space-between;
+}
+
+.c-h-left {
+  justify-content: flex-start;
+}
+
+.c-v-top {
+  align-items: flex-start;
+}
+
+.c-v-middle {
+  align-items: center;
+}
+
+.c-v-bottom {
+  align-items: flex-end;
+}
+
+.c-v-baseline {
+  align-items: baseline;
+}
+
+.m-t-0 {
+  margin-top: 0;
+}
+
+.m-t-16 {
+  margin-top: 16px;
+}
+
+.m-t-20 {
+  margin-top: 20px;
+}
+
+.m-b-0 {
+  margin-bottom: 0 !important;
+}
+
+.m-b-10 {
+  margin-bottom: 10px;
+}
+
+.m-b-16 {
+  margin-bottom: 16px;
+}
+
+.m-b-20 {
+  margin-bottom: 20px;
+}
+
+.m-l-0 {
+  margin-left: 0px !important;
+}
+.m-l-10 {
+  margin-left: 10px;
+}
+
+.m-r-0 {
+  margin-right: 0px !important;
+}
+
+.m-r-6 {
+  margin-right: 6px;
+}
+
+.m-r-10 {
+  margin-right: 10px;
+}
+
+.m-r-16 {
+  margin-right: 16px;
+}
+
+.m-r-20 {
+  margin-right: 20px;
+}
+
+.display-inline{
+  display: inline-block;
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}
+
+.flex-box {
+  display: flex;
+  align-items: center;
+}
+
+.display-flex {
+  display: flex;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.text-left {
+  text-align: left;
+}
+
+.f-20 {
+  font-size: 20px;
+}
+.f-12 {
+  font-size: 12px;
+}
+
+.w-100 {
+  width: 100%;
+}
+
+.border {
+  border: 1px solid var(--el-border-color);
+}
+
+.border-box{
+  box-sizing: border-box;
+}
+
+.one-line{
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.margin-left{
+  margin: auto auto auto 0px;
+}
+
+.margin-center{
+  margin: 0px auto;
+}
+
+.margin-right{
+  margin: auto 0px auto auto;
+}
+
+.float-left{
+  float: left;
+}
+
+.float-right{
+  float: right;
+}

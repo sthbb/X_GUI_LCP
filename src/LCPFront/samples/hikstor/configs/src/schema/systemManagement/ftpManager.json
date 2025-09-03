@@ -1,0 +1,688 @@
+{
+    "ctype": "c-page",
+    "toolbar": {
+        "ctype": "c-form",
+        "inline": true,
+        "body": [
+            {
+                "ctype": "c-input-text",
+                "name": "ftpId",
+                "label": "ftp_id"
+            },
+            {
+                "ctype": "c-input-text",
+                "name": "ftpName",
+                "label": "ftp_name"
+            },
+            {
+                "ctype": "c-input-text",
+                "name": "ip",
+                "label": "tb_addeqp_ip"
+            },
+            {
+                "ctype": "c-input-text",
+                "name": "userName",
+                "label": "USER_NAME_Label"
+            },
+            {
+                "ctype": "c-input-text",
+                "name": "path",
+                "label": "path"
+            }
+        ],
+        "buttons": [
+            {
+                "ctype": "c-button",
+                "type": "primary",
+                "content": "a_Query",
+                "events": {
+                    "click": {
+                        "actions": [
+                            {
+                                "actionType": "component",
+                                "componentId": "XTable",
+                                "methodName": "setValue",
+                                "dataMergeMode": "merge",
+                                "data": {
+                                    "ftpId": "${ftpId}",
+                                    "ftpName": "${ftpName}",
+                                    "ip": "${ip}",
+                                    "userName": "${userName}",
+                                    "path": "${path}"
+                                }
+                            },
+                            {
+                                "actionType": "component",
+                                "componentId": "XTable",
+                                "methodName": "reload"
+                            }
+                        ]
+                    }
+                }
+            },
+            {
+                "ctype": "c-button",
+                "content": "a_add",
+                "events": {
+                    "click": {
+                        "actions": [
+                            {
+                                "actionType": "dialog",
+                                "dialog": {
+                                    "title": "添加",
+                                    "body": [
+                                        {
+                                            "ctype": "c-form",
+                                            "submitApi": {
+                                                "atype": "restful",
+                                                "method": "post",
+                                                "url": "/api/SystemManagement/SaveFtpConfig",
+                                                "reqData": {
+                                                    "FtpId": "${ftpId}",
+                                                    "FtpName": "${ftpName}",
+                                                    "Device": "${Device}",
+                                                    "Ip": "${Ip}",
+                                                    "Port": "${Port}",
+                                                    "UserName": "${UserName}",
+                                                    "Password": "${Password}",
+                                                    "Path": "${Path}",
+                                                    "BackPath": "${BackPath}",
+                                                    "FtpDesc": "${FtpDesc}"
+                                                }
+                                            },
+                                            "body": [
+                                                {
+                                                    "ctype": "c-grid",
+                                                    "columns": [
+                                                        {
+                                                            "lg": 6,
+                                                            "md": 6,
+                                                            "sm": 12,
+                                                            "xs": 12,
+                                                            "xl": 6,
+                                                            "body": [
+                                                                {
+                                                                    "ctype": "c-input-text",
+                                                                    "name": "ftpId",
+                                                                    "label": "ftp_id",
+                                                                    "rules": [
+                                                                        {
+                                                                            "required": true,
+                                                                            "message": "a_selectEmpty",
+                                                                            "trigger": "blur"
+                                                                        }
+                                                                    ]
+                                                                }
+                                                            ]
+                                                        },
+                                                        {
+                                                            "lg": 6,
+                                                            "md": 6,
+                                                            "sm": 12,
+                                                            "xs": 12,
+                                                            "xl": 6,
+                                                            "body": [
+                                                                {
+                                                                    "ctype": "c-input-text",
+                                                                    "name": "ftpName",
+                                                                    "label": "ftp_name",
+                                                                    "rules": [
+                                                                        {
+                                                                            "required": true,
+                                                                            "message": "a_selectEmpty",
+                                                                            "trigger": "blur"
+                                                                        }
+                                                                    ]
+                                                                }
+                                                            ]
+                                                        },
+                                                        {
+                                                            "lg": 6,
+                                                            "md": 6,
+                                                            "sm": 12,
+                                                            "xs": 12,
+                                                            "xl": 6,
+                                                            "body": [
+                                                                {
+                                                                    "ctype": "c-input-text",
+                                                                    "name": "Device",
+                                                                    "label": "device",
+                                                                    "rules": [
+                                                                        {
+                                                                            "required": true,
+                                                                            "message": "a_selectEmpty",
+                                                                            "trigger": "blur"
+                                                                        }
+                                                                    ]
+                                                                }
+                                                            ]
+                                                        },
+                                                        {
+                                                            "lg": 6,
+                                                            "md": 6,
+                                                            "sm": 12,
+                                                            "xs": 12,
+                                                            "xl": 6,
+                                                            "body": [
+                                                                {
+                                                                    "ctype": "c-input-text",
+                                                                    "name": "Ip",
+                                                                    "label": "tb_addeqp_ip",
+                                                                    "rules": [
+                                                                        {
+                                                                            "required": true,
+                                                                            "message": "a_selectEmpty",
+                                                                            "trigger": "blur"
+                                                                        }
+                                                                    ]
+                                                                }
+                                                            ]
+                                                        },
+                                                        {
+                                                            "lg": 6,
+                                                            "md": 6,
+                                                            "sm": 12,
+                                                            "xs": 12,
+                                                            "xl": 6,
+                                                            "body": [
+                                                                {
+                                                                    "ctype": "c-input-text",
+                                                                    "name": "Port",
+                                                                    "label": "tb_addeqp_port",
+                                                                    "rules": [
+                                                                        {
+                                                                            "required": true,
+                                                                            "message": "a_selectEmpty",
+                                                                            "trigger": "blur"
+                                                                        }
+                                                                    ]
+                                                                }
+                                                            ]
+                                                        },
+                                                        {
+                                                            "lg": 6,
+                                                            "md": 6,
+                                                            "sm": 12,
+                                                            "xs": 12,
+                                                            "xl": 6,
+                                                            "body": [
+                                                                {
+                                                                    "ctype": "c-input-text",
+                                                                    "name": "UserName",
+                                                                    "label": "USER_NAME_Label",
+                                                                    "rules": [
+                                                                        {
+                                                                            "required": true,
+                                                                            "message": "a_selectEmpty",
+                                                                            "trigger": "blur"
+                                                                        }
+                                                                    ]
+                                                                }
+                                                            ]
+                                                        },
+                                                        {
+                                                            "lg": 6,
+                                                            "md": 6,
+                                                            "sm": 12,
+                                                            "xs": 12,
+                                                            "xl": 6,
+                                                            "body": [
+                                                                {
+                                                                    "ctype": "c-input-text",
+                                                                    "name": "Password",
+                                                                    "label": "PASSWORD_Label",
+                                                                    "rules": [
+                                                                        {
+                                                                            "required": true,
+                                                                            "message": "a_selectEmpty",
+                                                                            "trigger": "blur"
+                                                                        }
+                                                                    ]
+                                                                }
+                                                            ]
+                                                        },
+                                                        {
+                                                            "lg": 6,
+                                                            "md": 6,
+                                                            "sm": 12,
+                                                            "xs": 12,
+                                                            "xl": 6,
+                                                            "body": [
+                                                                {
+                                                                    "ctype": "c-input-text",
+                                                                    "name": "Path",
+                                                                    "label": "path",
+                                                                    "rules": [
+                                                                        {
+                                                                            "required": true,
+                                                                            "message": "a_selectEmpty",
+                                                                            "trigger": "blur"
+                                                                        }
+                                                                    ]
+                                                                }
+                                                            ]
+                                                        },
+                                                        {
+                                                            "lg": 6,
+                                                            "md": 6,
+                                                            "sm": 12,
+                                                            "xs": 12,
+                                                            "xl": 6,
+                                                            "body": [
+                                                                {
+                                                                    "ctype": "c-input-text",
+                                                                    "name": "BackPath",
+                                                                    "label": "back_path"
+                                                                }
+                                                            ]
+                                                        },
+                                                        {
+                                                            "lg": 6,
+                                                            "md": 6,
+                                                            "sm": 12,
+                                                            "xs": 12,
+                                                            "xl": 6,
+                                                            "body": [
+                                                                {
+                                                                    "ctype": "c-input-text",
+                                                                    "name": "FtpDesc",
+                                                                    "label": "ftp_desc"
+                                                                }
+                                                            ]
+                                                        }
+                                                    ]
+                                                }
+                                            ],
+                                            "buttons": [
+                                                {
+                                                    "ctype": "c-action",
+                                                    "content": "保存",
+                                                    "type": "primary",
+                                                    "actionType": "submit",
+                                                    "close": true,
+                                                    "reload": "XTable"
+                                                },
+                                                {
+                                                    "ctype": "c-action",
+                                                    "actionType": "closeDialog",
+                                                    "content": "btn_cancel"
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            }
+                        ]
+                    }
+                }
+            },
+            {
+                "ctype": "c-action",
+                "actionType": "reset",
+                "content": "btn_reset"
+            }
+        ]
+    },
+    "body": [
+        {
+            "id": "XTable",
+            "ctype": "c-crud",
+            "pageMode": "client",
+            "sortable": true,
+            "columns": [
+                {
+                    "type": "index",
+                    "label": "tb_menu_index",
+                    "align": "center",
+                    "width": 60,
+                    "fixed": "left"
+                },
+                {
+                    "prop": "FtpId",
+                    "label": "ftp_id"
+                },
+                {
+                    "prop": "FtpName",
+                    "label": "ftp_name"
+                },
+                {
+                    "prop": "Device",
+                    "label": "device"
+                },
+                {
+                    "prop": "Ip",
+                    "label": "tb_addeqp_ip"
+                },
+                {
+                    "prop": "Port",
+                    "label": "tb_addeqp_port"
+                },
+                {
+                    "prop": "UserName",
+                    "label": "USER_NAME_Label"
+                },
+                {
+                    "prop": "Password",
+                    "label": "PASSWORD_Label"
+                },
+                {
+                    "prop": "Path",
+                    "label": "path"
+                },
+                {
+                    "prop": "BackPath",
+                    "label": "back_path"
+                },
+                {
+                    "prop": "FtpDesc",
+                    "label": "ftp_desc"
+                },
+                {
+                    "prop": "CreateTime",
+                    "label": "tb_create_time"
+                },
+                {
+                    "prop": "CreateUser",
+                    "label": "create_user"
+                },
+                {
+                    "prop": "Operation",
+                    "label": "操作",
+                    "width": 150,
+                    "fixed": "right",
+                    "align": "center",
+                    "render": [
+                        {
+                            "ctype": "c-button",
+                            "content": "修改",
+                            "events": {
+                                "click": {
+                                    "actions": [
+                                        {
+                                            "actionType": "dialog",
+                                            "dialog": {
+                                                "title": "修改",
+                                                "body": [
+                                                    {
+                                                        "ctype": "c-form",
+                                                        "submitApi": {
+                                                            "atype": "restful",
+                                                            "method": "post",
+                                                            "url": "/api/SystemManagement/SaveFtpConfig",
+                                                            "reqData": {
+                                                                "FtpId": "${FtpId}",
+                                                                "FtpName": "${FtpName}",
+                                                                "Device": "${Device}",
+                                                                "Ip": "${Ip}",
+                                                                "Port": "${Port}",
+                                                                "UserName": "${UserName}",
+                                                                "Password": "${Password}",
+                                                                "Path": "${Path}",
+                                                                "BackPath": "${BackPath}",
+                                                                "FtpDesc": "${FtpDesc}"
+                                                            }
+                                                        },
+                                                        "body": [
+                                                            {
+                                                                "ctype": "c-grid",
+                                                                "columns": [
+                                                                    {
+                                                                        "lg": 6,
+                                                                        "md": 6,
+                                                                        "sm": 12,
+                                                                        "xs": 12,
+                                                                        "xl": 6,
+                                                                        "body": [
+                                                                            {
+                                                                                "ctype": "c-input-text",
+                                                                                "name": "FtpId",
+                                                                                "label": "ftp_id",
+                                                                                "rules": [
+                                                                                    {
+                                                                                        "required": true,
+                                                                                        "message": "a_selectEmpty",
+                                                                                        "trigger": "blur"
+                                                                                    }
+                                                                                ],
+                                                                                "disabled": true
+                                                                            }
+                                                                        ]
+                                                                    },
+                                                                    {
+                                                                        "lg": 6,
+                                                                        "md": 6,
+                                                                        "sm": 12,
+                                                                        "xs": 12,
+                                                                        "xl": 6,
+                                                                        "body": [
+                                                                            {
+                                                                                "ctype": "c-input-text",
+                                                                                "name": "FtpName",
+                                                                                "label": "ftp_name",
+                                                                                "rules": [
+                                                                                    {
+                                                                                        "required": true,
+                                                                                        "message": "a_selectEmpty",
+                                                                                        "trigger": "blur"
+                                                                                    }
+                                                                                ]
+                                                                            }
+                                                                        ]
+                                                                    },
+                                                                    {
+                                                                        "lg": 6,
+                                                                        "md": 6,
+                                                                        "sm": 12,
+                                                                        "xs": 12,
+                                                                        "xl": 6,
+                                                                        "body": [
+                                                                            {
+                                                                                "ctype": "c-input-text",
+                                                                                "name": "Device",
+                                                                                "label": "device",
+                                                                                "rules": [
+                                                                                    {
+                                                                                        "required": true,
+                                                                                        "message": "a_selectEmpty",
+                                                                                        "trigger": "blur"
+                                                                                    }
+                                                                                ]
+                                                                            }
+                                                                        ]
+                                                                    },
+                                                                    {
+                                                                        "lg": 6,
+                                                                        "md": 6,
+                                                                        "sm": 12,
+                                                                        "xs": 12,
+                                                                        "xl": 6,
+                                                                        "body": [
+                                                                            {
+                                                                                "ctype": "c-input-text",
+                                                                                "name": "Ip",
+                                                                                "label": "tb_addeqp_ip",
+                                                                                "rules": [
+                                                                                    {
+                                                                                        "required": true,
+                                                                                        "message": "a_selectEmpty",
+                                                                                        "trigger": "blur"
+                                                                                    }
+                                                                                ]
+                                                                            }
+                                                                        ]
+                                                                    },
+                                                                    {
+                                                                        "lg": 6,
+                                                                        "md": 6,
+                                                                        "sm": 12,
+                                                                        "xs": 12,
+                                                                        "xl": 6,
+                                                                        "body": [
+                                                                            {
+                                                                                "ctype": "c-input-text",
+                                                                                "name": "Port",
+                                                                                "label": "tb_addeqp_port",
+                                                                                "rules": [
+                                                                                    {
+                                                                                        "required": true,
+                                                                                        "message": "a_selectEmpty",
+                                                                                        "trigger": "blur"
+                                                                                    }
+                                                                                ]
+                                                                            }
+                                                                        ]
+                                                                    },
+                                                                    {
+                                                                        "lg": 6,
+                                                                        "md": 6,
+                                                                        "sm": 12,
+                                                                        "xs": 12,
+                                                                        "xl": 6,
+                                                                        "body": [
+                                                                            {
+                                                                                "ctype": "c-input-text",
+                                                                                "name": "UserName",
+                                                                                "label": "USER_NAME_Label",
+                                                                                "rules": [
+                                                                                    {
+                                                                                        "required": true,
+                                                                                        "message": "a_selectEmpty",
+                                                                                        "trigger": "blur"
+                                                                                    }
+                                                                                ]
+                                                                            }
+                                                                        ]
+                                                                    },
+                                                                    {
+                                                                        "lg": 6,
+                                                                        "md": 6,
+                                                                        "sm": 12,
+                                                                        "xs": 12,
+                                                                        "xl": 6,
+                                                                        "body": [
+                                                                            {
+                                                                                "ctype": "c-input-text",
+                                                                                "name": "Password",
+                                                                                "label": "PASSWORD_Label",
+                                                                                "rules": [
+                                                                                    {
+                                                                                        "required": true,
+                                                                                        "message": "a_selectEmpty",
+                                                                                        "trigger": "blur"
+                                                                                    }
+                                                                                ]
+                                                                            }
+                                                                        ]
+                                                                    },
+                                                                    {
+                                                                        "lg": 6,
+                                                                        "md": 6,
+                                                                        "sm": 12,
+                                                                        "xs": 12,
+                                                                        "xl": 6,
+                                                                        "body": [
+                                                                            {
+                                                                                "ctype": "c-input-text",
+                                                                                "name": "Path",
+                                                                                "label": "path",
+                                                                                "rules": [
+                                                                                    {
+                                                                                        "required": true,
+                                                                                        "message": "a_selectEmpty",
+                                                                                        "trigger": "blur"
+                                                                                    }
+                                                                                ]
+                                                                            }
+                                                                        ]
+                                                                    },
+                                                                    {
+                                                                        "lg": 6,
+                                                                        "md": 6,
+                                                                        "sm": 12,
+                                                                        "xs": 12,
+                                                                        "xl": 6,
+                                                                        "body": [
+                                                                            {
+                                                                                "ctype": "c-input-text",
+                                                                                "name": "BackPath",
+                                                                                "label": "back_path"
+                                                                            }
+                                                                        ]
+                                                                    },
+                                                                    {
+                                                                        "lg": 6,
+                                                                        "md": 6,
+                                                                        "sm": 12,
+                                                                        "xs": 12,
+                                                                        "xl": 6,
+                                                                        "body": [
+                                                                            {
+                                                                                "ctype": "c-input-text",
+                                                                                "name": "FtpDesc",
+                                                                                "label": "ftp_desc"
+                                                                            }
+                                                                        ]
+                                                                    }
+                                                                ]
+                                                            }
+                                                        ],
+                                                        "buttons": [
+                                                            {
+                                                                "ctype": "c-action",
+                                                                "content": "保存",
+                                                                "type": "primary",
+                                                                "actionType": "submit",
+                                                                "close": true,
+                                                                "reload": "XTable"
+                                                            },
+                                                            {
+                                                                "ctype": "c-action",
+                                                                "actionType": "closeDialog",
+                                                                "content": "btn_cancel"
+                                                            }
+                                                        ]
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "ctype": "c-action",
+                            "content": "删除",
+                            "actionType": "ajax",
+                            "reload": "XTable",
+                            "api": {
+                                "method": "get",
+                                "atype": "restful",
+                                "reqData": {
+                                    "ftpId": "${FtpId}"
+                                },
+                                "url": "/api/SystemManagement/DelFtpConfig"
+                            },
+                            "confirm": {
+                                "message": "确认删除该数据？"
+                            }
+                        }
+                    ]
+                }
+            ],
+            "dataSource": {
+                "ctype": "api",
+                "atype": "restful",
+                "init": false,
+                "method": "get",
+                "reqData": {
+                    "ftpId": "${ftpId}",
+                    "ftpName": "${ftpName}",
+                    "ip": "${ip}",
+                    "userName": "${userName}",
+                    "path": "${path}"
+                },
+                "url": "/api/SystemManagement/GetFtpConfigs"
+            }
+        }
+    ]
+}

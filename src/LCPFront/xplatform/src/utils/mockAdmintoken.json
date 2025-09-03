@@ -1,0 +1,54 @@
+{
+	"token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJJZCI6ImM1MjBlNDBmLWI4NzMtNGI1Yi04YTZlLTIzNDI1NmVlMGJhYiIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL25hbWVpZGVudGlmaWVyIjoiYWRtaW4iLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiQWRtaW5pc3RyYXRvciIsIk5hbWVFbiI6IiIsIkxhbmd1YWdlIjoiemhfQ04iLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9lbWFpbGFkZHJlc3MiOiIyMzM2NUBxcS5jb20iLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9tb2JpbGVwaG9uZSI6IiIsIk9yZ0lkIjoiMjJkMTgwMDItMWI3ZS00MzM0LThhNDktZWM2Zjc0YWMxNTJhIiwiT3JnTmFtZSI6IuaXoOmUoeiKr-S6q-S_oeaBr-enkeaKgOaciemZkOWFrOWPuCIsIk9yZ0Z1bGxOYW1lIjoiIiwiUm9sZUlkIjoiNTA2MjAyODktZmI4YS00M2E0LTkwN2MtNDRmOWYzZGU1N2EyOzNhMGJjNThiLWRkMDUtMzg2Yi03ZjFhLWZlNWJhODA4YTFjZTszYTBiYjBlNy1lMjFiLWZkNjUtZDRiZi0xYTk2YTg4Y2VjMDAiLCJSb2xlTmFtZSI6IueuoeeQhuWRmDtRQV_mtYvor5VfMDAzO1FBX-a1i-ivlV8wMDEiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOlsiSE9NRXwxIiwiUFJPSkVDVF9NQU5BR0VSfDEiLCJBUElfTUFOQUdFUnwxIl0sImV4cCI6MTY5NTc2ODQzMSwiaXNzIjoid3V4aXhpbnhpYW5nLmNvbSIsImF1ZCI6Ind1eGl4aW54aWFuZy5jb20ifQ.XOVk6JZVh2igAHxYVfMhB5Qbc7kZNL3qTDO6jRsVcGfhzuA_qUlfI6oIkQjKXc-h_8rXv1wwUs8qJalAwDvjyJ0fH7dIp0URx64xod9KP2wULrVE6qzuY70pTRa6wsMYDqVXPrbYr4_AIe5gB9RRqXVlGjp3heCsVchlyoMi94fHUF1YW1kl7AIdSgYIxVHy2vjj57M8hOY6d9Ke-a7EGT6joGga4UAiPn4ILtPmKD4ryPF2hv6_A4juNC7sgznP1OPnZw7na99EcQFxUGB4YerGEO8yrYGZI002DyNiP7Wnijysdzb9uz74pLtM1jUuFEA0o60yD4GUKRpOJbWD3Q",
+	"expires": 7760000,
+	"refreshToken": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE2OTU3Njg0MzEsImlzcyI6Ind1eGl4aW54aWFuZy5jb20iLCJhdWQiOiJ3dXhpeGlueGlhbmcuY29tIn0.WVIIg5S34cZmVKkDwr-crNPCq5tkbL3soKhx63fKoZPnaRQnLPllTNGwwqATfgkzOr0GCD-MXScfn00KCNvpJrXDB4zGT10kpJ0cua2JEmT0fSfN9HbkGtINeiYWqynw1Xq31c0I-lSEpk55FDds-ziF1b1XTORuVnJJ8Q82UpP2JJGiBfqBBC0M5tDVJMqdFYNVz2TBBNrarjuP4GgoBL0vrM0VszaZrcx5TAL_58SqM_XzwMq9uKxCM5Tbbqf_6ftrJ2GlyYXwEzQsrOndY5AozWIdJsrrB7-jVNMtSztqwGWhEXdXdwbeYvbOnBZsnKE599_loIkkd3S4B7DUYA",
+	"refreshExpires": 15520000,
+	"menus": [{
+		"menu_id": "3a0c0789-2a42-398a-6d98-0aee2e7ff246",
+		"url": "home",
+		"view_url": "home/index",
+		"icon": "HomeFilled",
+		"name": "首页",
+		"index": 1,
+		"i18n_key": "mu_home",
+		"subs": []
+	}, {
+		"menu_id": "3a0c07a3-a74a-30bb-4c80-07ed4113ce62",
+		"icon": "Memo",
+		"name": "项目中心",
+		"index": 4,
+		"i18n_key": "mu_project_center",
+		"subs": [{
+			"menu_id": "3a0c07a5-f313-2adc-cfe1-6c60dbccdc7b",
+			"url": "projectManager",
+			"view_url": "projectManager/index",
+			"name": "项目管理",
+			"index": 3,
+			"i18n_key": "mu_project_manager"
+		}, {
+			"menu_id": "3a0c07a8-dde8-f582-c6dd-6db6b529a0b1",
+			"url": "apiManager",
+			"view_url": "apiManager/index",
+			"name": "API管理",
+			"index": 5,
+			"i18n_key": "mu_api_manager"
+		}]
+	}],
+	"router": [{
+		"id": "3a0c07a5-f313-2adc-cfe1-6c60dbccdc7b",
+		"path": "projectManager",
+		"view": "projectManager/index",
+		"i18n": "mu_project_manager"
+	}, {
+		"id": "3a0c0789-2a42-398a-6d98-0aee2e7ff246",
+		"path": "home",
+		"view": "home/index",
+		"i18n": "mu_home"
+	}, {
+		"id": "3a0c07a8-dde8-f582-c6dd-6db6b529a0b1",
+		"path": "apiManager",
+		"view": "apiManager/index",
+		"i18n": "mu_api_manager"
+	}],
+	"userId":"admin"
+}

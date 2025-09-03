@@ -1,0 +1,127 @@
+{
+  "ctype": "c-page",
+  "id": "waferMapRealTimeOpe",
+  "toolbar": [
+    {
+      "ctype": "c-form",
+      "inline": true,
+      "body": [
+        {
+          "ctype": "c-input-select",
+          "label": "FAC_ID_Label",
+          "name": "facId",
+          "defaultValue": "默认"
+        },
+        {
+          "ctype": "c-input-select",
+          "label": "tb_eqp_type_kind",
+          "name": "eqpType",
+          "defaultValue": "DieBond"
+        },
+        {
+          "ctype": "c-input-select",
+          "label": "tb_model_id",
+          "name": "modelId",
+          "defaultValue": "AD8312PLUS"
+        },
+        {
+          "ctype": "c-input-select",
+          "label": "EQP_ID_Label",
+          "name": "eqpId",
+          "defaultValue": "D1100-0042"
+        }
+      ],
+      "buttons": [
+        {
+          "ctype": "c-button",
+          "content": "a_Query",
+          "type": "primary",
+          "events": {
+            "click": {
+              "actions": [
+                {
+                  "actionType": "component",
+                  "componentId": "xTable",
+                  "methodName": "setValue",
+                  "dataMergeMode": "merge",
+                  "data": {
+                    "facId": "${facId}",
+                    "eqpType": "${eqpType}",
+                    "modelId": "${modelId}",
+                    "eqpId": "${eqpId}"
+                  }
+                },
+                {
+                  "actionType": "component",
+                  "componentId": "xTable",
+                  "methodName": "reload"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "ctype": "c-button",
+          "content": "a_Reset",
+          "type": "primary"
+        }
+      ]
+    }
+  ],
+  "body": [
+    {
+      "ctype": "c-form",
+      "id": "displayFabricationForm",
+      "body": [
+        {
+          "ctype": "c-input-text",
+          "label": "tb_wafer_history_waferId",
+          "name": "waferId",
+          "disabled": true
+        },
+        {
+          "ctype": "c-input-text",
+          "label": "cust_id",
+          "name": "custId",
+          "disabled": true
+        },
+        {
+          "ctype": "c-input-text",
+          "label": "tb_wafer_history_lotId",
+          "name": "lotId",
+          "disabled": true
+        },
+        {
+          "ctype": "c-input-text",
+          "label": "tb_wafer_history_prdCt",
+          "name": "prdCt",
+          "disabled": true
+        },
+        {
+          "ctype": "c-input-text",
+          "label": "tb_wafer_rows",
+          "name": "mapRow",
+          "disabled": true
+        },
+        {
+          "ctype": "c-input-text",
+          "label": "tb_wafer_colct",
+          "name": "mapColumn",
+          "disabled": true
+        },
+        {
+          "ctype": "c-input-text",
+          "label": "tb_wafer_map_angle",
+          "name": "mapAngle",
+          "disabled": true
+        },
+        {
+          "ctype": "c-input-select",
+          "label": "start_point",
+          "name": "startPoint",
+          "defaultValue": "DownLeft"
+        }
+      ]
+    }
+  ]
+}

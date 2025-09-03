@@ -1,0 +1,344 @@
+{
+  "ctype": "c-page",
+  "id": "pg",
+  "toolbar": {
+    "ctype": "c-form",
+    "inline": true,
+    "submitApi": {
+      "atype": "restful",
+      "method": "get",
+      "url": "/api/StripMap/QueryStripMapSum",
+      "reqData": {
+        "lotId": "${lotId}"
+      }
+    },
+    "body": [
+      {
+        "ctype": "c-input-text",
+        "name": "lotId",
+        "label": "frm_item_strip_sum_lotId",
+        "rules": [
+          {
+            "required": true,
+            "message": "批次编号不能为空",
+            "trigger": "blur"
+          }
+        ]
+      }
+    ],
+    "buttons": [
+      {
+        "ctype": "c-button",
+        "content": "a_Query",
+        "type": "primary",
+        "events": {
+          "click": {
+            "actions": [
+              {
+                "actionType": "toast",
+                "args": {
+                  "message": "${t('Strip_Edit_Message_02')}",
+                  "type": "warning"
+                },
+                "expression": "${ISEMPTY(lotId)}",
+                "stopAfterExpression": "${ISEMPTY(lotId)}"
+              },
+              {
+                "actionType": "toast",
+                "args": {
+                  "message": "${t('Strip_Edit_Message_03')}",
+                  "type": "warning"
+                },
+                "expression": "${!CHECKLOTIDFORMAT(lotId)}",
+                "stopAfterExpression": "${!CHECKLOTIDFORMAT(lotId)}"
+              },
+              {
+                "ctype": "c-action",
+                "actionType": "ajax",
+                "api": {
+                  "atype": "restful",
+                  "method": "get",
+                  "reqData": {
+                    "lotId": "${lotId}"
+                  },
+                  "repFormat": {
+                    "total": "${recordsTotal}",
+                    "records": "${list}"
+                  },
+                  "url": "/api/StripMap/QueryStripMapSum"
+                },
+                "outputVar": "stripMapSumInfo"
+              },
+              {
+                "actionType": "component",
+                "componentId": "pg",
+                "methodName": "setValue",
+                "dataMergeMode": "override",
+                "data": {
+                  "goodQty": "${evt.data.stripMapSumInfo.data.statisData.totalGoodQty }",
+                  "dummyQty": "${evt.data.stripMapSumInfo.data.statisData.totalDummyQty}",
+                  "XOutQty": "${evt.data.stripMapSumInfo.data.statisData.totalXOutQty}",
+                  "nodieQty": "${evt.data.stripMapSumInfo.data.statisData.totalNoDieQty}",
+                  "rejectQty": "${evt.data.stripMapSumInfo.data.statisData.totalRejectQty}",
+                  "EqpType": "${evt.data.stripMapSumInfo.data.stripeqpinfo.lot_CurrEqpType}",
+                  "CurrentPass": "${evt.data.stripMapSumInfo.data.stripeqpinfo.lot_CurrPass}",
+                  "EqpId": "${evt.data.stripMapSumInfo.data.stripeqpinfo.lot_StripEqpId}"
+                }
+              },
+              {
+                "actionType": "component",
+                "componentId": "XTable",
+                "methodName": "setValue",
+                "data": {
+                  "lotId": "${lotId}"
+                }
+              },
+              {
+                "actionType": "component",
+                "componentId": "XTable",
+                "methodName": "reload"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "ctype": "c-button",
+        "content": "frm_item_strip_sum_singleStripOut",
+        "events": {
+          "click": {
+            "actions": [
+              {
+                "actionType": "component",
+                "componentId": "XTable",
+                "methodName": "getSingleSelection",
+                "outputVar": "selectedRow"
+              },
+              {
+                "actionType": "toast",
+                "args": {
+                  "message": "${t('tb_select_recode')}",
+                  "type": "warning"
+                },
+                "expression": "${COUNT(evt.data.selectedRow)<=0}",
+                "stopAfterExpression": "${COUNT(evt.data.selectedRow)<=0}"
+              },
+              {
+                "actionType": "toast",
+                "args": {
+                  "message": "${t('frm_item_strip_sum_not_stripIn')}",
+                  "type": "warning"
+                },
+                "expression": "${evt.data.selectedRow.EVENT_NAME!='StripIn'}",
+                "stopAfterExpression": "${evt.data.selectedRow.EVENT_NAME!='StripIn'}"
+              },
+              {
+                "actionType": "ajax",
+                "api": {
+                  "atype": "restful",
+                  "method": "post",
+                  "reqData": {
+                    "STRIP_ID": "${evt.data.selectedRow.STRIP_ID}"
+                  },
+                  "url": "/api/StripMap/SingleStripMapStripManualOut"
+                },
+                "outputVar": "result",
+                "reload": "XTable"
+              },
+              {
+                "actionType": "toast",
+                "args": {
+                  "type": "${IF(evt.data.result.data.IsOk,'success','warning')}",
+                  "message": "${evt.data.result.data.Msg}"
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "ctype": "c-button",
+        "content": "frm_item_strip_sum_stripOut",
+        "events": {
+          "click": {
+            "actions": [
+              {
+                "actionType": "component",
+                "componentId": "XTable",
+                "methodName": "getTableData",
+                "outputVar": "tableData"
+              },
+              {
+                "actionType": "toast",
+                "args": {
+                  "message": "${t('tb_select_recode')}",
+                  "type": "warning"
+                },
+                "expression": "${COUNT(evt.data.tableData)<=0}",
+                "stopAfterExpression": "${COUNT(evt.data.tableData)<=0}"
+              },
+              {
+                "ctype": "c-action",
+                "actionType": "ajax",
+                "api": {
+                  "atype": "restful",
+                  "method": "post",
+                  "reqData": {
+                    "LOT_ID": "${lotId}",
+                    "EQP_TYPE": "${EqpType}",
+                    "CURR_PASS": "${CurrentPass}",
+                    "EQP_ID": "${EqpId}"
+                  },
+                  "url": "/api/StripMap/StripMapStripManualOut"
+                },
+                "outputVar": "result",
+                "reload": "XTable"
+              },
+              {
+                "actionType": "toast",
+                "args": {
+                  "type": "${IF(evt.data.result.data.IsOk,'success','warning')}",
+                  "message": "${evt.data.result.data.Msg}"
+                }
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "body": [
+    {
+      "id": "XTable",
+      "ctype": "c-crud",
+      "pageMode": "none",
+      "columns": [
+        {
+          "type": "single",
+          "align": "center",
+          "idProp": "STRIP_ID"
+        },
+        {
+          "type": "index",
+          "label": "tb_menu_index",
+          "align": "center",
+          "width": 60
+        },
+        {
+          "prop": "STRIP_ID",
+          "label": "tb_strip_sum_stripId"
+        },
+        {
+          "prop": "LOT_ID",
+          "label": "tb_strip_sum_lotId"
+        },
+        {
+          "prop": "EQP_ID",
+          "label": "tb_strip_sum_eqpId"
+        },
+        {
+          "prop": "GOOD_QTY",
+          "label": "tb_strip_sum_goodQty"
+        },
+        {
+          "prop": "DUMMY_QTY",
+          "label": "tb_strip_sum_dummyQty"
+        },
+        {
+          "prop": "REJECT_QTY",
+          "label": "tb_strip_sum_ngQty"
+        },
+        {
+          "prop": "NODIE_QTY",
+          "label": "tb_strip_sum_noDieQty"
+        },
+        {
+          "prop": "X_OUT_QTY",
+          "label": "tb_strip_sum_xOutQty"
+        },
+        {
+          "prop": "CURR_PASS",
+          "label": "tb_strip_sum_currPass"
+        },
+        {
+          "prop": "TOTAL_PASS",
+          "label": "tb_strip_sum_totalPass"
+        },
+        {
+          "prop": "EQP_TYPE",
+          "label": "tb_strip_sum_currStation"
+        },
+        {
+          "prop": "MES_STATE",
+          "label": "tb_strip_sum_mesState"
+        },
+        {
+          "prop": "EVENT_USER",
+          "label": "tb_strip_sum_eventUser"
+        },
+        {
+          "prop": "EVENT_NAME",
+          "label": "tb_strip_sum_eventName"
+        },
+        {
+          "prop": "EVENT_TIME",
+          "label": "tb_strip_sum_eventTime"
+        }
+      ],
+      "dataSource": {
+        "ctype": "api",
+        "atype": "restful",
+        "init": false,
+        "method": "get",
+        "reqData": {
+          "lotId": "${lotId}"
+        },
+        "repFormat": {
+          "total": "${recordsTotal}",
+          "records": "${list}"
+        },
+        "trackExpression": "${currentPage},${pageSize}",
+        "url": "/api/StripMap/QueryStripMapSum"
+      }
+    },
+    {
+      "ctype": "c-divider"
+    },
+    {
+      "ctype": "c-form",
+      "inline": true,
+      "body": [
+        {
+          "ctype": "c-input-text",
+          "name": "goodQty",
+          "label": "tb_strip_sum_goodQty",
+          "disabled": true
+        },
+        {
+          "ctype": "c-input-text",
+          "name": "rejectQty",
+          "label": "tb_strip_sum_ngQty",
+          "disabled": true
+        },
+        {
+          "ctype": "c-input-text",
+          "name": "nodieQty",
+          "label": "tb_strip_sum_noDieQty",
+          "disabled": true
+        },
+        {
+          "ctype": "c-input-text",
+          "name": "XOutQty",
+          "label": "tb_strip_sum_xOutQty",
+          "disabled": true
+        },
+        {
+          "ctype": "c-input-text",
+          "name": "dummyQty",
+          "label": "tb_strip_sum_dummyQty",
+          "disabled": true
+        }
+      ]
+    }
+  ]
+}

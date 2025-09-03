@@ -1,0 +1,28 @@
+{
+    "ctype": "c-page",
+    "body": [
+        {
+            "ctype": "c-dialog",
+            "body": [
+                {
+                    "ctype": "tpl",
+                    "tpl": "这是个弹窗"
+                }
+            ],
+            "disabled": true,
+            "data": {
+                "isShow": true,
+                "title": "test",
+                "EQP_TYPE": "1111"
+            }
+        },
+        {
+            "ctype": "tpl",
+            "tpl": "这是个弹窗"
+        },
+        {
+            "ctype": "c-input-upload",
+            "name": "pic"
+        }
+    ]
+}

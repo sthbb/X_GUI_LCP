@@ -1,0 +1,29 @@
+
+@import './var.scss';
+@import 'vxe-table/styles/index.scss';
+
+.vxe-form{
+    color: var(--theme-form-color);
+}
+
+.vxe-table{
+    .vxe-cell{
+        padding: 0 calc(var(--table-row-padding) * 1px) !important;
+    }
+    .vxe-body--column, .vxe-header--column{
+        padding:calc(var(--table-column-padding) * 1px) 0 !important;
+    }
+    .vxe-header--column{
+        color: var(--theme-table-header-color);
+    }
+    .vxe-table--body-wrapper{
+        background-color: var(--theme-table-body-bg);
+    }
+}
+.vxe-radio--label, .vxe-checkbox--label{
+    color: var(--vxe-font-color);
+}
+
+[class*="vxe-icon-"] {
+    font-size: 12px;
+}

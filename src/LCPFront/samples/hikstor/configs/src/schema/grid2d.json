@@ -1,0 +1,70 @@
+{
+    "ctype": "c-page",
+    "body": [
+      {
+        "ctype": "c-grid-2d",
+        "className":"grid-2d-test",
+        "cols": 3,
+        "gap": 10,
+        "rowGap": 5,
+        "grids": [
+            {
+                "x": 1,
+                "y": 1,
+                "h": 1,
+                "w": 1,
+                "height": 300,
+                "width":100,
+                "gridClassName": "bg-green-300",
+                "type": "tpl",
+                "body": "第一部分",
+                "style":{
+                    "backgroundColor":"#6ee7b7",
+                    "padding":20
+                }
+              },
+              {
+                "x": 2,
+                "y": 1,
+                "h": 1,
+                "w": 1,
+                "height": 200,
+                "gridClassName": "bg-blue-300",
+                "type": "tpl",
+                "body": "第二部分",
+                "style":{
+                    "backgroundColor":"#93c5fd"
+                }
+              },
+               
+              {
+                "x": 3,
+                "y": 1,
+                "h": 1,
+                "w": 1,
+                "width": 100,
+                "height": 400,
+                "gridClassName": "bg-red-300",
+                "type": "tpl",
+                "body": "第三部分",
+                "style":{
+                    "backgroundColor":"#fca5a5"
+                }
+              },
+              {
+                "x": 2,
+                "y": 2,
+                "h": 1,
+                "w": 1,
+                "height": "auto",
+                "gridClassName": "bg-red-300",
+                "type": "tpl",
+                "body": "1</br>2</br>3</br>4</br>5</br>6</br>",
+                "style":{
+                    "backgroundColor":"#c4b5fd"
+                }
+              }
+          ]
+      }
+    ]
+  }

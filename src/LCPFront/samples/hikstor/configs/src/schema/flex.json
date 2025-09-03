@@ -1,0 +1,85 @@
+{
+    "ctype": "c-page",
+    "body": [
+      "伸缩盒子",
+      "<h1>hello flex</h1>",
+      {
+        "ctype": "c-flex",
+        "justify":"flex-start",
+        "alignItems":"center",
+        "direction":"row",
+        "className":"TEST",
+        "items": [
+          {
+            "style": {
+              "backgroundColor": "#1A5CFF",
+              "width": "100",
+              "height": 50,
+              "margin": 5
+            },
+            "className":"TEST2",
+            "body":{
+              "ctype": "c-button",
+              "content": "a_Query"
+            }
+          },
+          {
+            "style": {
+              "backgroundColor": "#46C93A",
+              "width": 100,
+              "height": 50,
+              "margin": 5
+            },
+            "body":"我是测试的人"
+          },
+          {
+            "style": {
+              "backgroundColor": "#FF4757",
+              "width": 100,
+              "height": 50,
+              "margin": 5
+            },
+            "body":"<h1> 测试HTML<h1>"
+          }
+        ]
+      },
+      {
+        "ctype": "c-flex",
+        "justify":"flex-end",
+        "alignItems":"center",
+        "direction":"column",
+        "items": [
+          {
+            "style": {
+              "backgroundColor": "#1A5CFF",
+              "width": "100",
+              "height": 50,
+              "margin": 5
+            },
+            "type": "tpl",
+            "tpl": ""
+          },
+          {
+            "style": {
+              "backgroundColor": "#46C93A",
+              "width": 100,
+              "height": 50,
+              "margin": 5
+            },
+            "type": "tpl",
+            "tpl": ""
+          },
+          {
+            "style": {
+              "backgroundColor": "#FF4757",
+              "width": 100,
+              "height": 50,
+              "margin": 5
+            },
+            "type": "tpl",
+            "tpl": ""
+          }
+        ]
+      }
+    ]
+  }

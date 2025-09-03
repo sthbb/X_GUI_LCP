@@ -1,0 +1,83 @@
+{
+    "ctype": "c-page",
+    "body": {
+      "ctype": "c-collapse-group",
+      "accordion":true,
+      "style":{
+        "padding":"16px",
+        "margin":"20",
+        "border":"1px solid #ccc"
+      },
+      "activeKey": [
+        "1"
+      ],
+      "expandIconPosition":"right",
+      "expandIcon":{
+        "body":{
+          "ctype":"c-button",
+          "content":"测试",
+          "class":"test",
+          "style":{
+            "color":"red"
+          }
+        }
+      },
+      "body": [
+        {
+          "ctype": "c-collapse",
+          "data-key": "1",
+          "header": "标题1",
+          "body": "这里是内容1",
+          "showArrow":false
+        },
+        {
+          "ctype": "c-collapse",
+          "data-key": "2",
+          "header": "标题2",
+          "body": "这里是内容2",
+          "disabled":true,
+          "collapsed":false
+        },
+        {
+          "ctype": "c-collapse",
+          "data-key": "3",
+          "header": "标题3",
+          "body":[
+            {
+              "ctype": "c-collapse",
+              "data-key": "3",
+              "header": "标题3-1",
+              "body": [
+                {
+                    "ctype": "c-collapse",
+                    "data-key": "3-1-1",
+                    "header": "标题3-1-1",
+                    "body": [
+                      {
+                        "ctype": "c-collapse",
+                        "data-key": "3-1-1-1",
+                        "header": "标题3-1-1-1",
+                        "body": "这里是内容3-1-1-1"
+                      }
+                    ]
+                }
+              ]
+            },
+            {
+              "ctype": "c-collapse",
+              "data-key": "3",
+              "header": "标题3-2",
+              "body": "这里是内容3-2",
+              "disabled":true
+            },
+            {
+              "ctype": "c-collapse",
+              "data-key": "3",
+              "header": "标题3-3",
+              "body": "这里是内容3-3"
+            }
+          ]
+        }
+      ]
+    }
+  }

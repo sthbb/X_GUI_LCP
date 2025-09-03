@@ -1,0 +1,98 @@
+$colors: (
+  "white": #ffffff,
+  "black": #000000,
+  "primary": (
+    "base": #1B54AF,
+  ),
+  "success": (
+    "base": #67c23a,
+  ),
+  "warning": (
+    "base": #e6a23c,
+  ),
+  "danger": (
+    "base": #f56c6c,
+  ),
+  "error": (
+    "base": #f56c6c,
+  ),
+  "info": (
+    "base": #909399,
+  ),
+);
+
+$bg-color: (
+  "page": #d1d2d5,
+  "": #DADCDF,
+  "overlay": #d6dbe3,
+);
+
+$border-color: (
+  "base": #BBBBBB,
+  "darker": rgba(#BBBBBB, 0.35),
+  "dark": rgba(#BBBBBB, 0.3),
+  "": rgba(#BBBBBB, 0.25),
+  "light": rgba(#BBBBBB, 0.2),
+  "lighter": rgba(#BBBBBB, 0.5),
+  "extra-light": rgba(#BBBBBB, 0.1),
+);
+
+$box-shadow: (
+  "": (
+    0px 12px 32px 4px rgba(0, 0, 0, 0.04),
+    0px 8px 20px rgba(0, 0, 0, 0.08),
+  ),
+  "light": (
+    0px 0px 12px rgba(0, 0, 0, 0.12),
+  ),
+  "lighter": (
+    0px 0px 6px rgba(0, 0, 0, 0.12),
+  ),
+  "dark": (
+    0px 16px 48px 16px rgba(0, 0, 0, 0.08),
+    0px 12px 32px rgba(0, 0, 0, 0.12),
+    0px 8px 16px -8px rgba(0, 0, 0, 0.16),
+  ),
+);
+
+$fill-color: (
+  "base": #edf4f4,
+  "darker": #eff0f0,
+  "dark": #e2e9e9,
+  "": #e3efef,
+  "light": #DFE1E4, // 表格移入背景
+  "lighter": #EBF0F2,// 表格高亮背景
+  "extra-light": #e4f1f1,
+  "blank":#B8BABC ,// input框背景
+);
+
+$text-color: (
+  "base": #101010,
+  "primary": rgba(#101010, 0.95),
+  "regular": rgba(#101010, 0.85),
+  "secondary": rgba(#101010, 0.65),
+  "placeholder": rgba(#101010, 0.65),
+  "disabled": rgba(#101010, 0.4),
+);
+
+$mask-color: (
+  "": rgba(255, 255, 255, 0.9),
+  "extra-light": rgba(255, 255, 255, 0.3),
+);
+
+$button: (
+  "":#a4a7ad,
+);
+
+$empty: (
+  "0": #000000,
+  "1": #4b4b52,
+  "2": #36383d,
+  "3": #1e1e20,
+  "4": #262629,
+  "5": #202124,
+  "6": #212224,
+  "7": #1b1c1f,
+  "8": #1c1d1f,
+  "9": #18181a,
+);

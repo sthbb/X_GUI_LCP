@@ -1,0 +1,620 @@
+{
+    "ctype": "c-page",
+    "id": "waferMapSearch",
+    "toolbar": 
+      {
+        "ctype": "c-form",
+        "inline": true,
+        "body": [
+          {
+            "ctype": "c-input-text",
+            "label": "frm_item_wafer_history_waferId",
+            "name": "WaferId",
+            "defaultValue": "1"
+          },
+          {
+            "ctype": "c-input-text",
+            "label": "frm_item_wafer_history_custId",
+            "name": "CustId",
+            "defaultValue": "1"
+          },
+          {
+            "ctype": "c-input-text",
+            "label": "tb_wafer_history_lotId",
+            "name": "LotId"
+          },
+          {
+            "ctype": "c-input-number",
+            "label": "version",
+            "name": "Version"
+          }
+        ],
+        "buttons": [
+          {
+            "ctype": "c-button",
+            "content": "a_Query",
+            "type":"primary",
+            "events": {
+              "click": {
+                "actions": [
+                  {
+                    "actionType": "component",
+                    "componentId": "xTable",
+                    "methodName": "setValue",
+                    "dataMergeMode": "merge",
+                    "data": {
+                      "WaferId": "${WaferId}",
+                      "CustId": "${CustId}",
+                      "LotId": "${LotId}",
+                      "Version": "${Version}"
+                    }
+                  },
+                  {
+                    "actionType": "component",
+                    "componentId": "xTable",
+                    "methodName": "reload"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "ctype": "c-button",
+            "content": "a_Reset",
+            "type":"primary",
+            "events": {
+              "click": {
+                "actions": [
+                  
+                ]
+              }
+            }
+          },
+          {
+            "ctype": "c-button",
+            "content": "btn_upload",
+            "events": {
+              "click": {
+                "actions": [
+                  {
+                    "actionType": "dialog",
+                    "dialog": {
+                      "title": "导入芯片",
+                      "body": [
+                        {
+                          "ctype": "c-form",
+                          "labelWidth": 110,
+                          "submitApi": {
+                            "atype": "restful",
+                            "method": "post",
+                            "init": false,
+                            "url": "/api/WaferMap/WaferMapSearchUpload?",
+                            "reqData": {
+                              "WAFER_ID": "${WAFER_ID}",
+                              "CUST_ID": "${CUST_ID}",
+                              "EQP_ID": "${EQP_ID}",
+                              "WAFER_TYPE": "${WAFER_TYPE}",
+                              "COLCT": "${ROWCT}",
+                              "CHIP_ANGLE": "${CHIP_ANGLE}",
+                              "PRDCT": "${PRDCT}",
+                              "DEFEC_COUNT": "${DEFEC_COUNT}",
+                              "LOT_ID": "${LOT_ID}",
+                              "ROWCT": "${COLCT}",
+                              "VERSION": "${VERSION}"
+                            }
+                          },
+                          "body": [
+                            {
+                              "ctype": "c-grid",
+                              "columns": [
+                                {
+                                  "lg": 4,
+                                  "md": 6,
+                                  "sm": 12,
+                                  "xs": 12,
+                                  "xl": 3,
+                                  "body": [
+                                    {
+                                      "ctype": "c-input-text",
+                                      "name": "WAFER_ID",
+                                      "label": "tb_wafer_history_waferId",
+                                      "disabled": true
+                                    }
+                                  ]
+                                },
+                                {
+                                  "lg": 4,
+                                  "md": 6,
+                                  "sm": 12,
+                                  "xs": 12,
+                                  "xl": 3,
+                                  "body": [
+                                    {
+                                      "ctype": "c-input-text",
+                                      "name": "CUST_ID",
+                                      "label": "tb_cust_id",
+                                      "disabled": true
+                                    }
+                                  ]
+                                },
+                                {
+                                  "lg": 4,
+                                  "md": 6,
+                                  "sm": 12,
+                                  "xs": 12,
+                                  "xl": 3,
+                                  "body": [
+                                    {
+                                      "ctype": "c-input-text",
+                                      "name": "EQP_ID",
+                                      "label": "tb_wafer_history_eqpId",
+                                      "disabled": true
+                                    }
+                                  ]
+                                },
+                                {
+                                  "lg": 4,
+                                  "md": 6,
+                                  "sm": 12,
+                                  "xs": 12,
+                                  "xl": 3,
+                                  "body": [
+                                    {
+                                      "ctype": "c-input-text",
+                                      "name": "WAFER_TYPE",
+                                      "label": "WAFER_TYPE_Label",
+                                      "disabled": true
+                                    }
+                                  ]
+                                },
+                                {
+                                  "lg": 4,
+                                  "md": 6,
+                                  "sm": 12,
+                                  "xs": 12,
+                                  "xl": 3,
+                                  "body": [
+                                    {
+                                      "ctype": "c-input-text",
+                                      "name": "ROWCT",
+                                      "label": "tb_wafer_history_rowCt",
+                                      "disabled": true
+                                    }
+                                  ]
+                                },
+                                {
+                                  "lg": 4,
+                                  "md": 6,
+                                  "sm": 12,
+                                  "xs": 12,
+                                  "xl": 3,
+                                  "body": [
+                                    {
+                                      "ctype": "c-input-text",
+                                      "name": "CHIP_ANGLE",
+                                      "label": "tb_wafer_chip_angle",
+                                      "defaultValue": "0",
+                                      "disabled": true
+                                    }
+                                  ]
+                                },
+                                {
+                                  "lg": 4,
+                                  "md": 6,
+                                  "sm": 12,
+                                  "xs": 12,
+                                  "xl": 3,
+                                  "body": [
+                                    {
+                                      "ctype": "c-input-text",
+                                      "name": "PRDCT",
+                                      "label": "tb_wafer_history_prdCt",
+                                      "disabled": true
+                                    }
+                                  ]
+                                },
+                                {
+                                  "lg": 4,
+                                  "md": 6,
+                                  "sm": 12,
+                                  "xs": 12,
+                                  "xl": 3,
+                                  "body": [
+                                    {
+                                      "ctype": "c-input-text",
+                                      "name": "DEFEC_COUNT",
+                                      "label": "frm_item_DEFECT",
+                                      "disabled": true
+                                    }
+                                  ]
+                                },
+                                {
+                                  "lg": 4,
+                                  "md": 6,
+                                  "sm": 12,
+                                  "xs": 12,
+                                  "xl": 3,
+                                  "body": [
+                                    {
+                                      "ctype": "c-input-text",
+                                      "name": "LOT_ID",
+                                      "label": "tb_wafer_history_lotId",
+                                      "disabled": true
+                                    }
+                                  ]
+                                },
+                                {
+                                  "lg": 4,
+                                  "md": 6,
+                                  "sm": 12,
+                                  "xs": 12,
+                                  "xl": 3,
+                                  "body": [
+                                    {
+                                      "ctype": "c-input-text",
+                                      "name": "COLCT",
+                                      "label": "tb_wafer_lotLinkWafer_colCt",
+                                      "disabled": true
+                                    }
+                                  ]
+                                },
+                                {
+                                  "lg": 4,
+                                  "md": 6,
+                                  "sm": 12,
+                                  "xs": 12,
+                                  "xl": 3,
+                                  "body": [
+                                    {
+                                      "ctype": "c-input-text",
+                                      "name": "VERSION",
+                                      "label": "version",
+                                      "disabled": true
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ],
+                          "buttons": [
+                            {
+                              "ctype": "c-action",
+                              "type": "primary",
+                              "actionType": "submit",
+                              "content": "tb_upload_txt",
+                              "close": true,
+                              "reload": "xTable"
+                            },
+                            {
+                              "ctype": "c-action",
+                              "actionType": "submit",
+                              "content": "confirm_import"
+                            },
+                            {
+                              "ctype": "c-action",
+                              "actionType": "closeDialog",
+                              "content": "a_Reset"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+    "body": [
+      {
+        "id": "xTable",
+        "ctype": "c-crud",
+        "pageMode": "server",
+        "columns": [
+          {
+            "type": "index",
+            "label": "tb_menu_index",
+            "align": "center",
+            "width": 60
+          },
+          {
+            "prop": "WAFER_ID",
+            "label": "tb_wafer_history_waferId"
+          },
+          {
+            "prop": "CUST_ID",
+            "label": "tb_wafer_history_custId"
+          },
+          {
+            "prop": "EQP_ID",
+            "label": "tb_wafer_history_eqpId"
+          },
+          {
+            "prop": "VERSION",
+            "label": "version"
+          },
+          {
+            "prop": "LOT_ID",
+            "label": "tb_wafer_history_lotId"
+          },
+          {
+            "prop": "DEVICE_ID",
+            "label": "tb_wafer_history_devuceId"
+          },
+          {
+            "prop": "FNLOC",
+            "label": "chip_angle"
+          },
+          {
+            "prop": "PRDCT",
+            "label": "tb_wafer_history_prdCt"
+          },
+          {
+            "prop": "ROWCT",
+            "label": "tb_wafer_history_rowCt"
+          },
+          {
+            "prop": "COLCT",
+            "label": "tb_wafer_lotLinkWafer_colCt"
+          },
+          {
+            "prop": "Operation",
+            "align": "center",
+            "label": "a_action",
+            "render": [
+              {
+                "ctype": "c-button",
+                "content": "MAP预览",
+                "events": {
+                  "click": {
+                    "actions": [
+                      {
+                        "actionType": "dialog",
+                        "dialog": {
+                          "title": "MAP预览",
+                          "body": [
+                            {
+                              "ctype": "c-form",
+                              "body": [
+                                {
+                                  "ctype": "c-grid",
+                                  "columns": [
+                                    {
+                                      "lg": 4,
+                                      "md": 6,
+                                      "sm": 12,
+                                      "xs": 12,
+                                      "xl": 3,
+                                      "body": [
+                                        {
+                                          "ctype": "c-input-text",
+                                          "name": "WAFER_ID",
+                                          "label": "tb_wafer_history_waferId",
+                                          "disabled": true
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "lg": 4,
+                                      "md": 6,
+                                      "sm": 12,
+                                      "xs": 12,
+                                      "xl": 3,
+                                      "body": [
+                                        {
+                                          "ctype": "c-input-text",
+                                          "name": "CUST_ID",
+                                          "label": "tb_cust_id",
+                                          "disabled": true
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "lg": 4,
+                                      "md": 6,
+                                      "sm": 12,
+                                      "xs": 12,
+                                      "xl": 3,
+                                      "body": [
+                                        {
+                                          "ctype": "c-input-text",
+                                          "name": "EQP_ID",
+                                          "label": "tb_wafer_history_eqpId",
+                                          "disabled": true
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "lg": 4,
+                                      "md": 6,
+                                      "sm": 12,
+                                      "xs": 12,
+                                      "xl": 3,
+                                      "body": [
+                                        {
+                                          "ctype": "c-input-text",
+                                          "name": "DEVICE_ID",
+                                          "label": "WAFER_TYPE_Label",
+                                          "disabled": true
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "lg": 4,
+                                      "md": 6,
+                                      "sm": 12,
+                                      "xs": 12,
+                                      "xl": 3,
+                                      "body": [
+                                        {
+                                          "ctype": "c-input-text",
+                                          "name": "ROWCT",
+                                          "label": "tb_wafer_history_rowCt",
+                                          "disabled": true
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "lg": 4,
+                                      "md": 6,
+                                      "sm": 12,
+                                      "xs": 12,
+                                      "xl": 3,
+                                      "body": [
+                                        {
+                                          "ctype": "c-input-text",
+                                          "name": "FNLOC",
+                                          "label": "tb_wafer_chip_angle",
+                                          "defaultValue": "0",
+                                          "disabled": true
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "lg": 4,
+                                      "md": 6,
+                                      "sm": 12,
+                                      "xs": 12,
+                                      "xl": 3,
+                                      "body": [
+                                        {
+                                          "ctype": "c-input-text",
+                                          "name": "PRDCT",
+                                          "label": "tb_wafer_history_prdCt",
+                                          "disabled": true
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "lg": 4,
+                                      "md": 6,
+                                      "sm": 12,
+                                      "xs": 12,
+                                      "xl": 3,
+                                      "body": [
+                                        {
+                                          "ctype": "c-input-text",
+                                          "name": "DEFEC_COUNT",
+                                          "label": "frm_item_DEFECT",
+                                          "disabled": true
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "lg": 4,
+                                      "md": 6,
+                                      "sm": 12,
+                                      "xs": 12,
+                                      "xl": 3,
+                                      "body": [
+                                        {
+                                          "ctype": "c-input-text",
+                                          "name": "LOT_ID",
+                                          "label": "tb_wafer_history_lotId",
+                                          "disabled": true
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "lg": 4,
+                                      "md": 6,
+                                      "sm": 12,
+                                      "xs": 12,
+                                      "xl": 3,
+                                      "body": [
+                                        {
+                                          "ctype": "c-input-text",
+                                          "name": "COLCT",
+                                          "label": "tb_wafer_lotLinkWafer_colCt",
+                                          "disabled": true
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "lg": 4,
+                                      "md": 6,
+                                      "sm": 12,
+                                      "xs": 12,
+                                      "xl": 3,
+                                      "body": [
+                                        {
+                                          "ctype": "c-input-text",
+                                          "name": "VERSION",
+                                          "label": "version",
+                                          "disabled": true
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "ctype": "c-wafer",
+                              "id": "waferMap",
+                              "waferMapData": "${waferMapData}"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "ctype": "c-action",
+                        "actionType": "ajax",
+                        "api": {
+                          "atype": "restful",
+                          "method": "get",
+                          "reqData": {
+                            "waferId": "${WAFER_ID}",
+                            "custId": "${CUST_ID}",
+                            "lotId": "${LOT_ID}"
+                          },
+                          "url": "/api/WaferMap/QueryWaferMapWaferMapView"
+                        },
+                        "outputVar": "rowWaferData"
+                      },
+                      {
+                        "actionType": "component",
+                        "componentId": "waferMap",
+                        "methodName": "setValue",
+                        "dataMergeMode": "merge",
+                        "data": {
+                          "waferMapData": {
+                            "waferid": "${evt.data.rowWaferData.data.waferdata.WAFER_ID}",
+                            "row": "${evt.data.rowWaferData.data.waferdata.ROWCT}",
+                            "column": "${evt.data.rowWaferData.data.waferdata.COLCT}",
+                            "sourceText": "${evt.data.rowWaferData.data.waferdata.BIN_LIST}"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": false,
+          "sendOn": true,
+          "method": "get",
+          "reqData": {
+            "WaferId": "${WaferId}",
+            "CustId": "${CustId}",
+            "LotId": "${LotId}",
+            "Version": "${Version}",
+            "pageStart": "${currentPage-1}",
+            "pageSize": "${pageSize}"
+          },
+          "repFormat": {
+            "total": "${total}",
+            "records": "${list}"
+          },
+          "trackExpression": "${currentPage},${pageSize}",
+          "url": "/api/WaferMap/GetWaferinfo"
+        }
+      }
+    ]
+  }

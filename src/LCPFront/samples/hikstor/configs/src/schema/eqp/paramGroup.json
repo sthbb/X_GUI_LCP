@@ -1,0 +1,386 @@
+{
+  "ctype": "c-page",
+  "toolbar": {
+    "ctype": "c-form",
+    "inline": true,
+    "body": [
+      {
+        "ctype": "c-input-select",
+        "label": "tb_eqp_type_kind",
+        "name": "EQP_TYPE",
+        "clearable": true,
+        "labelField": "ENUM_VAL",
+        "valueField": "ENUM_VAL",
+        "rules": [
+          {
+            "required": true,
+            "message": "tb_menu_cn_eqptype",
+            "trigger": "change"
+          }
+        ],
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": true,
+          "autoRefresh": false,
+          "url": "/api/EqpManagement/GetAllEqpStation"
+        }
+      },
+      {
+        "ctype": "c-input-select",
+        "label": "tb_model_id",
+        "name": "MODEL_ID",
+        "clearable": true,
+        "labelField": "MODEL_ID",
+        "valueField": "MODEL_ID",
+        "rules": [
+          {
+            "required": true,
+            "message": "tb_menu_cn_modelid",
+            "trigger": "change"
+          }
+        ],
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": false,
+          "reqData": {
+            "eqpType": "${IF(ISEMPTY(EQP_TYPE),-1,EQP_TYPE)}"
+          },
+          "trackExpression": "${EQP_TYPE}",
+          "url": "/api/EqpManagement/GetAllEqpModel",
+          "repFormat": {
+            "list": "${records}"
+          }
+        }
+      },
+      {
+        "ctype": "c-input-select",
+        "label": "tb_enum_id",
+        "name": "PARA_TYPE",
+        "clearable": true,
+        "labelField": "PARA_TYPE",
+        "valueField": "PARA_TYPE",
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": false,
+          "reqData": {
+            "modelId": "${IF(ISEMPTY(MODEL_ID),-1,MODEL_ID)}"
+          },
+          "trackExpression": "${MODEL_ID}",
+          "url": "/api/EqpManagement/GetParamGroupTypeByModelId"
+        }
+      }
+    ],
+    "buttons": [
+      {
+        "ctype": "c-button",
+        "content": "a_Query",
+        "type": "primary",
+        "events": {
+          "click": {
+            "actions": [
+              {
+                "actionType": "toast",
+                "args": {
+                  "type": "warning",
+                  "message": "${T('tb_menu_cn_eqptype')}"
+                },
+                "expression": "${ISEMPTY(EQP_TYPE)}",
+                "stopAfterExpression": "${ISEMPTY(EQP_TYPE)}"
+              },
+              {
+                "actionType": "toast",
+                "args": {
+                  "type": "warning",
+                  "message": "${T('tb_menu_cn_modelid')}"
+                },
+                "expression": "${ISEMPTY(MODEL_ID)}",
+                "stopAfterExpression": "${ISEMPTY(MODEL_ID)}"
+              },
+              {
+                "actionType": "component",
+                "componentId": "paramGroup",
+                "methodName": "setValue",
+                "dataMergeMode": "merge",
+                "data": {
+                  "eqpType": "${EQP_TYPE}",
+                  "modelId": "${MODEL_ID}",
+                  "paramType": "${PARA_TYPE}"
+                }
+              },
+              {
+                "actionType": "component",
+                "componentId": "paramGroup",
+                "methodName": "reload"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "ctype": "c-action",
+        "actionType": "reset",
+        "content": "btn_reset"
+      },
+      {
+        "ctype": "c-button",
+        "content": "a_add",
+        "events": {
+          "click": {
+            "actions": [
+              {
+                "actionType": "toast",
+                "args": {
+                  "type": "warning",
+                  "message": "${T('tb_menu_cn_eqptype')}"
+                },
+                "expression": "${ISEMPTY(EQP_TYPE)}",
+                "stopAfterExpression": "${ISEMPTY(EQP_TYPE)}"
+              },
+              {
+                "actionType": "toast",
+                "args": {
+                  "type": "warning",
+                  "message": "${T('tb_menu_cn_modelid')}"
+                },
+                "expression": "${ISEMPTY(MODEL_ID)}",
+                "stopAfterExpression": "${ISEMPTY(MODEL_ID)}"
+              },
+              {
+                "actionType": "dialog",
+                "dialog": {
+                  "title": "tb_menu_addsave",
+                  "body": {
+                    "ctype": "c-form",
+                    "labelWidth": 90,
+                    "submitApi": {
+                      "atype": "restful",
+                      "method": "post",
+                      "reqData": {
+                        "MODEL_ID": "${MODEL_ID}",
+                        "PARA_TYPE": "${PARA_TYPE}",
+                        "PARA_GROUP": "${PARA_GROUP}",
+                        "PARA_GROUP_DESC": "${PARA_GROUP_DESC}"
+                      },
+                      "url": "/api/EqpManagement/SaveOrUpdateEqpParamGroup"
+                    },
+                    "body": [
+                      {
+                        "ctype": "c-input-text",
+                        "name": "MODEL_ID",
+                        "disabled": true,
+                        "label": "tb_type_id"
+                      },
+                      {
+                        "ctype": "c-input-text",
+                        "name": "PARA_TYPE",
+                        "rules": [
+                          {
+                            "required": true,
+                            "message": "tb_menu_ne_paratype",
+                            "trigger": "change"
+                          }
+                        ],
+                        "label": "tb_enum_id"
+                      },
+                      {
+                        "ctype": "c-input-text",
+                        "name": "PARA_GROUP",
+                        "rules": [
+                          {
+                            "required": true,
+                            "message": "tb_menu_ne_paragroup",
+                            "trigger": "change"
+                          }
+                        ],
+                        "label": "tb_menu_parametergroup"
+                      },
+                      {
+                        "ctype": "c-input-text",
+                        "name": "PARA_GROUP_DESC",
+                        "label": "tb_menu_paramgroupdesc"
+                      }
+                    ],
+                    "buttons": [
+                      {
+                        "ctype": "c-action",
+                        "actionType": "submit",
+                        "type": "primary",
+                        "content": "btn_save",
+                        "close": true,
+                        "reload": "paramGroup"
+                      },
+                      {
+                        "ctype": "c-action",
+                        "actionType": "closeDialog",
+                        "content": "btn_cancel"
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "body": [
+    {
+      "id": "paramGroup",
+      "ctype": "c-crud",
+      "pageMode": "client",
+      "sortable": true,
+      "columns": [
+        {
+          "type": "index",
+          "label": "tb_menu_index",
+          "align": "center",
+          "width": 60
+        },
+        {
+          "prop": "MODEL_ID",
+          "align": "center",
+          "label": "tb_type_id",
+          "minWidth": 110
+        },
+        {
+          "prop": "PARA_TYPE",
+          "align": "center",
+          "label": "tb_enum_id"
+        },
+        {
+          "prop": "PARA_GROUP",
+          "align": "center",
+          "label": "tb_menu_parametergroup"
+        },
+        {
+          "prop": "PARA_GROUP_DESC",
+          "align": "center",
+          "label": "tb_menu_paramgroupdesc"
+        },
+        {
+          "prop": "Operation",
+          "fixed": "right",
+          "align": "center",
+          "label": "a_action",
+          "render": [
+            {
+              "ctype": "c-button",
+              "title": "tb_menu_edit",
+              "icon": "Edit",
+              "text": true,
+              "events": {
+                "click": {
+                  "actions": [
+                    {
+                      "actionType": "dialog",
+                      "dialog": {
+                        "title": "modal_addservices_right",
+                        "body": {
+                          "ctype": "c-form",
+                          "submitApi": {
+                            "atype": "restful",
+                            "init": false,
+                            "method": "post",
+                            "reqData": {
+                              "MODEL_ID": "${MODEL_ID}",
+                              "PARA_TYPE": "${PARA_TYPE}",
+                              "PARA_GROUP": "${PARA_GROUP}",
+                              "PARA_GROUP_DESC": "${PARA_GROUP_DESC}"
+                            },
+                            "url": "/api/EqpManagement/SaveOrUpdateEqpParamGroup"
+                          },
+                          "body": [
+                            {
+                              "ctype": "c-input-text",
+                              "name": "MODEL_ID",
+                              "disabled": true,
+                              "label": "tb_type_id"
+                            },
+                            {
+                              "ctype": "c-input-text",
+                              "name": "PARA_TYPE",
+                              "disabled": true,
+                              "label": "tb_enum_id"
+                            },
+                            {
+                              "ctype": "c-input-text",
+                              "name": "PARA_GROUP",
+                              "disabled": true,
+                              "label": "tb_menu_parametergroup"
+                            },
+                            {
+                              "ctype": "c-input-text",
+                              "name": "PARA_GROUP_DESC",
+                              "label": "tb_menu_paramgroupdesc"
+                            }
+                          ],
+                          "buttons": [
+                            {
+                              "ctype": "c-action",
+                              "actionType": "submit",
+                              "content": "btn_save",
+                              "type": "primary",
+                              "close": true,
+                              "reload": "paramGroup"
+                            },
+                            {
+                              "ctype": "c-action",
+                              "reload": "paramGroup",
+                              "actionType": "closeDialog",
+                              "content": "btn_cancel"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "ctype": "c-action",
+              "title": "a_del",
+              "icon": "Delete",
+              "text": true,
+              "actionType": "ajax",
+              "api": {
+                "atype": "restful",
+                "method": "post",
+                "reqData": {
+                  "MODEL_ID": "${MODEL_ID}",
+                  "PARA_GROUP": "${PARA_GROUP}",
+                  "PARA_GROUP_DESC": "${PARA_GROUP_DESC}",
+                  "PARA_TYPE": "${PARA_TYPE}"
+                },
+                "url": "/api/EqpManagement/DeleteParamGroupInfo"
+              },
+              "confirm": {
+                "message": "${T('tb_menu_del_data')}"
+              },
+              "reload": "paramGroup"
+            }
+          ]
+        }
+      ],
+      "dataSource": {
+        "ctype": "api",
+        "atype": "restful",
+        "init": false,
+        "method": "get",
+        "reqData": {
+          "eqpType": "${eqpType}",
+          "modelId": "${modelId}",
+          "paramType": "${paramType}"
+        },
+        "repFormat": {
+          "records": "${list}"
+        },
+        "url": "/api/EqpManagement/GetEqpParamGroup"
+      }
+    }
+  ]
+}

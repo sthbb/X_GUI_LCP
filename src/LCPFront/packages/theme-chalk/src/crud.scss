@@ -1,0 +1,43 @@
+.c-crud+.c-crud {
+  // margin-top: 20px;
+}
+
+.c-crud {
+  // height: 100%;
+  // width: 100%;
+  // overflow: hidden;
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  min-height: 200px;
+  overflow: hidden;
+  box-sizing: border-box;
+
+  >div {
+    width: 100%;;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+
+    .c-table {
+      flex: 1;
+      overflow: hidden;
+      .el-table {
+        height: 100%;
+        // overflow-y: auto;
+        .el-scrollbar__view {
+          height: 100%;
+        }
+        .noHeader{
+          display: none;
+        }
+      }
+    }
+    .c-table + .c-pagination{
+      margin-top: 16px;
+    }
+    .el-pagination {
+      justify-content: end;
+    }
+  }
+}

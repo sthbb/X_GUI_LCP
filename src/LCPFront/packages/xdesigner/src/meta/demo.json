@@ -1,0 +1,424 @@
+{
+    "ctype": "c-page",
+    "toolbar": {
+      "ctype": "c-form",
+      "inline": true,
+      "body": [
+        {
+          "ctype": "c-input-select",
+          "label": "tb_eqp_type_kind",
+          "name": "EQP_TYPE",
+          "clearable": true,
+          "labelField": "ENUM_VAL",
+          "valueField": "ENUM_VAL",
+          "rules": [
+            {
+              "required": true,
+              "message": "tb_menu_cn_eqptype",
+              "trigger": "change"
+            }
+          ],
+          "dataSource": {
+            "ctype": "api",
+            "atype": "restful",
+            "init": true,
+            "autoRefresh": false,
+            "url": "/api/EqpManagement/GetAllEqpStation",
+            "dndKey": "dnd_:860c3f15-882c-4934-bdf6-ff322d52b4f0"
+          },
+          "dndKey": "dnd_:309a7d7d-6fd4-4ef0-b240-7204a91d5a7d"
+        },
+        {
+          "ctype": "c-input-select",
+          "label": "tb_model_id",
+          "name": "MODEL_ID",
+          "clearable": true,
+          "labelField": "MODEL_ID",
+          "valueField": "MODEL_ID",
+          "rules": [
+            {
+              "required": true,
+              "message": "tb_menu_cn_modelid",
+              "trigger": "change"
+            }
+          ],
+          "dataSource": {
+            "ctype": "api",
+            "atype": "restful",
+            "init": false,
+            "reqData": {
+              "eqpType": "${IF(ISEMPTY(EQP_TYPE),-1,EQP_TYPE)}"
+            },
+            "trackExpression": "${EQP_TYPE}",
+            "url": "/api/EqpManagement/GetAllEqpModel",
+            "repFormat": {
+              "list": "${records}"
+            },
+            "dndKey": "dnd_:b58b1770-c95b-45ce-9455-93045abe3bc8"
+          },
+          "dndKey": "dnd_:75561484-cce4-43a4-980f-cf6d5a09a9a3"
+        },
+        {
+          "ctype": "c-input-select",
+          "label": "tb_enum_id",
+          "name": "PARA_TYPE",
+          "clearable": true,
+          "labelField": "PARA_TYPE",
+          "valueField": "PARA_TYPE",
+          "dataSource": {
+            "ctype": "api",
+            "atype": "restful",
+            "init": false,
+            "reqData": {
+              "modelId": "${IF(ISEMPTY(MODEL_ID),-1,MODEL_ID)}"
+            },
+            "trackExpression": "${MODEL_ID}",
+            "url": "/api/EqpManagement/GetParamGroupTypeByModelId",
+            "dndKey": "dnd_:14ba6b1b-53f2-4409-ad21-77a8755e05f2"
+          },
+          "dndKey": "dnd_:28fc38b8-77c6-43b5-a08d-f269d4ab3d4c"
+        }
+      ],
+      "buttons": [
+        {
+          "ctype": "c-button",
+          "content": "a_Query",
+          "type": "primary",
+          "events": {
+            "click": {
+              "actions": [
+                {
+                  "actionType": "toast",
+                  "args": {
+                    "type": "warning",
+                    "message": "${T('tb_menu_cn_eqptype')}"
+                  },
+                  "expression": "${ISEMPTY(EQP_TYPE)}",
+                  "stopAfterExpression": "${ISEMPTY(EQP_TYPE)}"
+                },
+                {
+                  "actionType": "toast",
+                  "args": {
+                    "type": "warning",
+                    "message": "${T('tb_menu_cn_modelid')}"
+                  },
+                  "expression": "${ISEMPTY(MODEL_ID)}",
+                  "stopAfterExpression": "${ISEMPTY(MODEL_ID)}"
+                },
+                {
+                  "actionType": "component",
+                  "componentId": "paramGroup",
+                  "methodName": "setValue",
+                  "dataMergeMode": "merge",
+                  "data": {
+                    "eqpType": "${EQP_TYPE}",
+                    "modelId": "${MODEL_ID}",
+                    "paramType": "${PARA_TYPE}"
+                  }
+                },
+                {
+                  "actionType": "component",
+                  "componentId": "paramGroup",
+                  "methodName": "reload"
+                }
+              ]
+            }
+          },
+          "dndKey": "dnd_:5a750788-3ec3-48b3-965e-f8c9837d6c9a"
+        },
+        {
+          "ctype": "c-action",
+          "actionType": "reset",
+          "content": "btn_reset",
+          "dndKey": "dnd_:714f6cd8-03fc-4823-bcf9-e4f04c0d9e56"
+        },
+        {
+          "ctype": "c-button",
+          "content": "a_add",
+          "events": {
+            "click": {
+              "actions": [
+                {
+                  "actionType": "toast",
+                  "args": {
+                    "type": "warning",
+                    "message": "${T('tb_menu_cn_eqptype')}"
+                  },
+                  "expression": "${ISEMPTY(EQP_TYPE)}",
+                  "stopAfterExpression": "${ISEMPTY(EQP_TYPE)}"
+                },
+                {
+                  "actionType": "toast",
+                  "args": {
+                    "type": "warning",
+                    "message": "${T('tb_menu_cn_modelid')}"
+                  },
+                  "expression": "${ISEMPTY(MODEL_ID)}",
+                  "stopAfterExpression": "${ISEMPTY(MODEL_ID)}"
+                },
+                {
+                  "actionType": "dialog",
+                  "dialog": {
+                    "ctype": "c-dialog",
+                    "title": "tb_menu_addsave",
+                    "body": {
+                      "ctype": "c-form",
+                      "labelWidth": 100,
+                      "submitApi": {
+                        "atype": "restful",
+                        "method": "post",
+                        "reqData": {
+                          "MODEL_ID": "${MODEL_ID}",
+                          "PARA_TYPE": "${PARA_TYPE}",
+                          "PARA_GROUP": "${PARA_GROUP}",
+                          "PARA_GROUP_DESC": "${PARA_GROUP_DESC}"
+                        },
+                        "url": "/api/EqpManagement/SaveOrUpdateEqpParamGroup"
+                      },
+                      "body": [
+                        {
+                          "ctype": "c-input-text",
+                          "name": "MODEL_ID",
+                          "disabled": true,
+                          "label": "tb_type_id",
+                          "dndKey": "dnd_:c95e51b7-75ae-4cb9-9faa-20ee4a8e709c"
+                        },
+                        {
+                          "ctype": "c-input-text",
+                          "name": "PARA_TYPE",
+                          "rules": [
+                            {
+                              "required": true,
+                              "message": "tb_menu_ne_paratype",
+                              "trigger": "change"
+                            }
+                          ],
+                          "label": "tb_enum_id",
+                          "dndKey": "dnd_:83c6c3b2-debb-49d5-905b-8332cbe0e337"
+                        },
+                        {
+                          "ctype": "c-input-text",
+                          "name": "PARA_GROUP",
+                          "rules": [
+                            {
+                              "required": true,
+                              "message": "tb_menu_ne_paragroup",
+                              "trigger": "change"
+                            }
+                          ],
+                          "label": "tb_menu_parametergroup",
+                          "dndKey": "dnd_:75c281b9-51db-4d4d-ba6c-5382cf17898d"
+                        },
+                        {
+                          "ctype": "c-input-text",
+                          "name": "PARA_GROUP_DESC",
+                          "label": "tb_menu_paramgroupdesc",
+                          "dndKey": "dnd_:1ac94876-027c-4bc1-bae0-1fb97c7cad4b"
+                        }
+                      ],
+                      "buttons": [
+                        {
+                          "ctype": "c-action",
+                          "actionType": "submit",
+                          "type": "primary",
+                          "content": "btn_save",
+                          "close": true,
+                          "reload": "paramGroup",
+                          "dndKey": "dnd_:2f65fae5-b0cd-444d-9c73-ff2e81951b5b"
+                        },
+                        {
+                          "ctype": "c-action",
+                          "actionType": "closeDialog",
+                          "content": "btn_cancel",
+                          "dndKey": "dnd_:297bacca-8d1a-452a-b048-1d5b6181332b"
+                        }
+                      ],
+                      "dndKey": "dnd_:bc94b0b4-17d7-4ab2-9344-08cc72802d68"
+                    },
+                    "dndKey": "dnd_:e927e508-db44-45f7-ae2f-ae75fda3ca57"
+                  }
+                }
+              ]
+            }
+          },
+          "dndKey": "dnd_:0924e4e9-c570-4d81-8c69-87301c50b4d0"
+        }
+      ],
+      "dndKey": "dnd_:f5ac8f85-e451-415c-b948-bf3ecbadb9a2"
+    },
+    "body": [
+      {
+        "id": "paramGroup",
+        "ctype": "c-crud",
+        "pageMode": "client",
+        "sortable": true,
+        "columns": [
+          {
+            "type": "index",
+            "label": "tb_menu_index",
+            "align": "center",
+            "width": 60
+          },
+          {
+            "prop": "MODEL_ID",
+            "align": "center",
+            "label": "tb_type_id",
+            "minWidth": 110
+          },
+          {
+            "prop": "PARA_TYPE",
+            "align": "center",
+            "label": "tb_enum_id"
+          },
+          {
+            "ctype": "c-column",
+            "prop": "PARA_GROUP",
+            "align": "center",
+            "label": "tb_menu_parametergroup",
+            "dndKey": "dnd_:6a6f0e8b-6274-45e4-9beb-1626d1b3e1f3"
+          },
+          {
+            "prop": "PARA_GROUP_DESC",
+            "align": "center",
+            "label": "tb_menu_paramgroupdesc"
+          },
+          {
+            "prop": "Operation",
+            "fixed": "right",
+            "align": "center",
+            "label": "a_action",
+            "ctype": "c-column-operation",
+            "render": [
+              {
+                "ctype": "c-button",
+                "title": "tb_menu_edit",
+                "icon": "Edit",
+                "link": true,
+                "events": {
+                  "click": {
+                    "actions": [
+                      {
+                        "actionType": "dialog",
+                        "dialog": {
+                          "ctype": "c-dialog",
+                          "title": "modal_addservices_right",
+                          "body": {
+                            "ctype": "c-form",
+                            "labelWidth": 100,
+                            "submitApi": {
+                              "atype": "restful",
+                              "init": false,
+                              "method": "post",
+                              "reqData": {
+                                "MODEL_ID": "${MODEL_ID}",
+                                "PARA_TYPE": "${PARA_TYPE}",
+                                "PARA_GROUP": "${PARA_GROUP}",
+                                "PARA_GROUP_DESC": "${PARA_GROUP_DESC}"
+                              },
+                              "url": "/api/EqpManagement/SaveOrUpdateEqpParamGroup"
+                            },
+                            "body": [
+                              {
+                                "ctype": "c-input-text",
+                                "name": "MODEL_ID",
+                                "disabled": true,
+                                "label": "tb_type_id",
+                                "dndKey": "dnd_:a736dbbd-c023-4531-8cfb-1c4f40186071"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "PARA_TYPE",
+                                "disabled": true,
+                                "label": "tb_enum_id",
+                                "dndKey": "dnd_:9f14690d-8d48-4c06-928c-0a24284596e0"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "PARA_GROUP",
+                                "disabled": true,
+                                "label": "tb_menu_parametergroup",
+                                "dndKey": "dnd_:485bec58-f5d1-48a8-b6c0-f94c6773357a"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "PARA_GROUP_DESC",
+                                "label": "tb_menu_paramgroupdesc",
+                                "dndKey": "dnd_:3087f34c-ffdf-487b-949a-e6bd7ce5c0b9"
+                              }
+                            ],
+                            "buttons": [
+                              {
+                                "ctype": "c-action",
+                                "actionType": "submit",
+                                "content": "btn_save",
+                                "type": "primary",
+                                "close": true,
+                                "reload": "paramGroup",
+                                "dndKey": "dnd_:e469982e-b131-418a-b348-ca46d347d01a"
+                              },
+                              {
+                                "ctype": "c-action",
+                                "reload": "paramGroup",
+                                "actionType": "closeDialog",
+                                "content": "btn_cancel",
+                                "dndKey": "dnd_:6aa92d2b-07c9-4444-8c13-a660c412b9f7"
+                              }
+                            ],
+                            "dndKey": "dnd_:72b7131e-d393-4e47-ab8b-97461403d74b"
+                          },
+                          "dndKey": "dnd_:a968a460-b525-44fb-8d71-9da307b146e7"
+                        }
+                      }
+                    ]
+                  }
+                },
+                "dndKey": "dnd_:a9068be5-a243-4158-b055-00f65f60acf2"
+              },
+              {
+                "ctype": "c-action",
+                "title": "a_del",
+                "icon": "Delete",
+                "link": true,
+                "actionType": "ajax",
+                "api": {
+                  "atype": "restful",
+                  "method": "post",
+                  "reqData": {
+                    "MODEL_ID": "${MODEL_ID}",
+                    "PARA_GROUP": "${PARA_GROUP}",
+                    "PARA_GROUP_DESC": "${PARA_GROUP_DESC}",
+                    "PARA_TYPE": "${PARA_TYPE}"
+                  },
+                  "url": "/api/EqpManagement/DeleteParamGroupInfo"
+                },
+                "confirm": {
+                  "message": "${T('tb_menu_del_data')}"
+                },
+                "reload": "paramGroup",
+                "dndKey": "dnd_:6be366ce-847e-49c7-bb33-02e7ec64dafb"
+              }
+            ],
+            "dndKey": "dnd_:c3e771be-daf4-4645-92c6-d6bab80886fe"
+          }
+        ],
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": false,
+          "method": "get",
+          "reqData": {
+            "eqpType": "${eqpType}",
+            "modelId": "${modelId}",
+            "paramType": "${paramType}"
+          },
+          "repFormat": {
+            "records": "${list}"
+          },
+          "url": "/api/EqpManagement/GetEqpParamGroup",
+          "dndKey": "dnd_:dbb5a2fe-72ea-44a1-b3f5-915cd4eba130"
+        },
+        "dndKey": "dnd_:8087c263-2773-466a-9c56-453c119d142d"
+      }
+    ],
+    "dndKey": "dnd_:c2a29721-abcd-4203-8c0e-b87821ad58e8"
+  }

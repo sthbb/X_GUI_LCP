@@ -1,0 +1,144 @@
+{
+  "ctype": "c-page",
+  "data": {
+    "dateRange": [
+      "2020-01-01 00:00:00",
+      "2023-01-01 00:00:00"
+    ]
+  },
+  "toolbar": {
+    "ctype": "c-form",
+    "inline": true,
+    "body": [
+      {
+        "ctype": "c-input-text",
+        "name": "stripId",
+        "label": "frm_item_strip_original_stripId"
+      },
+      {
+        "ctype": "c-datetime-select",
+        "label": "frm_item_strip_original_dateRange",
+        "name": "dateRange"
+      }
+    ],
+    "buttons": [
+      {
+        "ctype": "c-button",
+        "content": "a_Query",
+        "type": "primary",
+        "events": {
+          "click": {
+            "actions": [
+              {
+                "actionType": "toast",
+                "args": {
+                  "message": "${t('alert_strip_map_dieIdSearch_001')}",
+                  "type": "warning"
+                },
+                "expression": "${ISEMPTY(stripId)}",
+                "stopAfterExpression": "${ISEMPTY(stripId)}"
+              },
+              {
+                "actionType": "component",
+                "componentId": "XTable",
+                "methodName": "setValue",
+                "dataMergeMode": "merge",
+                "data": {
+                  "stripId": "${stripId}",
+                  "dateRange": "${dateRange}"
+                }
+              },
+              {
+                "actionType": "component",
+                "componentId": "XTable",
+                "methodName": "reload"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "body": [
+    {
+      "id": "XTable",
+      "ctype": "c-crud",
+      "pageMode": "server",
+      "columns": [
+        {
+          "type": "index",
+          "label": "tb_menu_index",
+          "align": "center",
+          "width": 60
+        },
+        {
+          "prop": "STRIP_ID",
+          "label": "frm_item_strip_original_stripId"
+        },
+        {
+          "prop": "EQP_ID",
+          "label": "tb_strip_sum_eqpId"
+        },
+        {
+          "prop": "ORIG_LOCATION",
+          "label": "tb_strip_original_origLocation"
+        },
+        {
+          "prop": "ROWS",
+          "label": "tb_strip_original_rows"
+        },
+        {
+          "prop": "COLUMNS",
+          "label": "tb_strip_original_columns"
+        },
+        {
+          "prop": "BLOCK",
+          "label": "tb_strip_original_block"
+        },
+        {
+          "prop": "FILE_NAME",
+          "label": "tb_strip_original_fileName"
+        },
+        {
+          "prop": "EVENT_USER",
+          "label": "tb_strip_sum_eventUser"
+        },
+        {
+          "prop": "EVENT_TIME",
+          "label": "tb_strip_sum_eventTime"
+        },
+        {
+          "prop": "EVENT_NAME",
+          "label": "tb_strip_sum_eventName"
+        },
+        {
+          "prop": "CURR_PASS",
+          "label": "tb_strip_sum_currPass"
+        },
+        {
+          "prop": "TOTAL_PASS",
+          "label": "tb_strip_sum_totalPass"
+        }
+      ],
+      "dataSource": {
+        "ctype": "api",
+        "atype": "restful",
+        "init": false,
+        "method": "post",
+        "reqData": {
+          "STRIP_ID": "${stripId}",
+          "EVENT_TIME_START": "${DATETOSTR(SPLIT(dateRange,',')[0])}",
+          "EVENT_TIME_END": "${DATETOSTR(SPLIT(dateRange,',')[1])}",
+          "START": 0,
+          "PAGE_SIZE": "${pageSize}"
+        },
+        "repFormat": {
+          "total": "${recordsTotal}",
+          "records": "${records}"
+        },
+        "trackExpression": "${currentPage},${pageSize}",
+        "url": "/api/StripMap/QueryStripHistListOriginal"
+      }
+    }
+  ]
+}

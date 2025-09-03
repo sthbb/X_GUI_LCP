@@ -1,0 +1,266 @@
+{
+  "ctype": "c-page",
+  "toolbar": {
+    "ctype": "c-form",
+    "inline": true,
+    "labelWidth": 90,
+    "body": [
+      {
+        "ctype": "c-input-select",
+        "label": "tb_eqp_type_kind",
+        "name": "EQP_TYPE",
+        "clearable": true,
+        "labelField": "ENUM_VAL",
+        "valueField": "ENUM_VAL",
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": true,
+          "autoRefresh": false,
+          "url": "/api/EqpManagement/GetAllEqpStation"
+        }
+      },
+      {
+        "ctype": "c-input-select",
+        "label": "tb_addeqp_modelid",
+        "name": "MODEL_ID",
+        "clearable": true,
+        "labelField": "MODEL_ID",
+        "valueField": "MODEL_ID",
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": false,
+          "autoRefresh": true,
+          "reqData": {
+            "eqpType": "${IF(ISEMPTY(EQP_TYPE),-1,EQP_TYPE)}"
+          },
+          "trackExpression": "${EQP_TYPE}",
+          "url": "/api/EqpManagement/GetAllEqpModel"
+        }
+      },
+      {
+        "ctype": "c-input-select",
+        "label": "tb_eqp_id",
+        "name": "EQP_ID",
+        "clearable": true,
+        "labelField": "EQP_ID",
+        "valueField": "EQP_ID",
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": false,
+          "autoRefresh": true,
+          "reqData": {
+            "eqpType": "${IF(ISEMPTY(EQP_TYPE),-1,EQP_TYPE)}",
+            "eqpModel": "${IF(ISEMPTY(MODEL_ID),-1,MODEL_ID)}"
+          },
+          "trackExpression": "${MODEL_ID}",
+          "url": "/api/EqpManagement/GetAllEqpInfo"
+        }
+      }
+    ],
+    "buttons": [
+      {
+        "ctype": "c-button",
+        "type": "primary",
+        "content": "a_Query",
+        "events": {
+          "click": {
+            "actions": [
+              {
+                "actionType": "component",
+                "componentId": "gridDevice",
+                "methodName": "setValue",
+                "dataMergeMode": "merge",
+                "data": {
+                  "modelId": "${MODEL_ID}",
+                  "eqpId": "${EQP_ID}"
+                }
+              },
+              {
+                "actionType": "component",
+                "componentId": "gridDevice",
+                "methodName": "reload"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "body": [
+    {
+      "id": "gridDevice",
+      "ctype": "c-crud",
+      "pageMode": "client",
+      "sortable": true,
+      "columns": [
+        {
+          "type": "index",
+          "label": "tb_menu_index",
+          "align": "center",
+          "width": 60
+        },
+        {
+          "prop": "EQP_ID",
+          "label": "tb_eqp_id"
+        },
+        {
+          "prop": "FAC_ID",
+          "label": "tb_eqplv_facid"
+        },
+        {
+          "prop": "AREA_ID",
+          "label": "tb_area_id"
+        },
+        {
+          "prop": "EQP_STATE",
+          "label": "tb_eqp_state"
+        },
+        {
+          "prop": "CONTROL_STATE",
+          "label": "tb_control_state"
+        },
+        {
+          "prop": "RECIPE_ID",
+          "label": "tb_recipe_id"
+        },
+        {
+          "prop": "LOT_ID",
+          "label": "frm_item_strip_edit_lotId"
+        },
+        {
+          "prop": "SOFT_VERSION",
+          "label": "tb_version"
+        },
+        {
+          "prop": "CONTROL_LOT",
+          "label": "CONTROL_LOT"
+        },
+        {
+          "prop": "",
+          "label": "a_action",
+          "render": [
+            {
+              "ctype": "c-button",
+              "content": "frm_item_modify",
+              "events": {
+                "click": {
+                  "actions": [
+                    {
+                      "actionType": "dialog",
+                      "dialog": {
+                        "title": "tb_menu_edit",
+                        "body": [
+                          {
+                            "ctype": "c-form",
+                            "submitApi": {
+                              "atype": "restful",
+                              "method": "post",
+                              "url": "/api/EqpManagement/UpdateEqpInfo",
+                              "reqData": {
+                                "EQP_ID": "${EQP_ID}",
+                                "FAC_ID": "${FAC_ID}",
+                                "EQP_STATE": "${EQP_STATE}",
+                                "CONTROL_STATE": "${CONTROL_STATE}",
+                                "RECIPE_ID": "${RECIPE_ID}",
+                                "SOFT_VERSION": "${SOFT_VERSION}",
+                                "CONTROL_LOT": "${CONTROL_LOT}"
+                              }
+                            },
+                            "body": [
+                              {
+                                "ctype": "c-input-text",
+                                "name": "EQP_ID",
+                                "label": "tb_eqp_id",
+                                "disabled": true
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "FAC_ID",
+                                "label": "tb_eqplv_facid",
+                                "disabled": true
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "AREA_ID",
+                                "label": "tb_area_id",
+                                "disabled": true
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "EQP_STATE",
+                                "label": "tb_eqp_state",
+                                "disabled": true
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "CONTROL_STATE",
+                                "label": "tb_control_state",
+                                "disabled": true
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "RECIPE_ID",
+                                "label": "tb_recipe_id",
+                                "disabled": true
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "LOT_ID",
+                                "label": "frm_item_strip_edit_lotId",
+                                "disabled": true
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "SOFT_VERSION",
+                                "label": "tb_version",
+                                "disabled": true
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "CONTROL_LOT",
+                                "label": "CONTROL_LOT"
+                              }
+                            ],
+                            "buttons": [
+                              {
+                                "ctype": "c-action",
+                                "content": "保存",
+                                "type": "primary",
+                                "actionType": "submit",
+                                "close": true,
+                                "reload": "gridDevice"
+                              },
+                              {
+                                "ctype": "c-action",
+                                "content": "取消",
+                                "actionType": "closeDialog"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "dataSource": {
+        "ctype": "api",
+        "atype": "restful",
+        "init": false,
+        "method": "get",
+        "reqData": {
+          "eqpId": "${eqpId}",
+          "modelId": "${modelId}"
+        },
+        "url": "/api/EqpManagement/GetEqpInfo"
+      }
+    }
+  ]
+}

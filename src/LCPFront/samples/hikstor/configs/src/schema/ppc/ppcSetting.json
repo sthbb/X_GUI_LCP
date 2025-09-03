@@ -1,0 +1,689 @@
+{
+  "ctype": "c-page",
+  "data": {
+    "eqpType": "WireBond",
+    "modelId": "AERO",
+    "facId": "FAC_1",
+    "execTime": "00:01",
+    "eqpId": ""
+  },
+  "toolbar": {
+    "ctype": "c-form",
+    "labelWidth": 100,
+    "inline": true,
+    "body": [
+      {
+        "ctype": "c-input-select",
+        "label": "tb_eqp_type_kind",
+        "name": "eqpType",
+        "clearable": true,
+        "labelField": "ENUM_ID",
+        "valueField": "ENUM_VAL",
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": true,
+          "autoRefresh": false,
+          "url": "/api/EqpManagement/GetAllEqpStation"
+        }
+      },
+      {
+        "ctype": "c-input-select",
+        "label": "tb_model_id",
+        "name": "modelId",
+        "clearable": true,
+        "labelField": "MODEL_ID",
+        "valueField": "MODEL_ID",
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": true,
+          "autoRefresh": true,
+          "reqData": {
+            "eqpType": "${eqpType}"
+          },
+          "repFormat": {
+            "list": "${records}"
+          },
+          "trackExpression": "${eqpType}",
+          "url": "/api/EqpManagement/GetAllEqpModel"
+        }
+      },
+      {
+        "ctype": "c-input-select",
+        "label": "FactoryId",
+        "name": "facId",
+        "clearable": true,
+        "labelField": "label",
+        "valueField": "value",
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": true,
+          "autoRefresh": true,
+          "reqData": {
+            "eqpType": "${eqpType}",
+            "modelId": "${modelId}"
+          },
+          "trackExpression": "${modelId}",
+          "url": "/api/Common/GetEqpFacId"
+        }
+      },
+      {
+        "ctype": "c-input-select",
+        "label": "WB_PPC_EXEC_TIME_LIST",
+        "id": "execTime",
+        "name": "execTime",
+        "clearable": true,
+        "custom": true,
+        "tag": true,
+        "labelField": "value",
+        "valueField": "value",
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": true,
+          "autoRefresh": true,
+          "reqData": {
+            "eqpType": "${eqpType}",
+            "modelId": "${modelId}",
+            "facId": "${facId}"
+          },
+          "repFormat": {
+            "list": "${records}"
+          },
+          "trackExpression": "${facId}",
+          "url": "/api/Ppc/GetExecTimeList"
+        }
+      },
+      {
+        "ctype": "c-input-text",
+        "name": "eqpId",
+        "label": "frm_item_eqpId",
+        "placeholder": "tg_placeholder_input"
+      }
+    ],
+    "buttons": [
+      {
+        "ctype": "c-button",
+        "content": "a_Query",
+        "type": "primary",
+        "events": {
+          "click": {
+            "actions": [
+              {
+                "actionType": "component",
+                "componentId": "ppcSetting",
+                "methodName": "setValue",
+                "dataMergeMode": "merge",
+                "data": {
+                  "eqpType": "${eqpType}",
+                  "modelId": "${modelId}",
+                  "facId": "${facId}",
+                  "execTime": "${execTime}",
+                  "eqpId": "${eqpId}"
+                }
+              },
+              {
+                "actionType": "component",
+                "componentId": "ppcSetting",
+                "methodName": "reload"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "ctype": "c-action",
+        "actionType": "reset",
+        "content": "btn_reset"
+      },
+      {
+        "ctype": "c-button",
+        "content": "a_add",
+        "events": {
+          "click": {
+            "actions": [
+              {
+                "actionType": "dialog",
+                "dialog": {
+                  "title": "vxm_dialog_add_ppc",
+                  "width": "1100",
+                  "body": [
+                    {
+                      "ctype": "c-form",
+                      "inline": true,
+                      "body": [
+                        {
+                          "ctype": "c-input-select",
+                          "label": "tb_eqp_type_kind",
+                          "name": "eqpType",
+                          "clearable": true,
+                          "labelField": "ENUM_ID",
+                          "valueField": "ENUM_VAL",
+                          "dataSource": {
+                            "ctype": "api",
+                            "atype": "restful",
+                            "init": true,
+                            "autoRefresh": false,
+                            "url": "/api/EqpManagement/GetAllEqpStation"
+                          }
+                        },
+                        {
+                          "ctype": "c-input-select",
+                          "label": "tb_model_id",
+                          "name": "modelId",
+                          "clearable": true,
+                          "labelField": "MODEL_ID",
+                          "valueField": "MODEL_ID",
+                          "dataSource": {
+                            "ctype": "api",
+                            "atype": "restful",
+                            "init": true,
+                            "autoRefresh": true,
+                            "reqData": {
+                              "eqpType": "${eqpType}"
+                            },
+                            "repFormat": {
+                              "list": "${records}"
+                            },
+                            "trackExpression": "${eqpType}",
+                            "url": "/api/EqpManagement/GetAllEqpModel"
+                          }
+                        },
+                        {
+                          "ctype": "c-input-select",
+                          "label": "FactoryId",
+                          "name": "facId",
+                          "clearable": true,
+                          "labelField": "label",
+                          "valueField": "value",
+                          "dataSource": {
+                            "ctype": "api",
+                            "atype": "restful",
+                            "init": true,
+                            "autoRefresh": true,
+                            "reqData": {
+                              "modelId": "${modelId}",
+                              "eqpType": "${eqpType}"
+                            },
+                            "trackExpression": "${modelId}",
+                            "url": "/api/Common/GetEqpFacId"
+                          }
+                        }
+                      ],
+                      "buttons": [
+                        {
+                          "ctype": "c-button",
+                          "content": "a_Query",
+                          "type": "primary",
+                          "events": {
+                            "click": {
+                              "actions": [
+                                {
+                                  "actionType": "component",
+                                  "componentId": "transfer",
+                                  "methodName": "setValue",
+                                  "dataMergeMode": "merge",
+                                  "data": {
+                                    "eqpType": "${eqpType}",
+                                    "modelId": "${modelId}",
+                                    "facId": "${facId}"
+                                  }
+                                },
+                                {
+                                  "actionType": "component",
+                                  "componentId": "transfer",
+                                  "methodName": "reload"
+                                },
+                                {
+                                  "actionType": "component",
+                                  "componentId": "transfer",
+                                  "methodName": "reload"
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "ctype": "c-action",
+                          "actionType": "reset",
+                          "content": "btn_reset"
+                        }
+                      ]
+                    },
+                    {
+                      "ctype": "c-form",
+                      "labelWidth": 100,
+                      "submitApi": {
+                        "atype": "restful",
+                        "method": "post",
+                        "reqData": {
+                          "ppcSwitchList": "${ARRAYMAP(eqpId, item =>MERGE({EQP_ID:item, DIE_COUNT: dieCount, EQP_TYPE:eqpType,EXEC_SWITCH:execSwitch,EXEC_TIME:execTime,FAC_ID:facId,MODEL_ID:modelId,SUSPEND:suspend}))}"
+                        },
+                        "url": "/api/Ppc/BatchUpdatePPCConfig"
+                      },
+                      "body": [
+                        {
+                          "ctype": "c-wrapper",
+                          "class": "m-b-20",
+                          "body": [
+                            {
+                              "ctype": "c-grid",
+                              "valign": "top",
+                              "columns": [
+                                {
+                                  "lg": 8,
+                                  "md": 8,
+                                  "sm": 8,
+                                  "xs": 8,
+                                  "xl": 8,
+                                  "body": [
+                                    {
+                                      "ctype": "c-container",
+                                      "wrapperComponent": "div",
+                                      "className": "m-b-20",
+                                      "body": "WB_PPC_BIND"
+                                    },
+                                    {
+                                      "ctype": "c-transfer",
+                                      "id": "transfer",
+                                      "name": "eqpId",
+                                      "labelWidth": 1,
+                                      "filterable": true,
+                                      "filterPlaceholder": "tg_placeholder",
+                                      "targetOrder": "unshift",
+                                      "props": {
+                                        "key": "value",
+                                        "label": "desc"
+                                      },
+                                      "dataSource": {
+                                        "ctype": "api",
+                                        "atype": "restful",
+                                        "init": false,
+                                        "sendOn": true,
+                                        "method": "get",
+                                        "reqData": {
+                                          "eqpType": "${eqpType}",
+                                          "modelId": "${modelId}",
+                                          "facId": "${facId}"
+                                        },
+                                        "url": "/api/Ppc/GetEqpWithUnConfigPPC"
+                                      }
+                                    }
+                                  ]
+                                },
+                                {
+                                  "lg": 4,
+                                  "md": 4,
+                                  "sm": 4,
+                                  "xs": 4,
+                                  "xl": 4,
+                                  "body": [
+                                    {
+                                      "ctype": "c-container",
+                                      "wrapperComponent": "div",
+                                      "className": "m-b-20",
+                                      "body": "WB_PPC_CONFIG_ITEM"
+                                    },
+                                    {
+                                      "ctype": "c-tag-group",
+                                      "name": "eqpId",
+                                      "label": "frm_item_eqpId",
+                                      "required": true
+                                    },
+                                    {
+                                      "ctype": "c-time-select",
+                                      "name": "execTime",
+                                      "label": "WB_PPC_EXEC_TIME",
+                                      "start": "00:00",
+                                      "step": "00:01",
+                                      "end": "23:59",
+                                      "disabled": "${IF(ISEMPTY(eqpId),true,false)}",
+                                      "clearable":false,
+                                      "required": true
+                                    },
+                                    {
+                                      "ctype": "c-switch",
+                                      "name": "execSwitch",
+                                      "label": "WB_PPC_EXEC_SWITCH",
+                                      "trueValue": "On",
+                                      "falseValue": "Off",
+                                      "disabled": "${IF(ISEMPTY(eqpId),true,false)}"
+                                    },
+                                    {
+                                      "ctype": "c-input-number",
+                                      "name": "dieCount",
+                                      "label": "WB_PPC_DIE_COUNT",
+                                      "min":1,
+                                      "max":5,
+                                      "disabled": "${IF(ISEMPTY(eqpId),true,false)}"
+                                    },
+                                    {
+                                      "ctype": "c-input-number",
+                                      "name": "suspend",
+                                      "min":0,
+                                      "label": "WB_PPC_SUSPEND",
+                                      "disabled": "${IF(ISEMPTY(eqpId),true,false)}"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "ctype": "c-container",
+                          "class": "c-v-right",
+                          "body": [
+                            {
+                              "ctype": "c-button",
+                              "content": "btn_save_and_continue",
+                              "type": "primary",
+                              "events": {
+                                "click": {
+                                  "actions": [
+                                    {
+                                      "actionType": "toast",
+                                      "args": {
+                                        "type": "warning",
+                                        "message": "${t('tb_validator_eqp_id')}"
+                                      },
+                                      "expression": "${ISEMPTY(eqpId)}",
+                                      "stopAfterExpression": "${ISEMPTY(eqpId)}"
+                                    },
+                                    {
+                                      "actionType": "toast",
+                                      "args": {
+                                        "type": "warning",
+                                        "message": "${t('tb_validator_exec_time')}"
+                                      },
+                                      "expression": "${ISEMPTY(execTime)}",
+                                      "stopAfterExpression": "${ISEMPTY(execTime)}"
+                                    },
+                                    {
+                                      "actionType": "submit"
+                                    }
+                                  ]
+                                }
+                              }
+                            },
+                            {
+                              "ctype": "c-button",
+                              "content": "btn_save_and_close",
+                              "type": "primary",
+                              "events": {
+                                "click": {
+                                  "actions": [
+                                    {
+                                      "actionType": "toast",
+                                      "args": {
+                                        "type": "warning",
+                                        "message": "${t('tb_validator_eqp_id')}"
+                                      },
+                                      "expression": "${ISEMPTY(eqpId)}",
+                                      "stopAfterExpression": "${ISEMPTY(eqpId)}"
+                                    },
+                                    {
+                                      "actionType": "toast",
+                                      "args": {
+                                        "type": "warning",
+                                        "message": "${t('tb_validator_exec_time')}"
+                                      },
+                                      "expression": "${ISEMPTY(execTime)}",
+                                      "stopAfterExpression": "${ISEMPTY(execTime)}"
+                                    },
+                                    {
+                                      "actionType": "submit",
+                                      "reload": "ppcSetting"
+                                    },
+                                    {
+                                      "actionType": "closeDialog",
+                                      "reload": "execTime"
+                                    },
+                                    {
+                                      "actionType": "closeDialog"
+                                    }
+                                  ]
+                                }
+                              }
+                            },
+                            {
+                              "ctype": "c-action",
+                              "content": "btn_close",
+                              "actionType": "closeDialog"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "body": [
+    {
+      "id": "ppcSetting",
+      "ctype": "c-crud",
+      "pageMode": "server",
+      "columns": [
+        {
+          "type": "index",
+          "label": "tb_menu_index",
+          "align": "center",
+          "width": 60
+        },
+        {
+          "prop": "EQP_ID",
+          "align": "center",
+          "label": "tb_eqp_id"
+        },
+        {
+          "prop": "MODEL_ID",
+          "align": "center",
+          "label": "tb_eqp_type_num"
+        },
+        {
+          "prop": "EQP_TYPE",
+          "align": "center",
+          "label": "tb_eqp_type_kind"
+        },
+        {
+          "prop": "EXEC_TIME",
+          "align": "center",
+          "label": "WB_PPC_EXEC_TIME"
+        },
+        {
+          "prop": "EXEC_SWITCH",
+          "align": "center",
+          "label": "WB_PPC_EXEC_SWITCH",
+          "render": [
+            {
+              "ctype": "c-switch",
+              "name": "EXEC_SWITCH",
+              "disabled": true,
+              "trueValue": "On",
+              "falseValue": "Off"
+            }
+          ]
+        },
+        {
+          "prop": "DIE_COUNT",
+          "align": "center",
+          "label": "WB_PPC_DIE_COUNT"
+        },
+        {
+          "prop": "SUSPEND",
+          "align": "center",
+          "label": "WB_PPC_SUSPEND"
+        },
+        {
+          "prop": "EVENT_TIME",
+          "align": "center",
+          "label": "UPDATE_TIME_Label"
+        },
+        {
+          "prop": "Operation",
+          "align": "center",
+          "minWidth": 140,
+          "label": "a_action",
+          "fixed": "right",
+          "render": [
+            {
+              "ctype": "c-button",
+              "content": "btn_edit",
+              "link": true,
+              "events": {
+                "click": {
+                  "actions": [
+                    {
+                      "actionType": "dialog",
+                      "dialog": {
+                        "title": "edit_ppc_setting",
+                        "body": [
+                          {
+                            "ctype": "c-form",
+                            "labelWidth": 100,
+                            "submitApi": {
+                              "atype": "restful",
+                              "method": "post",
+                              "reqData": {
+                                "DIE_COUNT": "${DIE_COUNT}",
+                                "EQP_TYPE": "${EQP_TYPE}",
+                                "EQP_ID": "${EQP_ID}",
+                                "EXEC_SWITCH": "${EXEC_SWITCH}",
+                                "EXEC_TIME": "${EXEC_TIME}",
+                                "MODEL_ID": "${MODEL_ID}",
+                                "SUSPEND": "${SUSPEND}",
+                                "UPDATE_TIME": "${UPDATE_TIME}",
+                                "FAC_ID": "${FAC_ID}"
+                              },
+                              "url": "/api/Ppc/UpdatePPCConfig"
+                            },
+                            "body": [
+                              {
+                                "ctype": "c-time-select",
+                                "name": "EXEC_TIME",
+                                "label": "WB_PPC_EXEC_TIME",
+                                "start": "00:00",
+                                "step": "00:01",
+                                "end": "23:59"
+                              },
+                              {
+                                "ctype": "c-switch",
+                                "name": "EXEC_SWITCH",
+                                "label": "WB_PPC_EXEC_SWITCH",
+                                "trueValue": "On",
+                                "falseValue": "Off"
+                              },
+                              {
+                                "ctype": "c-input-number",
+                                "name": "DIE_COUNT",
+                                "min":1,
+                                "max":5,
+                                "label": "WB_PPC_DIE_COUNT"
+                              },
+                              {
+                                "ctype": "c-input-number",
+                                "name": "SUSPEND",
+                                "min":0,
+                                "label": "WB_PPC_SUSPEND"
+                              }
+                            ],
+                            "buttons": [
+                              {
+                                "ctype": "c-button",
+                                "content": "保存",
+                                "type": "primary",
+                                "events": {
+                                  "click": {
+                                    "actions": [
+                                      {
+                                        "actionType": "submit",
+                                        "reload": "ppcSetting"
+                                      },
+                                      {
+                                        "actionType": "closeDialog",
+                                        "reload": "execTime"
+                                      }
+                                    ]
+                                  }
+                                }
+                              },
+                              {
+                                "ctype": "c-action",
+                                "content": "a_cancel",
+                                "actionType": "closeDialog"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "ctype": "c-button",
+              "content": "a_del",
+              "link": true,
+              "events": {
+                "click": {
+                  "actions": [
+                    {
+                      "actionType": "ajax",
+                      "confirm": {
+                        "message": "common_delete"
+                      },
+                      "api": {
+                        "atype": "restful",
+                        "method": "post",
+                        "reqData": {
+                          "EQP_ID": "${EQP_ID}"
+                        },
+                        "url": "/api/Ppc/DeletePPCConfig"
+                      },
+                      "reload": "ppcSetting"
+                    },
+                    {
+                      "actionType": "closeDialog",
+                      "reload": "execTime"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "dataSource": {
+        "ctype": "api",
+        "atype": "restful",
+        "init": false,
+        "sendOn": true,
+        "method": "get",
+        "reqData": {
+          "eqpType": "${eqpType}",
+          "modelId": "${modelId}",
+          "facId": "${facId}",
+          "execTime": "${execTime}",
+          "eqpId": "${eqpId}",
+          "Page": "${currentPage}",
+          "Size": "${pageSize}"
+        },
+        "repFormat": {
+          "total": "${records.total}",
+          "records": "${records.data}"
+        },
+        "trackExpression": "${currentPage},${pageSize}",
+        "url": "/api/Ppc/GetPPCConfigList"
+      }
+    }
+  ]
+}

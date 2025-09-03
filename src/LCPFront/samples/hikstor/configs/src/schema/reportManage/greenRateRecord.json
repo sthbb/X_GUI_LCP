@@ -1,0 +1,143 @@
+{
+  "ctype": "c-page",
+  "data": {
+    "dateTimeRange": [
+      "2020-01-01 00:00:00",
+      "2023-12-30 00:00:00"
+    ],
+    "setAction": "EnableRecipe"
+  },
+  "toolbar": {
+    "ctype": "c-form",
+    "inline": true,
+    "body": [
+      {
+        "ctype": "c-input-select",
+        "label": "tb_eqp_type_kind",
+        "name": "EQP_TYPE",
+        "clearable": true,
+        "labelField": "ENUM_VAL",
+        "valueField": "ENUM_VAL",
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": true,
+          "sendOn": false,
+          "url": "/api/EqpManagement/GetAllEqpStation"
+        }
+      },
+      {
+        "ctype": "c-datetime-select",
+        "name": "dateTimeRange",
+        "label": "frm_item_strip_modifyRecords_dateRange",
+        "dateMode": "datetimerange"
+      }
+    ],
+    "buttons": [
+      {
+        "ctype": "c-button",
+        "type": "primary",
+        "content": "a_Query",
+        "events": {
+          "click": {
+            "actions": [
+              {
+                "actionType": "component",
+                "componentId": "eqpGreenRateList",
+                "methodName": "setValue",
+                "dataMergeMode": "merge",
+                "data": {
+                  "eqpType": "${EQP_TYPE}",
+                  "CURR_PAGE": "${currPage}",
+                  "PAGE_SIZE": "${pageSize}",
+                  "startTime": "${DATETOSTR(SPLIT(dateTimeRange,',')[0])}",
+                  "endTime": "${DATETOSTR(SPLIT(dateTimeRange,',')[1])}"
+                }
+              },
+              {
+                "actionType": "component",
+                "componentId": "eqpGreenRateList",
+                "methodName": "reload"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "ctype": "c-output-file",
+        "content": "tb_menu_exportdata",
+        "fileName": "导出文件",
+        "label": "数据导出",
+        "type": "csv",
+        "requireParams": [
+          "dateTimeRange"
+        ],
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "method": "get",
+          "init": true,
+          "reqData": {
+            "eqpType": "${EQP_TYPE}",
+            "startTime": "${DATETOSTR(SPLIT(dateTimeRange,',')[0])}",
+            "endTime": "${DATETOSTR(SPLIT(dateTimeRange,',')[1])}"
+          },
+          "url": "/api/Ept/GetEqpGreenRateChart"
+        }
+      }
+    ]
+  },
+  "body": [
+    {
+      "ctype": "tpl",
+      "color": "green",
+      "tpl": "<div class='m-b-20 f-20'>设备绿灯率查询</div>"
+    },
+    {
+      "id": "eqpGreenRateList",
+      "ctype": "c-crud",
+      "pageMode": "client",
+      "sortable": true,
+      "columns": [
+        {
+          "prop": "EQP_TYPE",
+          "align": "center",
+          "label": "tb_eqp_type_kind"
+        },
+        {
+          "prop": "GREEN_RATE",
+          "align": "center",
+          "label": "mu_eptgreenrate1"
+        },
+        {
+          "prop": "GREEN_COUNT",
+          "align": "center",
+          "label": "tb_menu_Numberofgreenlights"
+        },
+        {
+          "prop": "EQP_COUNT",
+          "align": "center",
+          "label": "tb_menu_eqpcount"
+        },
+        {
+          "prop": "EVENT_TIME",
+          "align": "center",
+          "label": "tb_event_time"
+        }
+      ],
+      "dataSource": {
+        "ctype": "api",
+        "atype": "restful",
+        "init": false,
+        "sendOn": true,
+        "method": "get",
+        "reqData": {
+          "eqpType": "${eqpType}",
+          "startTime": "${startTime}",
+          "endTime": "${endTime}"
+        },
+        "url": "/api/Ept/GetEqpGreenRate"
+      }
+    }
+  ]
+}

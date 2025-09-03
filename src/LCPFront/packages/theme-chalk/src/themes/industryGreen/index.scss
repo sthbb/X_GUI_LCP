@@ -1,0 +1,8 @@
+@import "./color.scss";
+@import "../common/mixin.scss";
+html.industryGreen, .c-theme-contain-preview.industryGreen {
+  @include set-common-theme();
+}
+@include set-extal-theme(html,industryGreen);
+@include set-extal-theme(#{'.c-theme-contain-preview'},industryGreen);
+

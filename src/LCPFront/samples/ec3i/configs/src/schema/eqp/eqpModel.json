@@ -1,0 +1,766 @@
+{
+    "ctype": "c-page",
+    "id": "eqpModelPage",
+    "toolbar": {
+        "ctype": "c-form",
+        "inline": true,
+        "body": [
+            {
+                "ctype": "c-input-select",
+                "label": "tb_eqp_type_kind",
+                "name": "EQP_TYPE",
+                "clearable": true,
+                "labelField": "ENUM_VAL",
+                "valueField": "ENUM_VAL",
+                "rules": [
+                    {
+                        "required": true,
+                        "message": "tb_menu_cn_eqptype",
+                        "trigger": "change"
+                    }
+                ],
+                "dataSource": {
+                    "ctype": "api",
+                    "atype": "restful",
+                    "init": true,
+                    "url": "/api/EqpManagement/GetAllEqpStation"
+                }
+            }
+        ],
+        "buttons": [
+            {
+                "ctype": "c-button",
+                "content": "a_Query",
+                "type": "primary",
+                "events": {
+                    "click": {
+                        "actions": [
+                            {
+                                "actionType": "toast",
+                                "args": {
+                                    "type": "warning",
+                                    "message": "${T('tb_menu_cn_eqptype')}"
+                                },
+                                "expression": "${ISEMPTY(EQP_TYPE)}",
+                                "stopAfterExpression": "${ISEMPTY(EQP_TYPE)}"
+                            },
+                            {
+                                "actionType": "component",
+                                "componentId": "eqpModel",
+                                "methodName": "setValue",
+                                "dataMergeMode": "merge",
+                                "data": {
+                                    "EQP_TYPE": "${EQP_TYPE}"
+                                }
+                            },
+                            {
+                                "actionType": "component",
+                                "componentId": "eqpModel",
+                                "methodName": "reload"
+                            },
+                            {
+                                "actionType": "component",
+                                "componentId": "eqpModelPage",
+                                "methodName": "setValue",
+                                "dataMergeMode": "merge",
+                                "data": {
+                                    "myEqpType": "${EQP_TYPE}"
+                                }
+                            }
+                        ]
+                    }
+                }
+            },
+            {
+                "ctype": "c-button",
+                "content": "a_add",
+                "events": {
+                    "click": {
+                        "actions": [
+                            {
+                                "actionType": "toast",
+                                "args": {
+                                    "type": "warning",
+                                    "message": "${T('tb_menu_cn_eqptype')}"
+                                },
+                                "expression": "${ISEMPTY(EQP_TYPE)}",
+                                "stopAfterExpression": "${ISEMPTY(EQP_TYPE)}"
+                            },
+                            {
+                                "actionType": "dialog",
+                                "dialog": {
+                                    "title": "tb_menu_addsave",
+                                    "body": {
+                                        "ctype": "c-form",
+                                        "labelWidth": 100,
+                                        "submitApi": {
+                                            "atype": "restful",
+                                            "init": false,
+                                            "method": "post",
+                                            "reqData": {
+                                                "isNew": true,
+                                                "MODEL_TYPE": "${MODEL_TYPE}",
+                                                "MODEL_DESC": "${MODEL_DESC}",
+                                                "MODEL_ID": "${MODEL_ID}",
+                                                "VENDOR_ID": "${VENDOR_ID}",
+                                                "VENDOR_DESC": "${VENDOR_DESC}",
+                                                "RECIPE_PROD_PATH": "${RECIPE_PROD_PATH}",
+                                                "RECIPE_ENG_PATH": "${RECIPE_ENG_PATH}"
+                                            },
+                                            "url": "/api/EqpManagement/SaveOrUpdateEqpModel"
+                                        },
+                                        "body": [
+                                            {
+                                                "ctype": "c-input-text",
+                                                "name": "MODEL_ID",
+                                                "label": "tb_eqp_type_num",
+                                                "rules": [
+                                                    {
+                                                        "required": true,
+                                                        "message": "tb_menu_cn_modelid",
+                                                        "trigger": "change"
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "ctype": "c-input-text",
+                                                "name": "MODEL_TYPE",
+                                                "disabled": true,
+                                                "defaultValue": "${myEqpType}",
+                                                "label": "tb_eqp_type_kind"
+                                            },
+                                            {
+                                                "ctype": "c-input-text",
+                                                "name": "MODEL_DESC",
+                                                "label": "tb_eqp_type_desc"
+                                            },
+                                            {
+                                                "ctype": "c-input-text",
+                                                "name": "VENDOR_ID",
+                                                "label": "tb_manufacturer_num"
+                                            },
+                                            {
+                                                "ctype": "c-input-text",
+                                                "name": "VENDOR_DESC",
+                                                "label": "tb_manufacturer_desc"
+                                            },
+                                            {
+                                                "ctype": "c-input-text",
+                                                "name": "RECIPE_PROD_PATH",
+                                                "visible": false,
+                                                "label": "tb_operational_path"
+                                            },
+                                            {
+                                                "ctype": "c-input-text",
+                                                "name": "RECIPE_ENG_PATH",
+                                                "visible": false,
+                                                "label": "tb_engineering_path"
+                                            }
+                                        ],
+                                        "buttons": [
+                                            {
+                                                "ctype": "c-action",
+                                                "actionType": "submit",
+                                                "type": "primary",
+                                                "content": "btn_save",
+                                                "close": true,
+                                                "reload": "eqpModel"
+                                            },
+                                            {
+                                                "ctype": "c-action",
+                                                "actionType": "closeDialog",
+                                                "content": "btn_cancel"
+                                            }
+                                        ]
+                                    }
+                                }
+                            }
+                        ]
+                    }
+                }
+            }
+        ]
+    },
+    "body": [
+        {
+            "id": "eqpModel",
+            "ctype": "c-crud",
+            "pageMode": "client",
+            "sortable": true,
+            "columns": [
+                {
+                    "type": "index",
+                    "label": "tb_menu_index",
+                    "align": "center",
+                    "width": 60
+                },
+                {
+                    "prop": "MODEL_ID",
+                    "align": "center",
+                    "label": "tb_eqp_type_num"
+                },
+                {
+                    "prop": "MODEL_TYPE",
+                    "align": "center",
+                    "label": "tb_eqp_type_kind"
+                },
+                {
+                    "prop": "MODEL_DESC",
+                    "align": "center",
+                    "label": "tb_eqp_type_desc"
+                },
+                {
+                    "prop": "VENDOR_ID",
+                    "align": "center",
+                    "label": "tb_manufacturer_num"
+                },
+                {
+                    "prop": "VENDOR_DESC",
+                    "align": "center",
+                    "label": "tb_manufacturer_desc"
+                },
+                {
+                    "prop": "RECIPE_PROD_PATH",
+                    "align": "center",
+                    "visible": false,
+                    "label": "tb_operational_path",
+                    "width": 140
+                },
+                {
+                    "prop": "RECIPE_ENG_PATH",
+                    "align": "center",
+                    "visible": false,
+                    "label": "tb_engineering_path",
+                    "width": 140
+                },
+                {
+                    "prop": "Operation",
+                    "fixed": "right",
+                    "align": "center",
+                    "label": "a_action",
+                    "width": "240",
+                    "render": [
+                        {
+                            "ctype": "c-button",
+                            "title": "tb_menu_edit",
+                            "icon": "Edit",
+                            "link": true,
+                            "events": {
+                                "click": {
+                                    "actions": [
+                                        {
+                                            "actionType": "dialog",
+                                            "dialog": {
+                                                "title": "tb_edit_and_save",
+                                                "body": {
+                                                    "ctype": "c-form",
+                                                    "submitApi": {
+                                                        "atype": "restful",
+                                                        "init": false,
+                                                        "method": "post",
+                                                        "reqData": {
+                                                            "MODEL_ID": "${MODEL_ID}",
+                                                            "MODEL_TYPE": "${MODEL_TYPE}",
+                                                            "MODEL_DESC": "${MODEL_DESC}",
+                                                            "VENDOR_ID": "${VENDOR_ID}",
+                                                            "VENDOR_DESC": "${VENDOR_DESC}",
+                                                            "RECIPE_PROD_PATH": "${RECIPE_PROD_PATH}",
+                                                            "RECIPE_ENG_PATH": "${RECIPE_ENG_PATH}"
+                                                        },
+                                                        "url": "/api/EqpManagement/saveOrUpdateEqpModel"
+                                                    },
+                                                    "body": [
+                                                        {
+                                                            "ctype": "c-input-text",
+                                                            "name": "MODEL_ID",
+                                                            "disabled": true,
+                                                            "label": "tb_eqp_type_num"
+                                                        },
+                                                        {
+                                                            "ctype": "c-input-text",
+                                                            "name": "MODEL_TYPE",
+                                                            "disabled": true,
+                                                            "label": "tb_eqp_type_kind"
+                                                        },
+                                                        {
+                                                            "ctype": "c-input-text",
+                                                            "name": "MODEL_DESC",
+                                                            "disabled": true,
+                                                            "label": "tb_eqp_type_desc"
+                                                        },
+                                                        {
+                                                            "ctype": "c-input-text",
+                                                            "name": "VENDOR_ID",
+                                                            "label": "tb_manufacturer_num"
+                                                        },
+                                                        {
+                                                            "ctype": "c-input-text",
+                                                            "name": "VENDOR_DESC",
+                                                            "label": "tb_manufacturer_desc"
+                                                        },
+                                                        {
+                                                            "ctype": "c-input-text",
+                                                            "name": "RECIPE_PROD_PATH",
+                                                            "visible": false,
+                                                            "label": "tb_operational_path"
+                                                        },
+                                                        {
+                                                            "ctype": "c-input-text",
+                                                            "name": "RECIPE_ENG_PATH",
+                                                            "visible": false,
+                                                            "label": "tb_engineering_path"
+                                                        }
+                                                    ],
+                                                    "buttons": [
+                                                        {
+                                                            "ctype": "c-action",
+                                                            "actionType": "submit",
+                                                            "content": "btn_save",
+                                                            "type": "primary",
+                                                            "close": true,
+                                                            "reload": "eqpModel"
+                                                        },
+                                                        {
+                                                            "ctype": "c-action",
+                                                            "actionType": "closeDialog",
+                                                            "content": "btn_cancel"
+                                                        }
+                                                    ]
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "ctype": "c-button",
+                            "title": "a_add",
+                            "icon": "Plus",
+                            "link": true,
+                            "events": {
+                                "click": {
+                                    "actions": [
+                                        {
+                                            "actionType": "dialog",
+                                            "dialog": {
+                                                "title": "tg_eqp_list",
+                                                "body": [
+                                                    {
+                                                        "ctype": "c-form",
+                                                        "inline": true,
+                                                        "body": [
+                                                            {
+                                                                "ctype": "c-input-text",
+                                                                "label": "tb_eqp_type_kind",
+                                                                "label-width": 80,
+                                                                "disabled": true,
+                                                                "name": "MODEL_TYPE"
+                                                            },
+                                                            {
+                                                                "ctype": "c-input-text",
+                                                                "label-width": 80,
+                                                                "label": "tb_eqp_type_num",
+                                                                "disabled": true,
+                                                                "name": "MODEL_ID"
+                                                            }
+                                                        ],
+                                                        "buttons": [
+                                                            {
+                                                                "ctype": "c-button",
+                                                                "content": "a_add",
+                                                                "type": "primary",
+                                                                "events": {
+                                                                    "click": {
+                                                                        "actions": [
+                                                                            {
+                                                                                "actionType": "dialog",
+                                                                                "dialog": {
+                                                                                    "title": "tb_menu_addsave",
+                                                                                    "body": {
+                                                                                        "ctype": "c-form",
+                                                                                        "submitApi": {
+                                                                                            "atype": "restful",
+                                                                                            "init": false,
+                                                                                            "method": "post",
+                                                                                            "reqData": {
+                                                                                                "isNew": true,
+                                                                                                "MODEL_ID": "${MODEL_ID}",
+                                                                                                "EQP_TYPE": "${MODEL_TYPE}",
+                                                                                                "EQP_ID": "${EQP_ID}",
+                                                                                                "FAC_ID": "${FAC_ID}",
+                                                                                                "EQP_STATE": "${EQP_STATE}",
+                                                                                                "CONTROL_STATE": "${CONTROL_STATE}",
+                                                                                                "RECIPE_ID": "${RECIPE_ID}",
+                                                                                                "true": null
+                                                                                            },
+                                                                                            "url": "/api/EqpManagement/SaveOrUpdateEqpInfo"
+                                                                                        },
+                                                                                        "body": [
+                                                                                            {
+                                                                                                "ctype": "c-input-text",
+                                                                                                "name": "MODEL_TYPE",
+                                                                                                "disabled": true,
+                                                                                                "label": "tb_eqp_type_kind"
+                                                                                            },
+                                                                                            {
+                                                                                                "ctype": "c-input-text",
+                                                                                                "name": "MODEL_ID",
+                                                                                                "disabled": true,
+                                                                                                "label": "tb_eqp_type_num"
+                                                                                            },
+                                                                                            {
+                                                                                                "ctype": "c-input-text",
+                                                                                                "name": "EQP_ID",
+                                                                                                "label": "tb_eqp_id",
+                                                                                                "rules": [
+                                                                                                    {
+                                                                                                        "required": true,
+                                                                                                        "message": "tb_validator_eqp_id",
+                                                                                                        "trigger": "change"
+                                                                                                    }
+                                                                                                ]
+                                                                                            },
+                                                                                            {
+                                                                                                "ctype": "c-input-text",
+                                                                                                "name": "FAC_ID",
+                                                                                                "label": "FactoryId"
+                                                                                            },
+                                                                                            {
+                                                                                                "ctype": "c-input-select",
+                                                                                                "name": "EQP_STATE",
+                                                                                                "label": "tb_eqp_state",
+                                                                                                "labelField": "label",
+                                                                                                "valueField": "value",
+                                                                                                "options": [
+                                                                                                    {
+                                                                                                        "label": "IDLE",
+                                                                                                        "value": "IDLE"
+                                                                                                    },
+                                                                                                    {
+                                                                                                        "label": "RUN",
+                                                                                                        "value": "RUN"
+                                                                                                    },
+                                                                                                    {
+                                                                                                        "label": "DOWN",
+                                                                                                        "value": "DOWN"
+                                                                                                    }
+                                                                                                ]
+                                                                                            },
+                                                                                            {
+                                                                                                "ctype": "c-input-select",
+                                                                                                "name": "CONTROL_STATE",
+                                                                                                "label": "tb_control_state",
+                                                                                                "labelField": "label",
+                                                                                                "valueField": "value",
+                                                                                                "options": [
+                                                                                                    {
+                                                                                                        "label": "LOCAL",
+                                                                                                        "value": "LOCAL"
+                                                                                                    },
+                                                                                                    {
+                                                                                                        "label": "OFFLINE",
+                                                                                                        "value": "OFFLINE"
+                                                                                                    },
+                                                                                                    {
+                                                                                                        "label": "REMOTE",
+                                                                                                        "value": "REMOTE"
+                                                                                                    }
+                                                                                                ]
+                                                                                            },
+                                                                                            {
+                                                                                                "ctype": "c-input-text",
+                                                                                                "name": "RECIPE_ID",
+                                                                                                "label": "tb_recipe_id"
+                                                                                            }
+                                                                                        ],
+                                                                                        "buttons": [
+                                                                                            {
+                                                                                                "ctype": "c-action",
+                                                                                                "actionType": "submit",
+                                                                                                "type": "primary",
+                                                                                                "content": "btn_save",
+                                                                                                "close": true,
+                                                                                                "reload": "eqpList"
+                                                                                            },
+                                                                                            {
+                                                                                                "ctype": "c-action",
+                                                                                                "actionType": "closeDialog",
+                                                                                                "content": "btn_cancel"
+                                                                                            }
+                                                                                        ]
+                                                                                    }
+                                                                                }
+                                                                            }
+                                                                        ]
+                                                                    }
+                                                                }
+                                                            }
+                                                        ]
+                                                    },
+                                                    {
+                                                        "id": "eqpList",
+                                                        "ctype": "c-crud",
+                                                        "pageMode": "client",
+                                                        "sortable": true,
+                                                        "columns": [
+                                                            {
+                                                                "type": "index",
+                                                                "label": "tb_menu_index",
+                                                                "align": "center",
+                                                                "width": 60
+                                                            },
+                                                            {
+                                                                "prop": "EQP_TYPE",
+                                                                "label": "tb_eqp_type_kind",
+                                                                "width": 110
+                                                            },
+                                                            {
+                                                                "prop": "MODEL_ID",
+                                                                "label": "tb_eqp_type_num",
+                                                                "width": 110
+                                                            },
+                                                            {
+                                                                "prop": "EQP_ID",
+                                                                "label": "tb_eqp_id",
+                                                                "width": 110
+                                                            },
+                                                            {
+                                                                "prop": "EQP_TYPE",
+                                                                "label": "tb_eqp_type_kind",
+                                                                "width": 110
+                                                            },
+                                                            {
+                                                                "prop": "FAC_ID",
+                                                                "label": "FactoryId",
+                                                                "width": 110
+                                                            },
+                                                            {
+                                                                "prop": "EQP_STATE",
+                                                                "label": "tb_eqp_state",
+                                                                "width": 110
+                                                            },
+                                                            {
+                                                                "prop": "CONTROL_STATE",
+                                                                "label": "tb_control_state",
+                                                                "width": 110
+                                                            },
+                                                            {
+                                                                "prop": "RECIPE_ID",
+                                                                "label": "tb_recipe_id",
+                                                                "width": 110
+                                                            },
+                                                            {
+                                                                "prop": "Operation",
+                                                                "fixed": "right",
+                                                                "label": "a_action",
+                                                                "align": "center",
+                                                                "width": 180,
+                                                                "render": [
+                                                                    {
+                                                                        "ctype": "c-button",
+                                                                        "title": "tb_menu_edit",
+                                                                        "icon": "Edit",
+                                                                        "link": true,
+                                                                        "events": {
+                                                                            "click": {
+                                                                                "actions": [
+                                                                                    {
+                                                                                        "actionType": "dialog",
+                                                                                        "dialog": {
+                                                                                            "title": "modal_addservices_right",
+                                                                                            "body": {
+                                                                                                "ctype": "c-form",
+                                                                                                "submitApi": {
+                                                                                                    "atype": "restful",
+                                                                                                    "init": false,
+                                                                                                    "method": "post",
+                                                                                                    "reqData": {
+                                                                                                        "EQP_ID": "${EQP_ID}",
+                                                                                                        "MODEL_ID": "${MODEL_ID}",
+                                                                                                        "EQP_TYPE": "${eqpType}",
+                                                                                                        "FAC_ID": "${FAC_ID}",
+                                                                                                        "AREA_ID": "${AREA_ID}",
+                                                                                                        "RECIPE_ID": "${RECIPE_ID}",
+                                                                                                        "EQP_STATE": "${EQP_STATE}",
+                                                                                                        "CONTROL_STATE": "${CONTROL_STATE}"
+                                                                                                    },
+                                                                                                    "url": "/api/EqpManagement/SaveOrUpdateEqpInfo"
+                                                                                                },
+                                                                                                "body": [
+                                                                                                    {
+                                                                                                        "ctype": "c-input-text",
+                                                                                                        "name": "eqpType",
+                                                                                                        "disabled": true,
+                                                                                                        "defaultValue": "${myEqpType}",
+                                                                                                        "label": "tb_eqp_type_kind"
+                                                                                                    },
+                                                                                                    {
+                                                                                                        "ctype": "c-input-text",
+                                                                                                        "name": "MODEL_ID",
+                                                                                                        "disabled": true,
+                                                                                                        "label": "tb_eqp_type_num"
+                                                                                                    },
+                                                                                                    {
+                                                                                                        "ctype": "c-input-text",
+                                                                                                        "name": "EQP_ID",
+                                                                                                        "disabled": true,
+                                                                                                        "label": "tb_eqp_id"
+                                                                                                    },
+                                                                                                    {
+                                                                                                        "ctype": "c-input-text",
+                                                                                                        "name": "FAC_ID",
+                                                                                                        "label": "FactoryId"
+                                                                                                    },
+                                                                                                    {
+                                                                                                        "ctype": "c-input-select",
+                                                                                                        "name": "EQP_STATE",
+                                                                                                        "label": "tb_eqp_state",
+                                                                                                        "labelField": "label",
+                                                                                                        "valueField": "value",
+                                                                                                        "options": [
+                                                                                                            {
+                                                                                                                "label": "IDLE",
+                                                                                                                "value": "IDLE"
+                                                                                                            },
+                                                                                                            {
+                                                                                                                "label": "RUN",
+                                                                                                                "value": "RUN"
+                                                                                                            },
+                                                                                                            {
+                                                                                                                "label": "DOWN",
+                                                                                                                "value": "DOWN"
+                                                                                                            }
+                                                                                                        ]
+                                                                                                    },
+                                                                                                    {
+                                                                                                        "ctype": "c-input-select",
+                                                                                                        "name": "CONTROL_STATE",
+                                                                                                        "label": "tb_control_state",
+                                                                                                        "labelField": "label",
+                                                                                                        "valueField": "value",
+                                                                                                        "options": [
+                                                                                                            {
+                                                                                                                "label": "LOCAL",
+                                                                                                                "value": "LOCAL"
+                                                                                                            },
+                                                                                                            {
+                                                                                                                "label": "OFFLINE",
+                                                                                                                "value": "OFFLINE"
+                                                                                                            },
+                                                                                                            {
+                                                                                                                "label": "REMOTE",
+                                                                                                                "value": "REMOTE"
+                                                                                                            }
+                                                                                                        ]
+                                                                                                    },
+                                                                                                    {
+                                                                                                        "ctype": "c-input-text",
+                                                                                                        "name": "RECIPE_ID",
+                                                                                                        "label": "tb_recipe_id"
+                                                                                                    }
+                                                                                                ],
+                                                                                                "buttons": [
+                                                                                                    {
+                                                                                                        "ctype": "c-action",
+                                                                                                        "actionType": "submit",
+                                                                                                        "content": "btn_save",
+                                                                                                        "type": "primary",
+                                                                                                        "close": true,
+                                                                                                        "reload": "eqpList"
+                                                                                                    },
+                                                                                                    {
+                                                                                                        "ctype": "c-action",
+                                                                                                        "actionType": "closeDialog",
+                                                                                                        "content": "btn_cancel"
+                                                                                                    }
+                                                                                                ]
+                                                                                            }
+                                                                                        }
+                                                                                    }
+                                                                                ]
+                                                                            }
+                                                                        }
+                                                                    },
+                                                                    {
+                                                                        "ctype": "c-action",
+                                                                        "title": "a_del",
+                                                                        "icon": "Delete",
+                                                                        "link": true,
+                                                                        "actionType": "ajax",
+                                                                        "api": {
+                                                                            "atype": "restful",
+                                                                            "method": "post",
+                                                                            "reqData": {
+                                                                                "EQP_ID": "${EQP_ID}"
+                                                                            },
+                                                                            "url": "/api/EqpManagement/DeleteEqpInfo"
+                                                                        },
+                                                                        "confirm": {
+                                                                            "message": "${T('tb_menu_del_data')}"
+                                                                        },
+                                                                        "reload": "eqpList"
+                                                                    }
+                                                                ]
+                                                            }
+                                                        ],
+                                                        "dataSource": {
+                                                            "ctype": "api",
+                                                            "atype": "restful",
+                                                            "init": true,
+                                                            "method": "get",
+                                                            "reqData": {
+                                                                "eqpType": "${EQP_TYPE}",
+                                                                "eqpModel": "${MODEL_ID}"
+                                                            },
+                                                            "repFormat": {
+                                                                "records": "${records}"
+                                                            },
+                                                            "url": "/api/EqpManagement/GetAllEqpInfo"
+                                                        }
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "ctype": "c-action",
+                            "title": "a_del",
+                            "icon": "Delete",
+                            "link": true,
+                            "actionType": "ajax",
+                            "api": {
+                                "atype": "restful",
+                                "method": "post",
+                                "reqData": {
+                                    "MODEL_ID": "${MODEL_ID}"
+                                },
+                                "url": "/api/EqpManagement/DeleteEqpModel"
+                            },
+                            "confirm": {
+                                "message": "${T('tb_menu_del_data')}"
+                            },
+                            "reload": "eqpModel"
+                        }
+                    ]
+                }
+            ],
+            "dataSource": {
+                "ctype": "api",
+                "atype": "restful",
+                "init": false,
+                "method": "get",
+                "reqData": {
+                    "eqpType": "${IF(ISEMPTY(EQP_TYPE),'-1',EQP_TYPE)}"
+                },
+                "repFormat": {
+                    "records": "${records}"
+                },
+                "url": "/api/EqpManagement/GetAllEqpModel"
+            }
+        }
+    ]
+}

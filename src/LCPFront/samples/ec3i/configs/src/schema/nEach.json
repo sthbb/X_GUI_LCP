@@ -1,0 +1,74 @@
+{
+    "ctype": "c-page",
+    "data": {
+      "arr": ["A", "B", "C"],
+      "list": [
+        {
+          "TIME_KEY": "20230320131700405432",
+          "RECIPE_ID": "RECIP1",
+          "EQP_ID": "B1900-0002",
+          "MODEL_ID": "DGP8761"
+        },
+        {
+          "TIME_KEY": "20230320131700405432",
+          "RECIPE_ID": "RECIP1",
+          "EQP_ID": "B1900-0002",
+          "MODEL_ID": "DGP8761"
+        },
+        {
+          "TIME_KEY": "20230320131700405432",
+          "RECIPE_ID": "RECIP1",
+          "EQP_ID": "B1900-0002",
+          "MODEL_ID": "DGP8761"
+        }
+      ]
+    },
+    "body": [
+      {
+        "ctype": "c-n-each",
+        "source": [
+          {
+            "TIME_KEY": "20230320131700405432",
+            "RECIPE_ID": "RECIP1",
+            "EQP_ID": "B1900-0002",
+            "MODEL_ID": "DGP8761"
+          },
+          {
+            "TIME_KEY": "20230320131700405432",
+            "RECIPE_ID": "RECIP1",
+            "EQP_ID": "B1900-0002",
+            "MODEL_ID": "DGP8761"
+          },
+          {
+            "TIME_KEY": "20230320131700405432",
+            "RECIPE_ID": "RECIP1",
+            "EQP_ID": "B1900-0002",
+            "MODEL_ID": "DGP8761"
+          }
+        ],
+        "body": [
+          {
+            "ctype": "c-input-text",
+            "name": "TIME_KEY",
+            "label": "时间戳"
+          },
+          {
+            "ctype": "c-input-text",
+            "name": "EQP_ID",
+            "label": "设备编号"
+          },
+          {
+            "ctype": "c-input-text",
+            "name": "TIME_KEY_EQP_ID",
+            "label": "--",
+            "defaultValue": "${CONCATENATE(${TIME_KEY},${EQP_ID})}"
+          },
+          {
+            "ctype": "tpl",
+            "tpl": "${TIME_KEY}${EQP_ID}"
+          }
+        ]
+      }
+    ]
+  }
+  

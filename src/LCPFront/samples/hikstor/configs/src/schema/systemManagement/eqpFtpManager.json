@@ -1,0 +1,234 @@
+{
+  "ctype": "c-page",
+  "toolbar": {
+    "ctype": "c-form",
+    "inline": true,
+    "body": [
+      {
+        "ctype": "c-input-text",
+        "name": "ftpId",
+        "label": "ftp_id"
+      },
+      {
+        "ctype": "c-input-text",
+        "name": "ftpName",
+        "label": "ftp_name"
+      },
+      {
+        "ctype": "c-input-text",
+        "name": "ip",
+        "label": "tb_addeqp_ip"
+      },
+      {
+        "ctype": "c-input-text",
+        "name": "userName",
+        "label": "USER_NAME_Label"
+      },
+      {
+        "ctype": "c-input-text",
+        "name": "path",
+        "label": "path"
+      }
+    ],
+    "buttons": [
+      {
+        "ctype": "c-button",
+        "content": "a_Query",
+        "type": "primary",
+        "events": {
+          "click": {
+            "actions": [
+              {
+                "actionType": "component",
+                "componentId": "XTable",
+                "methodName": "setValue",
+                "dataMergeMode": "merge",
+                "data": {
+                  "ftpId": "${ftpId}",
+                  "ftpName": "${ftpName}",
+                  "ip": "${ip}",
+                  "userName": "${userName}",
+                  "path": "${path}"
+                }
+              },
+              {
+                "actionType": "component",
+                "componentId": "XTable",
+                "methodName": "reload"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "ctype": "c-action",
+        "actionType": "reset",
+        "content": "btn_reset"
+      }
+    ]
+  },
+  "body": [
+    {
+      "id": "XTable",
+      "ctype": "c-crud",
+      "pageMode": "client",
+      "sortable": true,
+      "columns": [
+        {
+          "type": "index",
+          "label": "tb_menu_index",
+          "align": "center",
+          "width": 60,
+          "fixed": "left"
+        },
+        {
+          "prop": "FtpId",
+          "label": "ftp_id"
+        },
+        {
+          "prop": "FtpName",
+          "label": "ftp_name"
+        },
+        {
+          "prop": "Device",
+          "label": "device"
+        },
+        {
+          "prop": "Ip",
+          "label": "tb_addeqp_ip"
+        },
+        {
+          "prop": "Port",
+          "label": "tb_addeqp_port"
+        },
+        {
+          "prop": "UserName",
+          "label": "USER_NAME_Label"
+        },
+        {
+          "prop": "Password",
+          "label": "PASSWORD_Label"
+        },
+        {
+          "prop": "Path",
+          "label": "path"
+        },
+        {
+          "prop": "BackPath",
+          "label": "back_path"
+        },
+        {
+          "prop": "FtpDesc",
+          "label": "ftp_desc"
+        },
+        {
+          "prop": "CreateTime",
+          "label": "tb_create_time"
+        },
+        {
+          "prop": "CreateUser",
+          "label": "create_user"
+        },
+        {
+          "prop": "Operation",
+          "label": "a_action",
+          "width": 100,
+          "align": "center",
+          "fixed": "right",
+          "render": [
+            {
+              "ctype": "c-button",
+              "content": "编辑",
+              "events": {
+                "click": {
+                  "actions": [
+                    {
+                      "actionType": "dialog",
+                      "dialog": {
+                        "title": "${ftp_id}+'--设备绑定'",
+                        "body": [
+                          {
+                            "ctype": "c-form",
+                            "inline": true,
+                            "submitApi": {
+                              "atype": "restful",
+                              "method": "post",
+                              "url": "/api/SystemManagement/SaveEqpFtpConfig",
+                              "reqData": {
+                                "FtpId": "${FtpId}",
+                                "eqpIds": "${tree}"
+                              }
+                            },
+                            "body": [
+                              {
+                                "ctype": "c-input-tree",
+                                "name": "tree",
+                                "label": "Tree",
+                                "nodeKey": "Id",
+                                "showOutLine": true,
+                                "initApi": {
+                                  "ctype": "api",
+                                  "atype": "restful",
+                                  "init": true,
+                                  "url": "/api/Common/GetEqpTree"
+                                },
+                                "multiple": true,
+                                "prop": {
+                                  "children": "Children",
+                                  "label": "Label"
+                                },
+                                "dataSource": {
+                                  "ctype": "api",
+                                  "atype": "restful",
+                                  "method": "get",
+                                  "init": true,
+                                  "url": "/api/SystemManagement/GetEqpIds",
+                                  "reqData": {
+                                    "FtpId": "${FtpId}"
+                                  }
+                                }
+                              }
+                            ],
+                            "buttons": [
+                              {
+                                "ctype": "c-action",
+                                "content": "保存",
+                                "type": "primary",
+                                "actionType": "submit",
+                                "close": true,
+                                "reload": "XTable"
+                              },
+                              {
+                                "ctype": "c-action",
+                                "actionType": "closeDialog",
+                                "content": "btn_cancel"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "dataSource": {
+        "ctype": "api",
+        "atype": "restful",
+        "init": true,
+        "method": "get",
+        "reqData": {
+          "ftpId": "${ftpId}",
+          "ftpName": "${ftpName}",
+          "ip": "${ip}",
+          "userName": "${userName}",
+          "path": "${path}"
+        },
+        "url": "/api/SystemManagement/GetFtpConfigs"
+      }
+    }
+  ]
+}

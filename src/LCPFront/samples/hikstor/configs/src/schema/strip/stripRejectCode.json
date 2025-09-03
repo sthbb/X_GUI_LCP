@@ -1,0 +1,392 @@
+{
+  "ctype": "c-page",
+  "toolbar": {
+    "ctype": "c-form",
+    "inline": true,
+    "body": [
+      {
+        "ctype": "c-input-select",
+        "label": "tb_eqp_type_kind",
+        "name": "EQP_TYPE",
+        "clearable": true,
+        "labelField": "EQP_TYPE",
+        "valueField": "EQP_TYPE",
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": true,
+          "autoRefresh": false,
+          "repFormat": {
+            "list": "${records}"
+          },
+          "url": "/api/EqpManagement/GetPartEqpStation"
+        }
+      },
+      {
+        "ctype": "c-input-select",
+        "label": "tb_model_id",
+        "name": "MODEL_ID",
+        "clearable": true,
+        "labelField": "MODEL_ID",
+        "valueField": "MODEL_ID",
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": false,
+          "autoRefresh": true,
+          "reqData": {
+            "eqpType": "${IF(ISEMPTY(EQP_TYPE),-1,EQP_TYPE)}"
+          },
+          "repFormat": {
+            "list": "${records}"
+          },
+          "trackExpression": "${EQP_TYPE}",
+          "url": "/api/EqpManagement/GetAllEqpModel"
+        }
+      }
+    ],
+    "buttons": [
+      {
+        "ctype": "c-button",
+        "content": "a_Query",
+        "type": "primary",
+        "events": {
+          "click": {
+            "actions": [
+              {
+                "actionType": "component",
+                "componentId": "XTable",
+                "methodName": "setValue",
+                "dataMergeMode": "merge",
+                "data": {
+                  "modelId": "${MODEL_ID}"
+                }
+              },
+              {
+                "actionType": "component",
+                "componentId": "XTable",
+                "methodName": "reload"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "ctype": "c-button",
+        "content": "a_add",
+        "events": {
+          "click": {
+            "actions": [
+              {
+                "actionType": "toast",
+                "args": {
+                  "message": "${t('tb_validator_model_id')}",
+                  "type": "warning"
+                },
+                "expression": "${ISEMPTY(MODEL_ID)}",
+                "stopAfterExpression": "${ISEMPTY(MODEL_ID)}"
+              },
+              {
+                "actionType": "dialog",
+                "dialog": {
+                  "title": "tb_menu_edit",
+                  "body": [
+                    {
+                      "ctype": "c-form",
+                      "submitApi": {
+                        "atype": "restful",
+                        "method": "post",
+                        "url": "/api/RejectCode/SaveOrUpdateDefectCode",
+                        "reqData": {
+                          "MODEL_ID": "${MODEL_ID}",
+                          "EVENT_NAME": "${EVENT_NAME}",
+                          "DEFECT_CODE": "${DEFECT_CODE}",
+                          "CODE_NAME": "${CODE_NAME}",
+                          "REMARK": "${REMARK}"
+                        }
+                      },
+                      "body": [
+                        {
+                          "ctype": "c-input-text",
+                          "name": "MODEL_ID",
+                          "label": "tb_eqp_type_num",
+                          "disabled": true,
+                          "rules": [
+                            {
+                              "required": true,
+                              "message": "tb_menu_ne_",
+                              "trigger": "blur"
+                            }
+                          ]
+                        },
+                        {
+                          "ctype": "c-input-text",
+                          "disabled": true,
+                          "name": "EVENT_NAME",
+                          "label": "tb_event_name",
+                          "defaultValue": "StripModify",
+                          "rules": [
+                            {
+                              "required": true,
+                              "message": "tb_menu_ne_",
+                              "trigger": "blur"
+                            }
+                          ]
+                        },
+                        {
+                          "ctype": "c-input-text",
+                          "name": "DEFECT_CODE",
+                          "label": "frm_item_strip_edit_reject_code",
+                          "rules": [
+                            {
+                              "required": true,
+                              "message": "tb_menu_ne_",
+                              "trigger": "blur"
+                            }
+                          ],
+                          "maxlength": 25
+                        },
+                        {
+                          "ctype": "c-input-text",
+                          "name": "CODE_NAME",
+                          "label": "frm_item_strip_edit_reject_reason",
+                          "rules": [
+                            {
+                              "required": true,
+                              "message": "tb_menu_ne_",
+                              "trigger": "blur"
+                            }
+                          ],
+                          "maxlength": 25
+                        },
+                        {
+                          "ctype": "c-input-text",
+                          "name": "REMARK",
+                          "label": "frm_item_strip_edit_reject_details",
+                          "maxlength": 25
+                        }
+                      ],
+                      "buttons": [
+                        {
+                          "ctype": "c-action",
+                          "content": "保存",
+                          "actionType": "submit",
+                          "type": "primary",
+                          "close": true,
+                          "reload": "XTable"
+                        },
+                        {
+                          "ctype": "c-action",
+                          "content": "取消",
+                          "actionType": "closeDialog"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "body": [
+    {
+      "id": "XTable",
+      "ctype": "c-crud",
+      "pageMode": "server",
+      "columns": [
+        {
+          "type": "index",
+          "label": "tb_menu_index",
+          "align": "center",
+          "width": 60
+        },
+        {
+          "prop": "MODEL_ID",
+          "label": "tb_eqp_type_num",
+          "align": "center",
+          "minWidth": 110
+        },
+        {
+          "prop": "EVENT_NAME",
+          "align": "center",
+          "label": "tb_event_name"
+        },
+        {
+          "prop": "DEFECT_CODE",
+          "align": "center",
+          "label": "frm_item_strip_edit_reject_code",
+          "minWidth": 110
+        },
+        {
+          "prop": "CODE_NAME",
+          "align": "center",
+          "label": "frm_item_strip_edit_reject_reason",
+          "minWidth": 110
+        },
+        {
+          "prop": "REMARK",
+          "label": "frm_item_strip_edit_reject_details",
+          "align": "center",
+          "minWidth": 135
+        },
+        {
+          "prop": "Operation",
+          "label": "a_action",
+          "minWidth": 180,
+          "align": "center",
+          "fixed": "right",
+          "render": [
+            {
+              "ctype": "c-button",
+              "content": "tb_menu_edit",
+              "events": {
+                "click": {
+                  "actions": [
+                    {
+                      "actionType": "dialog",
+                      "dialog": {
+                        "title": "tb_menu_edit",
+                        "body": [
+                          {
+                            "ctype": "c-form",
+                            "submitApi": {
+                              "atype": "restful",
+                              "method": "post",
+                              "url": "/api/RejectCode/SaveOrUpdateDefectCode",
+                              "reqData": {
+                                "MODEL_ID": "${MODEL_ID}",
+                                "EVENT_NAME": "${EVENT_NAME}",
+                                "DEFECT_CODE": "${DEFECT_CODE}",
+                                "CODE_NAME": "${CODE_NAME}",
+                                "REMARK": "${REMARK}"
+                              }
+                            },
+                            "body": [
+                              {
+                                "ctype": "c-input-text",
+                                "name": "MODEL_ID",
+                                "label": "tb_eqp_type_num",
+                                "disabled": true,
+                                "rules": [
+                                  {
+                                    "required": true,
+                                    "message": "tb_menu_ne_",
+                                    "trigger": "blur"
+                                  }
+                                ]
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "disabled": true,
+                                "name": "EVENT_NAME",
+                                "label": "tb_event_name",
+                                "defaultValue": "StripModify",
+                                "rules": [
+                                  {
+                                    "required": true,
+                                    "message": "tb_menu_ne_",
+                                    "trigger": "blur"
+                                  }
+                                ]
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "DEFECT_CODE",
+                                "label": "frm_item_strip_edit_reject_code",
+                                "disabled": true,
+                                "rules": [
+                                  {
+                                    "required": true,
+                                    "message": "tb_menu_ne_",
+                                    "trigger": "blur"
+                                  }
+                                ]
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "CODE_NAME",
+                                "label": "frm_item_strip_edit_reject_reason",
+                                "rules": [
+                                  {
+                                    "required": true,
+                                    "message": "tb_menu_ne_",
+                                    "trigger": "blur"
+                                  }
+                                ]
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "REMARK",
+                                "label": "frm_item_strip_edit_reject_details"
+                              }
+                            ],
+                            "buttons": [
+                              {
+                                "ctype": "c-action",
+                                "content": "保存",
+                                "type": "primary",
+                                "actionType": "submit",
+                                "close": true,
+                                "reload": "XTable"
+                              },
+                              {
+                                "ctype": "c-action",
+                                "content": "取消",
+                                "actionType": "closeDialog"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "ctype": "c-action",
+              "content": "删除",
+              "actionType": "ajax",
+              "api": {
+                "method": "delete",
+                "atype": "restful",
+                "reqData": {
+                  "MODEL_ID": "${MODEL_ID}",
+                  "EVENT_NAME": "${EVENT_NAME}",
+                  "DEFECT_CODE": "${DEFECT_CODE}",
+                  "CODE_NAME": "${CODE_NAME}",
+                  "REMARK": "${REMARK}"
+                },
+                "url": "/api/RejectCode/DelRejectCode"
+              },
+              "confirm": {
+                "message": "${t('tb_menu_del_data')}"
+              },
+              "reload": "XTable"
+            }
+          ]
+        }
+      ],
+      "dataSource": {
+        "ctype": "api",
+        "atype": "restful",
+        "method": "get",
+        "reqData": {
+          "modelId": "${modelId}",
+          "eventName": "",
+          "Page": "${currentPage}",
+          "Size": "${pageSize}"
+        },
+        "repFormat": {
+          "records": "${List}",
+          "total": "${RecordsTotal}"
+        },
+        "trackExpression": "${currentPage},${pageSize}",
+        "url": "/api/RejectCode/GetRejectCodeList"
+      }
+    }
+  ]
+}

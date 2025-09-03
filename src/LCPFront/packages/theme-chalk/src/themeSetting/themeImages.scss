@@ -1,0 +1,22 @@
+.c-theme-images{
+    .image-item{
+        display: inline-flex;
+        .image-select-box{
+            width: 16px;
+            height: 16px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--el-color-primary);
+            border-radius: 50%;
+            color: #fff;
+            font-size: 11px;
+            margin-right: 6px;
+            cursor: pointer;
+            &.active{
+                background-color: var(--el-color-primary);
+                color: #fff;
+            }
+        }
+    }
+}

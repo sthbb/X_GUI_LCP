@@ -1,0 +1,8 @@
+@import "./color.scss";
+@import "../common/mixin.scss";
+html.industryBlue, .c-theme-contain-preview.industryBlue {
+  @include set-common-theme();
+}
+@include set-extal-theme(html,industryBlue);
+@include set-extal-theme(#{'.c-theme-contain-preview'},industryBlue);
+

@@ -1,0 +1,803 @@
+{
+  "ctype": "c-page",
+  "id": "xAlarmRepeatLockConfig",
+  "toolbar": {
+    "ctype": "c-form",
+    "inline": true,
+    "body": [
+      {
+        "ctype": "c-input-select",
+        "name": "facId",
+        "label": "tb_eqplv_facid",
+        "clearable": true,
+        "labelField": "label",
+        "valueField": "value",
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": true,
+          "url": "/api/Common/GetFactory"
+        },
+        "rules": [
+          {
+            "required": true,
+            "message": "please_choose_factory",
+            "trigger": "change"
+          }
+        ]
+      },
+      {
+        "ctype": "c-input-select",
+        "label": "tb_eqp_type_kind",
+        "name": "EQP_TYPE",
+        "clearable": true,
+        "labelField": "ENUM_VAL",
+        "valueField": "ENUM_VAL",
+        "rules": [
+          {
+            "required": true,
+            "message": "tb_menu_cn_eqptype",
+            "trigger": "change"
+          }
+        ],
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": true,
+          "url": "/api/EqpManagement/GetAllEqpStation"
+        }
+      },
+      {
+        "ctype": "c-input-select",
+        "label": "tb_model_id",
+        "name": "MODEL_ID",
+        "clearable": true,
+        "labelField": "MODEL_ID",
+        "valueField": "MODEL_ID",
+        "rules": [
+          {
+            "required": true,
+            "message": "tb_menu_cn_modelid",
+            "trigger": "change"
+          }
+        ],
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": false,
+          "reqData": {
+            "eqpType": "${IF(ISEMPTY(EQP_TYPE),-1,EQP_TYPE)}"
+          },
+          "trackExpression": "${EQP_TYPE}",
+          "url": "/api/EqpManagement/GetAllEqpModel",
+          "repFormat": {
+            "list": "${records}"
+          }
+        }
+      },
+      {
+        "ctype": "c-input-select",
+        "label": "frm_item_approveState",
+        "name": "APPROVE_STATE",
+        "labelField": "value",
+        "valueField": "label",
+        "options": [
+          {
+            "value": "A",
+            "label": "A"
+          },
+          {
+            "value": "O1",
+            "label": "O1"
+          },
+          {
+            "value": "Y",
+            "label": "Y"
+          },
+          {
+            "value": "N",
+            "label": "N"
+          }
+        ]
+      },
+      {
+        "ctype": "c-input-text",
+        "label": "tb_alarm_id",
+        "name": "ALARM_ID"
+      },
+      {
+        "ctype": "c-input-text",
+        "label": "tb_alarm_desc",
+        "name": "ALARM_TEXT"
+      }
+    ],
+    "buttons": [
+      {
+        "ctype": "c-button",
+        "content": "a_Query",
+        "type": "primary",
+        "events": {
+          "click": {
+            "actions": [
+              {
+                "actionType": "toast",
+                "args": {
+                  "type": "warning",
+                  "message": "${T('please_choose_factory')}"
+                },
+                "expression": "${ISEMPTY(facId)}",
+                "stopAfterExpression": "${ISEMPTY(facId)}"
+              },
+              {
+                "actionType": "toast",
+                "args": {
+                  "type": "warning",
+                  "message": "${T('tb_menu_cn_eqptype')}"
+                },
+                "expression": "${ISEMPTY(EQP_TYPE)}",
+                "stopAfterExpression": "${ISEMPTY(EQP_TYPE)}"
+              },
+              {
+                "actionType": "toast",
+                "args": {
+                  "type": "warning",
+                  "message": "${T('tb_menu_cn_modelid')}"
+                },
+                "expression": "${ISEMPTY(MODEL_ID)}",
+                "stopAfterExpression": "${ISEMPTY(MODEL_ID)}"
+              },
+              {
+                "actionType": "component",
+                "componentId": "xTable",
+                "methodName": "setValue",
+                "dataMergeMode": "merge",
+                "data": {
+                  "alarmId": "${IF(ISEMPTY(ALARM_ID),'',ALARM_ID)}",
+                  "modelId": "${IF(ISEMPTY(MODEL_ID),-1,MODEL_ID)}",
+                  "alarmText": "${IF(ISEMPTY(ALARM_TEXT),'',ALARM_TEXT)}"
+                }
+              },
+              {
+                "actionType": "component",
+                "componentId": "xTable",
+                "methodName": "reload"
+              },
+              {
+                "actionType": "component",
+                "componentId": "xGrid",
+                "methodName": "setValue",
+                "dataMergeMode": "merge",
+                "data": {
+                  "alarmId": "${IF(ISEMPTY(ALARM_ID),'',ALARM_ID)}",
+                  "modelId": "${IF(ISEMPTY(MODEL_ID),-1,MODEL_ID)}",
+                  "alarmText": "${IF(ISEMPTY(ALARM_TEXT),'',ALARM_TEXT)}",
+                  "approveState": "${IF(ISEMPTY(APPROVE_STATE),'',APPROVE_STATE)}"
+                }
+              },
+              {
+                "actionType": "component",
+                "componentId": "xGrid",
+                "methodName": "reload"
+              },
+              {
+                "actionType": "component",
+                "componentId": "xAlarmRepeatLockConfig",
+                "methodName": "setValue",
+                "dataMergeMode": "merge",
+                "data": {
+                  "myModelId": "${IF(ISEMPTY(MODEL_ID),-1,MODEL_ID)}",
+                  "myFacId": "${IF(ISEMPTY(facId),-1,facId)}",
+                  "myEqpType": "${IF(ISEMPTY(EQP_TYPE),-1,EQP_TYPE)}"
+                }
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "body": [
+    {
+      "id": "xTable",
+      "ctype": "c-crud",
+      "pageMode": "server",
+      "events": {
+        "rowdbclick": {
+          "actions": [
+            {
+              "actionType": "dialog",
+              "dialog": {
+                "title": "tb_menu_addsave",
+                "body": [
+                  {
+                    "ctype": "c-form",
+                    "submitApi": {
+                      "atype": "restful",
+                      "init": false,
+                      "method": "post",
+                      "reqData": {
+                        "ALARM_ID": "${ALARM_ID}",
+                        "MODEL_ID": "${myModelId}",
+                        "EQP_ID": "${EQP_ID}",
+                        "ALARM_LEVEL": "${ALARM_LEVEL}",
+                        "ALARM_TEXT": "${ALARM_TEXT}",
+                        "ALARM_CLEAR_CODE": "${ALARM_CLEAR_CODE}",
+                        "REPEAT_TIME": "${REPEAT_TIME}",
+                        "REPEAT_COUNT": "${REPEAT_COUNT}",
+                        "REPEAT_ACTION": "${REPEAT_ACTION}",
+                        "REPEAT_UNIT": "${REPEAT_UNIT}",
+                        "APPROVE_STATE": "A"
+                      },
+                      "url": "/api/Ept/insertInfoFromAlarmLockconfig"
+                    },
+                    "body": [
+                      {
+                        "ctype": "c-input-text",
+                        "name": "EQP_ID",
+                        "disabled": true,
+                        "defaultValue": "ALL",
+                        "label": "frm_item_eqpId"
+                      },
+                      {
+                        "ctype": "c-input-text",
+                        "name": "ALARM_ID",
+                        "disabled": true,
+                        "defaultValue": "${evt.event.ALARM_ID}",
+                        "label": "tb_alarm_id"
+                      },
+                      {
+                        "ctype": "c-input-text",
+                        "name": "ALARM_TEXT",
+                        "disabled": true,
+                        "defaultValue": "${evt.event.ALARM_TEXT}",
+                        "label": "tb_alarm_desc"
+                      },
+                      {
+                        "ctype": "c-input-text",
+                        "name": "ALARM_LEVEL",
+                        "disabled": true,
+                        "defaultValue": "${evt.event.ALARM_LEVEL}",
+                        "label": "tb_alarm_level"
+                      },
+                      {
+                        "ctype": "c-input-text",
+                        "name": "ALARM_CLEAR_CODE",
+                        "disabled": true,
+                        "defaultValue": "${evt.event.ALARM_CLEAR_CODE}",
+                        "label": "tb_menu_Alarmclearcode"
+                      },
+                      {
+                        "ctype": "c-input-text",
+                        "name": "REPEAT_TIME",
+                        "defaultValue": "${evt.event.REPEAT_TIME}",
+                        "label": "tb_time_period"
+                      },
+                      {
+                        "ctype": "c-input-select",
+                        "name": "REPEAT_UNIT",
+                        "defaultValue": "${evt.event.REPEAT_UNIT}",
+                        "label": "Unit",
+                        "options": [
+                          {
+                            "label": "Shift",
+                            "value": "Shift"
+                          },
+                          {
+                            "label": "Min",
+                            "value": "Min"
+                          },
+                          {
+                            "label": "Hour",
+                            "value": "Hour"
+                          }
+                        ]
+                      },
+                      {
+                        "ctype": "c-input-text",
+                        "name": "REPEAT_COUNT",
+                        "defaultValue": "${evt.event.REPEAT_COUNT}",
+                        "label": "tb_count"
+                      },
+                      {
+                        "ctype": "c-input-select",
+                        "name": "REPEAT_ACTION",
+                        "defaultValue": "${evt.event.REPEAT_ACTION}",
+                        "label": "tb_lock_action",
+                        "options": [
+                          {
+                            "label": "Notify",
+                            "value": "Notify"
+                          },
+                          {
+                            "label": "Send Email",
+                            "value": "Send Email"
+                          },
+                          {
+                            "label": "Stop Eqp",
+                            "value": "Stop Eqp"
+                          },
+                          {
+                            "label": "Hold Lot",
+                            "value": "Hold Lot"
+                          }
+                        ]
+                      },
+                      {
+                        "ctype": "c-input-text",
+                        "name": "ALARM_VER",
+                        "disabled": true,
+                        "defaultValue": "${evt.event.ALARM_VER}",
+                        "label": "tb_ewi_ver"
+                      },
+                      {
+                        "ctype": "c-input-text",
+                        "name": "APPROVE_STATE",
+                        "disabled": true,
+                        "defaultValue": "A",
+                        "label": "frm_item_approveState"
+                      },
+                      {
+                        "ctype": "c-input-text",
+                        "name": "BPM_PROC_ID",
+                        "disabled": true,
+                        "label": "process_instance"
+                      }
+                    ],
+                    "buttons": [
+                      {
+                        "ctype": "c-action",
+                        "actionType": "submit",
+                        "content": "btn_save",
+                        "type": "primary",
+                        "reload": "xGrid",
+                        "close": true
+                      },
+                      {
+                        "ctype": "c-action",
+                        "actionType": "closeDialog",
+                        "content": "btn_cancel"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "columns": [
+        {
+          "prop": "EQP_ID",
+          "label": "frm_item_eqpId"
+        },
+        {
+          "prop": "ALARM_ID",
+          "label": "tb_alarm_id"
+        },
+        {
+          "prop": "ALARM_TEXT",
+          "label": "tb_alarm_desc"
+        },
+        {
+          "prop": "ALARM_LEVEL",
+          "label": "tb_alarm_level"
+        },
+        {
+          "prop": "ALARM_CLEAR_CODE",
+          "label": "tb_menu_Alarmclearcode"
+        },
+        {
+          "prop": "EVENT_USER",
+          "label": "tb_menu_Edituser"
+        },
+        {
+          "prop": "EVENT_TIME",
+          "label": "tb_menu_edittime"
+        }
+      ],
+      "dataSource": {
+        "ctype": "api",
+        "atype": "restful",
+        "init": false,
+        "method": "get",
+        "reqData": {
+          "modelId": "${modelId}",
+          "alarmId": "${alarmId}",
+          "alarmText": "${alarmText}",
+          "pageSize": "${pageSize}",
+          "start": "${currentPage-1}"
+        },
+        "repFormat": {
+          "total": "${Total}",
+          "records": "${Data}"
+        },
+        "url": "/api/Ept/GetInfoFromAlarmSpec"
+      }
+    },
+    {
+      "id": "xGrid",
+      "ctype": "c-crud",
+      "pageMode": "server",
+      "columns": [
+        {
+          "prop": "EQP_ID",
+          "label": "frm_item_eqpId"
+        },
+        {
+          "prop": "MODEL_ID",
+          "visible": false,
+          "label": "MODEL_ID"
+        },
+        {
+          "prop": "ALARM_ID",
+          "label": "tb_alarm_id"
+        },
+        {
+          "prop": "ALARM_TEXT",
+          "label": "tb_alarm_desc"
+        },
+        {
+          "prop": "ALARM_LEVEL",
+          "label": "tb_alarm_level"
+        },
+        {
+          "prop": "ALARM_CLEAR_CODE",
+          "label": "tb_menu_Alarmclearcode"
+        },
+        {
+          "prop": "REPEAT_TIME",
+          "label": "tb_time_period"
+        },
+        {
+          "prop": "REPEAT_UNIT",
+          "label": "Unit"
+        },
+        {
+          "prop": "REPEAT_COUNT",
+          "label": "tb_count"
+        },
+        {
+          "prop": "REPEAT_ACTION",
+          "label": "tb_lock_action"
+        },
+        {
+          "prop": "ALARM_VER",
+          "label": "tb_ewi_ver"
+        },
+        {
+          "prop": "APPROVE_STATE",
+          "label": "frm_item_approveState"
+        },
+        {
+          "prop": "BPM_PROC_ID",
+          "label": "process_instance"
+        },
+        {
+          "prop": "FIRST_AUDIT_TIME",
+          "visible": false,
+          "label": "process_instance"
+        },
+        {
+          "prop": "FIRST_AUDIT_USER",
+          "visible": false,
+          "label": "process_instance"
+        },
+        {
+          "prop": "EVENT_TIME",
+          "visible": false,
+          "label": "EVENT_TIME"
+        },
+        {
+          "prop": "EVENT_USER",
+          "visible": false,
+          "label": "EVENT_USER"
+        },
+        {
+          "prop": "Operation",
+          "align": "center",
+          "fixed": "right",
+          "label": "a_action",
+          "minWidth": 260,
+          "render": [
+            {
+              "ctype": "c-button",
+              "icon": "View",
+              "link": true,
+              "title": "tb_check_details",
+              "events": {
+                "click": {
+                  "actions": [
+                    {
+                      "actionType": "dialog",
+                      "dialog": {
+                        "title": "tb_check_details",
+                        "body": [
+                          {
+                            "ctype": "c-form",
+                            "labelWidth": 100,
+                            "body": [
+                              {
+                                "ctype": "c-input-text",
+                                "disabled": true,
+                                "name": "EQP_TYPE",
+                                "label": "tb_eqp_type_kind"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "disabled": true,
+                                "name": "MODEL_ID",
+                                "label": "tb_eqp_type_num"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "disabled": true,
+                                "name": "EQP_ID",
+                                "label": "frm_item_eqpId"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "disabled": true,
+                                "name": "ALARM_ID",
+                                "label": "tb_alarm_id"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "disabled": true,
+                                "name": "ALARM_LEVEL",
+                                "label": "tb_alarm_level"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "disabled": true,
+                                "name": "ALARM_CLEAR_CODE",
+                                "label": "tb_menu_Alarmclearcode"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "disabled": true,
+                                "name": "REPEAT_TIME",
+                                "label": "tb_time_period"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "disabled": true,
+                                "name": "REPEAT_UNIT",
+                                "label": "Unit"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "disabled": true,
+                                "name": "REPEAT_COUNT",
+                                "label": "tb_count"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "disabled": true,
+                                "name": "REPEAT_ACTION",
+                                "label": "tb_lock_action"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "disabled": true,
+                                "name": "ALARM_VER",
+                                "label": "tb_ewi_ver"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "disabled": true,
+                                "name": "APPROVE_STATE",
+                                "label": "frm_item_approveState"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "disabled": true,
+                                "name": "FIRST_AUDIT_USER",
+                                "label": "frm_item_recipe_approve_recipeFirstUser"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "disabled": true,
+                                "name": "FIRST_AUDIT_TIME",
+                                "label": "frm_item_recipe_approve_recipeFirstTime"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "disabled": true,
+                                "name": "SECOND_AUDIT_USER",
+                                "label": "frm_item_recipe_approve_recipeSecondUser"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "disabled": true,
+                                "name": "SECOND_AUDIT_TIME",
+                                "label": "frm_item_recipe_approve_recipeSecondTime"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "disabled": true,
+                                "name": "ALARM_TEXT",
+                                "label": "tb_alarm_desc"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "ctype": "c-button",
+              "disabled": "${!(APPROVE_STATE == 'N'||(APPROVE_STATE=='A'&& ISEMPTY(BPM_PROC_ID)))}",
+              "icon": "VideoPlay",
+              "link": true,
+              "title": "btn_approval",
+              "events": {
+                "click": {
+                  "actions": [
+                    {
+                      "ctype": "c-action",
+                      "actionType": "ajax",
+                      "api": {
+                        "atype": "restful",
+                        "reqData": {
+                          "approveType": "AlarmRepeat",
+                          "templateId": "",
+                          "facId": "${myFacId}",
+                          "eqpType": "${myEqpType}",
+                          "modelId": "${modelId}"
+                        },
+                        "url": "/api/Bpm/getProcessBindList"
+                      },
+                      "outputVar": "bpmConfig"
+                    },
+                    {
+                      "actionType": "toast",
+                      "expression": "${evt.data.bpmConfig.data.RecordsTotal<1}",
+                      "args": {
+                        "message": "${T('tb_bind_processid')}",
+                        "type": "warning"
+                      }
+                    },
+                    {
+                      "actionType": "ajax",
+                      "api": {
+                        "atype": "restful",
+                        "method": "post",
+                        "reqData": {
+                          "approveType": "AlarmRepeat",
+                          "approveData": {
+                            "ALARM_ID": "${ALARM_ID}",
+                            "MODEL_ID": "${MODEL_ID}",
+                            "EQP_ID": "${EQP_ID}",
+                            "ALARM_LEVEL": "${ALARM_LEVEL}",
+                            "ALARM_TEXT": "${ALARM_TEXT}",
+                            "ALARM_CLEAR_CODE": "${ALARM_CLEAR_CODE}",
+                            "EVENT_TIME": "${STRTODATE(EVENT_TIME)}",
+                            "EVENT_USER": "${EVENT_USER}",
+                            "REPEAT_TIME": "${STRTODATE(REPEAT_TIME)}",
+                            "REPEAT_COUNT": "${REPEAT_COUNT}",
+                            "REPEAT_ACTION": "${REPEAT_ACTION}",
+                            "REPEAT_UNIT": "${REPEAT_UNIT}",
+                            "APPROVE_STATE": "${APPROVE_STATE}",
+                            "FIRST_AUDIT_USER": "${FIRST_AUDIT_USER}",
+                            "FIRST_AUDIT_TIME": "${STRTODATE(FIRST_AUDIT_TIME)}",
+                            "BPM_PROC_ID": "${BPM_PROC_ID}",
+                            "ALARM_VER": "${ALARM_VER}",
+                            "IsLock": false
+                          },
+                          "bpmConfig": "${evt.data.bpmConfig.data.List[0]}"
+                        },
+                        "url": "/api/Bpm/CreateBpmProcess"
+                      },
+                      "outputVar": "MyMessage"
+                    },
+                    {
+                      "actionType": "toast",
+                      "expression": "${!evt.data.MyMessage.data.IsOk}",
+                      "args": {
+                        "type": "info",
+                        "message": "${evt.data.MyMessage.data.Msg}"
+                      }
+                    },
+                    {
+                      "actionType": "toast",
+                      "expression": "${evt.data.MyMessage.data.IsOk}",
+                      "args": "${evt.data.MyMessage.data.Msg}"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "ctype": "c-button",
+              "icon": "DataLine",
+              "link": true,
+              "title": "tb_check_bpm_details",
+              "disabled": "${ISEMPTY(BPM_PROC_ID)}",
+              "events": {
+                "click": {
+                  "actions": [
+                    {
+                      "actionType": "dialog",
+                      "dialog": {
+                        "title": "btn_trace_proc",
+                        "width": 1400,
+                        "body": [
+                          {
+                            "ctype": "custom-threeAuditSelect",
+                            "processId": "${BPM_PROC_ID}"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "ctype": "c-action",
+              "icon": "Delete",
+              "link": true,
+              "title": "btn_del",
+              "actionType": "ajax",
+              "confirm": {
+                "message": "${T('tb_menu_del_data')}"
+              },
+              "api": {
+                "method": "post",
+                "atype": "restful",
+                "reqData": {
+                  "ALARM_ID": "${ALARM_ID}",
+                  "EQP_ID": "${EQP_ID}",
+                  "ALARM_LEVEL": "${ALARM_LEVEL}",
+                  "ALARM_TEXT": "${ALARM_TEXT}",
+                  "ALARM_CLEAR_CODE": "${ALARM_CLEAR_CODE}",
+                  "EDIT_TIME": "${EDIT_TIME}",
+                  "EDIT_USER": "${EDIT_USER}",
+                  "REPEAT_TIME": "${REPEAT_TIME}",
+                  "REPEAT_COUNT": "${REPEAT_COUNT}",
+                  "REPEAT_ACTION": "${REPEAT_ACTION}",
+                  "REPEAT_UNIT": "${REPEAT_UNIT}",
+                  "APPROVE_STATE": "${APPROVE_STATE}",
+                  "FIRST_AUDIT_USER": "${FIRST_AUDIT_USER}",
+                  "SECOND_AUDIT_USER": "${SECOND_AUDIT_USER}",
+                  "FIRST_AUDIT_TIME": "${STRTODATE(FIRST_AUDIT_TIME)}",
+                  "SECOND_AUDIT_TIME": "${STRTODATE(SECOND_AUDIT_TIME)}",
+                  "ALARM_VER": "${ALARM_VER}",
+                  "BPM_PROC_ID": "${BPM_PROC_ID}",
+                  "IsLock": false,
+                  "MODEL_ID": "${MODEL_ID}",
+                  "FAC_ID": "${facId}"
+                },
+                "url": "/api/Ept/DeleteAlarmLockconfig"
+              },
+              "reload": "xGrid"
+            }
+          ]
+        }
+      ],
+      "dataSource": {
+        "ctype": "api",
+        "atype": "restful",
+        "init": false,
+        "method": "get",
+        "reqData": {
+          "modelId": "${modelId}",
+          "alarmId": "${alarmId}",
+          "alarmText": "${alarmText}",
+          "approveState": "${approveState}",
+          "pageSize": "${pageSize}",
+          "start": "${(currentPage-1)*pageSize}"
+        },
+        "repFormat": {
+          "total": "${Total}",
+          "records": "${Data}"
+        },
+        "trackExpression": "${currentPage},${pageSize}",
+        "url": "/api/Ept/GetInfoFromAlarmLockconfig"
+      }
+    }
+  ]
+}

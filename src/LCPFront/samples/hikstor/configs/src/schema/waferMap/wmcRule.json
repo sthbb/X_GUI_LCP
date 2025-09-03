@@ -1,0 +1,506 @@
+{
+    "ctype": "c-page",
+    "toolbar": {
+        "ctype": "c-form",
+        "inline": true,
+        "body": [
+            {
+                "ctype": "c-input-text",
+                "name": "custId",
+                "label": "tb_cust_id"
+            },
+            {
+                "ctype": "c-input-select",
+                "name": "ruleGroup",
+                "label": "tb_reg_group",
+                "clearable": true,
+                "label-width": 150,
+                "labelField": "label",
+                "valueField": "value",
+                "dataSource": {
+                    "ctype": "api",
+                    "atype": "restful",
+                    "init": true,
+                    "url": "/api/WmcRuleGroup/GetAllGroupIdList",
+                    "sendOn": false
+                }
+            },
+            {
+                "ctype": "c-button-toolbar",
+                "body": [
+                    {
+                        "ctype": "c-button",
+                        "content": "a_Query",
+                        "events": {
+                            "click": {
+                                "actions": [
+                                    {
+                                        "actionType": "component",
+                                        "componentId": "XTable",
+                                        "methodName": "setValue",
+                                        "dataMergeMode": "merge",
+                                        "data": {
+                                            "custId": "${custId}",
+                                            "groupId": "${ruleGroup}"
+                                        }
+                                    },
+                                    {
+                                        "actionType": "component",
+                                        "componentId": "XTable",
+                                        "methodName": "reload"
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "ctype": "c-action",
+                        "actionType": "reset",
+                        "content": "btn_reset"
+                    },
+                    {
+                        "ctype": "c-button",
+                        "content": "a_add",
+                        "events": {
+                            "click": {
+                                "actions": [
+                                    {
+                                        "actionType": "dialog",
+                                        "dialog": {
+                                            "title": "a_add",
+                                            "body": [
+                                                {
+                                                    "ctype": "c-form",
+                                                    "inline": true,
+                                                    "submitApi": {
+                                                        "atype": "restful",
+                                                        "method": "post",
+                                                        "url": "/api/WmcRule/SaveOrUpdateRule",
+                                                        "reqData": {
+                                                            "REG_NAME": "${REG_NAME}",
+                                                            "reG_DETAIL": "${REG_DETAIL}",
+                                                            "REG_TYPE": "${REG_TYPE}",
+                                                            "REG_DESC": "${REG_DESC}",
+                                                            "ACTION_TYPE": "${ACTION_TYPE}",
+                                                            "IS_ENABLE": "${IS_ENABLE}",
+                                                            "OFFSET_OF_ROW": "${OFFSET_OF_ROW}"
+                                                        }
+                                                    },
+                                                    "body": [
+                                                        {
+                                                            "ctype": "c-input-text",
+                                                            "name": "REG_NAME",
+                                                            "label": "tb_wmc_rule_name",
+                                                            "rules": [
+                                                                {
+                                                                    "required": true,
+                                                                    "message": "Regular name cannot be empty",
+                                                                    "trigger": "change"
+                                                                }
+                                                            ],
+                                                            "clearable": true
+                                                        },
+                                                        {
+                                                            "ctype": "c-input-text",
+                                                            "name": "REG_DETAIL",
+                                                            "label-width": 100,
+                                                            "label": "tb_wmc_rule_regExp",
+                                                            "rules": [
+                                                                {
+                                                                    "required": true,
+                                                                    "message": "Regular expression cannot be empty.",
+                                                                    "trigger": "blur"
+                                                                }
+                                                            ]
+                                                        },
+                                                        {
+                                                            "ctype": "c-input-text",
+                                                            "name": "REG_TYPE",
+                                                            "label": "tb_wmc_rule_regType",
+                                                            "rules": [
+                                                                {
+                                                                    "required": true,
+                                                                    "message": "Regular type cannot be empty",
+                                                                    "trigger": "blur"
+                                                                }
+                                                            ]
+                                                        },
+                                                        {
+                                                            "ctype": "c-input-text",
+                                                            "name": "REG_DESC",
+                                                            "label": "tb_wmc_rule_regDesc"
+                                                        },
+                                                        {
+                                                            "ctype": "c-input-select",
+                                                            "name": "ACTION_TYPE",
+                                                            "label": "tb_wmc_rule_actionType",
+                                                            "defaultValue": "Save",
+                                                            "options": [
+                                                                {
+                                                                    "label": "SAVE",
+                                                                    "value": "SAVE"
+                                                                },
+                                                                {
+                                                                    "label": "NOTSAVE",
+                                                                    "value": "NOTSAVE"
+                                                                }
+                                                            ]
+                                                        },
+                                                        {
+                                                            "ctype": "c-input-select",
+                                                            "name": "IS_ENABLE",
+                                                            "label": "tb_menu_enable",
+                                                            "defaultValue": "N",
+                                                            "options": [
+                                                                {
+                                                                    "label": "N",
+                                                                    "value": "N"
+                                                                },
+                                                                {
+                                                                    "label": "Y",
+                                                                    "value": "Y"
+                                                                }
+                                                            ]
+                                                        },
+                                                        {
+                                                            "ctype": "c-input-number",
+                                                            "name": "OFFSET_OF_ROW",
+                                                            "label": "tb_wmc_offset_of_row",
+                                                            "defaultValue": 0
+                                                        },
+                                                        {
+                                                            "ctype": "tpl",
+                                                            "tpl": "<br/>"
+                                                        },
+                                                        {
+                                                            "ctype": "c-action",
+                                                            "content": "保存",
+                                                            "actionType": "submit",
+                                                            "close": true,
+                                                            "reload": "XTable"
+                                                        },
+                                                        {
+                                                            "ctype": "c-action",
+                                                            "actionType": "closeDialog",
+                                                            "content": "btn_cancel"
+                                                        }
+                                                    ]
+                                                }
+                                            ]
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "ctype": "tpl",
+                        "tpl": "&nbsp;&nbsp;"
+                    },
+                    {
+                        "ctype": "c-input-file",
+                        "name": "inputFile",
+                        "label": "tb_specife_import"
+                    },
+                    {
+                        "ctype": "tpl",
+                        "tpl": "&nbsp;&nbsp;"
+                    },
+                    {
+                        "ctype": "c-button",
+                        "content": "confirm_import",
+                        "events": {
+                            "click": {
+                                "actions": [
+                                    {
+                                        "actionType": "toast",
+                                        "expression": "${ISEMPTY(inputFile)}",
+                                        "args": {
+                                            "type": "warning",
+                                            "message": "${T('tb_file_input')}"
+                                        },
+                                        "stopAfterExpression": "${ISEMPTY(inputFile)}"
+                                    },
+                                    {
+                                        "actionType": "ajax",
+                                        "api": {
+                                            "atype": "restful",
+                                            "url": "/api/WmcRule/ImportWmcRule",
+                                            "method": "post",
+                                            "file": true,
+                                            "reqData": {
+                                                "custId": "${CUST_ID}",
+                                                "ruleId": "${REG_GROUP}",
+                                                "file": "${inputFile}"
+                                            }
+                                        },
+                                        "outputVar": "ImportMessage"
+                                    },
+                                    {
+                                        "actionType":"toast",
+                                        "args":"${evt.data.ImportMessage.data.Msg}"
+                                    },
+                                    {
+                                        "actionType": "component",
+                                        "componentId": "XTable",
+                                        "methodName": "reload"
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "ctype": "c-output-file",
+                        "content": "tb_menu_exportdata",
+                        "fileName": "导出文件",
+                        "label": "tb_menu_dataexport",
+                        "dataSource": {
+                            "atype": "restful",
+                            "method": "get",
+                            "init": false,
+                            "reqData": {
+                                "custId": "${custId|default:undefined}",
+                                "groupId": "${groupId|default:undefined}"
+                            },
+                            "repFormat": {
+                                "total": "${RecordsTotal}",
+                                "records": "${List}"
+                            },
+                            "trackExpression": "${currentPage},${pageSize}",
+                            "url": "/api/WmcRule/GetWmcRuleListExportData"
+                        }
+                    }
+                ]
+            }
+        ]
+    },
+    "body": [
+        {
+            "id": "XTable",
+            "ctype": "c-crud",
+            "pageMode": "server",
+            "columns": [
+                {
+                    "type": "index",
+                    "label": "tb_menu_index",
+                    "align": "center",
+                    "width": 60
+                },
+                {
+                    "align": "center",
+                    "prop": "REGULATION_ID",
+                    "label": "tb_wmc_rule_id"
+                },
+                {
+                    "align": "center",
+                    "prop": "REG_NAME",
+                    "label": "tb_wmc_rule_name"
+                },
+                {
+                    "align": "center",
+                    "prop": "REG_DETAIL",
+                    "label": "tb_wmc_rule_regExp"
+                },
+                {
+                    "align": "center",
+                    "prop": "REG_TYPE",
+                    "label": "tb_wmc_rule_regType"
+                },
+                {
+                    "align": "center",
+                    "prop": "REG_DESC",
+                    "label": "tb_wmc_rule_regDesc"
+                },
+                {
+                    "align": "center",
+                    "prop": "ACTION_TYPE",
+                    "label": "tb_wmc_rule_actionType"
+                },
+                {
+                    "align": "center",
+                    "prop": "IS_ENABLE",
+                    "label": "tb_menu_enable"
+                },
+                {
+                    "align": "center",
+                    "prop": "OFFSET_OF_ROW",
+                    "label": "tb_wmc_offset_of_row"
+                },
+                {
+                    "align": "center",
+                    "prop": "Operation",
+                    "label": "a_action",
+                    "render": [
+                        {
+                            "ctype": "c-button",
+                            "content": "tb_menu_edit",
+                            "events": {
+                                "click": {
+                                    "actions": [
+                                        {
+                                            "actionType": "dialog",
+                                            "dialog": {
+                                                "title": "tb_menu_edit",
+                                                "body": [
+                                                    {
+                                                        "ctype": "c-form",
+                                                        "inline": true,
+                                                        "submitApi": {
+                                                            "atype": "restful",
+                                                            "method": "post",
+                                                            "url": "/api/WmcRule/SaveOrUpdateRule",
+                                                            "reqData": {
+                                                                "REGULATION_ID": "${REGULATION_ID}",
+                                                                "REG_NAME": "${REG_NAME}",
+                                                                "reG_DETAIL": "${REG_DETAIL}",
+                                                                "REG_TYPE": "${REG_TYPE}",
+                                                                "REG_DESC": "${REG_DESC}",
+                                                                "ACTION_TYPE": "${ACTION_TYPE}",
+                                                                "IS_ENABLE": "${IS_ENABLE}",
+                                                                "OFFSET_OF_ROW": "${OFFSET_OF_ROW}"
+                                                            }
+                                                        },
+                                                        "body": [
+                                                            {
+                                                                "ctype": "c-input-text",
+                                                                "name": "REG_NAME",
+                                                                "label": "tb_wmc_rule_name",
+                                                                "rules": [
+                                                                    {
+                                                                        "required": true,
+                                                                        "message": "Regular name cannot be empty",
+                                                                        "trigger": "change"
+                                                                    }
+                                                                ],
+                                                                "clearable": true
+                                                            },
+                                                            {
+                                                                "ctype": "c-input-text",
+                                                                "name": "REG_DETAIL",
+                                                                "label-width": 100,
+                                                                "label": "tb_wmc_rule_regExp",
+                                                                "rules": [
+                                                                    {
+                                                                        "required": true,
+                                                                        "message": "Regular expression cannot be empty.",
+                                                                        "trigger": "blur"
+                                                                    }
+                                                                ]
+                                                            },
+                                                            {
+                                                                "ctype": "c-input-text",
+                                                                "name": "REG_TYPE",
+                                                                "label": "tb_wmc_rule_regType",
+                                                                "rules": [
+                                                                    {
+                                                                        "required": true,
+                                                                        "message": "Regular type cannot be empty",
+                                                                        "trigger": "blur"
+                                                                    }
+                                                                ]
+                                                            },
+                                                            {
+                                                                "ctype": "c-input-text",
+                                                                "name": "REG_DESC",
+                                                                "label": "tb_wmc_rule_regDesc"
+                                                            },
+                                                            {
+                                                                "ctype": "c-input-select",
+                                                                "name": "ACTION_TYPE",
+                                                                "label": "tb_wmc_rule_actionType",
+                                                                "defaultValue": "Save",
+                                                                "options": [
+                                                                    {
+                                                                        "label": "SAVE",
+                                                                        "value": "SAVE"
+                                                                    },
+                                                                    {
+                                                                        "label": "NOTSAVE",
+                                                                        "value": "NOTSAVE"
+                                                                    }
+                                                                ]
+                                                            },
+                                                            {
+                                                                "ctype": "c-input-select",
+                                                                "name": "IS_ENABLE",
+                                                                "label": "tb_menu_enable",
+                                                                "defaultValue": "N",
+                                                                "options": [
+                                                                    {
+                                                                        "label": "N",
+                                                                        "value": "N"
+                                                                    },
+                                                                    {
+                                                                        "label": "Y",
+                                                                        "value": "Y"
+                                                                    }
+                                                                ]
+                                                            },
+                                                            {
+                                                                "ctype": "c-input-number",
+                                                                "name": "OFFSET_OF_ROW",
+                                                                "label": "tb_wmc_offset_of_row",
+                                                                "defaultValue": 0
+                                                            },
+                                                            {
+                                                                "ctype": "tpl",
+                                                                "tpl": "<br/>"
+                                                            },
+                                                            {
+                                                                "ctype": "c-action",
+                                                                "content": "保存",
+                                                                "actionType": "submit",
+                                                                "close": true,
+                                                                "reload": "XTable"
+                                                            },
+                                                            {
+                                                                "ctype": "c-action",
+                                                                "actionType": "closeDialog",
+                                                                "content": "btn_cancel"
+                                                            }
+                                                        ]
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "ctype": "c-action",
+                            "content": "btn_del",
+                            "actionType": "ajax",
+                            "api": {
+                                "method": "delete",
+                                "atype": "restful",
+                                "url": "/api/WmcRule/DelWmsRule?ruleId=${REGULATION_ID}"
+                            },
+                            "confirm": {
+                                "message": "确认删除该数据？"
+                            },
+                            "reload": "XTable"
+                        }
+                    ]
+                }
+            ],
+            "dataSource": {
+                "atype": "restful",
+                "method": "get",
+                "init": true,
+                "reqData": {
+                    "custId": "${custId|default:undefined}",
+                    "groupId": "${groupId|default:undefined}",
+                    "Page": "${currentPage|default:1}",
+                    "Size": "${pageSize|default:10}"
+                },
+                "repFormat": {
+                    "total": "${RecordsTotal}",
+                    "records": "${List}"
+                },
+                "trackExpression": "${currentPage},${pageSize}",
+                "url": "/api/WmcRule/GetWmcRuleList"
+            }
+        }
+    ]
+}

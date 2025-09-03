@@ -1,0 +1,51 @@
+{
+  "name": "@lcp/3dfmb",
+  "private": false,
+  "version": "0.0.1",
+  "type": "module",
+  "files": [
+    "dist",
+    "es"
+  ],
+  "exports": {
+    ".": {
+      "import": "./es/index.mjs"
+    },
+    "./*.js": "./es/*.mjs",
+    "./*.vue": "./es/*.vue.mjs",
+    "./*.css": "./es/*.css"
+  },
+  "main": "./dist/vite-lib.umd.js",
+  "module": "./dist/vite-lib.es.js",
+  "sideEffects": [
+    "dist/*",
+    "es/*"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "pub": "pnpm publish --registry=http://192.168.1.168:4873/"
+  },
+  "dependencies": {
+    "@codemirror/lang-json": "^6.0.1",
+    "@codemirror/theme-one-dark": "^6.1.1",
+    "@element-plus/icons-vue": "^2.1.0",
+    "@lcp/xrenderer": "workspace:^",
+    "codemirror": "^6.0.1",
+    "codemirror-json-schema": "^0.4.4",
+    "@microsoft/signalr": "^7.0.10",
+    "element-plus": "^2.3.7",
+    "@fortawesome/fontawesome-free": "^6.4.0",
+    "lodash-es": "^4.17.21",
+    "uuid": "^9.0.0",
+    "vue": "^3.3.4",
+    "@rollup/plugin-node-resolve": "^15.2.1",
+    "vue-codemirror": "^6.1.1",
+    "xe-utils": "^3.5.7"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^4.2.3",
+    "vite": "^4.4.0"
+  }
+}

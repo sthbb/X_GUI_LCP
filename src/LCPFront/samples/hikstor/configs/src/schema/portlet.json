@@ -1,0 +1,55 @@
+{
+    "ctype": "c-page",
+    "data": {
+      "text": "这是一段描述信息",
+      "title":"Tab 1"
+    },
+    "body": [
+      {
+        "ctype": "c-portlet",
+        "className":"portlet-container",
+        "tabsClassName":"tabs-className",
+        "contentClassName":"content-className",
+        "description": "${text}",
+        "toolbar": [
+          {
+            "content": "固定操作",
+            "ctype": "c-button",
+            "text":true
+          }
+        ],
+        "tabs": [
+          {
+            "title": "${title}",
+            "tab": "Content 1",
+            "iconPosition":"right",
+            "icon":"edit",
+            "toolbar": [
+              {
+                "content": "固定操作1",
+                "ctype": "c-button",
+                "text":true
+              }
+            ]
+          },
+          {
+            "title": "Tab 2",
+            "tab": "Content 2",
+            "toolbar": [
+              {
+                "content": "固定操作2",
+                "ctype": "c-button",
+                "text":true
+              }
+            ]
+          }
+        ],
+        "style":{
+          "borderColor": "#333",
+          "margin":"20px",
+          "padding":"20"
+        }
+      }
+    ]
+  }
+  

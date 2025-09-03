@@ -1,0 +1,203 @@
+{
+  "id": "pg",
+  "ctype": "c-page",
+  "toolbar": {
+    "ctype": "c-form",
+    "inline": true,
+    "body": [
+      {
+        "ctype": "c-input-text",
+        "name": "stripId",
+        "label": "frm_item_strip_modifyRecords_stripId"
+      },
+      {
+        "ctype": "c-input-text",
+        "name": "rows",
+        "label": "frm_item_strip_dieIdSearch_rows"
+      },
+      {
+        "ctype": "c-input-text",
+        "name": "columns",
+        "label": "frm_item_strip_dieIdSearch_columns"
+      }
+    ],
+    "buttons": [
+      {
+        "ctype": "c-tag",
+        "name": "row",
+        "label": "frm_item_strip_dieIdSearch_rows",
+        "displayMode": "rounded",
+        "style": {
+          "backgroundColor": "#f0f9eb",
+          "borderColor": "#e1f3d8",
+          "color": "#67c23a"
+        }
+      },
+      {
+        "ctype": "c-tag",
+        "name": "column",
+        "label": "frm_item_strip_dieIdSearch_columns",
+        "displayMode": "rounded",
+        "style": {
+          "backgroundColor": "#f0f9eb",
+          "borderColor": "#e1f3d8",
+          "color": "#67c23a"
+        }
+      },
+      {
+        "ctype": "c-tag",
+        "name": "total",
+        "label": "frm_item_strip_dieIdSearch_total",
+        "displayMode": "rounded",
+        "style": {
+          "backgroundColor": "#f0f9eb",
+          "borderColor": "#e1f3d8",
+          "color": "#67c23a"
+        }
+      },
+      {
+        "ctype": "c-button",
+        "content": "a_Query",
+        "type": "primary",
+        "events": {
+          "click": {
+            "actions": [
+              {
+                "actionType": "toast",
+                "args": {
+                  "message": "${t('alert_strip_map_dieIdSearch_001')}",
+                  "type": "warning"
+                },
+                "expression": "${ISEMPTY(stripId)}",
+                "stopAfterExpression": "${ISEMPTY(stripId)}"
+              },
+              {
+                "actionType": "toast",
+                "args": {
+                  "message": "${t('alert_strip_map_trace_003')}",
+                  "type": "warning"
+                },
+                "expression": "${!CHECKSTRIPIDFORMAT(stripId)}",
+                "stopAfterExpression": "${!CHECKSTRIPIDFORMAT(stripId)}"
+              },
+              {
+                "actionType": "component",
+                "componentId": "XTable",
+                "methodName": "getValue",
+                "outputVar": "tableInfo"
+              },
+              {
+                "ctype": "c-action",
+                "actionType": "ajax",
+                "api": {
+                  "atype": "restful",
+                  "method": "get",
+                  "reqData": {
+                    "stripId": "${stripId}",
+                    "rows": "${rows}",
+                    "columns": "${columns}",
+                    "start": "${(evt.data.tableInfo.currentPage-1)*evt.data.tableInfo.pageSize}",
+                    "pageSize": "${evt.data.tableInfo.pageSize}"
+                  },
+                  "url": "/api/StripMap/QueryStripMapDieIdSearch"
+                },
+                "outputVar": "stripIdInfo"
+              },
+              {
+                "actionType": "component",
+                "componentId": "pg",
+                "methodName": "setValue",
+                "dataMergeMode": "override",
+                "data": {
+                  "row": "${evt.data.stripIdInfo.data.lb_row }",
+                  "column": "${evt.data.stripIdInfo.data.lb_column}",
+                  "total": "${evt.data.stripIdInfo.data.lb_total}"
+                }
+              },
+              {
+                "actionType": "component",
+                "componentId": "XTable",
+                "methodName": "setValue",
+                "dataMergeMode": "merge",
+                "data": {
+                  "stripId": "${stripId}",
+                  "rows": "${rows}",
+                  "columns": "${columns}"
+                }
+              },
+              {
+                "actionType": "component",
+                "componentId": "XTable",
+                "methodName": "reload"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "body": [
+    {
+      "id": "XTable",
+      "name": "tableX",
+      "ctype": "c-crud",
+      "pageMode": "server",
+      "columns": [
+        {
+          "type": "index",
+          "label": "tb_menu_index",
+          "align": "center",
+          "width": 60
+        },
+        {
+          "prop": "DIE_ID",
+          "minWidth": 110,
+          "align": "center",
+          "label": "tb_strip_dieIdSearch_dieId"
+        },
+        {
+          "prop": "STRIP_ID",
+          "align": "center",
+          "minWidth": 110,
+          "label": "tb_strip_sum_stripId"
+        },
+        {
+          "prop": "LOT_ID",
+          "minWidth": 100,
+          "align": "center",
+          "label": "tb_strip_sum_lotId"
+        },
+        {
+          "prop": "STRIP_X",
+          "minWidth": 110,
+          "align": "center",
+          "label": "tb_strip_dieIdSearch_stripX"
+        },
+        {
+          "prop": "STRIP_Y",
+          "minWidth": 110,
+          "align": "center",
+          "label": "tb_strip_dieIdSearch_stripY"
+        }
+      ],
+      "dataSource": {
+        "ctype": "api",
+        "atype": "restful",
+        "method": "get",
+        "reqData": {
+          "stripId": "${stripId}",
+          "rows": "${rows}",
+          "columns": "${columns}",
+          "start": "${(currentPage-1)*pageSize}",
+          "pageSize": "${pageSize}"
+        },
+        "repFormat": {
+          "total": "${recordsTotal}",
+          "records": "${list}"
+        },
+        "trackExpression": "${currentPage},${pageSize}",
+        "url": "/api/StripMap/QueryStripMapDieIdSearch"
+      }
+    }
+  ]
+}

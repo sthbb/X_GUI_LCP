@@ -1,0 +1,294 @@
+{
+  "ctype": "c-page",
+  "id": "pg",
+  "toolbar": {
+    "ctype": "c-form",
+    "inline": true,
+    "body": [
+      {
+        "ctype": "c-input-select",
+        "label": "tb_eqp_type_kind",
+        "name": "EQP_TYPE",
+        "clearable": true,
+        "labelField": "ENUM_ID",
+        "valueField": "ENUM_VAL",
+        "rules": [
+          {
+            "required": true,
+            "message": "tb_menu_cn_modelid",
+            "trigger": "change"
+          }
+        ],
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": true,
+          "url": "/api/EqpManagement/GetAllEqpStation"
+        }
+      },
+      {
+        "ctype": "c-input-select",
+        "label": "tb_addeqp_modelid",
+        "name": "MODEL_ID",
+        "clearable": true,
+        "labelField": "MODEL_ID",
+        "valueField": "MODEL_ID",
+        "rules": [
+          {
+            "required": true,
+            "message": "tb_menu_cn_modelid",
+            "trigger": "change"
+          }
+        ],
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "trackExpression": "${EQP_TYPE}",
+          "reqData": {
+            "eqpType": "${EQP_TYPE}"
+          },
+          "repFormat": {
+            "list": "${records}"
+          },
+          "url": "/api/EqpManagement/GetAllEqpModel"
+        }
+      },
+      {
+        "ctype": "c-input-select",
+        "name": "EQP_ID",
+        "label": "frm_item_eqpId",
+        "clearable": true,
+        "labelField": "EQP_ID",
+        "valueField": "EQP_ID",
+        "rules": [
+          {
+            "required": true,
+            "message": "tb_validator_eqp_id",
+            "trigger": "change"
+          }
+        ],
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "trackExpression": "${MODEL_ID}",
+          "sendOn": "${!ISEMPTY(MODEL_ID)}",
+          "reqData": {
+            "eqpType": "${EQP_TYPE}",
+            "eqpModel": "${MODEL_ID}"
+          },
+          "repFormat": {
+            "list": "${records}"
+          },
+          "url": "/api/EqpManagement/GetAllEqpInfo"
+        }
+      },
+      {
+        "ctype": "c-input-text",
+        "name": "RECIPE_ID",
+        "label": "tb_recipe_id"
+      }
+    ],
+    "buttons": [
+      {
+        "ctype": "c-button",
+        "type": "primary",
+        "content": "a_Query",
+        "events": {
+          "click": {
+            "actions": [
+              {
+                "actionType": "toast",
+                "args": {
+                  "type": "warning",
+                  "message": "${T('tb_menu_cn_eqptype')}"
+                },
+                "expression": "${ISEMPTY(EQP_TYPE)}",
+                "stopAfterExpression": "${ISEMPTY(EQP_TYPE)}"
+              },
+              {
+                "actionType": "toast",
+                "args": {
+                  "type": "warning",
+                  "message": "${T('tb_menu_cn_modelid')}"
+                },
+                "expression": "${ISEMPTY(MODEL_ID)}",
+                "stopAfterExpression": "${ISEMPTY(MODEL_ID)}"
+              },
+              {
+                "actionType": "toast",
+                "args": {
+                  "type": "warning",
+                  "message": "${T('tb_validator_eqp_id')}"
+                },
+                "expression": "${ISEMPTY(EQP_ID)}",
+                "stopAfterExpression": "${ISEMPTY(EQP_ID)}"
+              },
+              {
+                "actionType": "component",
+                "componentId": "xTable",
+                "methodName": "setValue",
+                "dataMergeMode": "merge",
+                "data": {
+                  "recipeId": "${RECIPE_ID}",
+                  "EQP_ID": "${EQP_ID}",
+                  "MODEL_ID": "${MODEL_ID}"
+                }
+              },
+              {
+                "actionType": "component",
+                "componentId": "xTable",
+                "methodName": "reload"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "body": [
+    {
+      "ctype": "c-grid",
+      "columns": [
+        {
+          "lg": 6,
+          "md": 6,
+          "sm": 6,
+          "xs": 6,
+          "xl": 6,
+          "valign": "top",
+          "body": [
+            {
+              "id": "xTable",
+              "ctype": "c-table-tree",
+              "pageMode": "server",
+              "isDataProcessed": false,
+              "childrenKey": "RECIPE_ID",
+              "parentKey": "UPPER_RECIPE_ID",
+              "events": {
+                "rowclick": {
+                  "actions": [
+                    {
+                      "actionType": "component",
+                      "componentId": "xGrid",
+                      "methodName": "setValue",
+                      "dataMergeMode": "merge",
+                      "data": {
+                        "recipeId": "${evt.event.RECIPE_ID}",
+                        "eqpId": "${evt.event.EQP_ID}",
+                        "recipeVer": "${evt.event.RECIPE_VER}"
+                      }
+                    },
+                    {
+                      "actionType": "component",
+                      "componentId": "xGrid",
+                      "methodName": "reload"
+                    }
+                  ]
+                }
+              },
+              "columns": [
+                {
+                  "type": "index",
+                  "label": "tb_menu_index",
+                  "align": "center",
+                  "width": 60
+                },
+                {
+                  "prop": "RECIPE_ID",
+                  "align": "center",
+                  "label": "tb_recipe_id"
+                },
+                {
+                  "prop": "RECIPE_VER",
+                  "align": "center",
+                  "label": "tb_version"
+                },
+                {
+                  "prop": "LOGICAL_ID",
+                  "align": "center",
+                  "label": "LOGICAL_ID"
+                }
+              ],
+              "dataSource": {
+                "ctype": "api",
+                "atype": "restful",
+                "init": false,
+                "method": "post",
+                "reqData": {
+                  "RECIPE_ID": "${recipeId}",
+                  "EQP_ID": "${EQP_ID}",
+                  "MODEL_ID": "${MODEL_ID}",
+                  "Page": "${currentPage}",
+                  "Size": "${pageSize}"
+                },
+                "repFormat": {
+                  "records": "${data}",
+                  "total": "${total}"
+                },
+                "trackExpression": "${currentPage},${pageSize}",
+                "url": "/api/Recipe/GetRecipeDataTree"
+              }
+            }
+          ]
+        },
+        {
+          "lg": 6,
+          "md": 6,
+          "sm": 6,
+          "xs": 6,
+          "xl": 6,
+          "valign": "top",
+          "body": [
+            {
+              "id": "xGrid",
+              "ctype": "c-crud",
+              "pageMode": "server",
+              "columns": [
+                {
+                  "type": "index",
+                  "label": "tb_menu_index",
+                  "align": "center",
+                  "width": 60
+                },
+                {
+                  "prop": "RECIPE_ID",
+                  "align": "center",
+                  "label": "tb_recipe_id"
+                },
+                {
+                  "prop": "RECIPE_VER",
+                  "align": "center",
+                  "label": "tb_version"
+                },
+                {
+                  "prop": "PARA_NAME",
+                  "align": "center",
+                  "label": "tb_menu_paraname"
+                }
+              ],
+              "dataSource": {
+                "ctype": "api",
+                "atype": "restful",
+                "init": false,
+                "method": "post",
+                "reqData": {
+                  "EQP_ID": "${eqpId}",
+                  "RECIPE_ID": "${recipeId}",
+                  "RECIPE_VER": "${recipeVer}",
+                  "Page": "${currentPage}",
+                  "Size": "${pageSize}"
+                },
+                "repFormat": {
+                  "total": "${total}",
+                  "records": "${data}"
+                },
+                "trackExpression": "${currentPage},${pageSize}",
+                "url": "/api/Recipe/GetRecipePara"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

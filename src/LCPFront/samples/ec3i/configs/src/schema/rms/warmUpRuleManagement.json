@@ -1,0 +1,390 @@
+{
+  "ctype": "c-page",
+  "toolbar": {
+    "ctype": "c-form",
+    "inline": true,
+    "body": [
+      {
+        "ctype": "c-input-text",
+        "name": "ruleId",
+        "label": "tb_menu_Rule"
+      }
+    ],
+    "buttons": [
+      {
+        "ctype": "c-button",
+        "type": "primary",
+        "content": "a_Query",
+        "events": {
+          "click": {
+            "actions": [
+              {
+                "actionType": "component",
+                "componentId": "XTable",
+                "methodName": "setValue",
+                "dataMergeMode": "merge",
+                "data": {
+                  "ruleId": "${ruleId}"
+                }
+              },
+              {
+                "actionType": "component",
+                "componentId": "XTable",
+                "methodName": "reload"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "ctype": "c-button",
+        "content": "a_add",
+        "events": {
+          "click": {
+            "actions": [
+              {
+                "actionType": "dialog",
+                "dialog": {
+                  "title": "a_add",
+                  "body": [
+                    {
+                      "ctype": "c-form",
+                      "labelWidth": 100,
+                      "submitApi": {
+                        "atype": "restful",
+                        "method": "post",
+                        "url": "/api/Rms/CreateOrUpdateEqpCHRuleSpec",
+                        "reqData": {
+                          "RULE_ID": "${RULE_ID}",
+                          "IDLE_TIME": "${IDLE_TIME}",
+                          "QTY": "${QTY}",
+                          "IS_DUMMY": "${IS_DUMMY}",
+                          "IS_CHAMBER": "${IS_CHAMBER}",
+                          "EVENT_TIME": "${DATETOSTR(NOW())}"
+                        }
+                      },
+                      "body": [
+                        {
+                          "ctype": "c-input-text",
+                          "name": "RULE_ID",
+                          "label": "tb_menu_Rule",
+                          "rules": [
+                            {
+                              "required": true,
+                              "message": "Please input Activity name",
+                              "trigger": "change"
+                            }
+                          ],
+                          "clearable": true
+                        },
+                        {
+                          "ctype": "c-input-text",
+                          "name": "IDLE_TIME",
+                          "label": "tb_menu_IdleTime",
+                          "rules": [
+                            {
+                              "required": true,
+                              "message": "Please input Activity name",
+                              "trigger": "blur"
+                            }
+                          ]
+                        },
+                        {
+                          "ctype": "c-input-text",
+                          "name": "QTY",
+                          "label": "tb_menu_Qty",
+                          "rules": [
+                            {
+                              "required": true,
+                              "message": "Please input Activity name",
+                              "trigger": "blur"
+                            }
+                          ]
+                        },
+                        {
+                          "ctype": "c-radio",
+                          "name": "IS_DUMMY",
+                          "optionType": "button",
+                          "label": "tb_menu_Dum/Seaon",
+                          "options": [
+                            {
+                              "label": "Dummy",
+                              "value": true
+                            },
+                            {
+                              "label": "Season",
+                              "value": false
+                            }
+                          ],
+                          "rules": [
+                            {
+                              "required": true,
+                              "message": "Please input Activity name",
+                              "trigger": "blur"
+                            }
+                          ]
+                        },
+                        {
+                          "ctype": "c-switch",
+                          "name": "IS_CHAMBER",
+                          "label": "tb_menu_IS_CHAMBER",
+                          "rules": [
+                            {
+                              "required": true,
+                              "message": "Please input Activity name",
+                              "trigger": "blur"
+                            }
+                          ]
+                        }
+                      ],
+                      "buttons": [
+                        {
+                          "ctype": "c-action",
+                          "content": "保存",
+                          "type": "primary",
+                          "actionType": "submit",
+                          "close": true,
+                          "reload": "XTable"
+                        },
+                        {
+                          "ctype": "c-action",
+                          "actionType": "closeDialog",
+                          "content": "btn_cancel"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "body": [
+    {
+      "id": "XTable",
+      "ctype": "c-crud",
+      "pageMode": "server",
+      "columns": [
+        {
+          "type": "index",
+          "label": "tb_menu_index",
+          "align": "center",
+          "width": 60
+        },
+        {
+          "align": "center",
+          "prop": "RULE_ID",
+          "label": "tb_menu_Rule"
+        },
+        {
+          "align": "center",
+          "prop": "IDLE_TIME",
+          "label": "tb_menu_IdleTime"
+        },
+        {
+          "align": "center",
+          "prop": "RULE_ID",
+          "label": "tb_menu_Rule"
+        },
+        {
+          "align": "center",
+          "prop": "QTY",
+          "label": "tb_menu_Qty"
+        },
+        {
+          "align": "center",
+          "prop": "IS_DUMMY",
+          "label": "tb_menu_Dum/Seaon",
+          "render": [
+            {
+              "ctype": "tpl",
+              "tpl": "${IF(IS_DUMMY == 'true','Dummy','Season')}"
+            }
+          ]
+        },
+        {
+          "align": "center",
+          "prop": "IS_CHAMBER",
+          "label": "tb_menu_IS_CHAMBER",
+          "render": [
+            {
+              "ctype": "tpl",
+              "tpl": "${IF(IS_CHAMBER == 'true','是','否')}"
+            }
+          ]
+        },
+        {
+          "align": "center",
+          "prop": "Operation",
+          "label": "a_action",
+          "render": [
+            {
+              "ctype": "c-button",
+              "content": "tb_menu_edit",
+              "events": {
+                "click": {
+                  "actions": [
+                    {
+                      "actionType": "dialog",
+                      "dialog": {
+                        "title": "tb_menu_edit",
+                        "body": [
+                          {
+                            "ctype": "c-form",
+                            "labelWidth": 100,
+                            "submitApi": {
+                              "atype": "restful",
+                              "method": "post",
+                              "url": "/api/Rms/CreateOrUpdateEqpCHRuleSpec",
+                              "reqData": {
+                                "RULE_ID": "${RULE_ID}",
+                                "IDLE_TIME": "${IDLE_TIME}",
+                                "QTY": "${QTY}",
+                                "IS_DUMMY": "${IS_DUMMY}",
+                                "IS_CHAMBER": "${IS_CHAMBER}",
+                                "EVENT_TIME": "${DATETOSTR(NOW())}"
+                              }
+                            },
+                            "body": [
+                              {
+                                "ctype": "c-input-text",
+                                "name": "RULE_ID",
+                                "label": "tb_menu_Rule",
+                                "rules": [
+                                  {
+                                    "required": true,
+                                    "message": "Please input Activity name",
+                                    "trigger": "change"
+                                  }
+                                ],
+                                "clearable": true
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "IDLE_TIME",
+                                "label": "tb_menu_IdleTime",
+                                "rules": [
+                                  {
+                                    "required": true,
+                                    "message": "Please input Activity name",
+                                    "trigger": "blur"
+                                  }
+                                ]
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "QTY",
+                                "label": "tb_menu_Qty",
+                                "rules": [
+                                  {
+                                    "required": true,
+                                    "message": "Please input Activity name",
+                                    "trigger": "blur"
+                                  }
+                                ]
+                              },
+                              {
+                                "ctype": "c-radio",
+                                "name": "IS_DUMMY",
+                                "label": "tb_menu_Dum/Seaon",
+                                "optionType": "button",
+                                "options": [
+                                  {
+                                    "label": "Dummy",
+                                    "value": "true"
+                                  },
+                                  {
+                                    "label": "Season",
+                                    "value": "false"
+                                  }
+                                ],
+                                "rules": [
+                                  {
+                                    "required": true,
+                                    "message": "Please input Activity name",
+                                    "trigger": "blur"
+                                  }
+                                ]
+                              },
+                              {
+                                "ctype": "c-switch",
+                                "name": "IS_CHAMBER",
+                                "label": "tb_menu_IS_CHAMBER",
+                                "rules": [
+                                  {
+                                    "required": true,
+                                    "message": "Please input Activity name",
+                                    "trigger": "blur"
+                                  }
+                                ]
+                              }
+                            ],
+                            "buttons": [
+                              {
+                                "ctype": "c-action",
+                                "content": "保存",
+                                "type": "primary",
+                                "actionType": "submit",
+                                "close": true,
+                                "reload": "XTable"
+                              },
+                              {
+                                "ctype": "c-action",
+                                "actionType": "closeDialog",
+                                "content": "btn_cancel"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "ctype": "c-action",
+              "content": "删除",
+              "actionType": "ajax",
+              "api": {
+                "method": "post",
+                "atype": "restful",
+                "reqData": {
+                  "list": [
+                    {
+                      "RULE_ID": "${RULE_ID}"
+                    }
+                  ]
+                },
+                "url": "/api/Rms/DeleteCHRuleSpec"
+              },
+              "confirm": {
+                "message": "确认删除该数据？"
+              },
+              "reload": "XTable"
+            }
+          ]
+        }
+      ],
+      "dataSource": {
+        "ctype": "api",
+        "atype": "restful",
+        "method": "get",
+        "reqData": {
+          "RuleId": "${ruleId}",
+          "Page": "${currentPage}",
+          "Size": "${pageSize}"
+        },
+        "repFormat": {
+          "total": "${data.total}",
+          "records": "${data.data}"
+        },
+        "trackExpression": "${currentPage},${pageSize}",
+        "url": "/api/Rms/GetAllEqpCHRulesSpec"
+      }
+    }
+  ]
+}

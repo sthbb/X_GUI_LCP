@@ -1,0 +1,300 @@
+{
+  "id": "pg",
+  "ctype": "c-page",
+  "toolbar": [
+    {
+      "ctype": "c-form",
+      "labelWidth": 94,
+      "inline": true,
+      "body": [
+        {
+          "ctype": "c-input-text",
+          "name": "substrateId",
+          "label": "tb_strip_dieTrace_substrateId"
+        },
+        {
+          "ctype": "c-button-toolbar",
+          "body": [
+            {
+              "ctype": "c-button",
+              "content": "a_Query",
+              "type": "primary",
+              "events": {
+                "click": {
+                  "actions": [
+                    {
+                      "actionType": "component",
+                      "componentId": "stripMapEditOriginMap",
+                      "methodName": "setValue",
+                      "dataMergeMode": "override",
+                      "data": {
+                        "stripMapData": {
+                          "stripId": "",
+                          "cellGrades": "",
+                          "row": "",
+                          "column": "",
+                          "block": "",
+                          "goodCode": "0",
+                          "colormapping": {
+                            "0": "FFFF00",
+                            "1": "0000FF",
+                            "R": "FF0000"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "actionType": "toast",
+                      "args": {
+                        "message": "${t('title_strip_edit_07')}",
+                        "type": "warning"
+                      },
+                      "expression": "${ISEMPTY(substrateId)}",
+                      "stopAfterExpression": "${ISEMPTY(substrateId)}"
+                    },
+                    {
+                      "ctype": "c-action",
+                      "actionType": "ajax",
+                      "api": {
+                        "atype": "restful",
+                        "reqData": {
+                          "stripId": "${substrateId}"
+                        },
+                        "url": "/api/StripMap/GetStripMapByStripId"
+                      },
+                      "outputVar": "stripInfo"
+                    },
+                    {
+                      "stopExpression": "${ISEMPTY(evt.data.stripInfo.data.map)}",
+                      "actionType": "component",
+                      "componentId": "stripMapEditOriginMap",
+                      "methodName": "setValue",
+                      "dataMergeMode": "override",
+                      "data": {
+                        "stripMapData": {
+                          "stripId": "${evt.data.stripInfo.data.map[0].STRIP_ID}",
+                          "cellGrades": "${evt.data.stripInfo.data.map[0].CELL_GRADES}",
+                          "row": "${evt.data.stripInfo.data.map[0].ROWS}",
+                          "column": "${evt.data.stripInfo.data.map[0].COLUMNS}",
+                          "block": "${evt.data.stripInfo.data.map[0].BLOCK}",
+                          "goodCode": "0",
+                          "colormapping": {
+                            "0": "FFFF00",
+                            "1": "0000FF",
+                            "R": "FF0000"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "actionType": "component",
+                      "componentId": "pg",
+                      "methodName": "setValue",
+                      "dataMergeMode": "merge",
+                      "data": {
+                        "originalStripMapData": "${evt.data.stripInfo.data.map[0]}"
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ctype": "tpl",
+          "tpl": "<br>"
+        },
+        {
+          "ctype": "c-flex",
+          "justify": "space-between",
+          "alignItems": "center",
+          "items": [
+            {
+              "body": [
+                {
+                  "ctype": "c-input-select",
+                  "name": "defectCode",
+                  "label": "Defect Code",
+                  "options": [
+                    {
+                      "label": "DUMMY",
+                      "value": "0"
+                    },
+                    {
+                      "label": "REJECT",
+                      "value": "R"
+                    },
+                    {
+                      "label": "X-OUT",
+                      "value": "1"
+                    }
+                  ]
+                },
+                {
+                  "ctype": "c-button-toolbar",
+                  "body": [
+                    {
+                      "ctype": "c-button",
+                      "content": "frm_item_strip_edit_mdf",
+                      "events": {
+                        "click": {
+                          "actions": [
+                            {
+                              "actionType": "component",
+                              "componentId": "stripMapEditOriginMap",
+                              "methodName": "ConfigUpdate",
+                              "args": {
+                                "code": "${defectCode}"
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "ctype": "c-button",
+                      "content": "frm_item_strip_edit_mdfAll",
+                      "events": {
+                        "click": {
+                          "actions": [
+                            {
+                              "actionType": "component",
+                              "componentId": "stripMapEditOriginMap",
+                              "methodName": "ConfigUpdateAll",
+                              "args": {
+                                "code": "${defectCode}"
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "ctype": "c-button",
+                      "content": "frm_item_strip_edit_restore",
+                      "events": {
+                        "click": {
+                          "actions": [
+                            {
+                              "actionType": "component",
+                              "componentId": "stripMapEditOriginMap",
+                              "methodName": "configRestore"
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "ctype": "c-button",
+                      "content": "frm_item_strip_edit_save",
+                      "events": {
+                        "click": {
+                          "actions": [
+                            {
+                              "actionType": "component",
+                              "componentId": "stripMapEditOriginMap",
+                              "methodName": "ConfigSave",
+                              "outputVar": "newStripInfo"
+                            },
+                            {
+                              "ctype": "c-action",
+                              "actionType": "ajax",
+                              "confirm": {
+                                "message": "确认修改数据？"
+                              },
+                              "api": {
+                                "method": "post",
+                                "atype": "restful",
+                                "reqData": {
+                                  "STRIP_ID": "${substrateId}",
+                                  "CELL_GRADES": "${evt.data.newStripInfo}",
+                                  "CURR_PASS": "${originalStripMapData.CURR_PASS}",
+                                  "TOTAL_PASS": "${originalStripMapData.TOTAL_PASS}",
+                                  "ROWS": "${originalStripMapData.ROWS}",
+                                  "COLUMNS": "${originalStripMapData.COLUMNS}",
+                                  "BLOCK": "${originalStripMapData.BLOCK}"
+                                },
+                                "url": "/api/StripMap/UpdateStripMapByFileName"
+                              }
+                            },
+                            {
+                              "ctype": "c-action",
+                              "actionType": "ajax",
+                              "api": {
+                                "atype": "restful",
+                                "reqData": {
+                                  "stripId": "${substrateId}"
+                                },
+                                "url": "/api/StripMap/GetStripMapByStripId"
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "className": "flex-box m-b-20",
+              "body": [
+                {
+                  "ctype": "c-tag",
+                  "name": "tag1",
+                  "displayMode": "status",
+                  "defaultValue": "DUMMY",
+                  "style": {
+                    "height": "30px",
+                    "line-height": "30px",
+                    "border": "1px solid black",
+                    "margin-right": "5px",
+                    "background-color": "yellow"
+                  }
+                },
+                {
+                  "ctype": "c-tag",
+                  "name": "tag2",
+                  "displayMode": "status",
+                  "defaultValue": "REJECT",
+                  "style": {
+                    "height": "30px",
+                    "line-height": "30px",
+                    "border": "1px solid black",
+                    "margin-right": "5px",
+                    "background-color": "red"
+                  }
+                },
+                {
+                  "ctype": "c-tag",
+                  "name": "tag3",
+                  "displayMode": "status",
+                  "defaultValue": "X-OUT",
+                  "style": {
+                    "height": "30px",
+                    "line-height": "30px",
+                    "border": "1px solid black",
+                    "background-color": "#1e90ff"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "body": [
+    {
+      "id": "stripMapEditOriginMap",
+      "ctype": "c-strip",
+      "name": "stripMapEditOriginMap",
+      "ww": 20,
+      "hh": 20,
+      "gap": 2,
+      "isShowGoldEdge": true,
+      "isCross": false
+    }
+  ]
+}

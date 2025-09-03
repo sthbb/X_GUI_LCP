@@ -1,0 +1,297 @@
+{
+  "ctype": "c-page",
+  "data": {
+    "lotId": "AHX2219M026.003",
+    "dateRange": ["2020-01-01 00:00:00", "2023-12-31 00:00:00"]
+  },
+  "toolbar": {
+    "ctype": "c-form",
+    "inline": true,
+    "labelWidth": 90,
+    "body": [
+      {
+        "ctype": "c-input-text",
+        "name": "lotId",
+        "label": "frm_item_strip_modifyRecords_lotId"
+      },
+      {
+        "ctype": "c-input-select",
+        "name": "isDeleted",
+        "label": "frm_item_strip_delete_isDeleted",
+        "labelField": "label",
+        "valueField": "value",
+        "defaultValue": "N",
+        "options": [
+          {
+            "label": "Y",
+            "value": "Y"
+          },
+          {
+            "label": "N",
+            "value": "N"
+          }
+        ],
+        "events": {
+          "change": {
+            "actions": [
+              {
+                "actionType": "component",
+                "componentId": "XTable",
+                "methodName": "setValue",
+                "dataMergeMode": "merge",
+                "data": {
+                  "isDeleted": "${isDeleted}",
+                  "EVENT_TIME_START": "${IF(isDeleted == 'Y',DATETOSTR(SPLIT(dateRange,',')[0]),-1)}",
+                  "EVENT_TIME_END": "${IF(isDeleted == 'Y',DATETOSTR(SPLIT(dateRange,',')[1]),-1)}"
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "ctype": "c-datetime-select",
+        "name": "dateRange",
+        "label": "frm_item_strip_original_dateRange",
+        "visible": "${isDeleted == 'Y'}",
+        "dateMode": "datetimerange"
+      }
+    ],
+    "buttons": [
+      {
+        "ctype": "c-button",
+        "content": "a_Query",
+        "type": "primary",
+        "events": {
+          "click": {
+            "actions": [
+              {
+                "actionType": "component",
+                "componentId": "XTable",
+                "methodName": "setValue",
+                "dataMergeMode": "merge",
+                "data": {
+                  "lotId": "${lotId}",
+                  "isDeleted": "${isDeleted}",
+                  "EVENT_TIME_START": "${IF(isDeleted == 'Y',DATETOSTR(SPLIT(dateRange,',')[0]),-1)}",
+                  "EVENT_TIME_END": "${IF(isDeleted == 'Y',DATETOSTR(SPLIT(dateRange,',')[1]),-1)}"
+                }
+              },
+              {
+                "actionType": "component",
+                "expression": true,
+                "componentId": "XTable",
+                "methodName": "reload"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "ctype": "c-button",
+        "visible": "${isDeleted == 'N'}",
+        "content": "btn_multi_delete",
+        "events": {
+          "click": {
+            "actions": [
+              {
+                "actionType": "component",
+                "componentId": "XTable",
+                "methodName": "getSelectionRows",
+                "outputVar": "selectedRow"
+              },
+              {
+                "ctype": "c-action",
+                "actionType": "ajax",
+                "confirm": {
+                  "message": "确认删除该数据？"
+                },
+                "api": {
+                  "method": "post",
+                  "atype": "restful",
+                  "sendOn": true,
+                  "reqData": "${evt.data.selectedRow}",
+                  "url": "/api/StripMap/MultipleDeleteStrip"
+                },
+                "reload": "XTable"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "ctype": "c-button",
+        "visible": "${isDeleted == 'Y'}",
+        "content": "btn_multi_restore",
+        "events": {
+          "click": {
+            "actions": [
+              {
+                "actionType": "component",
+                "componentId": "XTable",
+                "methodName": "getSelectionRows",
+                "outputVar": "selectedRow"
+              },
+              {
+                "ctype": "c-action",
+                "actionType": "ajax",
+                "confirm": {
+                  "message": "确认还原该数据？"
+                },
+                "api": {
+                  "method": "post",
+                  "atype": "restful",
+                  "reqData": "${evt.data.selectedRow}",
+                  "url": "/api/StripMap/MultipleRestoreStrip"
+                },
+                "reload": "XTable"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "body": [
+    {
+      "id": "XTable",
+      "ctype": "c-crud",
+      "pageMode": "server",
+      "columns": [
+        {
+          "type": "selection",
+          "align": "center"
+        },
+        {
+          "type": "index",
+          "label": "tb_menu_index",
+          "align": "center",
+          "width": 60
+        },
+        {
+          "prop": "STRIP_ID",
+          "label": "tb_strip_sum_stripId"
+        },
+        {
+          "prop": "LOT_ID",
+          "label": "tb_strip_sum_lotId"
+        },
+        {
+          "prop": "EQP_ID",
+          "label": "tb_strip_sum_eqpId"
+        },
+        {
+          "prop": "GOOD_QTY",
+          "label": "tb_strip_sum_goodQty"
+        },
+        {
+          "prop": "DUMMY_QTY",
+          "label": "tb_strip_sum_dummyQty"
+        },
+        {
+          "prop": "REJECT_QTY",
+          "label": "tb_strip_sum_ngQty"
+        },
+        {
+          "prop": "X_OUT_QTY",
+          "label": "tb_strip_sum_xOutQty"
+        },
+        {
+          "prop": "CURR_PASS",
+          "label": "tb_strip_sum_currPass"
+        },
+        {
+          "prop": "TOTAL_PASS",
+          "label": "tb_strip_sum_totalPass"
+        },
+        {
+          "prop": "EQP_TYPE",
+          "label": "tb_strip_sum_currStation"
+        },
+        {
+          "prop": "EVENT_USER",
+          "label": "tb_strip_sum_eventUser"
+        },
+        {
+          "prop": "EVENT_NAME",
+          "label": "tb_strip_sum_eventName"
+        },
+        {
+          "prop": "EVENT_TIME",
+          "label": "tb_strip_sum_eventTime"
+        },
+        {
+          "prop": "Operation",
+          "label": "a_action",
+          "width": 180,
+          "fixed": "left",
+          "render": [
+            {
+              "ctype": "tpl",
+              "tpl": "${isDeleted}111"
+            },
+            {
+              "ctype": "c-action",
+              "content": "删除",
+              "visible": "${isDeleted !== 'Y'}",
+              "actionType": "ajax",
+              "confirm": {
+                "message": "确认删除该数据？"
+              },
+              "api": {
+                "method": "post",
+                "atype": "restful",
+                "reqData": {
+                  "STRIP_ID": "${STRIP_ID}"
+                },
+                "url": "/api/StripMap/DeleteStripMap"
+              },
+              "reload": "XTable"
+            },
+            {
+              "ctype": "tpl",
+              "tpl": "${isDeleted == 'Y'}"
+            },
+            {
+              "ctype": "c-action",
+              "content": "还原",
+              "visible": "${isDeleted == 'Y'}",
+              "actionType": "ajax",
+              "confirm": {
+                "message": "确认还原该数据？"
+              },
+              "api": {
+                "method": "post",
+                "atype": "restful",
+                "reqData": {
+                  "STRIP_ID": "${STRIP_ID}"
+                },
+                "url": "http://localhost:500/api/StripMap/RestoreStripMap"
+              },
+              "reload": "XTable"
+            }
+          ]
+        }
+      ],
+      "dataSource": {
+        "ctype": "api",
+        "atype": "restful",
+        "init": true,
+        "method": "post",
+        "reqData": {
+          "LOT_ID": "${lotId}",
+          "PAGE_SIZE": "${pageSize}",
+          "START": "${currentPage}",
+          "EVENT_TIME_END": "${EVENT_TIME_END}",
+          "EVENT_TIME_START": "${EVENT_TIME_START}"
+        },
+        "repFormat": {
+          "total": "${recordsTotal}",
+          "records": "${list}"
+        },
+        "trackExpression": "${currentPage},${pageSize}",
+        "url": "/api/StripMap/${IF(isDeleted == 'Y','QueryStripMapDeleteY','QueryStripMapDelete')}"
+      }
+    }
+  ]
+}

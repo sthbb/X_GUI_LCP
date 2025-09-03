@@ -1,0 +1,8 @@
+<svg width="50" height="50" xmlns="http://www.w3.org/2000/svg">
+ <g>
+  <rect height="50" width="50" y="0" x="0" stroke-width="1" fill="#ffffff" fill-opacity="0"  stroke="#bbbbbb" stroke-dasharray="6px" id="svg_2"/>
+  <rect fill= "#eeeeee" stroke="#cccccc" x="40" y="0" width="5" height="25" id="svg_1"/>
+  <rect fill= "#eeeeee" stroke="#cccccc" x="45" y="25" width="5" height="25" id="svg_3"/>
+ </g>
+
+</svg>

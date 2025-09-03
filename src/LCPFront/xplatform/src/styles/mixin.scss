@@ -1,0 +1,53 @@
+@mixin clearfix {
+  &:after {
+    content: "";
+    display: table;
+    clear: both;
+  }
+}
+
+@mixin scrollBar {
+  &::-webkit-scrollbar-track-piece {
+    background: #d3dce6;
+  }
+
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: #99a9bf;
+    border-radius: 20px;
+  }
+}
+
+@mixin relative {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+// 定义表格高度
+$row-height: 50px;
+@function ignore-height($row) {
+  @return $row * $row-height + 220px;
+}
+//$values...
+@mixin vxe-table-body-height($vxform-row-1,$vxform-row-2,$vxform-row-3,$vxform-row-4,$vxform-row-5,$default-row){  
+  height: calc(100vh - #{ignore-height($default-row)});
+  @media (min-width: $vxform-row-5) {
+    height: calc(100vh - #{ignore-height(5)}); 
+  }
+  @media (min-width: $vxform-row-4) {
+    height: calc(100vh - #{ignore-height(4)}); 
+  }
+  @media (min-width: $vxform-row-3) {
+    height: calc(100vh - #{ignore-height(3)}); 
+  }
+  @media (min-width: $vxform-row-2) {
+    height: calc(100vh - #{ignore-height(2)}); 
+  }
+  @media (min-width: $vxform-row-1) {
+    height: calc(100vh - #{ignore-height(1)}); 
+  }
+}

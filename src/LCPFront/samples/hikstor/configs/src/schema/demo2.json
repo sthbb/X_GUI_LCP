@@ -1,0 +1,568 @@
+{
+  "ctype": "c-page",
+  "toolbar": {
+    "ctype": "c-form",
+    "componentId": "GridDevice",
+    "initApi": {
+      "atype": "restful",
+      "method": "get",
+      "init": true,
+      "url": "/api/EqpManagement/GetAllEqpModel?tt=1",
+      "reqData": {
+        "test": 1
+      }
+    },
+    "submitApi": {
+      "atype": "restful",
+      "method": "get",
+      "url": "/api/EqpManagement/GetAllEqpModel",
+      "reqData": {
+        "test": 1
+      }
+    },
+    "inline": true,
+    "body": [
+      {
+        "ctype": "tpl",
+        "tpl": "${route.query.test}--${curUser.expires}"
+      },
+      {
+        "ctype": "c-input-fileid",
+        "label": "TestInputFile",
+        "name": "TestInputFile",
+        "generateRule": "${DATETOSTR(NOW(),'yyyy-MM-DD HH:mm:ss')}"
+      },
+      {
+        "ctype": "c-input-select",
+        "label": "tb_eqp_type_kind",
+        "name": "EQP_TYPE",
+        "defaultValue": "${route.query.test}",
+        "rules": [
+          {
+            "required": true,
+            "message": "Please input Activity name",
+            "trigger": "blur",
+            "disabled": "${ISEMPTY(EQP_TYPE)}"
+          }
+        ],
+        "clearable": true,
+        "labelField": "ENUM_VAL",
+        "valueField": "ENUM_VAL",
+        "events": {
+          "change": {
+            "actions": [
+              {
+                "ctype": "c-action",
+                "actionType": "ajax",
+                "api": {
+                  "atype": "restful",
+                  "url": "/api/EqpManagement/GetAllEqpModel6666666666"
+                }
+              }
+            ]
+          }
+        },
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": true,
+          "sendOn": false,
+          "repFormat": {
+            "list": "${list}"
+          },
+          "url": "/api/EqpManagement/GetAllEqpStation"
+        }
+      },
+      {
+        "ctype": "c-input-select",
+        "label": "tb_model_id",
+        "name": "MODEL_ID",
+        "clearable": true,
+        "labelField": "MODEL_ID",
+        "valueField": "MODEL_ID",
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": false,
+          "sendOn": true,
+          "reqData": {
+            "eqpType": "${IF(ISEMPTY(EQP_TYPE),-1,EQP_TYPE)}"
+          },
+          "repFormat": {
+            "list": "${list}"
+          },
+          "trackExpression": "${EQP_TYPE}",
+          "url": "/api/EqpManagement/GetAllEqpModel"
+        }
+      }
+    ],
+    "buttons": [
+      {
+        "ctype": "c-button",
+        "content": "a_Query",
+        "type": "primary",
+        "events": {
+          "click": {
+            "actions": [
+              {
+                "actionType": "component",
+                "componentId": "GridDevice",
+                "methodName": "setValue",
+                "data": {
+                  "EQP_TYPE": "${EQP_TYPE}",
+                  "MODEL_ID": "${MODEL_ID}"
+                }
+              },
+              {
+                "actionType": "component",
+                "componentId": "GridDevice",
+                "methodName": "reload"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "ctype": "c-action",
+        "actionType": "reset",
+        "content": "重置按钮Test"
+      },
+      {
+        "ctype": "c-button",
+        "content": "测试submit2",
+        "actionType": "submit",
+        "reload": "GridDevice"
+      },
+      {
+        "ctype": "c-action",
+        "actionType": "submit",
+        "content": "查询简化写法1"
+      },
+      {
+        "ctype": "c-action",
+        "actionType": "ajax",
+        "content": "测试ajax请求",
+        "api": {
+          "atype": "restful",
+          "url": "/api/EqpManagement/GetAllEqpModel",
+          "reqData": {
+            "eqpType": "${EQP_TYPE}"
+          }
+        },
+        "confirm": {
+          "message": "测试确认？"
+        }
+      },
+      {
+        "ctype": "c-action",
+        "actionType": "broadcast",
+        "content": "测试broadcast",
+        "eventName": "broadcast_1",
+        "srcData": {
+          "test": 123
+        }
+      },
+      {
+        "ctype": "c-button",
+        "componentId": "GridDevice",
+        "content": "查询简化写法2",
+        "events": {
+          "click": {
+            "actions": [
+              {
+                "actionType": "submit",
+                "componentId": "GridDevice"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "ctype": "c-button",
+        "content": "getSelectionRows",
+        "events": {
+          "click": {
+            "actions": [
+              {
+                "actionType": "component",
+                "componentId": "GridDevice",
+                "methodName": "getSelectionRows",
+                "outputVar": "test"
+              },
+              {
+                "actionType": "toast",
+                "args": "${evt.data.test | json}"
+              },
+              {
+                "actionType": "script",
+                "args": {
+                  "script": "alert('TEST')"
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "ctype": "c-button",
+        "content": "mu_eqp_config",
+        "events": {
+          "click": {
+            "actions": [
+              {
+                "actionType": "component",
+                "componentId": "GridDevice",
+                "methodName": "getSelections"
+              },
+              {
+                "actionType": "dialog",
+                "dialog": {
+                  "id": "dg1",
+                  "title": "设备配置信息",
+                  "body": {
+                    "ctype": "c-form",
+                    "body": [
+                      {
+                        "ctype": "c-crud",
+                        "dataSource": {
+                          "ctype": "api",
+                          "atype": "restful",
+                          "init": true,
+                          "method": "get",
+                          "url": "/api/EqpManagement/GetAllEqpConfig?eqpId=-1"
+                        },
+                        "events": {
+                          "rowdbclick": {
+                            "actions": [
+                              {
+                                "actionType": "dialog",
+                                "dialog": {
+                                  "title": "test",
+                                  "body": {
+                                    "ctype": "tpl",
+                                    "tpl": "test"
+                                  }
+                                }
+                              },
+                              {
+                                "actionType": "toast",
+                                "args": "666"
+                              },
+                              {
+                                "actionType": "toast",
+                                "args": "888"
+                              }
+                            ]
+                          },
+                          "rowclick": {
+                            "actions": [
+                              {
+                                "actionType": "toast",
+                                "args": "666"
+                              }
+                            ]
+                          }
+                        },
+                        "columns": [
+                          {
+                            "prop": "EQP_ID",
+                            "label": "设备编号"
+                          },
+                          {
+                            "prop": "EQP_OBJ_ID",
+                            "label": "设备对象编号"
+                          },
+                          {
+                            "prop": "MODEL_ID",
+                            "label": "设备型号"
+                          },
+                          {
+                            "prop": "EQP_TYPE",
+                            "label": "设备工站"
+                          },
+                          {
+                            "prop": "UPPER_EQP_ID",
+                            "label": "上游设备编号"
+                          },
+                          {
+                            "prop": "UPPER_EQP_OBJ_ID",
+                            "label": "上游设备对象编号"
+                          },
+                          {
+                            "prop": "FAC_ID",
+                            "label": "工厂编号"
+                          },
+                          {
+                            "prop": "AREA_ID",
+                            "label": "区域编号"
+                          }
+                        ]
+                      },
+                      {
+                        "ctype": "c-action",
+                        "actionType": "submit",
+                        "content": "Test Close",
+                        "close": true,
+                        "reload": "GridDevice",
+                        "feedback": "成功"
+                      },
+                      {
+                        "ctype": "c-action",
+                        "actionType": "closeDialog",
+                        "content": "Cancel"
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "data": {
+    "rows": [
+      {
+        "EQP_ID": 1,
+        "EQP_OBJ_ID": 2
+      }
+    ]
+  },
+  "body": [
+    {
+      "ctype": "c-table",
+      "source": "${rows}",
+      "events": {
+        "rowdbclick": {
+          "actions": [
+            {
+              "actionType": "script",
+              "args": {
+                "script": "doAction({'actionType':'toast',args:'${evt.event.EQP_OBJ_ID}'})"
+              }
+            },
+            {
+              "actionType": "dialog",
+              "dialog": {
+                "title": "test",
+                "body": [
+                  {
+                    "ctype": "c-form",
+                    "body": [
+                      {
+                        "ctype": "tpl",
+                        "tpl": "test-${evt.event.EQP_OBJ_ID}"
+                      },
+                      {
+                        "ctype": "custom-widget"
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "actionType": "toast",
+              "args": "888-${evt | json}"
+            }
+          ]
+        }
+      },
+      "columns": [
+        {
+          "prop": "EQP_ID",
+          "label": "tb_eqp_id"
+        },
+        {
+          "prop": "EQP_OBJ_ID",
+          "label": "tb_eqp_obj_id"
+        },
+        {
+          "prop": "EQP_OBJ_ID",
+          "label": "tb_eqp_obj_id",
+          "render": {
+            "ctype": "c-action",
+            "content": "查看",
+            "actionType": "dialog",
+            "dialog": {
+              "title": "测试数据域",
+              "data": {
+                "abc": "${EQP_ID}",
+                "&": "$$"
+              },
+              "body": [
+                {
+                  "ctype": "c-input-text",
+                  "name": "EQP_ID"
+                },
+                {
+                  "ctype": "c-input-text",
+                  "name": "abc"
+                },
+                {
+                  "ctype": "c-action",
+                  "content": "再弹一个",
+                  "actionType": "dialog",
+                  "dialog": {
+                    "title": "测试数据域",
+                    "body": {
+                      "ctype": "c-input-text",
+                      "name": "EQP_ID"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "GridDevice",
+      "ctype": "c-crud",
+      "pageMode": "client",
+      "sortable": true,
+      "events": {
+        "broadcast_1": {
+          "actions": [
+            {
+              "ctype": "c-action",
+              "actionType": "ajax",
+              "content": "测试ajax请求",
+              "api": {
+                "atype": "restful",
+                "url": "/api/EqpManagement/GetAllEqpModel"
+              }
+            }
+          ]
+        },
+        "rowclick": {
+          "actions": [
+            {
+              "actionType": "toast",
+              "args": "${evt.event | json}"
+            }
+          ]
+        }
+      },
+      "columns": [
+        {
+          "type": "selection",
+          "align": "center"
+        },
+        {
+          "type": "index",
+          "label": "tb_menu_index",
+          "align": "center",
+          "width": 60
+        },
+        {
+          "prop": "EQP_ID",
+          "label": "tb_eqp_id"
+        },
+        {
+          "prop": "EQP_OBJ_ID",
+          "label": "tb_eqp_obj_id"
+        },
+        {
+          "prop": "MODEL_ID",
+          "label": "tb_eqp_type_num"
+        },
+        {
+          "prop": "EQP_TYPE",
+          "label": "tb_eqp_type_kind"
+        },
+        {
+          "prop": "UPPER_EQP_ID",
+          "label": "tb_upper_eqp_id"
+        },
+        {
+          "prop": "UPPER_EQP_OBJ_ID",
+          "label": "tb_upper_eqp_obj_id"
+        },
+        {
+          "prop": "FAC_ID",
+          "label": "FactoryId"
+        },
+        {
+          "prop": "AREA_ID",
+          "label": "tb_area_id"
+        },
+        {
+          "prop": "Operation",
+          "label": "tb_operation",
+          "render": [
+            {
+              "ctype": "c-action",
+              "actionType": "ajax",
+              "content": "测试ajax请求",
+              "api": {
+                "url": "/api/EqpManagement/GetAllEqpModel",
+                "method": "post",
+                "atype": "restful",
+                "reqData": {
+                  "test": "${EQP_ID}-1"
+                }
+              },
+              "confirm": {
+                "message": "测试确认？"
+              }
+            },
+            {
+              "ctype": "c-action",
+              "content": "查看",
+              "actionType": "dialog",
+              "dialog": {
+                "title": "测试数据域",
+                "data": {
+                  "abc": "${EQP_ID}"
+                },
+                "body": [
+                  {
+                    "ctype": "c-input-text",
+                    "name": "EQP_ID"
+                  },
+                  {
+                    "ctype": "c-input-text",
+                    "name": "abc"
+                  },
+                  {
+                    "ctype": "c-action",
+                    "content": "再弹一个",
+                    "actionType": "dialog",
+                    "dialog": {
+                      "title": "测试数据域",
+                      "body": {
+                        "ctype": "c-input-text",
+                        "name": "EQP_ID"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "dataSource": {
+        "ctype": "api",
+        "atype": "restful",
+        "init": false,
+        "autoRefresh": false,
+        "method": "get",
+        "reqData": {
+          "eqpType": "${EQP_TYPE}",
+          "eqpModel": "${MODEL_ID}",
+          "currentPage": "${currentPage}",
+          "pageSize": "${pageSize}"
+        },
+        "repFormat": {
+          "records": "${list}"
+        },
+        "trackExpression": "${currentPage},${pageSize}",
+        "url": "/api/EqpManagement/GetAllEqpInfo"
+      }
+    }
+  ]
+}

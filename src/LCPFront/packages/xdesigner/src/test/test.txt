@@ -1,0 +1,131 @@
+
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+import Vue from 'vue'
+
+declare module 'vue/types/vue' {
+  type LeiviiTransMsg = (/** 国际化code */code: string) => string
+
+  interface Vue {
+    /** 国际化 */
+    $transMsg: LeiviiTransMsg
+  }
+}
+
+declare module 'vue/types/options' {
+  interface LeiviiOptions {
+    /** 组件中文名 */
+    name: string
+    /** 父容器列表 */
+    parents?: string[]
+    /** 组名 */
+    groups?: string[]
+    /** 包含子节点列表 */
+    children?: string[]
+    /** 事件列表 */
+    events?: {
+      /** 事件名 */
+      [key: string]: string
+    }
+  }
+  interface SelectOptions {
+    /** 键 */
+    label: string
+    /** 值 */
+    value: any
+  }
+  interface ComponentOptions<V extends Vue> {
+    /** 组件配置 */
+    options?: LeiviiOptions
+  }
+
+  interface PropOptions<T=any> {
+    /** 类型 */
+    type?: PropType<T>
+    /** 必填 */
+    required?: boolean
+    /** 默认值 */
+    default?: T | null | undefined | (() => T | null | undefined);
+    /** 标题 */
+    label?: string
+    /** 值的可选项 */
+    options?: SelectOptions[]
+    /** 属性值禁止编辑，如 '{{type}} = dict' */
+    disabled?: string | boolean
+    /** 显示条件表达式，如 '{{type}} = dict' */
+    visible?: string | boolean
+    /** 指定属性编辑类 */
+    clazz?: string | object
+    /** 指定数组元素编辑类 */
+    itemClazz?: string
+    /** 指定对象值的编辑类 */
+    valueClazz?: string
+    /** 是否支持表达式 */
+    isExpression?: boolean
+    /** 是否显示到对象标题 */
+    title?: boolean
+  }
+}

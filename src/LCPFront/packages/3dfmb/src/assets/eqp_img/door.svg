@@ -1,0 +1,9 @@
+<svg width="51" height="51" xmlns="http://www.w3.org/2000/svg">
+ <g>
+  <title>Layer 0</title>
+  <line fill="none" x1="0" y1="0" x2="0" y2="50" id="svg_9" stroke-linejoin="undefined" stroke-linecap="undefined" stroke="#000"/>
+  <line fill="none" stroke="#000" x1="0" y1="50" x2="50" y2="50" id="svg_10" stroke-linejoin="undefined" stroke-linecap="undefined"/>
+  <path d="m0,0a50,50 0 0 1 50,50" fill="none" stroke="black" stroke-width="1" stroke-dasharray="6px" id="svg_1"/>
+ </g>
+
+</svg>

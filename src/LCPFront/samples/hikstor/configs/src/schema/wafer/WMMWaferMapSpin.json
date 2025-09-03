@@ -1,0 +1,187 @@
+{
+  "ctype": "c-page",
+  "id": "waferMapSpin",
+  "toolbar": [
+    {
+      "ctype": "c-form",
+      "inline": true,
+      "body": [
+        {
+          "ctype": "c-input-text",
+          "label": "frm_item_wafer_history_waferId",
+          "name": "WaferId",
+          "defaultValue": "WGRYN011ESE3"
+        },
+        {
+          "ctype": "c-input-text",
+          "label": "frm_item_wafer_history_custId",
+          "name": "CustId",
+          "defaultValue": "S0001"
+        }
+      ],
+      "buttons": [
+        {
+          "ctype": "c-button",
+          "content": "a_Query",
+          "type": "primary",
+          "events": {
+            "click": {
+              "actions": [
+                {
+                  "ctype": "c-action",
+                  "actionType": "ajax",
+                  "api": {
+                    "atype": "restful",
+                    "method": "get",
+                    "reqData": {
+                      "waferId": "${WaferId}",
+                      "custId": "${CustId}"
+                    },
+                    "url": "/api/WaferMap/GetWaferMapTopnew"
+                  },
+                  "outputVar": "allWaferData"
+                },
+                {
+                  "actionType": "component",
+                  "componentId": "waferMapSpin",
+                  "methodName": "setValue",
+                  "dataMergeMode": "merge",
+                  "data": {
+                    "myWaferMapData": {
+                      "waferid": "${evt.data.allWaferData.data.list[0].WAFER_ID}",
+                      "row": "${evt.data.allWaferData.data.list[0].ROWCT}",
+                      "column": "${evt.data.allWaferData.data.list[0].COLCT}",
+                      "sourceText": "${evt.data.allWaferData.data.list[0].BIN_LIST}",
+                      "goodBin": "${SPLIT(evt.data.allWaferData.data.waferGoodCode,'')}"
+                    }
+                  }
+                },
+                {
+                  "actionType": "component",
+                  "componentId": "waferMap",
+                  "methodName": "setValue",
+                  "dataMergeMode": "merge",
+                  "data": {
+                    "waferMapData": "${myWaferMapData}"
+                  }
+                },
+                {
+                  "actionType": "component",
+                  "componentId": "goodCodeSelect",
+                  "methodName": "setOptions",
+                  "dataMergeMode": "merge",
+                  "args": {
+                    "opts": "${ARRAYMAP(evt.data.allWaferData.data.lstCodes, item => {label:item,value:item})}"
+                  }
+                },
+                {
+                  "actionType": "component",
+                  "componentId": "displayForm",
+                  "methodName": "setValue",
+                  "dataMergeMode": "merge",
+                  "data": {
+                    "WAFER_ID": "${evt.data.allWaferData.data.list[0].WAFER_ID}",
+                    "CUST_ID": "${evt.data.allWaferData.data.list[0].CUST_ID}",
+                    "EQP_ID": "${evt.data.allWaferData.data.list[0].EQP_ID}",
+                    "FNLOC": "${evt.data.allWaferData.data.list[0].FNLOC}",
+                    "ROWCT": "${evt.data.allWaferData.data.list[0].ROWCT}",
+                    "COLCT": "${evt.data.allWaferData.data.list[0].COLCT}",
+                    "PRDCT": "${evt.data.allWaferData.data.list[0].PRDCT}",
+                    "LOT_ID": "${evt.data.allWaferData.data.list[0].LOT_ID}",
+                    "DEVICE_ID": "${evt.data.allWaferData.data.list[0].DEVICE_ID}",
+                    "MAPFILE_ID": "${evt.data.allWaferData.data.list[0].MAPFILE_ID}",
+                    "EVENT_NAME": "${evt.data.allWaferData.data.list[0].EVENT_NAME}",
+                    "EVENT_TIME": "${evt.data.allWaferData.data.list[0].EVENT_TIME}"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "ctype": "c-button",
+          "content": "a_Reset",
+          "type": "success",
+          "events": {
+            "click": {
+              "actions": [
+                {
+                  
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ctype": "c-form",
+      "id": "displayForm",
+      "inline": true,
+      "body": [
+        {
+          "ctype": "c-input-text",
+          "label": "frm_item_wafer_history_waferId",
+          "name": "WAFER_ID",
+          "disabled": true
+        },
+        {
+          "ctype": "c-input-text",
+          "label": "frm_item_wafer_history_custId",
+          "name": "CUST_ID",
+          "disabled": true
+        },
+        {
+          "ctype": "c-input-text",
+          "label": "tb_strip_trace_eqpId",
+          "name": "EQP_ID",
+          "disabled": true
+        },
+        {
+          "ctype": "c-input-text",
+          "label": "tb_wafer_rows",
+          "name": "ROWCT",
+          "disabled": true
+        },
+        {
+          "ctype": "c-input-text",
+          "label": "tb_wafer_colct",
+          "name": "COLCT",
+          "disabled": true
+        },
+        {
+          "ctype": "c-input-text",
+          "label": "tb_strip_dieTrace_lotId",
+          "name": "LOT_ID",
+          "disabled": true
+        },
+        {
+          "ctype": "c-input-text",
+          "label": "frm_item_wafer_lotLinkWafer_devuceId",
+          "name": "DEVICE_ID",
+          "disabled": true
+        },
+        {
+          "ctype": "c-input-text",
+          "label": "tb_wafer_event_time",
+          "name": "EVENT_TIME",
+          "disabled": true
+        },
+        {
+          "ctype": "c-input-text",
+          "label": "tb_wafer_lotLinkWafer_prdCt",
+          "name": "PRDCT",
+          "disabled": true
+        }
+      ]
+    }
+  ],
+  "body": [
+    {
+      "ctype": "c-wafer",
+      "id": "waferMap",
+      "waferMapData": "${waferMapData}",
+      "isMultiple": false
+    }
+  ]
+}

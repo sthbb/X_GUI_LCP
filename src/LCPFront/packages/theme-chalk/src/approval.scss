@@ -1,0 +1,91 @@
+.c-approval-container {
+    .rules-box {
+        .common-style {
+            width: 100%;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            box-sizing: border-box;
+
+            &:last-child {
+                margin-bottom: 0 !important;
+            }
+        }
+
+        .no-rules {
+            height: 100px;
+            font-size: 30px;
+            cursor: pointer;
+        }
+
+        .rules-content {
+            min-height: 100px;
+            position: relative;
+
+            .rule-approval {
+                width: 100%;
+                text-align: center;
+
+                .approval-level {
+                    font-size: 20px;
+                    font-weight: bold;
+                }
+
+                .approval-state {
+                    padding: 0 10px;
+                    background: #54B095;
+                    color: #fff;
+                    width: max-content;
+                    margin: 0 auto;
+                    border-radius: 6px;
+                    transform: scale(0.8);
+                }
+
+                .approval-name {
+                    line-height: 1;
+                    margin-top: 6px;
+                }
+            }
+
+            .common-icon {
+                position: absolute;
+                top: 50%;
+                transform: translateY(-50%);
+                font-size: 30px;
+                color: #ccc;
+                display: none;
+                cursor: pointer;
+                z-index: 1;
+            }
+
+            .del-rule {
+                left: -30px;
+            }
+
+            .add-rule {
+                right: -30px;
+                width: 30px;
+
+                :deep(.icon-add) {
+                    margin-bottom: 16px;
+                }
+            }
+
+            &:hover {
+                .common-icon {
+                    display: block;
+                }
+            }
+        }
+    }
+
+    .disabled-approval {
+        background-color: #F5F7FA;
+        border-color: #E4E7ED;
+        color: #C0C4CC;
+    }
+}

@@ -1,0 +1,289 @@
+{
+  "ctype": "c-page",
+  "body": [
+    {
+      "ctype": "c-grid",
+      "gap": "xs",
+      "columns": [
+        {
+          "lg": 9,
+          "md": 9,
+          "sm": 9,
+          "xs": 9,
+          "xl": 9,
+          "body": [
+            {
+              "ctype": "c-form",
+              "inline": true,
+              "labelWidth": 60,
+              "body": [
+                {
+                  "ctype": "c-input-select",
+                  "label": "tb_GROUP_ID",
+                  "name": "userGroupId",
+                  "clearable": true,
+                  "dataSource": {
+                    "ctype": "api",
+                    "atype": "restful",
+                    "init": true,
+                    "url": "/api/SystemManagement/GetUserGroupOptions"
+                  }
+                }
+              ],
+              "buttons": [
+                {
+                  "ctype": "c-button",
+                  "content": "a_Query",
+                  "events": {
+                    "click": {
+                      "actions": [
+                        {
+                          "actionType": "component",
+                          "componentId": "XTable",
+                          "methodName": "setValue",
+                          "dataMergeMode": "merge",
+                          "data": {
+                            "userGroupId": "${userGroupId}"
+                          }
+                        },
+                        {
+                          "actionType": "component",
+                          "componentId": "XTable",
+                          "methodName": "reload"
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "id": "XTable",
+              "ctype": "c-crud",
+              "pageMode": "server",
+              "events": {
+                "rowclick": {
+                  "actions": [
+                    {
+                      "actionType": "component",
+                      "componentId": "XTree",
+                      "methodName": "setValue",
+                      "dataMergeMode": "merge",
+                      "data": {
+                        "userId": "${evt.event.USER_ID}"
+                      }
+                    },
+                    {
+                      "actionType": "component",
+                      "componentId": "XTree",
+                      "methodName": "reload"
+                    },
+                    {
+                      "actionType": "component",
+                      "componentId": "XGrid",
+                      "methodName": "setValue",
+                      "dataMergeMode": "merge",
+                      "data": {
+                        "userId": "${evt.event.USER_ID}"
+                      }
+                    }
+                  ]
+                }
+              },
+              "columns": [
+                {
+                  "type": "index",
+                  "label": "tb_menu_index",
+                  "align": "center",
+                  "width": 60,
+                  "fixed": "left"
+                },
+                {
+                  "prop": "FAC_ID",
+                  "label": "tg_fac_id"
+                },
+                {
+                  "prop": "DEPT_ID",
+                  "label": "DEPT_ID_Label"
+                },
+                {
+                  "prop": "USER_ID",
+                  "label": "USER_ID_Label"
+                },
+                {
+                  "prop": "USER_NAME",
+                  "label": "USER_NAME_Label"
+                },
+                {
+                  "prop": "GROUP_ID",
+                  "label": "tb_GROUP_ID"
+                }
+              ],
+              "dataSource": {
+                "ctype": "api",
+                "atype": "restful",
+                "init": false,
+                "method": "get",
+                "reqData": {
+                  "userGroupId": "${userGroupId}",
+                  "currentPage": "${currentPage}",
+                  "pageSize": "${pageSize}"
+                },
+                "repFormat": {
+                  "total": "${records[0].TOTAL}",
+                  "records": "${records}"
+                },
+                "trackExpression": "${currentPage},${pageSize}",
+                "url": "/api/SystemManagement/GetAllUserPage"
+              }
+            }
+          ]
+        },
+        {
+          "lg": 3,
+          "md": 3,
+          "sm": 3,
+          "xs": 3,
+          "xl": 3,
+          "body": [
+            {
+              "ctype": "c-form",
+              "inline": true,
+              "labelWidth": 40,
+              "body": [
+                {
+                  "ctype": "c-input-select",
+                  "className": "w-100",
+                  "name": "configType",
+                  "clearable": true,
+                  "label": "类型",
+                  "defaultValue": "ByOFF",
+                  "options": [
+                    {
+                      "label": "ByOFF",
+                      "value": "ByOFF"
+                    },
+                    {
+                      "label": "Job",
+                      "value": "Job"
+                    }
+                  ],
+                  "events": {
+                    "change": {
+                      "actions": [
+                        {
+                          "ctype": "c-action",
+                          "actionType": "ajax",
+                          "init": false,
+                          "api": {
+                            "method": "get",
+                            "atype": "restful",
+                            "reqData": {
+                              "userId": "${userId}",
+                              "configType": "${configType}"
+                            },
+                            "trackExpression": "${configType}",
+                            "url": "/api/SystemManagement/GetCheckedEqp"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ],
+              "buttons": [
+                {
+                  "ctype": "c-action",
+                  "actionType": "ajax",
+                  "content": "refresh",
+                  "api": {
+                    "method": "get",
+                    "atype": "restful",
+                    "reqData": {
+                      "userId": "${userId}",
+                      "configType": "${configType}"
+                    },
+                    "url": "/api/SystemManagement/GetCheckedEqp"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "XTree",
+              "ctype": "c-input-tree",
+              "name": "tree",
+              "label": "Tree",
+              "nodeKey": "Id",
+              "multiple": true,
+              "prop": {
+                "children": "Children",
+                "label": "Label"
+              },
+              "initApi": {
+                "ctype": "api",
+                "atype": "restful",
+                "init": true,
+                "url": "/api/Common/GetEqpTree"
+              },
+              "dataSource": {
+                "ctype": "api",
+                "atype": "restful",
+                "init": true,
+                "method": "get",
+                "reqData": {
+                  "userId": "${userId}",
+                  "configType": "${configType}"
+                },
+                "trackExpression": "${configType},${userId}",
+                "url": "/api/SystemManagement/GetCheckedEqp"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ctype": "c-flex",
+      "justify": "center",
+      "style": {
+        "marginTop": 20
+      },
+      "items": [
+        {
+          "body": [
+            {
+              "ctype": "c-button",
+              "type": "primary",
+              "content": "btn_save",
+              "events": {
+                "click": {
+                  "actions": [
+                    {
+                      "actionType": "component",
+                      "componentId": "XTree",
+                      "methodName": "getCheckedNodes",
+                      "outputVar": "checkNodes"
+                    },
+                    {
+                      "actionType": "ajax",
+                      "api": {
+                        "method": "post",
+                        "atype": "restful",
+                        "reqData": {
+                          "configType": "${configType}",
+                          "eqpInfos": "${PACKEQPINFOS(ARRAYFILTER(evt.data.checkNodes,item => item.Level == 3))}",
+                          "userId": "${userId}"
+                        },
+                        "url": "/api/SystemManagement/SaveUserEqpConfig"
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

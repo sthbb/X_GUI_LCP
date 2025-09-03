@@ -1,0 +1,393 @@
+{
+  "ctype": "c-page",
+  "toolbar": {
+    "ctype": "c-form",
+    "inline": true,
+    "body": [
+      {
+        "ctype": "c-input-text",
+        "label": "RuleID",
+        "name": "ROULE_ID"
+      },
+      {
+        "ctype": "c-input-select",
+        "label": "BIN",
+        "name": "BIN_KEY",
+        "clearable": true,
+        "labelField": "ENUM_VAL_DESC",
+        "valueField": "ENUM_VAL",
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": true,
+          "sendOn": true,
+          "method": "get",
+          "reqData": {
+            "ENUM_ID": "BIN_TEST"
+          },
+          "url": "/api/EapEnum/Query"
+        }
+      }
+    ],
+    "buttons": [
+      {
+        "ctype": "c-button",
+        "type": "primary",
+        "content": "a_Query",
+        "events": {
+          "click": {
+            "actions": [
+              {
+                "actionType": "component",
+                "componentId": "xTable",
+                "methodName": "setValue",
+                "dataMergeMode": "merge",
+                "data": {
+                  "rouleId": "${ROULE_ID}",
+                  "BIN_KEY": "${BIN_KEY}"
+                }
+              },
+              {
+                "actionType": "component",
+                "componentId": "xTable",
+                "methodName": "reload"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "ctype": "c-action",
+        "actionType": "reset",
+        "content": "a_Reset"
+      },
+      {
+        "ctype": "c-button",
+        "content": "a_add",
+        "events": {
+          "click": {
+            "actions": [
+              {
+                "actionType": "dialog",
+                "dialog": {
+                  "title": "a_add",
+                  "body": [
+                    {
+                      "ctype": "c-form",
+                      "labelWidth": 0,
+                      "body": [
+                        {
+                          "id": "tempTable",
+                          "ctype": "c-input-table",
+                          "idField": "colorSetTable",
+                          "name": "",
+                          "addable": true,
+                          "editable": true,
+                          "removable": true,
+                          "columns": [
+                            {
+                              "type": "index",
+                              "label": "tb_menu_index",
+                              "align": "center",
+                              "width": 60
+                            },
+                            {
+                              "prop": "BIN_KEY",
+                              "align": "center",
+                              "label": "BIN",
+                              "label-idth": 2,
+                              "edit": {
+                                "ctype": "c-input-select",
+                                "name": "BIN_KEY",
+                                "clearable": true,
+                                "labelField": "ENUM_VAL_DESC",
+                                "valueField": "ENUM_VAL",
+                                "dataSource": {
+                                  "ctype": "api",
+                                  "atype": "restful",
+                                  "init": true,
+                                  "method": "get",
+                                  "reqData": {
+                                    "ENUM_ID": "BIN_TEST"
+                                  },
+                                  "url": "/api/EapEnum/Query"
+                                }
+                              }
+                            },
+                            {
+                              "prop": "COLOR",
+                              "align": "center",
+                              "label": "colorset_color",
+                              "edit": {
+                                "ctype": "c-color-picker",
+                                "isFormItem": false,
+                                "name": "COLOR"
+                              },
+                              "static": {
+                                "ctype": "c-color",
+                                "name": "COLOR"
+                              }
+                            },
+                            {
+                              "prop": "DETAIL",
+                              "align": "center",
+                              "label": "tb_menu_remarks",
+                              "edit": {
+                                "ctype": "c-input-text",
+                                "name": "DETAIL"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "ctype": "c-divider"
+                        },
+                        {
+                          "ctype": "c-input-text",
+                          "label": "colorset_cust",
+                          "name": "cust"
+                        }
+                      ],
+                      "buttons": [
+                        {
+                          "ctype": "c-button",
+                          "content": "tg_submit",
+                          "type": "primary",
+                          "events": {
+                            "click": {
+                              "actions": [
+                                {
+                                  "actionType": "component",
+                                  "componentId": "tempTable",
+                                  "methodName": "getTableData",
+                                  "outputVar": "tableData"
+                                },
+                                {
+                                  "actionType": "toast",
+                                  "args": {
+                                    "message": "${t('colorset_bin_must')}",
+                                    "type": "warning"
+                                  },
+                                  "expression": "${!HASPROPERTY(evt.data.tableData,'BIN_KEY')} ",
+                                  "stopAfterExpression": "${!HASPROPERTY(evt.data.tableData,'BIN_KEY')}"
+                                },
+                                {
+                                  "actionType": "toast",
+                                  "args": {
+                                    "message": "${t('alert_colorset_not_empty')}",
+                                    "type": "warning"
+                                  },
+                                  "expression": "${COUNT(evt.data.tableData) ==0}",
+                                  "stopAfterExpression": "${COUNT(evt.data.tableData) ==0}"
+                                },
+                                {
+                                  "actionType": "ajax",
+                                  "api": {
+                                    "atype": "restful",
+                                    "method": "post",
+                                    "reqData": {
+                                      "list": "${ARRAYMAP(evt.data.tableData, item =>MERGE(item, { CUST: cust })) }"
+                                    },
+                                    "url": "/api/WaferMap/Insertsbincolor"
+                                  }
+                                },
+                                {
+                                  "actionType": "component",
+                                  "componentId": "xTable",
+                                  "methodName": "setValue",
+                                  "dataMergeMode": "merge",
+                                  "data": {
+                                    "rouleId": "${ROULE_ID}",
+                                    "BIN_KEY": "${BIN_KEY}"
+                                  }
+                                },
+                                {
+                                  "actionType": "component",
+                                  "componentId": "xTable",
+                                  "methodName": "reload"
+                                },
+                                {
+                                  "actionType": "closeDialog"
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "ctype": "c-action",
+                          "actionType": "reset",
+                          "content": "btn_reset"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "body": [
+    {
+      "ctype": "c-grid",
+      "columns": [
+        {
+          "lg": 6,
+          "md": 6,
+          "sm": 6,
+          "xs": 6,
+          "xl": 6,
+          "valign": "top",
+          "body": [
+            {
+              "id": "xTable",
+              "ctype": "c-crud",
+              "pageMode": "client",
+              "sortable": true,
+              "events": {
+                "rowclick": {
+                  "actions": [
+                    {
+                      "actionType": "component",
+                      "componentId": "xGrid",
+                      "methodName": "setValue",
+                      "data": {
+                        "ROULE_ID": "${evt.event.ROULE_ID}"
+                      }
+                    },
+                    {
+                      "actionType": "component",
+                      "componentId": "xGrid",
+                      "methodName": "reload"
+                    }
+                  ]
+                }
+              },
+              "columns": [
+                {
+                  "type": "index",
+                  "label": "tb_menu_index",
+                  "align": "center",
+                  "width": 60
+                },
+                {
+                  "prop": "ROULE_ID",
+                  "align": "center",
+                  "label": "Roule ID"
+                },
+                {
+                  "prop": "BIN_NUMBER",
+                  "align": "center",
+                  "label": "colorset_bin_number"
+                },
+                {
+                  "prop": "EVENT_USER",
+                  "align": "center",
+                  "label": "colorset_Creator"
+                },
+                {
+                  "prop": "CUST",
+                  "align": "center",
+                  "label": "colorset_cust"
+                },
+                {
+                  "prop": "Operation",
+                  "align": "center",
+                  "label": "a_action",
+                  "render": [
+                    {
+                      "ctype": "c-action",
+                      "title": "a_del",
+                      "icon": "Delete",
+                      "text": true,
+                      "actionType": "ajax",
+                      "api": {
+                        "atype": "restful",
+                        "method": "post",
+                        "reqData": {
+                          "ROULE_ID": "${ROULE_ID}"
+                        },
+                        "url": "/api/WaferMap/Deletesbincolor"
+                      },
+                      "confirm": {
+                        "message": "${T('tb_menu_del_data')}"
+                      },
+                      "reload": "xTable"
+                    }
+                  ]
+                }
+              ],
+              "dataSource": {
+                "ctype": "api",
+                "atype": "restful",
+                "init": false,
+                "method": "get",
+                "reqData": {
+                  "roule_id": "${rouleId}",
+                  "bin_key": "${BIN_KEY}"
+                },
+                "trackExpression": "${rouleId},${BIN_KEY}",
+                "url": "/api/WaferMap/GetAllBinColorInfo"
+              }
+            }
+          ]
+        },
+        {
+          "lg": 6,
+          "md": 6,
+          "sm": 6,
+          "xs": 6,
+          "xl": 6,
+          "valign": "top",
+          "body": [
+            {
+              "id": "xGrid",
+              "ctype": "c-crud",
+              "pageMode": "client",
+              "sortable": true,
+              "columns": [
+                {
+                  "type": "index",
+                  "label": "tb_menu_index",
+                  "align": "center",
+                  "width": 60
+                },
+                {
+                  "prop": "BIN_KEY",
+                  "align": "center",
+                  "label": "BIN"
+                },
+                {
+                  "prop": "COLOR",
+                  "align": "center",
+                  "label": "colorset_color",
+                  "render": [
+                    {
+                      "ctype": "c-color",
+                      "name": "COLOR"
+                    }
+                  ]
+                }
+              ],
+              "dataSource": {
+                "ctype": "api",
+                "atype": "restful",
+                "init": true,
+                "method": "get",
+                "reqData": {
+                  "roule_id": "${ROULE_ID}"
+                },
+                "repFormat": {
+                  "records": "${list}"
+                },
+                "url": "/api/WaferMap/GetBinColorbyroule_id"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

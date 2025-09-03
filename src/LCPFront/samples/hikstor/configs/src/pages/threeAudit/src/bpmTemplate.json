@@ -1,0 +1,154 @@
+[
+  {
+    "id": "22d18002-1b7e-4334-8a49-ec6f74ac152a",
+    "label": "无锡芯享流程库",
+    "is_enabled": true,
+    "is_kind": true,
+    "children": [
+      {
+        "id": "3a0a5c27-56cc-9a57-0482-120d88898a57",
+        "pid": "22d18002-1b7e-4334-8a49-ec6f74ac152a",
+        "label": "财务管理",
+        "is_enabled": true,
+        "is_kind": true,
+        "children": [
+          {
+            "id": "3a0c31a6-ab5c-524e-347a-79d549029305",
+            "pid": "3a0a5c27-56cc-9a57-0482-120d88898a57",
+            "label": "bpm_api测试-V1",
+            "is_enabled": false,
+            "is_kind": false,
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "3a0c2d0d-9526-e534-63ab-040c8e1ac6c5",
+        "pid": "22d18002-1b7e-4334-8a49-ec6f74ac152a",
+        "label": "测试使用0703",
+        "is_enabled": true,
+        "is_kind": true,
+        "children": [
+          {
+            "id": "3a0c2d1c-e8e6-281f-baa9-f0bab6f6b144",
+            "pid": "3a0c2d0d-9526-e534-63ab-040c8e1ac6c5",
+            "label": "测试用0703-V1",
+            "is_enabled": true,
+            "is_kind": false,
+            "children": []
+          },
+          {
+            "id": "3a0c2d13-2075-3ca0-465a-f4e04750cf6b",
+            "pid": "3a0c2d0d-9526-e534-63ab-040c8e1ac6c5",
+            "label": "测试流程0703-V1",
+            "is_enabled": true,
+            "is_kind": false,
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "3a0c4fa6-f1cf-bd36-6a61-f4b9db3554ea",
+        "pid": "22d18002-1b7e-4334-8a49-ec6f74ac152a",
+        "label": "测试同级流程",
+        "is_enabled": true,
+        "is_kind": true,
+        "children": [
+          {
+            "id": "3a0c4fa7-1d54-a5f7-0171-7dd8764a81a7",
+            "pid": "3a0c4fa6-f1cf-bd36-6a61-f4b9db3554ea",
+            "label": "测试子级流程",
+            "is_enabled": true,
+            "is_kind": true,
+            "children": [
+              {
+                "id": "3a0c4fae-66b3-8ed4-d0d3-91149acec61d",
+                "pid": "3a0c4fa7-1d54-a5f7-0171-7dd8764a81a7",
+                "label": "测试流程-V1",
+                "is_enabled": true,
+                "is_kind": false,
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "3a0babb4-e3bc-1b10-5bf2-cf0823344837",
+        "pid": "22d18002-1b7e-4334-8a49-ec6f74ac152a",
+        "label": "流程测试(勿删)",
+        "is_enabled": true,
+        "is_kind": true,
+        "children": [
+          {
+            "id": "3a0c2d53-945b-df04-a62c-96f17f2cf0af",
+            "pid": "3a0babb4-e3bc-1b10-5bf2-cf0823344837",
+            "label": "test01-V2",
+            "is_enabled": true,
+            "is_kind": false,
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "3a0ad299-9d6d-4f7c-f008-ae07002a0d87",
+        "pid": "22d18002-1b7e-4334-8a49-ec6f74ac152a",
+        "label": "CICD流程管理",
+        "is_enabled": true,
+        "is_kind": true,
+        "children": [
+          {
+            "id": "3a0ad366-4aea-b584-8a3b-14a95e1a1914",
+            "pid": "3a0ad299-9d6d-4f7c-f008-ae07002a0d87",
+            "label": "CICD流程测试-V1",
+            "is_enabled": true,
+            "is_kind": false,
+            "children": []
+          },
+          {
+            "id": "3a0ad29d-eaf4-79c6-996a-8b634e013c72",
+            "pid": "3a0ad299-9d6d-4f7c-f008-ae07002a0d87",
+            "label": "CICD发布流程-V1",
+            "is_enabled": true,
+            "is_kind": false,
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "3a0c3b00-f9bf-7a20-cefc-e075ba2b905e",
+        "pid": "22d18002-1b7e-4334-8a49-ec6f74ac152a",
+        "label": "EC3I流程管理",
+        "is_enabled": true,
+        "is_kind": true,
+        "children": [
+          {
+            "id": "3a0c55ac-292f-4cbb-88c2-ffa460fedf6a",
+            "pid": "3a0c3b00-f9bf-7a20-cefc-e075ba2b905e",
+            "label": "EC3I流程管理测试用例",
+            "is_enabled": true,
+            "is_kind": true,
+            "children": [
+              {
+                "id": "3a0c6072-6aae-ceb2-874e-caf1db66371e",
+                "pid": "3a0c55ac-292f-4cbb-88c2-ffa460fedf6a",
+                "label": "EC3I流程管理测试用例流程模板-V3",
+                "is_enabled": true,
+                "is_kind": false,
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "3a0c5b00-beed-323b-3ae1-41fcd115ad9c",
+            "pid": "3a0c3b00-f9bf-7a20-cefc-e075ba2b905e",
+            "label": "三级审核-V1",
+            "is_enabled": true,
+            "is_kind": false,
+            "children": []
+          }
+        ]
+      }
+    ]
+  }
+]

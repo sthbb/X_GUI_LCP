@@ -1,0 +1,46 @@
+@use "sass:map";
+@use "sass:string";
+@import "../../variables.scss";
+@import "../../functions.scss";
+@import "../../mixins.scss";
+
+/* markdown
+
+---
+title: Font Size
+---
+
+| Class       | Properties               |
+| ----------- | ------------------------ |
+| text-xs | font-size: 12px; line-height: 16px |
+| text-sm | font-size: 14px; line-height: 20px |
+| text-base | font-size: 16px; line-height: 24px |
+| text-md | font-size: 18px; line-height: 28px |
+| text-lg | font-size: 20px; line-height: 28px |
+| text-xl | font-size: 24px; line-height: 32px |
+| text-2xl | font-size: 20px; line-height: 36px |
+| text-3xl | font-size: 36px; line-height: 40px |
+| text-4xl | font-size: 48px; line-height: 1 |
+| text-5xl | font-size: 60px; line-height: 1 |
+| text-6xl | font-size: 72px; line-height: 1 |
+| text-7xl | font-size: 96px; line-height: 1 |
+| text-8xl | font-size: 128px; line-height: 1 |
+
+
+
+*/
+@mixin make-font-size($prefix: ".", $suffix: "") {
+  @each $name, $values in $fontSizes {
+    #{$prefix}text-#{$name}#{$suffix} {
+      font-size: nth($values, 1);
+      line-height: nth($values, 2);
+    }
+  }
+}
+
+@include make-font-size();
+// @each $deivce in map-keys($devices) {
+//   @include media-device($deivce) {
+//     @include make-font-size("." + selector-escape($deivce + ":"));
+//   }
+// }

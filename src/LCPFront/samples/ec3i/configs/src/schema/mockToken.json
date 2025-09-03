@@ -1,0 +1,1818 @@
+{
+  "token": "eyJhbGciOiJSUzI1NiIsImtpZCI6IjU5ZWM1ZjVhZDY5MDQ3ZCIsInR5cCI6IkpXVCJ9.eyJJZCI6ImM1MjBlNDBmLWI4NzMtNGI1Yi04YTZlLTIzNDI1NmVlMGJhYiIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL25hbWVpZGVudGlmaWVyIjoiYWRtaW4iLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiQWRtaW5pc3RyYXRvciIsIk5hbWVFbiI6IiIsIkxhbmd1YWdlIjoiemhfQ04iLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9lbWFpbGFkZHJlc3MiOiJ5dWVmZWkud3VAZm9yZWhvcGUtZWxlYy5jb20iLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9tb2JpbGVwaG9uZSI6IiIsIk9yZ0lkIjoiMjJkMTgwMDItMWI3ZS00MzM0LThhNDktZWM2Zjc0YWMxNTJhIiwiT3JnTmFtZSI6IuaXoOmUoeiKr-S6q-S_oeaBr-enkeaKgOaciemZkOWFrOWPuCIsIk9yZ0Z1bGxOYW1lIjoiIiwiQ2xpZW50SWQiOiIzYTBjYTgxOS0yNjViLTcyM2MtZmYwMi0zNjUwNTRlMWMxYWUiLCJSb2xlSWQiOiI1MDYyMDI4OS1mYjhhLTQzYTQtOTA3Yy00NGY5ZjNkZTU3YTI7M2EwYmM1OGItZGQwNS0zODZiLTdmMWEtZmU1YmE4MDhhMWNlOzNhMGMzMjQ2LTVhYWItN2RiNC02NDE2LTc5NzU1NTQ4MDFmYjszYTBiYjBlNy1lMjFiLWZkNjUtZDRiZi0xYTk2YTg4Y2VjMDA7M2EwY2U5ZmItOTNkYy05NzY0LTgzOGMtMDNiZGY5MzYyMDYwIiwiUm9sZU5hbWUiOiLnrqHnkIblkZg7TUVTO3Rlc3QwNzA1O0VBUDtBZG1pbiIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6WyJXQVJNVVBfUlVMRV9NR01UfDEiLCJMT0NLX0hJU1R8MSIsIldNQ19NQVBfSU5GT3wxIiwiRkFDSUR8MSIsIkVRUFNUQVRFSElTVHwxIiwiRVFQVFlQRXwxIiwiV01DX1JVTEV8MSIsIldNQ19QUkVWSUVXfDEiLCJTTVRESUVUUkFDRXwxIiwiV0FGRVJfTUFQX0NPTlZFUlRfRkFJTEVEfDEiLCJNRVJHRVNUUklQRklMRXwxIiwiU1RSSVBISVNUfDEiLCJTVFJJUE1BUERFTEVURXwxIiwiU1dJVENIfDEiLCJJMThOfDEiLCJXQl9TV0lUQ0h8MSIsIkNPTlRST0xMT1R8MSIsIlNUUklQRElFVFJBQ0V8MSIsIlNUUklQTE9UTUVSR0V8MSIsIkJPUkRfQ0VOVEVSX0VOR3wxIiwiVVNFUkdST1VQTUdNVHwxIiwiQlBNX1RBU0tfTElTVHwxIiwiRU5VTVBBUkFDT05GSUd8MSIsIldBRkVSTUFQTUVSR0V8MSIsIldNTUxPVExJTktXSVRIV0FGRVJ8MSIsIldNTVdBRkVSTUFQSElTVE9SWXwxIiwiQ09MT1JTRVR8MSIsIldBRkVSTUFQRURJVHwxIiwiUkVDSVBFX0FQUFJPVkVfUFJFfDEiLCJSRUNJUEVfRE9XTkxPQUR8MSIsIlJFQ0lQRV9WRVJfRE9XTkxPQUR8MSIsIkxPQ0tfUkVMRUFTRXwxIiwiTE9DS3wxIiwiRVFQRlRQQ09ORklHfDEiLCJERU1PX1dBRkVSTUFQQ09OVkVSVF9GQUlMRUR8MSIsIkJQTV9NR01UfDEiLCJTWVNfTUdNVHwxIiwiQ09NUEFSRV9HT0xERU5fUkVDSVBFfDEiLCJXQl9SRUNJUEVfVVBMT0FEfDEiLCJSRUNJUEVfTU9ESUZJRURfSElTVHwxIiwiUFBDX01HTVR8MSIsIlJFSkVDVF9DT0RFfDEiLCJDT05UUk9MTE9UfDEiLCJNRVJHRVNUUklQRklMRXwxIiwiU1RSSVBISVNUfDEiLCJTVFJJUE1BUERFTEVURXwxIiwiU1RSSVBMT1RNRVJHRXwxIiwiU1RSSVBESUVUUkFDRXwxIiwiRURJVE9SSUdJTk1BUHwxIiwiU1RSSVBNQVBFRElUfDEiLCJTVFJJUFNVTU1BUll8MSIsIlNUUklQfDEiLCJTVFJJUEVESVRCWUxPVHwxIiwiU1RSSVBESUVJRHwxIiwiU1RSSVBPUklHSU5BTHwxIiwiTUVSR0VPUklHSU5GSUxFfDEiLCJTVFJJUE1BUEdFTkVSQVRFfDEiLCJUUkFDRUxJU1R8MSIsIlNUUklQVVBMT0FERkFJTHwxIiwiR0VORVJBVEVTRVRVUE1BUHwxIiwiU01URElFVFJBQ0V8MSIsIlNUUklQTUFQREVMRVRFfDEiLCJTVFJJUExPVE1FUkdFfDEiLCJTVFJJUERJRVRSQUNFfDEiLCJTVFJJUHwxIiwiRURJVE9SSUdJTk1BUHwxIiwiU1RSSVBNQVBFRElUfDEiLCJTVFJJUFNVTU1BUll8MSIsIlNUUklQRURJVEJZTE9UfDEiLCJTVFJJUERJRUlEfDEiLCJTVFJJUE9SSUdJTkFMfDEiLCJNRVJHRU9SSUdJTkZJTEV8MSIsIlNUUklQTUFQR0VORVJBVEV8MSIsIlRSQUNFTElTVHwxIiwiU1RSSVBVUExPQURGQUlMfDEiLCJHRU5FUkFURVNFVFVQTUFQfDEiLCJTTVRESUVUUkFDRXwxIiwiUkVKRUNUX0NPREV8MSIsIkNPTlRST0xMT1R8MSIsIk1FUkdFU1RSSVBGSUxFfDEiLCJTVFJJUEhJU1R8MSIsIkVESVRPUklHSU5NQVB8MSIsIlNUUklQU1VNTUFSWXwxIiwiU1RSSVBNQVBFRElUfDEiLCJTVFJJUEVESVRCWUxPVHwxIiwiU1RSSVBESUVJRHwxIiwiU1RSSVBPUklHSU5BTHwxIiwiTUVSR0VPUklHSU5GSUxFfDEiLCJTVFJJUE1BUEdFTkVSQVRFfDEiLCJUUkFDRUxJU1R8MSIsIlNUUklQVVBMT0FERkFJTHwxIiwiR0VORVJBVEVTRVRVUE1BUHwxIiwiU01URElFVFJBQ0V8MSIsIlJFSkVDVF9DT0RFfDEiLCJDT05UUk9MTE9UfDEiLCJNRVJHRVNUUklQRklMRXwxIiwiU1RSSVBISVNUfDEiLCJTVFJJUE1BUERFTEVURXwxIiwiU1RSSVBMT1RNRVJHRXwxIiwiU1RSSVBESUVUUkFDRXwxIiwiU1RSSVB8MSIsIkVQVExPQ0tTVEFUVVN8MSIsIk9FRVJFUE9SVHwxIiwiRVBURVFQQUxBUk1SRVBPUlR8MSIsIlRSQUNFTElTVHwxIiwiR0VORVJBVEVTRVRVUE1BUHwxIiwiV0FGRVJNQVBfQklOfDEiLCJSRUNJUEVfVVBMT0FEfDEiLCJSRUNJUEVfQVBQUk9WRXwxIiwiQ0hBTUJFUl9SRUNJUEV8MSIsIlBBUkFNU0NBTEVGQ3wxIiwiRVFQTUFOQUdFTUVOVHwxIiwiUkVDSVBFUkVQT1JUfDEiLCJSRUNJUEVQQVJBQ0hFQ0tSRVBPUlR8MSIsIkNIRUFLRkFJTFJFUE9SVHwxIiwiRlRQQ09ORklHfDEiLCJVU0VSRVFQQ09ORklHfDEiLCJQYWdlRGVzaWdufDEiLCJFUVBfUEFSQU1fTUdNVHwxIiwiU1RSSVBVUExPQURGQUlMfDEiLCJCb2FyZHwxIiwiUkVKRUNUX0NPREV8MSIsIldCX1JFQ0lQRV9CT0RZX0RBVEF8MSIsIldNQ19CSU58MSIsIldNQ19SVUxFX0dST1VQfDEiLCJXTUNfTUFQX0lORk9fSElTVHwxIiwic2VhcmNoMXwxIiwic2VhcmNoMXwyIiwic2VhcmNoMXwzIiwiSE9NRXwxIiwiUEFSQU1fQ0hFQ0tISVNUfDEiLCJHUkVFTlJBVEV8MSIsIk9VVFBVVFJFUE9SVHwxIiwiU1RSSVBNQVBFRElUfDEiLCJNRVJHRU9SSUdJTkZJTEV8MSIsIlNUUklQTUFQR0VORVJBVEV8MSIsIldBRkVSTUFQUk9UQVRFfDEiLCJXTUNfTUdNVHwxIiwiUkVDSVBFX0hJU1R8MSIsIkNIQU1CRVJ8MSIsIkFVTE9HSU58MSIsIk1HTVRfVEhFTUV8MSIsIldBRkVSTUFQfDEiLCJBTEFSTV9DT05GSUd8MSIsIkFMQVJNX0NPTkZJR3wyIiwiUkVDSVBFX1ZJRVd8MSIsIlJFQ0lQRV9NR01UfDEiLCJMT0d8MSIsIldCX0FMQVJNfDEiLCJFUVBJTkZPfDEiLCJQQVJBTUdST1VQfDEiLCJCT1JEX0NFTlRFUnwxIiwiQk9BUkRfRkFCfDEiLCJFUFRBTEFSTVJFUE9SVHwxIiwiV0FGRVJNQVBTRUFSQ0h8MSIsIlJFQ0lQRV9ET1dOTE9BRF9ISVNUfDEiLCJBQk5PUk1BTF9SRUNPUkR8MSIsIldBUk1VUF9SVUxFX1NFVFRJTkd8MSIsIkFMQVJNUkVQT1JUfDEiLCJFUFRBTEFSTVJFUE9SVHwxIiwiRVFQT0VFQ0hBUlR8MSIsIlJFQ0lQRVBBUkFDSEVDS1JFUE9SVHwxIiwiTUdNVF9USEVNRXwxIiwiQUxBUk1TQ0FMRXwxIiwiUEFSQU1TQ0FMRXwxIiwiRVFQVVBHUkFERUxJU1R8MSIsIldhZmVySW5Qcm9jZXNzfDEiLCJDT01QQVJFX0dPTERFTl9SRUNJUEV8MSIsIkVRUE9FRUNIQVJUfDEiLCJFUFRHTFJCQllIT1VSUkVQT1JUfDEiLCJXTU1FV0lWSUVXfDEiLCJXTU1FV0lWSUVXfDIiLCJSRUNJUEVfU0VUVElOR19ISVNUfDEiLCJXQVJNVVBfUlVMRV9NR01UfDEiLCJXTUNfTUdNVHwxIiwiSW5kZXBlbmRlbnR8MSIsIlJFQ0lQRV9VUExPQURfSElTVHwxIiwiaGpobGx8MCIsIlNUUklQU1VNTUFSWXwxIiwiU1RSSVBFRElUQllMT1R8MSIsIlNUUklQRElFSUR8MSIsIlNUUklQT1JJR0lOQUx8MSIsIkVESVRPUklHSU5NQVB8MSIsIlNUUklQfDEiLCJSRUNJUEVfRE9XTkxPQUR8MSIsIk9WRU5QQVJBTXwxIiwiRVFQTU9ERUx8MSIsIkVRUFBBUkFNfDEiLCJFUVBTVEFUSU9OSU5GT3wxIiwiUkVDSVBFX09QRVJBVEV8MSIsIlJFQ0lQRV9NR01UX0hJU1R8MSIsIk9FRVJFUE9SVHwxIiwiQk9SRF9DRU5URVJfRU5HfDEiLCJSRVBPUlR8MSIsIlJFQ0lQRV9TRVRUSU5HX0hJU1R8MSIsIldBRkVSTUFQfDEiLCJSRUNJUEVfRE9XTkxPQURfSElTVHwxIiwiV0FGRVJNQVBTRUFSQ0h8MSIsIkVRUE1BTkFHRU1FTlR8MSIsIkdSRUVOUkFURXwxIiwiV0FGRVJNQVBWSUVXfDEiLCJFUVBTVEFURUhJU1R8MSIsIkFMQVJNX0NPTkZJR3wxIiwiQUxBUk1fQ09ORklHfDIiLCJMT0NLfDEiLCJGVFBDT05GSUd8MSIsIkxPR3wxIiwiQlBNX01HTVR8MSIsIlJFQ0lQRV9NT0RJRklFRF9ISVNUfDEiLCJXTUNfTUFQX0lORk98MSIsIkFMQVJNUFJPUFN8MSIsIkFQUFJPVkVSTUFOQUdFUnwxIiwiV0FGRVJNQVBST1RBVEV8MSIsIldNTUVXSVZJRVd8MSIsIldNTUVXSVZJRVd8MiIsIlJFQ0lQRV9ISVNUfDEiLCJBTEFSTVJFUE9SVHwxIiwiV0FGRVJNQVBNRVJHRXwxIiwiV2FmZXJJblByb2Nlc3N8MSIsIldNTVdBRkVSTUFQSElTVE9SWXwxIiwiV0FGRVJNQVBFRElUfDEiLCJSRUNJUEVfQVBQUk9WRXwxIiwiUkVDSVBFX1ZJRVd8MSIsIkVRUEZUUENPTkZJR3wxIiwiT1ZFTlBBUkFNfDEiLCJCT1JEX0NFTlRFUnwxIiwiQUxBUk1QUk9QU3wxIiwiRVFQSU5GT3wxIiwiRVFQTU9ERUx8MSIsIkVRUFBBUkFNfDEiLCJQQVJBTUdST1VQfDEiLCJCT0FSRF9GQUJ8MSIsIkJvYXJkfDEiLCJQQVJBTV9DSEVDS0hJU1R8MSIsIkRFTU9fV0FGRVJNQVBDT05WRVJUX0ZBSUxFRHwxIiwiUEFSQU1TQ0FMRXwxIiwiV0JfU1dJVENIfDEiLCJBTEFSTVNDQUxFfDEiLCJGQUNJRHwxIiwiRVFQVFlQRXwxIiwiRVFQU1RBVElPTklORk98MSIsIlBBUkFNU0NBTEVGQ3wxIiwiRVFQX1BBUkFNX01HTVR8MSIsIkVRUFVQR1JBREVMSVNUfDEiLCJFUFRFUVBBTEFSTVJFUE9SVHwxIiwiUkVDSVBFUkVQT1JUfDEiLCJFUFRHTFJCQllIT1VSUkVQT1JUfDEiLCJDSEVBS0ZBSUxSRVBPUlR8MSIsIkVQVExPQ0tTVEFUVVN8MSIsIldBRkVSTUFQX0JJTnwxIiwiUkVQT1JUfDEiLCJXQUZFUk1BUFZJRVd8MSIsIldNTUxPVExJTktXSVRIV0FGRVJ8MSIsIkNPTE9SU0VUfDEiLCJSRUNJUEVfQVBQUk9WRV9QUkV8MSIsIlJFQ0lQRV9WRVJfRE9XTkxPQUR8MSIsIlJFQ0lQRV9NR01UX0hJU1R8MSIsIkFCTk9STUFMX1JFQ09SRHwxIiwiV0FSTVVQX1JVTEVfU0VUVElOR3wxIiwiQ0hBTUJFUnwxIiwiQ0hBTUJFUl9SRUNJUEV8MSIsIkxPQ0tfSElTVHwxIiwiTE9DS19SRUxFQVNFfDEiLCJVU0VSR1JPVVBNR01UfDEiLCJVU0VSRVFQQ09ORklHfDEiLCJFTlVNUEFSQUNPTkZJR3wxIiwiQVBQUk9WRVJNQU5BR0VSfDEiLCJTWVNfTUdNVHwxIiwiSTE4TnwxIiwiV0JfUkVDSVBFX1VQTE9BRHwxIiwiV0JfUkVDSVBFX0JPRFlfREFUQXwxIiwiV0JfQUxBUk18MSIsIldNQ19SVUxFfDEiLCJXQUZFUl9NQVBfQ09OVkVSVF9GQUlMRUR8MSIsIlJFQ0lQRV9PUEVSQVRFfDEiLCJSRUNJUEVfVVBMT0FEX0hJU1R8MSIsIk9VVFBVVFJFUE9SVHwxIiwiQVVMT0dJTnwxIiwiUFBDX01HTVR8MSIsIlJFQ0lQRV9NR01UfDEiLCJSRUNJUEVfVVBMT0FEfDEiLCJCUE1fVEFTS19MSVNUfDEiLCJQYWdlRGVzaWdufDEiLCJTV0lUQ0h8MSIsIldNQ19CSU58MSIsIldNQ19SVUxFX0dST1VQfDEiLCJXTUNfUFJFVklFV3wxIiwiV01DX01BUF9JTkZPX0hJU1R8MSJdLCJleHAiOjE3MDMyMjQ2MjQsImlzcyI6Ind1eGl4aW54aWFuZy5jb20iLCJhdWQiOiJ3dXhpeGlueGlhbmcuY29tIn0.BmtMYe7_E5L2SsJIcbcHVvxzGKacY8Lcfr274puNrEmpoeCsNR2Q-Sy7iBsPfwozkxh4HMxIYtlNDUxO2qKCYk9L79uxynXnmiaU-terT5gLklHbMmvpjA5Hz3Sp0NqtEtobc9rKJ6gVXoG3L7OxyI4kHBHB_e2TLAxnznEOujG7zyPF7bdXKrFvvuQnHz5k01arMqEf_uQy62sfb2gYSr8IFxilAjDLM4Cd8BD-fqrHQyKJVUpC_XBn30wOtni99_ws9jK27EcYjCYpgMl_Dn2vO2WCsr88jDRuLyVysMs8cj1P1RV0mkbnyZL0PrgDfGk_dbnOMCeMvhkDvFWxEQ",
+  "expires": 600000,
+  "refreshToken": "eyJhbGciOiJSUzI1NiIsImtpZCI6IjU5ZWM1ZjVhZDY5MDQ3ZCIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3MDM4MjQ2MjQsImlzcyI6Ind1eGl4aW54aWFuZy5jb20iLCJhdWQiOiJ3dXhpeGlueGlhbmcuY29tIn0.lVZIDpYPylvgcR-Br_6FH5Hsr2GuQ17QLbsAfGDbeu_5H7wT9ln9kzMFdrFXL2bDnS5502dozN2YufMty4PBC9pppryyQpS5mMtGz2RC-AL9MG6apiMDSMYNwyOb3FN3IzUiv0XXHh_JxIsZ1e0l2uN4JCMd-DX3lN5miwn18CpD6fxvPuR1uRvzrehthlshkfiR_8XT4kTfslbxX5C_UP6RGI93nmKxSuS1dVAA2uVh1MeTZmjpIG5FEvxRp_2KqJQpDh7tbZLJZMtVEyDPllIAuL1t8iV-PBsZ2YQt8UmI8qQ8DexGv2w1BZjEbdSM0-__cnRhLH3CxTeQya4FWA",
+  "refreshExpires": 1200000,
+  "menus": [
+    {
+      "menu_id": "3a0e6ddc-9b33-7781-5d45-50e48abdc8e1",
+      "icon": "fa fa-align-justify",
+      "name": "设备管理",
+      "index": 5,
+      "i18n_key": "mu_eqpmanagement",
+      "subs": [
+        {
+          "menu_id": "3a0e6ddc-9b37-07e3-3f71-67a75d4d2aaa",
+          "url": "eqpUpGradeList",
+          "view_url": "http://192.168.1.163:5009/src/3a0e6ddc-9b37-07e3-3f71-67a75d4d2aaa/20231102132339858.json",
+          "icon": "fa fa-align-justify",
+          "name": "设备版本管理",
+          "index": 112,
+          "i18n_key": "eqp_upgrade_list"
+        },
+        {
+          "menu_id": "3a0e6ddc-9b3a-e274-5202-38e7ad5f97a1",
+          "url": "eqpInfo",
+          "view_url": "http://192.168.1.163:5009/src/3a0e6ddc-9b3a-e274-5202-38e7ad5f97a1/2023-30-10--10-22-32-597.json",
+          "icon": "fa fa-align-justify",
+          "name": "设备列表",
+          "index": 113,
+          "i18n_key": "mu_eqpinfo"
+        },
+        {
+          "menu_id": "3a0e6ddc-9b3e-d845-f2f2-febd73d6b5f7",
+          "url": "eqpModel",
+          "view_url": "http://192.168.1.163:5009/src/eqp/eqpModel.json",
+          "icon": "fa fa-align-justify",
+          "name": "设备型号管理",
+          "index": 114,
+          "i18n_key": "mu_eqpmodel"
+        },
+        {
+          "menu_id": "3a0e6ddc-9b99-0375-1e44-48229586d4ff",
+          "url": "eqpParam",
+          "view_url": "http://192.168.1.163:5009/src/eqp/eqpParam.json",
+          "icon": "fa fa-align-justify",
+          "name": "参数管理",
+          "index": 115,
+          "i18n_key": "mu_param_mgmt"
+        },
+        {
+          "menu_id": "3a0e6ddc-9baa-5f44-d8fe-4434870640e9",
+          "url": "paramGroup",
+          "view_url": "http://192.168.1.163:5009/src/eqp/paramGroup.json",
+          "icon": "fa fa-align-justify",
+          "name": "参数组管理",
+          "index": 116,
+          "i18n_key": "mu_paramgroup"
+        },
+        {
+          "menu_id": "3a0e6ddc-9baf-b3bb-6324-3afac7d03977",
+          "url": "alarmScale",
+          "view_url": "http://192.168.1.163:5009/src/3a0e6ddc-9baf-b3bb-6324-3afac7d03977/20231212153328587.json",
+          "icon": "fa fa-align-justify",
+          "name": "警报规格管理",
+          "index": 117,
+          "i18n_key": "mu_alarmscale"
+        },
+        {
+          "menu_id": "3a0e6ddc-9bb8-ac20-3fd5-6bdc8223b0b9",
+          "url": "ovenParam",
+          "view_url": "http://192.168.1.163:5009/src/eqp/ovenParam.json",
+          "icon": "fa fa-align-justify",
+          "name": "烤箱参数管理",
+          "index": 119,
+          "i18n_key": "mu_ovenparam"
+        },
+        {
+          "menu_id": "3a0e6ddc-9bbc-9c06-5203-7698844f447f",
+          "url": "alarmReport",
+          "view_url": "http://192.168.1.163:5009/src/eqp/alarmHist.json",
+          "icon": "fa fa-align-justify",
+          "name": "报警履历",
+          "index": 120,
+          "i18n_key": "mu_alarmreport"
+        },
+        {
+          "menu_id": "3a0e6ddc-9bc0-a177-e363-894aa8468504",
+          "url": "eqpStateHist",
+          "view_url": "http://192.168.1.163:5009/src/eqp/eqpStateHist.json",
+          "icon": "fa fa-align-justify",
+          "name": "状态履历",
+          "index": 121,
+          "i18n_key": "mu_eqpstatehist"
+        },
+        {
+          "menu_id": "3a0e6ddc-9bc5-6fee-3cea-869ad3d4adbe",
+          "url": "eqpParamManage",
+          "view_url": "http://192.168.1.163:5009/src/eqp/eqpParamManage.json",
+          "icon": "fa fa-align-justify",
+          "name": "设备参数管理",
+          "index": 122,
+          "i18n_key": "mu_eqp_param_manage"
+        },
+        {
+          "menu_id": "3a0e6ddc-9bca-a1af-3f10-d6fa724c7f61",
+          "url": "facid",
+          "view_url": "http://192.168.1.163:5009/src/eqp/facIdManage.json",
+          "icon": "fa fa-align-justify",
+          "name": "厂别管理",
+          "index": 123,
+          "i18n_key": "mu_facid"
+        },
+        {
+          "menu_id": "3a0e6ddc-9bce-61fe-0cb0-eed379c64892",
+          "url": "eqptype",
+          "view_url": "http://192.168.1.163:5009/src/eqp/eqpTypeManage.json",
+          "icon": "fa fa-align-justify",
+          "name": "设备工站管理",
+          "index": 126,
+          "i18n_key": "mu_eqptype"
+        },
+        {
+          "menu_id": "3a0e6ddc-9bd7-04b2-06ef-f66dafbf3bc5",
+          "url": "eqpStationInfo",
+          "view_url": "http://192.168.1.163:5009/src/eqp/eqpStationInfo.json",
+          "icon": "fa fa-align-justify",
+          "name": "小工站管理",
+          "index": 127,
+          "i18n_key": "mu_eqpStationInfo"
+        },
+        {
+          "menu_id": "3a0e6ddc-9bdb-2a90-ef90-3b644ad66a83",
+          "url": "paramScale",
+          "view_url": "http://192.168.1.163:5009/src/eqp/paramScale.json",
+          "icon": "fa fa-align-justify",
+          "name": "参数规格管理",
+          "index": 128,
+          "i18n_key": "mu_paramscale"
+        },
+        {
+          "menu_id": "3a0e6ddc-9bde-a0db-6213-cea15ff8ee10",
+          "url": "paramScaleFenCe",
+          "view_url": "http://192.168.1.163:5009/src/eqp/paramScaleFenCe.json",
+          "icon": "fa fa-align-justify",
+          "name": "参数规格管理前道",
+          "index": 129,
+          "i18n_key": "mu_paramscale_hodao"
+        }
+      ]
+    },
+    {
+      "menu_id": "3a0e6ddc-9afd-56c8-8b50-930048d58606",
+      "icon": "fa fa-line-chart",
+      "name": "报表管理",
+      "index": 5,
+      "i18n_key": "mu_report_manager",
+      "subs": [
+        {
+          "menu_id": "3a0e6ddc-9b02-a4e1-e320-ee4c564d8b6e",
+          "url": "recipeReport",
+          "view_url": "http://192.168.1.163:5009/src/reportManage/recipeReport.json",
+          "icon": "fa fa-area-chart",
+          "name": "Recipe报表",
+          "index": 131,
+          "i18n_key": "mu_recipe_report"
+        },
+        {
+          "menu_id": "3a0e6ddc-9b05-dc72-2e8e-d016f9a0919d",
+          "url": "EptAlarmReport",
+          "view_url": "http://192.168.1.163:5009/src/reportManage/topTenAlarmRecord.json",
+          "icon": "fa fa-braille",
+          "name": "Top10报警记录",
+          "index": 132,
+          "i18n_key": "mu_eptalarmreport"
+        },
+        {
+          "menu_id": "3a0e6ddc-9b0a-a87e-7d7c-8080b1cf0b84",
+          "url": "EptEqpAlarmReport",
+          "view_url": "http://192.168.1.163:5009/src/reportManage/eqpAlarmRecord.json",
+          "icon": "fa fa-bars",
+          "name": "设备报警记录",
+          "index": 133,
+          "i18n_key": "mu_epteqpalarmreport"
+        },
+        {
+          "menu_id": "3a0e6ddc-9b0e-7066-3fb9-743cef2730bd",
+          "url": "EptEqpOeeReport",
+          "view_url": "http://192.168.1.163:5009/src/reportManage/OEEReport.json",
+          "icon": "fa fa-line-chart",
+          "name": " OEE报表",
+          "index": 134,
+          "i18n_key": "mu_epteqpoeereport"
+        },
+        {
+          "menu_id": "3a0e6ddc-9b12-8550-17d2-0306d2d58d76",
+          "url": "EptEqpOeeChart",
+          "view_url": "http://192.168.1.163:5009/src/reportManage/eqpOEEquery.json",
+          "icon": "fa fa-align-justify",
+          "name": "设备OEE查询",
+          "index": 136,
+          "i18n_key": "mu_epteqpoeechart"
+        },
+        {
+          "menu_id": "3a0e6ddc-9b16-b663-645f-fcfeb0b52b51",
+          "url": "EptRecipeParaCheckReport",
+          "view_url": "http://192.168.1.163:5009/src/reportManage/programComparison.json",
+          "icon": "fa fa-bar-chart",
+          "name": "程序参数对比",
+          "index": 161,
+          "i18n_key": "mu_eptrecipeparacheckreport"
+        },
+        {
+          "menu_id": "3a0e6ddc-9b21-1bec-e312-0171e5e7b7db",
+          "url": "EptGLRByHourReport",
+          "view_url": "http://192.168.1.163:5009/src/reportManage/timingDiagram.json",
+          "icon": "fa fa-line-chart",
+          "name": "时序图",
+          "index": 162,
+          "i18n_key": "mu_eptglrbyhourreport"
+        },
+        {
+          "menu_id": "3a0e6ddc-9b24-d540-c5a0-a01907ed5358",
+          "url": "EptCheckFailReport",
+          "view_url": "http://192.168.1.163:5009/src/reportManage/AbnormalCrlReport.json",
+          "icon": "el-icon-s-marketing",
+          "name": "异常卡控报表",
+          "index": 168,
+          "i18n_key": "mu_eptcheckfailreport"
+        },
+        {
+          "menu_id": "3a0e6ddc-9b27-52d1-5aa3-8d502a856661",
+          "url": "EptLockStatus",
+          "view_url": "http://192.168.1.163:5009/src/reportManage/eqpLockStatus.json",
+          "icon": "fa fa-key",
+          "name": "设备锁机状态",
+          "index": 169,
+          "i18n_key": "mu_eptlockstatus"
+        },
+        {
+          "menu_id": "3a0e6ddc-9b2b-093c-7af0-579d9ff67fc3",
+          "url": "EptGreenRate",
+          "view_url": "http://192.168.1.163:5009/src/reportManage/greenRateRecord.json",
+          "icon": "fa fa-align-justify",
+          "name": "绿灯率记录",
+          "index": 170,
+          "i18n_key": "mu_eptgreenrate"
+        },
+        {
+          "menu_id": "3a0e6ddc-9b2f-30e7-22aa-0f6b91e8a6c8",
+          "url": "EptOutPutReport",
+          "view_url": "http://192.168.1.163:5009/src/reportManage/outputStateAnalysis.json",
+          "icon": "fa fa-area-chart",
+          "name": "产出报表分析",
+          "index": 171,
+          "i18n_key": "mu_eptoutputreport"
+        }
+      ]
+    },
+    {
+      "menu_id": "3a0ca824-3c6d-747a-d750-9191010fddb0",
+      "icon": "fa fa-bank",
+      "name": "Strip管理",
+      "index": 6,
+      "i18n_key": "mu_strip",
+      "subs": [
+        {
+          "menu_id": "3a0ca824-3c73-1b63-8408-137a00f12b36",
+          "url": "StripMappingEditorOriginMap",
+          "view_url": "http://192.168.1.163:5009/src/strip/stripMappingEditorOriginMap.json",
+          "icon": "fa fa-bank",
+          "name": "stripMap来料修改",
+          "index": 84,
+          "i18n_key": "tb_StripMap_Origin_modification"
+        },
+        {
+          "menu_id": "3a0ca824-3c75-e205-1c08-bc225442a124",
+          "url": "stripMappingMergeOriginFile",
+          "view_url": "http://192.168.1.163:5009/src/strip/stripMappingMergeOriginFile.json",
+          "icon": "fa fa-align-justify",
+          "name": "StripMap来料更新",
+          "index": 85,
+          "i18n_key": "stripMapping_MergeOriginFile"
+        },
+        {
+          "menu_id": "3a0ca824-3c7a-28d6-946d-c7a1518f657a",
+          "url": "stripMapEdit",
+          "view_url": "http://192.168.1.163:5009/src/strip/stripMapEdit.json",
+          "icon": "fa fa-file-text",
+          "name": "stripMap修改",
+          "index": 89,
+          "i18n_key": "mu_stripMapEdit"
+        },
+        {
+          "menu_id": "3a0ca824-3c7c-10c1-981f-3fcde1e12bc4",
+          "url": "StripGenerate",
+          "view_url": "http://192.168.1.163:5009/src/strip/stripMapGenerate.json",
+          "icon": "fa fa-align-justify",
+          "name": "stripMap生成",
+          "index": 90,
+          "i18n_key": "mu_stripgenerate"
+        },
+        {
+          "menu_id": "3a0ca824-3c7e-ea44-7df9-181189af00ca",
+          "url": "StripHist",
+          "view_url": "http://192.168.1.163:5009/src/strip/stripMapModifyRecords.json",
+          "icon": "fa fa-align-justify",
+          "name": "strip履历",
+          "index": 91,
+          "i18n_key": "mu_striphist"
+        },
+        {
+          "menu_id": "3a0ca824-3c81-e3e4-7e58-a35e8393e63e",
+          "url": "stripSummary",
+          "view_url": "http://192.168.1.163:5009/src/strip/stripMapSummary.json",
+          "icon": "fa fa-align-justify",
+          "name": "strip统计",
+          "index": 92,
+          "i18n_key": "mu_stripSummary"
+        },
+        {
+          "menu_id": "3a0ca824-3c84-ae23-8555-95f9d50bd4b8",
+          "url": "TraceList",
+          "view_url": "http://192.168.1.163:5009/src/strip/stripMapTraceList.json",
+          "icon": "fa fa-align-justify",
+          "name": "stripMap追溯",
+          "index": 93,
+          "i18n_key": "mu_TraceList"
+        },
+        {
+          "menu_id": "3a0ca824-3c86-64e0-86f0-fbdef1ecedf8",
+          "url": "stripMapDelete",
+          "view_url": "http://192.168.1.163:5009/src/strip/stripMapDelete.json",
+          "icon": "fa fa-align-justify",
+          "name": "strip删除",
+          "index": 94,
+          "i18n_key": "mu_stripdelete"
+        },
+        {
+          "menu_id": "3a0ca824-3c88-9270-a7ae-68ef8f53fa26",
+          "url": "StripEditByLot",
+          "view_url": "http://192.168.1.163:5009/src/strip/stripMapEditByLot.json",
+          "icon": "fa fa-align-justify",
+          "name": "strip按批次修改",
+          "index": 95,
+          "i18n_key": "mu_stripeditbylot"
+        },
+        {
+          "menu_id": "3a0ca824-3c8a-1fb7-73ca-ff570ea1dc64",
+          "url": "StripUploadFail",
+          "view_url": "http://192.168.1.163:5009/src/strip/stripMapUploadFailHist.json",
+          "icon": "fa fa-align-justify",
+          "name": "strip上传失败记录",
+          "index": 97,
+          "i18n_key": "mu_stripuploadfail"
+        },
+        {
+          "menu_id": "3a0ca824-3c8d-96c1-2184-61529506a280",
+          "url": "StripLotMerge",
+          "view_url": "http://192.168.1.163:5009/src/strip/stripMapLotMerget.json",
+          "icon": "fa fa-align-justify",
+          "name": "strip批次变更",
+          "index": 98,
+          "i18n_key": "mu_striplotmerge"
+        },
+        {
+          "menu_id": "3a0ca824-3c8f-f4c6-a480-49b0b7b68277",
+          "url": "StripDieId",
+          "view_url": "http://192.168.1.163:5009/src/strip/stripMapDieIdSearch.json",
+          "icon": "fa fa-align-justify",
+          "name": "strip追溯码查询",
+          "index": 99,
+          "i18n_key": "mu_stripdieid"
+        },
+        {
+          "menu_id": "3a0ca824-3c94-b4fb-3c66-e7a7fbd433cf",
+          "url": "StripDieTrace",
+          "view_url": "http://192.168.1.163:5009/src/strip/stripMapDieTrace.json",
+          "icon": "fa fa-align-justify",
+          "name": "strip单颗追溯",
+          "index": 101,
+          "i18n_key": "mu_stripdietrace"
+        },
+        {
+          "menu_id": "3a0ca824-3c97-7376-40b5-dd1b2be35cae",
+          "url": "StripOriginal",
+          "view_url": "http://192.168.1.163:5009/src/strip/stripMapOriginal.json",
+          "icon": "fa fa-align-justify",
+          "name": "strip来料查询",
+          "index": 103,
+          "i18n_key": "mu_striporiginal"
+        },
+        {
+          "menu_id": "3a0ca824-3c99-3865-c14a-f7fd1bf54ab9",
+          "url": "smtDieTrace",
+          "view_url": "http://192.168.1.163:5009/src/strip/stripXMLDieTrace.json",
+          "icon": "fa fa-align-justify",
+          "name": "smtDie元件追溯",
+          "index": 105,
+          "i18n_key": "mu_smtDieTrace"
+        },
+        {
+          "menu_id": "3a0ca824-3c9c-eca7-2218-e239c93eb12a",
+          "url": "TransferList",
+          "view_url": "http://192.168.1.163:5009/src/strip/stripMapTransferList.json",
+          "icon": "fa fa-file-text",
+          "name": "stripMap转移记录",
+          "index": 190,
+          "i18n_key": "mu_TransferList"
+        },
+        {
+          "menu_id": "3a0ca824-3c9d-20e3-563c-a634da05bc5e",
+          "url": "rejectCode",
+          "view_url": "http://192.168.1.163:5009/src/strip/stripRejectCode.json",
+          "icon": "fa fa-align-justify",
+          "name": "拒料代码维护",
+          "index": 5022,
+          "i18n_key": "mu_reject_code"
+        }
+      ]
+    },
+    {
+      "menu_id": "3a0e6ddc-9c45-21f7-e7c7-02491b7a6183",
+      "icon": "fa fa-bank",
+      "name": "Wafer管理",
+      "index": 7,
+      "i18n_key": "mu_wafer",
+      "subs": [
+        {
+          "menu_id": "3a0e6ddc-9c47-c766-3ac0-890a91dd4855",
+          "url": "waferMapView",
+          "view_url": "http://192.168.1.163:5009/src/wafer/WMMWaferMapPreview.json",
+          "icon": "fa fa-align-justify",
+          "name": "WaferMap预览",
+          "index": 83,
+          "i18n_key": "mu_wafer_map_view"
+        },
+        {
+          "menu_id": "3a0e6ddc-9c4a-f913-b00b-bde859db3fd0",
+          "url": "WMMLotLinkWithWafer",
+          "view_url": "http://192.168.1.163:5009/src/wafer/WMMWaferMapListSearchSecond.json",
+          "icon": "fa fa-align-justify",
+          "name": "WaferMap清单查询",
+          "index": 88,
+          "i18n_key": "mu_lotLinkWithWafer"
+        },
+        {
+          "menu_id": "3a0e6ddc-9c4e-53b5-c4d1-51863efcbd7d",
+          "url": "WMMWaferMapHistory",
+          "view_url": "http://192.168.1.163:5009/src/wafer/WMMWaferMapHistory.json",
+          "icon": "fa fa-align-justify",
+          "name": "WaferMap历史记录",
+          "index": 96,
+          "i18n_key": "mu_waferHis"
+        },
+        {
+          "menu_id": "3a0e6ddc-9c51-4636-a594-9c870ee6ccd0",
+          "url": "ColorSet",
+          "view_url": "http://192.168.1.163:5009/src/wafer/colorSet.json",
+          "icon": "fa fa-align-justify",
+          "name": "颜色定义",
+          "index": 102,
+          "i18n_key": "color_wafer"
+        },
+        {
+          "menu_id": "3a0e6ddc-9c53-47d6-1815-7fb0b967570a",
+          "url": "WaferMapSearch",
+          "view_url": "http://192.168.1.163:5009/src/wafer/WMMWaferMapSearchSecond.json",
+          "icon": "fa fa-align-justify",
+          "name": "WaferMap查询",
+          "index": 104,
+          "i18n_key": "Search_wafer"
+        },
+        {
+          "menu_id": "3a0e6ddc-9c69-aff1-baf9-f910bf366818",
+          "url": "WaferMapEdit",
+          "view_url": "http://192.168.1.163:5009/src/wafer/WMMWaferMapEditSecond.json",
+          "icon": "fa fa-align-justify",
+          "name": "WaferMap编辑",
+          "index": 106,
+          "i18n_key": "edit_wafer"
+        },
+        {
+          "menu_id": "3a0e6ddc-9c6e-68f6-5a39-2d2010c64901",
+          "url": "WaferMapRotate",
+          "view_url": "http://192.168.1.163:5009/src/wafer/WMMWaferMapSpinSecond.json",
+          "icon": "fa fa-align-justify",
+          "name": "WaferMap旋转",
+          "index": 107,
+          "i18n_key": "rotate_wafer"
+        },
+        {
+          "menu_id": "3a0e6ddc-9c72-2a3a-ccf8-de89ea8cb80d",
+          "url": "waferMapMerge",
+          "view_url": "http://192.168.1.163:5009/src/wafer/WMMWaferMapMergeSecond.json",
+          "icon": "fa fa-align-justify",
+          "name": "WaferMap合并",
+          "index": 108,
+          "i18n_key": "merge_wafer"
+        },
+        {
+          "menu_id": "3a0e6ddc-9c7a-b07c-f608-2fb7a356a531",
+          "url": "WMMEwiView",
+          "view_url": "http://192.168.1.163:5009/src/wafer/eMapCustom.json",
+          "icon": "fa fa-align-justify",
+          "name": "E-MAP WI",
+          "index": 109,
+          "i18n_key": "WMMEwiView_Menu"
+        },
+        {
+          "menu_id": "3a0e6ddc-9c7e-d2a4-5eb1-bb962ecfa104",
+          "url": "waferFabrication",
+          "view_url": "/src/wafer/WMMWaferRealTimeOpeSecond.json",
+          "icon": "fa fa-align-justify",
+          "name": " Wafer实时作业展示",
+          "index": 5025,
+          "i18n_key": "mu_wafer_fabrication"
+        }
+      ]
+    },
+    {
+      "menu_id": "3a0e6ddc-9c86-155e-d54e-a42b08d48b1a",
+      "icon": "fa fa-bank",
+      "name": "配方操作",
+      "index": 8,
+      "i18n_key": "mu_rms",
+      "subs": [
+        {
+          "menu_id": "3a0e6ddc-9c8a-8f02-1147-6b18581e64f7",
+          "url": "recipeDownload",
+          "view_url": "http://192.168.1.163:5009/src/recipe/recipeDownload.json",
+          "icon": "fa fa-bank",
+          "name": "配方下载",
+          "index": 143,
+          "i18n_key": "mu_recipedownload"
+        },
+        {
+          "menu_id": "3a0e6ddc-9c8f-939d-3364-501099025e26",
+          "url": "recipeDownloadByVer",
+          "view_url": "http://192.168.1.163:5009/src/recipe/recipeDownloadByVer.json",
+          "icon": "fa fa-bank",
+          "name": "配方版本下载",
+          "index": 144,
+          "i18n_key": "mu_recipedownloadbyver"
+        },
+        {
+          "menu_id": "3a0e6ddc-9c93-8774-e3e1-b7bc05d01be7",
+          "url": "recipeUpload",
+          "view_url": "http://192.168.1.163:5009/src/recipe/recipeUpload.json",
+          "icon": "fa fa-bank",
+          "name": "配方上传",
+          "index": 145,
+          "i18n_key": "mu_recipeUpload"
+        },
+        {
+          "menu_id": "3a0e6ddc-9c97-e050-4251-424da1ce293a",
+          "url": "RecipeApprove",
+          "view_url": "http://192.168.1.163:5009/src/recipe/recipeApprove.json",
+          "icon": "fa fa-bank",
+          "name": "程序审核",
+          "index": 146,
+          "i18n_key": "mu_recipeapprove"
+        }
+      ]
+    },
+    {
+      "menu_id": "3a0e6ddc-9cb6-21b2-5b67-63d6dc9efb60",
+      "icon": "fa fa-align-justify",
+      "name": "配方履历",
+      "index": 10,
+      "i18n_key": "mu_rmsmanagement",
+      "subs": [
+        {
+          "menu_id": "3a0e6ddc-9cb9-bd05-6879-4b658dc9efe5",
+          "url": "abnormalRecord",
+          "view_url": "http://192.168.1.163:5009/src/3a0e6ddc-9cb9-bd05-6879-4b658dc9efe5/20231116102703433.json",
+          "icon": "fa fa-align-justify",
+          "name": "卡控拦截记录",
+          "index": 148,
+          "i18n_key": "mu_abnormalrecord"
+        },
+        {
+          "menu_id": "3a0e6ddc-9cbe-c8a5-b80c-48229c1c892d",
+          "url": "paramCheckHistory",
+          "view_url": "http://192.168.1.163:5009/src/rms/paramCheckHist.json",
+          "icon": "fa fa-align-justify",
+          "name": "参数校验履历",
+          "index": 150,
+          "i18n_key": "mu_paramcheckhistory"
+        },
+        {
+          "menu_id": "3a0e6ddc-9cc3-3df9-3e0f-e69ad8bdfa16",
+          "url": "recipeUploadHistory",
+          "view_url": "http://192.168.1.163:5009/src/rms/recipeUploadHistory.json",
+          "icon": "fa fa-align-justify",
+          "name": "配方上传履历",
+          "index": 151,
+          "i18n_key": "mu_recipeuploadhistory"
+        },
+        {
+          "menu_id": "3a0e6ddc-9cc7-f9bb-51bc-c2fb6f9fd75d",
+          "url": "recipeDownloadHistory",
+          "view_url": "http://192.168.1.163:5009/src/rms/recipeDownloadHistory.json",
+          "icon": "fa fa-align-justify",
+          "name": "配方下载履历",
+          "index": 153,
+          "i18n_key": "mu_recipedownloadHistory"
+        },
+        {
+          "menu_id": "3a0e6ddc-9ccb-84f7-37e0-5726b3e673eb",
+          "url": "recipeSettingHistory",
+          "view_url": "http://192.168.1.163:5009/src/rms/recipeSettingHistory.json",
+          "icon": "fa fa-align-justify",
+          "name": "配方设置履历",
+          "index": 155,
+          "i18n_key": "mu_recipesettinghistory"
+        },
+        {
+          "menu_id": "3a0e6ddc-9cd0-47cb-2fce-f8c53c2d8b14",
+          "url": "recipeManagementHistory",
+          "view_url": "http://192.168.1.163:5009/src/rms/recipeManagementHistory.json",
+          "icon": "fa fa-align-justify",
+          "name": "参数管理履历",
+          "index": 157,
+          "i18n_key": "mu_recipeManagementHistory"
+        }
+      ]
+    },
+    {
+      "menu_id": "3a0e6ddc-9c9c-b182-d7a4-6c7c6ef88c66",
+      "icon": "fa fa-american-sign-language-interpreting",
+      "name": "配方管理",
+      "index": 10,
+      "i18n_key": "mu_recipe_view",
+      "subs": [
+        {
+          "menu_id": "3a0e6ddc-9c9f-3a31-eef8-4f91f31a9dac",
+          "url": "recipeView",
+          "view_url": "http://192.168.1.163:5009/src/rms/RecipeView.json",
+          "icon": "fa fa-american-sign-language-interpreting",
+          "name": "配方查询",
+          "index": 158,
+          "i18n_key": "mu_recipe_view"
+        }
+      ]
+    },
+    {
+      "menu_id": "3a0e6ddc-9cd5-5f3a-477c-37c201887bb4",
+      "icon": "fa fa-align-justify",
+      "name": "锁定管理",
+      "index": 11,
+      "i18n_key": "mu_lock",
+      "subs": [
+        {
+          "menu_id": "3a0e6ddc-9cda-d277-4fdb-27e5bd499436",
+          "url": "lockRelease",
+          "view_url": "http://192.168.1.163:5009/src/lock/lockRelease.json",
+          "icon": "fa fa-align-justify",
+          "name": "解除锁定33333333",
+          "index": 152,
+          "i18n_key": "mu_lockrelease"
+        },
+        {
+          "menu_id": "3a0e6ddc-9cdc-4a7b-dfff-b0557ab22560",
+          "url": "lockHistory",
+          "view_url": "http://192.168.1.163:5009/src/lock/eqpHoldHistory.json",
+          "icon": "fa fa-align-justify",
+          "name": "锁定历史记录",
+          "index": 154,
+          "i18n_key": "mu_lockhistory"
+        },
+        {
+          "menu_id": "3a0e6ddc-9cdf-bbfa-9b40-4c7564929a4f",
+          "url": "AlarmRepeatLockConfig",
+          "view_url": "http://192.168.1.163:5009/src/lock/AlarmRepeatLockConfig.json",
+          "icon": "fa fa-align-justify",
+          "name": "重复报警锁机管理",
+          "index": 156,
+          "i18n_key": "mu_lockrepeatalarm"
+        }
+      ]
+    },
+    {
+      "menu_id": "3a0e6ddc-9ce4-fbbf-5122-ace76c19e8c0",
+      "icon": "el-icon-s-tools",
+      "name": "系统管理",
+      "index": 13,
+      "i18n_key": "mu_system_mgmt",
+      "subs": [
+        {
+          "menu_id": "3a0e6ddc-9ce8-bd99-d492-c14d48704f20",
+          "url": "enumParaConfig",
+          "view_url": "http://192.168.1.163:5009/src/systemManagement/enumParaConfig.json",
+          "icon": "fa fa-align-justify",
+          "name": "枚举配置",
+          "index": 173,
+          "i18n_key": "enumParaConfig"
+        },
+        {
+          "menu_id": "3a0e6ddc-9cf5-7d7a-0b01-c585cb1ed892",
+          "url": "switch",
+          "view_url": "http://192.168.1.163:5009/src/systemManagement/switchManager.json",
+          "icon": "fa fa-toggle-on",
+          "name": "开关管理",
+          "index": 176,
+          "i18n_key": "switch_manager"
+        },
+        {
+          "menu_id": "3a0e6ddc-9d06-283b-0f58-94f1b737818a",
+          "url": "log_mgmt",
+          "view_url": "http://192.168.1.163:5009/src/systemManagement/logManagement.json",
+          "icon": "fa fa-calendar-check-o",
+          "name": "日志管理",
+          "index": 181,
+          "i18n_key": "mu_log_mgmt"
+        },
+        {
+          "menu_id": "3a0e6ddc-9d0b-5e5d-d385-11b6e2330854",
+          "url": "threeAudit",
+          "view_url": "http://192.168.1.163:5009/src/systemManagement/threeAudit.json",
+          "icon": "fa fa-sitemap",
+          "name": "三级审核",
+          "index": 5026,
+          "i18n_key": "mu_three_audit"
+        },
+        {
+          "menu_id": "3a0e6ddc-9d10-d56c-6b71-57cdacb511b3",
+          "url": "bpmTask",
+          "view_url": "http://192.168.1.163:5009/src/systemManagement/taskList.json",
+          "icon": "fa fa-file-text",
+          "name": "待办事项",
+          "index": 5027,
+          "i18n_key": "mu_bpm_pedding"
+        },
+        {
+          "menu_id": "3a0e6ddc-9d13-80ce-ff58-e9e03c602ab3",
+          "url": "toTheme",
+          "view_url": "http://192.168.1.163:5009/src/systemManagement/theme.json",
+          "icon": "fa fa-align-justify",
+          "name": "系统配色",
+          "index": 5029,
+          "i18n_key": "mu_theme"
+        },
+        {
+          "menu_id": "3a0ec9fa-ed18-2829-8af1-4d78e041f3cb",
+          "url": "pageDesign",
+          "view_url": "/src/schema/systemManagement/pageDesign.json",
+          "icon": "fa fa-sitemap",
+          "name": "页面设计",
+          "index": 5062,
+          "i18n_key": "page_design"
+        }
+      ]
+    },
+    {
+      "menu_id": "3a0e6ddc-9d18-d09a-1ff0-dbd7283b7130",
+      "icon": "fa fa-th-large",
+      "name": "PPC管理",
+      "index": 183,
+      "i18n_key": "mu_ppc",
+      "subs": [
+        {
+          "menu_id": "3a0e6ddc-9d1d-8a61-169a-55ec38b03d28",
+          "url": "wbSwitch",
+          "view_url": "http://192.168.1.163:5009/src/ppc/ppcSetting.json",
+          "icon": "fa fa-cog",
+          "name": "建模PPC配置",
+          "index": 1,
+          "i18n_key": "mu_wb_switch"
+        },
+        {
+          "menu_id": "3a0e6ddc-9d22-5182-9094-bd5cd08f3d95",
+          "url": "recipeModifiedHistory",
+          "view_url": "http://192.168.1.163:5009/src/ppc/recipeCompareHis.json",
+          "icon": "fa fa-file-text",
+          "name": "PPC校验履历",
+          "index": 2,
+          "i18n_key": "mu_recipeModifiedHistory"
+        },
+        {
+          "menu_id": "3a0e6ddc-9d26-0764-2a52-9da7e4978e3c",
+          "url": "wbRecipeUpload",
+          "view_url": "http://192.168.1.163:5009/src/ppc/wbRecipeUpload.json",
+          "icon": "fa fa-cloud-upload",
+          "name": "WB配方上传",
+          "index": 3,
+          "i18n_key": "mu_ppc_recipe_upload"
+        },
+        {
+          "menu_id": "3a0e6ddc-9d2a-0163-a884-b0dfda535749",
+          "url": "parseRecipe",
+          "view_url": "http://192.168.1.163:5009/src/ppc/parseRecipe.json",
+          "icon": "fa fa-align-justify",
+          "name": "程序内容修改",
+          "index": 4,
+          "i18n_key": "mu_parse_recipe"
+        },
+        {
+          "menu_id": "3a0e6ddc-9d2e-aecb-05ab-523441463a30",
+          "url": "ppcManualVaild",
+          "view_url": "http://192.168.1.163:5009/src/ppc/ppcManualVaild.json",
+          "icon": "fa fa-align-justify",
+          "name": "PPC手动校验",
+          "index": 5,
+          "i18n_key": "mu_ppc_manual_vaild"
+        },
+        {
+          "menu_id": "3a0e6ddc-9d31-8fed-f15a-14edd0f767fb",
+          "url": "wbAlarm",
+          "view_url": "http://192.168.1.163:5009/src/ppc/wbAlarm.json",
+          "icon": "fa fa-align-justify",
+          "name": "WB报警采集",
+          "index": 6,
+          "i18n_key": "mu_wb_alarm"
+        }
+      ]
+    },
+    {
+      "menu_id": "3a0e6ddc-9d57-3bbc-c351-3bf82cabb6e2",
+      "icon": "fa fa-th-large",
+      "name": "WaferMapConvert",
+      "index": 5006,
+      "i18n_key": "mu_waferMapConvert",
+      "subs": [
+        {
+          "menu_id": "3a0e6ddc-9d5b-6247-4bdf-2cd234e9c0d1",
+          "url": "wmcRule",
+          "view_url": "http://192.168.1.163:5009/src/waferMap/wmcRule.json",
+          "icon": "fa fa-cog",
+          "name": "规则库",
+          "index": 5006,
+          "i18n_key": "mu_wmc_rule"
+        },
+        {
+          "menu_id": "3a0e6ddc-9d5e-eb3e-b35d-0ee0814d4845",
+          "url": "wmcRuleGroup",
+          "view_url": "http://192.168.1.163:5009/src/waferMap/wmcRuleGroup.json",
+          "icon": "fa fa-cog",
+          "name": "规则维护界面&履历",
+          "index": 5010,
+          "i18n_key": "mu_wmc_rule_group"
+        },
+        {
+          "menu_id": "3a0e6ddc-9d64-e7dc-6058-4cec3304c69e",
+          "url": "wmcMapConvertPreview",
+          "view_url": "http://192.168.1.163:5009/src/waferMap/wmcMapConvertPreview.json",
+          "icon": "fa fa-cog",
+          "name": "Map转换界面（预览）",
+          "index": 5012,
+          "i18n_key": "mu_wmc_mapConvertPreview"
+        },
+        {
+          "menu_id": "3a0e6ddc-9d68-951b-33bd-e6b6b7d27cd4",
+          "url": "wmcMapInfo",
+          "view_url": "http://192.168.1.163:5009/src/waferMap/wmcMapInfo.json",
+          "icon": "fa fa-cog",
+          "name": "Map信息查询",
+          "index": 5013,
+          "i18n_key": "mu_wmc_mapInfo"
+        },
+        {
+          "menu_id": "3a0e6ddc-9d6b-fa50-8bff-2404238b5610",
+          "url": "wmcMapInfoHist",
+          "view_url": "http://192.168.1.163:5009/src/waferMap/wmcMapInfoHist.json",
+          "icon": "fa fa-cog",
+          "name": "Map变更履历",
+          "index": 5014,
+          "i18n_key": "mu_wmc_mapInfoHist"
+        },
+        {
+          "menu_id": "3a0e6ddc-9d6e-8f72-53bf-7219caeff18b",
+          "url": "demoWaferMapConvertFailed",
+          "view_url": "http://192.168.1.163:5009/src/waferMap/demoWaferMapConvertFailed.json",
+          "icon": "fa fa-cog",
+          "name": "Map转换失败履历",
+          "index": 5024,
+          "i18n_key": "mu_wafermapconvertfail"
+        }
+      ]
+    },
+    {
+      "menu_id": "3a0edee0-e1c3-11dd-c1ee-b1f49d580d2f",
+      "name": "低代码平台测试",
+      "index": 5066,
+      "i18n_key": "多语言Key",
+      "subs": [
+        {
+          "menu_id": "3a0edeeb-46eb-7895-360e-7569a8fef7a7",
+          "url": "/",
+          "view_url": "http://192.168.1.163:5009/src/3a0edeeb-46eb-7895-360e-7569a8fef7a7/20231128145734048.json",
+          "name": "布局",
+          "index": 5068,
+          "i18n_key": "控件-布局"
+        },
+        {
+          "menu_id": "3a0ee971-30f9-3a60-a91e-f919e873e8d5",
+          "view_url": "http://192.168.1.163:5009/src/3a0ee971-30f9-3a60-a91e-f919e873e8d5/20231208174449093.json",
+          "name": "控件-数据",
+          "index": 5082,
+          "i18n_key": "控件-数据"
+        },
+        {
+          "menu_id": "3a0ee972-d58e-73c9-e322-ad68ce08667e",
+          "view_url": "http://192.168.1.163:5009/src/3a0ee972-d58e-73c9-e322-ad68ce08667e/20231116163810500.json",
+          "name": "控件-表单项",
+          "index": 5083,
+          "i18n_key": "控件-表单项"
+        },
+        {
+          "menu_id": "3a0ee974-db87-c60e-a44a-0ff8daff8298",
+          "view_url": "http://192.168.1.163:5009/src/3a0ee974-db87-c60e-a44a-0ff8daff8298/20231128162259467.json",
+          "name": "控件-功能",
+          "index": 5084,
+          "i18n_key": "控件-功能"
+        },
+        {
+          "menu_id": "3a0ee977-3cf5-66c7-3aaf-44799bf8b1c3",
+          "view_url": "http://192.168.1.163:5009/src/3a0ee977-3cf5-66c7-3aaf-44799bf8b1c3/20231130155919373.json",
+          "name": "控件-其他",
+          "index": 5085,
+          "i18n_key": "控件-其他"
+        },
+        {
+          "menu_id": "3a0efe07-b033-5780-9c72-eea5957d1c53",
+          "url": "/",
+          "view_url": "http://192.168.1.163:5009/src/3a0efe07-b033-5780-9c72-eea5957d1c53/20231124104016268.json",
+          "name": "数据查询",
+          "index": 5088,
+          "i18n_key": "查询"
+        },
+        {
+          "menu_id": "3a0f1180-a44b-a37d-bd74-c5d6c4ddf1c3",
+          "url": "/",
+          "view_url": "http://192.168.1.163:5009/src/3a0f1180-a44b-a37d-bd74-c5d6c4ddf1c3/20231204134915825.json",
+          "name": "属性测试",
+          "index": 5096,
+          "i18n_key": "属性测试"
+        }
+      ]
+    },
+    {
+      "menu_id": "3a0ee821-bd75-0d63-02b9-e43d220558f0",
+      "name": "测试123",
+      "index": 5080,
+      "i18n_key": "测试123",
+      "subs": [
+        {
+          "menu_id": "3a0ee822-4573-7633-87e3-590b55bb3deb",
+          "view_url": "http://192.168.1.163:5009/src/3a0ee822-4573-7633-87e3-590b55bb3deb/20231116103410342.json",
+          "name": "测试子菜单",
+          "index": 5081,
+          "i18n_key": "submenu"
+        }
+      ]
+    },
+    {
+      "menu_id": "3a0eed02-bf95-f1d3-b97d-2992e91de87b",
+      "name": "cs",
+      "index": 5086,
+      "i18n_key": "txt",
+      "subs": [
+        {
+          "menu_id": "3a0eed03-3188-5a82-d9c2-89599ea9554f",
+          "view_url": "http://192.168.1.163:5009/src/3a0eed03-3188-5a82-d9c2-89599ea9554f/20231117091522152.json",
+          "name": "懂法守法",
+          "index": 5087,
+          "i18n_key": "dffdf"
+        }
+      ]
+    },
+    {
+      "menu_id": "3a0f086c-8bc6-a19b-577f-f775edd8e158",
+      "name": "test",
+      "index": 5089,
+      "i18n_key": "testtttttt",
+      "subs": [
+        {
+          "menu_id": "3a0f086c-f179-80a6-44ce-d3b9eb81409b",
+          "view_url": "http://192.168.1.163:5009/src/3a0f086c-f179-80a6-44ce-d3b9eb81409b/20231207151637397.json",
+          "name": "tttttt",
+          "index": 5090,
+          "i18n_key": "ttttt"
+        },
+        {
+          "menu_id": "3a0f0cf8-df61-b1e5-dae2-5fbaf7989f6d",
+          "url": "hbb-test",
+          "view_url": "http://192.168.1.163:5009/src/3a0f0cf8-df61-b1e5-dae2-5fbaf7989f6d/20231128163801116.json",
+          "name": "hbb-test",
+          "index": 5093,
+          "i18n_key": "hbb-test"
+        }
+      ]
+    },
+    {
+      "menu_id": "3a0f08ab-ce33-1c0f-3ff8-d8520181fcb7",
+      "name": "ffff",
+      "index": 5091,
+      "i18n_key": "sssssssss",
+      "subs": [
+        {
+          "menu_id": "3a0f08ab-ffaa-e37d-bdd9-db9f4cde56d2",
+          "view_url": "http://192.168.1.163:5009/src/3a0f08ab-ffaa-e37d-bdd9-db9f4cde56d2/20231122181031692.json",
+          "name": "dsfdsfdsfsd",
+          "index": 5092,
+          "i18n_key": "sdfsdfsdf"
+        }
+      ]
+    },
+    {
+      "menu_id": "3a0f0e52-02c2-9694-2ea8-ae1531853b80",
+      "name": "66666",
+      "index": 5094,
+      "i18n_key": "6666",
+      "subs": [
+        {
+          "menu_id": "3a0f0e52-45f0-4210-d99a-6130288c6513",
+          "view_url": "http://192.168.1.163:5009/src/3a0f0e52-45f0-4210-d99a-6130288c6513/20231201125810472.json",
+          "name": "888888",
+          "index": 5095,
+          "i18n_key": "888"
+        }
+      ]
+    },
+    {
+      "menu_id": "3a0f11a8-6f79-8993-ce75-213f0d9974fc",
+      "url": "home",
+      "view_url": "http://192.168.1.163:5009/src/3a0f11a8-6f79-8993-ce75-213f0d9974fc/20231207092503296.json",
+      "name": "首页3",
+      "index": 5097,
+      "i18n_key": "lbl_first_page",
+      "subs": []
+    },
+    {
+      "menu_id": "3a0f12d5-64ae-8202-57a3-f93c63890f07",
+      "name": "gggggg",
+      "index": 5098,
+      "i18n_key": "gggggg",
+      "subs": [
+        {
+          "menu_id": "3a0f12d5-9ff6-604c-54bb-42b7f385fa88",
+          "name": "77777",
+          "index": 5099,
+          "i18n_key": "77777"
+        }
+      ]
+    },
+    {
+      "menu_id": "3a0f44c9-13da-831c-3073-4d76f95658c1",
+      "url": "99999",
+      "name": "999",
+      "index": 5107,
+      "i18n_key": "99999",
+      "subs": [
+        {
+          "menu_id": "3a0f44c9-4ba7-8549-47a4-72b76c9b20f9",
+          "url": "1221313123",
+          "view_url": "/src/schema/testxz.json",
+          "name": "9991",
+          "index": 5108,
+          "i18n_key": "88881"
+        }
+      ]
+    },
+    {
+      "menu_id": "3a0f451d-8521-a057-6e10-391f3bc196c5",
+      "url": "12004",
+      "name": "测试1204",
+      "index": 5109,
+      "i18n_key": "12004",
+      "subs": [
+        {
+          "menu_id": "3a0f451d-cb34-4b63-c01c-4cac1774e850",
+          "url": "120431",
+          "view_url": "/src/abcdef.json",
+          "name": "测试12041",
+          "index": 5110,
+          "i18n_key": "120400"
+        }
+      ]
+    }
+  ],
+  "router": [
+    {
+      "id": "3a0e6ddc-9af4-4b02-ac65-9eb915c1371d",
+      "path": "commandCenter_Eng",
+      "view": "board/commandCenter_Eng",
+      "i18n": "Board",
+      "json_url": "http://192.168.1.163:5009board/commandCenter_Eng"
+    },
+    {
+      "id": "3a0e6ddc-9d10-d56c-6b71-57cdacb511b3",
+      "path": "bpmTask",
+      "view": "http://192.168.1.163:5009/src/systemManagement/taskList.json",
+      "i18n": "mu_bpm_pedding",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/systemManagement/taskList.json"
+    },
+    {
+      "id": "3a0e6ddc-9d1d-8a61-169a-55ec38b03d28",
+      "path": "wbSwitch",
+      "view": "http://192.168.1.163:5009/src/ppc/ppcSetting.json",
+      "i18n": "mu_wb_switch",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/ppc/ppcSetting.json"
+    },
+    {
+      "id": "3a0e6ddc-9d2e-aecb-05ab-523441463a30",
+      "path": "ppcManualVaild",
+      "view": "http://192.168.1.163:5009/src/ppc/ppcManualVaild.json",
+      "i18n": "mu_ppc_manual_vaild",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/ppc/ppcManualVaild.json"
+    },
+    {
+      "id": "3a0eed03-3188-5a82-d9c2-89599ea9554f",
+      "view": "http://192.168.1.163:5009/src/3a0eed03-3188-5a82-d9c2-89599ea9554f/20231117091522152.json",
+      "i18n": "dffdf",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/3a0eed03-3188-5a82-d9c2-89599ea9554f/20231117091522152.json"
+    },
+    {
+      "id": "3a0e6ddc-9b3a-e274-5202-38e7ad5f97a1",
+      "path": "eqpInfo",
+      "view": "http://192.168.1.163:5009/src/3a0e6ddc-9b3a-e274-5202-38e7ad5f97a1/2023-30-10--10-22-32-597.json",
+      "i18n": "mu_eqpinfo",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/3a0e6ddc-9b3a-e274-5202-38e7ad5f97a1/2023-30-10--10-22-32-597.json"
+    },
+    {
+      "id": "3a0e6ddc-9b02-a4e1-e320-ee4c564d8b6e",
+      "path": "recipeReport",
+      "view": "http://192.168.1.163:5009/src/reportManage/recipeReport.json",
+      "i18n": "mu_recipe_report",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/reportManage/recipeReport.json"
+    },
+    {
+      "id": "3a0ec9fa-ed18-2829-8af1-4d78e041f3cb",
+      "path": "pageDesign",
+      "view": "/src/schema/systemManagement/pageDesign.json",
+      "i18n": "page_design",
+      "json_url": "http://192.168.1.163:5009/src/schema/systemManagement/pageDesign.json"
+    },
+    {
+      "id": "3a0edecc-9328-2513-459f-6eff58a517fd",
+      "view": "http://192.168.1.163:5009/src/3a0edecc-9328-2513-459f-6eff58a517fd/20231114153314653.json",
+      "i18n": "cn",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/3a0edecc-9328-2513-459f-6eff58a517fd/20231114153314653.json"
+    },
+    {
+      "id": "3a0edeeb-46eb-7895-360e-7569a8fef7a7",
+      "path": "/",
+      "view": "http://192.168.1.163:5009/src/3a0edeeb-46eb-7895-360e-7569a8fef7a7/20231128145734048.json",
+      "i18n": "控件-布局",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/3a0edeeb-46eb-7895-360e-7569a8fef7a7/20231128145734048.json"
+    },
+    {
+      "id": "3a0e6ddc-9c8a-8f02-1147-6b18581e64f7",
+      "path": "recipeDownload",
+      "view": "http://192.168.1.163:5009/src/recipe/recipeDownload.json",
+      "i18n": "mu_recipedownload",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/recipe/recipeDownload.json"
+    },
+    {
+      "id": "3a0e6ddc-9c9f-3a31-eef8-4f91f31a9dac",
+      "path": "recipeView",
+      "view": "http://192.168.1.163:5009/src/rms/RecipeView.json",
+      "i18n": "mu_recipe_view",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/rms/RecipeView.json"
+    },
+    {
+      "id": "3a0e6ddc-9cc7-f9bb-51bc-c2fb6f9fd75d",
+      "path": "recipeDownloadHistory",
+      "view": "http://192.168.1.163:5009/src/rms/recipeDownloadHistory.json",
+      "i18n": "mu_recipedownloadHistory",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/rms/recipeDownloadHistory.json"
+    },
+    {
+      "id": "3a0e6ddc-9cd0-47cb-2fce-f8c53c2d8b14",
+      "path": "recipeManagementHistory",
+      "view": "http://192.168.1.163:5009/src/rms/recipeManagementHistory.json",
+      "i18n": "mu_recipeManagementHistory",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/rms/recipeManagementHistory.json"
+    },
+    {
+      "id": "3a0e6ddc-9cdc-4a7b-dfff-b0557ab22560",
+      "path": "lockHistory",
+      "view": "http://192.168.1.163:5009/src/lock/eqpHoldHistory.json",
+      "i18n": "mu_lockhistory",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/lock/eqpHoldHistory.json"
+    },
+    {
+      "id": "3a0e6ddc-9ce8-bd99-d492-c14d48704f20",
+      "path": "enumParaConfig",
+      "view": "http://192.168.1.163:5009/src/systemManagement/enumParaConfig.json",
+      "i18n": "enumParaConfig",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/systemManagement/enumParaConfig.json"
+    },
+    {
+      "id": "3a0e6ddc-9c47-c766-3ac0-890a91dd4855",
+      "path": "waferMapView",
+      "view": "http://192.168.1.163:5009/src/wafer/WMMWaferMapPreview.json",
+      "i18n": "mu_wafer_map_view",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/wafer/WMMWaferMapPreview.json"
+    },
+    {
+      "id": "3a0e6ddc-9d26-0764-2a52-9da7e4978e3c",
+      "path": "wbRecipeUpload",
+      "view": "http://192.168.1.163:5009/src/ppc/wbRecipeUpload.json",
+      "i18n": "mu_ppc_recipe_upload",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/ppc/wbRecipeUpload.json"
+    },
+    {
+      "id": "3a0e6ddc-9d2a-0163-a884-b0dfda535749",
+      "path": "parseRecipe",
+      "view": "http://192.168.1.163:5009/src/ppc/parseRecipe.json",
+      "i18n": "mu_parse_recipe",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/ppc/parseRecipe.json"
+    },
+    {
+      "id": "3a0e6ddc-9d31-8fed-f15a-14edd0f767fb",
+      "path": "wbAlarm",
+      "view": "http://192.168.1.163:5009/src/ppc/wbAlarm.json",
+      "i18n": "mu_wb_alarm",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/ppc/wbAlarm.json"
+    },
+    {
+      "id": "3a0e6ddc-9d5b-6247-4bdf-2cd234e9c0d1",
+      "path": "wmcRule",
+      "view": "http://192.168.1.163:5009/src/waferMap/wmcRule.json",
+      "i18n": "mu_wmc_rule",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/waferMap/wmcRule.json"
+    },
+    {
+      "id": "3a0e6ddc-9b05-dc72-2e8e-d016f9a0919d",
+      "path": "EptAlarmReport",
+      "view": "http://192.168.1.163:5009/src/reportManage/topTenAlarmRecord.json",
+      "i18n": "mu_eptalarmreport",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/reportManage/topTenAlarmRecord.json"
+    },
+    {
+      "id": "3a0e6ddc-9b0e-7066-3fb9-743cef2730bd",
+      "path": "EptEqpOeeReport",
+      "view": "http://192.168.1.163:5009/src/reportManage/OEEReport.json",
+      "i18n": "mu_epteqpoeereport",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/reportManage/OEEReport.json"
+    },
+    {
+      "id": "3a0e6ddc-9bb8-ac20-3fd5-6bdc8223b0b9",
+      "path": "ovenParam",
+      "view": "http://192.168.1.163:5009/src/eqp/ovenParam.json",
+      "i18n": "mu_ovenparam",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/eqp/ovenParam.json"
+    },
+    {
+      "id": "3a0e6ddc-9bbc-9c06-5203-7698844f447f",
+      "path": "alarmReport",
+      "view": "http://192.168.1.163:5009/src/eqp/alarmHist.json",
+      "i18n": "mu_alarmreport",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/eqp/alarmHist.json"
+    },
+    {
+      "id": "3a0e6ddc-9c53-47d6-1815-7fb0b967570a",
+      "path": "WaferMapSearch",
+      "view": "http://192.168.1.163:5009/src/wafer/WMMWaferMapSearchSecond.json",
+      "i18n": "Search_wafer",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/wafer/WMMWaferMapSearchSecond.json"
+    },
+    {
+      "id": "3a0e6ddc-9c6e-68f6-5a39-2d2010c64901",
+      "path": "WaferMapRotate",
+      "view": "http://192.168.1.163:5009/src/wafer/WMMWaferMapSpinSecond.json",
+      "i18n": "rotate_wafer",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/wafer/WMMWaferMapSpinSecond.json"
+    },
+    {
+      "id": "3a0e6ddc-9c72-2a3a-ccf8-de89ea8cb80d",
+      "path": "waferMapMerge",
+      "view": "http://192.168.1.163:5009/src/wafer/WMMWaferMapMergeSecond.json",
+      "i18n": "merge_wafer",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/wafer/WMMWaferMapMergeSecond.json"
+    },
+    {
+      "id": "3a0e6ddc-9c7a-b07c-f608-2fb7a356a531",
+      "path": "WMMEwiView",
+      "view": "http://192.168.1.163:5009/src/wafer/eMapCustom.json",
+      "i18n": "WMMEwiView_Menu",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/wafer/eMapCustom.json"
+    },
+    {
+      "id": "3a0e6ddc-9cbe-c8a5-b80c-48229c1c892d",
+      "path": "paramCheckHistory",
+      "view": "http://192.168.1.163:5009/src/rms/paramCheckHist.json",
+      "i18n": "mu_paramcheckhistory",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/rms/paramCheckHist.json"
+    },
+    {
+      "id": "3a0e6ddc-9b0a-a87e-7d7c-8080b1cf0b84",
+      "path": "EptEqpAlarmReport",
+      "view": "http://192.168.1.163:5009/src/reportManage/eqpAlarmRecord.json",
+      "i18n": "mu_epteqpalarmreport",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/reportManage/eqpAlarmRecord.json"
+    },
+    {
+      "id": "3a0e6ddc-9b12-8550-17d2-0306d2d58d76",
+      "path": "EptEqpOeeChart",
+      "view": "http://192.168.1.163:5009/src/reportManage/eqpOEEquery.json",
+      "i18n": "mu_epteqpoeechart",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/reportManage/eqpOEEquery.json"
+    },
+    {
+      "id": "3a0e6ddc-9b16-b663-645f-fcfeb0b52b51",
+      "path": "EptRecipeParaCheckReport",
+      "view": "http://192.168.1.163:5009/src/reportManage/programComparison.json",
+      "i18n": "mu_eptrecipeparacheckreport",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/reportManage/programComparison.json"
+    },
+    {
+      "id": "3a0e6ddc-9c7e-d2a4-5eb1-bb962ecfa104",
+      "path": "waferFabrication",
+      "view": "/src/wafer/WMMWaferRealTimeOpeSecond.json",
+      "i18n": "mu_wafer_fabrication",
+      "json_url": "http://192.168.1.163:5009/src/wafer/WMMWaferRealTimeOpeSecond.json"
+    },
+    {
+      "id": "3a0e6ddc-9b21-1bec-e312-0171e5e7b7db",
+      "path": "EptGLRByHourReport",
+      "view": "http://192.168.1.163:5009/src/reportManage/timingDiagram.json",
+      "i18n": "mu_eptglrbyhourreport",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/reportManage/timingDiagram.json"
+    },
+    {
+      "id": "3a0e6ddc-9d68-951b-33bd-e6b6b7d27cd4",
+      "path": "wmcMapInfo",
+      "view": "http://192.168.1.163:5009/src/waferMap/wmcMapInfo.json",
+      "i18n": "mu_wmc_mapInfo",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/waferMap/wmcMapInfo.json"
+    },
+    {
+      "id": "3a0e6ddc-9b24-d540-c5a0-a01907ed5358",
+      "path": "EptCheckFailReport",
+      "view": "http://192.168.1.163:5009/src/reportManage/AbnormalCrlReport.json",
+      "i18n": "mu_eptcheckfailreport",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/reportManage/AbnormalCrlReport.json"
+    },
+    {
+      "id": "3a0e6ddc-9b27-52d1-5aa3-8d502a856661",
+      "path": "EptLockStatus",
+      "view": "http://192.168.1.163:5009/src/reportManage/eqpLockStatus.json",
+      "i18n": "mu_eptlockstatus",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/reportManage/eqpLockStatus.json"
+    },
+    {
+      "id": "3a0e6ddc-9b2b-093c-7af0-579d9ff67fc3",
+      "path": "EptGreenRate",
+      "view": "http://192.168.1.163:5009/src/reportManage/greenRateRecord.json",
+      "i18n": "mu_eptgreenrate",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/reportManage/greenRateRecord.json"
+    },
+    {
+      "id": "3a0e6ddc-9b2f-30e7-22aa-0f6b91e8a6c8",
+      "path": "EptOutPutReport",
+      "view": "http://192.168.1.163:5009/src/reportManage/outputStateAnalysis.json",
+      "i18n": "mu_eptoutputreport",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/reportManage/outputStateAnalysis.json"
+    },
+    {
+      "id": "3a0e6ddc-9b3e-d845-f2f2-febd73d6b5f7",
+      "path": "eqpModel",
+      "view": "http://192.168.1.163:5009/src/eqp/eqpModel.json",
+      "i18n": "mu_eqpmodel",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/eqp/eqpModel.json"
+    },
+    {
+      "id": "3a0e6ddc-9b99-0375-1e44-48229586d4ff",
+      "path": "eqpParam",
+      "view": "http://192.168.1.163:5009/src/eqp/eqpParam.json",
+      "i18n": "mu_param_mgmt",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/eqp/eqpParam.json"
+    },
+    {
+      "id": "3a0e6ddc-9baa-5f44-d8fe-4434870640e9",
+      "path": "paramGroup",
+      "view": "http://192.168.1.163:5009/src/eqp/paramGroup.json",
+      "i18n": "mu_paramgroup",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/eqp/paramGroup.json"
+    },
+    {
+      "id": "3a0e6ddc-9bc0-a177-e363-894aa8468504",
+      "path": "eqpStateHist",
+      "view": "http://192.168.1.163:5009/src/eqp/eqpStateHist.json",
+      "i18n": "mu_eqpstatehist",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/eqp/eqpStateHist.json"
+    },
+    {
+      "id": "3a0e6ddc-9bca-a1af-3f10-d6fa724c7f61",
+      "path": "facid",
+      "view": "http://192.168.1.163:5009/src/eqp/facIdManage.json",
+      "i18n": "mu_facid",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/eqp/facIdManage.json"
+    },
+    {
+      "id": "3a0e6ddc-9bce-61fe-0cb0-eed379c64892",
+      "path": "eqptype",
+      "view": "http://192.168.1.163:5009/src/eqp/eqpTypeManage.json",
+      "i18n": "mu_eqptype",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/eqp/eqpTypeManage.json"
+    },
+    {
+      "id": "3a0e6ddc-9bd7-04b2-06ef-f66dafbf3bc5",
+      "path": "eqpStationInfo",
+      "view": "http://192.168.1.163:5009/src/eqp/eqpStationInfo.json",
+      "i18n": "mu_eqpStationInfo",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/eqp/eqpStationInfo.json"
+    },
+    {
+      "id": "3a0e6ddc-9bde-a0db-6213-cea15ff8ee10",
+      "path": "paramScaleFenCe",
+      "view": "http://192.168.1.163:5009/src/eqp/paramScaleFenCe.json",
+      "i18n": "mu_paramscale_hodao",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/eqp/paramScaleFenCe.json"
+    },
+    {
+      "id": "3a0e6ddc-9d06-283b-0f58-94f1b737818a",
+      "path": "log_mgmt",
+      "view": "http://192.168.1.163:5009/src/systemManagement/logManagement.json",
+      "i18n": "mu_log_mgmt",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/systemManagement/logManagement.json"
+    },
+    {
+      "id": "3a0e6ddc-9d13-80ce-ff58-e9e03c602ab3",
+      "path": "toTheme",
+      "view": "http://192.168.1.163:5009/src/systemManagement/theme.json",
+      "i18n": "mu_theme",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/systemManagement/theme.json"
+    },
+    {
+      "id": "3a0e6ddc-9d22-5182-9094-bd5cd08f3d95",
+      "path": "recipeModifiedHistory",
+      "view": "http://192.168.1.163:5009/src/ppc/recipeCompareHis.json",
+      "i18n": "mu_recipeModifiedHistory",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/ppc/recipeCompareHis.json"
+    },
+    {
+      "id": "3a0e6ddc-9bdb-2a90-ef90-3b644ad66a83",
+      "path": "paramScale",
+      "view": "http://192.168.1.163:5009/src/eqp/paramScale.json",
+      "i18n": "mu_paramscale",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/eqp/paramScale.json"
+    },
+    {
+      "id": "3a0e6ddc-9d6e-8f72-53bf-7219caeff18b",
+      "path": "demoWaferMapConvertFailed",
+      "view": "http://192.168.1.163:5009/src/waferMap/demoWaferMapConvertFailed.json",
+      "i18n": "mu_wafermapconvertfail",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/waferMap/demoWaferMapConvertFailed.json"
+    },
+    {
+      "id": "3a0e6ddc-9c4a-f913-b00b-bde859db3fd0",
+      "path": "WMMLotLinkWithWafer",
+      "view": "http://192.168.1.163:5009/src/wafer/WMMWaferMapListSearchSecond.json",
+      "i18n": "mu_lotLinkWithWafer",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/wafer/WMMWaferMapListSearchSecond.json"
+    },
+    {
+      "id": "3a0e6ddc-9c4e-53b5-c4d1-51863efcbd7d",
+      "path": "WMMWaferMapHistory",
+      "view": "http://192.168.1.163:5009/src/wafer/WMMWaferMapHistory.json",
+      "i18n": "mu_waferHis",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/wafer/WMMWaferMapHistory.json"
+    },
+    {
+      "id": "3a0e6ddc-9c51-4636-a594-9c870ee6ccd0",
+      "path": "ColorSet",
+      "view": "http://192.168.1.163:5009/src/wafer/colorSet.json",
+      "i18n": "color_wafer",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/wafer/colorSet.json"
+    },
+    {
+      "id": "3a0e6ddc-9c69-aff1-baf9-f910bf366818",
+      "path": "WaferMapEdit",
+      "view": "http://192.168.1.163:5009/src/wafer/WMMWaferMapEditSecond.json",
+      "i18n": "edit_wafer",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/wafer/WMMWaferMapEditSecond.json"
+    },
+    {
+      "id": "3a0e6ddc-9c8f-939d-3364-501099025e26",
+      "path": "recipeDownloadByVer",
+      "view": "http://192.168.1.163:5009/src/recipe/recipeDownloadByVer.json",
+      "i18n": "mu_recipedownloadbyver",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/recipe/recipeDownloadByVer.json"
+    },
+    {
+      "id": "3a0e6ddc-9c93-8774-e3e1-b7bc05d01be7",
+      "path": "recipeUpload",
+      "view": "http://192.168.1.163:5009/src/recipe/recipeUpload.json",
+      "i18n": "mu_recipeUpload",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/recipe/recipeUpload.json"
+    },
+    {
+      "id": "3a0e6ddc-9c97-e050-4251-424da1ce293a",
+      "path": "RecipeApprove",
+      "view": "http://192.168.1.163:5009/src/recipe/recipeApprove.json",
+      "i18n": "mu_recipeapprove",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/recipe/recipeApprove.json"
+    },
+    {
+      "id": "3a0e6ddc-9cc3-3df9-3e0f-e69ad8bdfa16",
+      "path": "recipeUploadHistory",
+      "view": "http://192.168.1.163:5009/src/rms/recipeUploadHistory.json",
+      "i18n": "mu_recipeuploadhistory",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/rms/recipeUploadHistory.json"
+    },
+    {
+      "id": "3a0e6ddc-9ccb-84f7-37e0-5726b3e673eb",
+      "path": "recipeSettingHistory",
+      "view": "http://192.168.1.163:5009/src/rms/recipeSettingHistory.json",
+      "i18n": "mu_recipesettinghistory",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/rms/recipeSettingHistory.json"
+    },
+    {
+      "id": "3a0e6ddc-9cdf-bbfa-9b40-4c7564929a4f",
+      "path": "AlarmRepeatLockConfig",
+      "view": "http://192.168.1.163:5009/src/lock/AlarmRepeatLockConfig.json",
+      "i18n": "mu_lockrepeatalarm",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/lock/AlarmRepeatLockConfig.json"
+    },
+    {
+      "id": "3a0e6ddc-9cf5-7d7a-0b01-c585cb1ed892",
+      "path": "switch",
+      "view": "http://192.168.1.163:5009/src/systemManagement/switchManager.json",
+      "i18n": "switch_manager",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/systemManagement/switchManager.json"
+    },
+    {
+      "id": "3a0e6ddc-9d0b-5e5d-d385-11b6e2330854",
+      "path": "threeAudit",
+      "view": "http://192.168.1.163:5009/src/systemManagement/threeAudit.json",
+      "i18n": "mu_three_audit",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/systemManagement/threeAudit.json"
+    },
+    {
+      "id": "3a0e6ddc-9d5e-eb3e-b35d-0ee0814d4845",
+      "path": "wmcRuleGroup",
+      "view": "http://192.168.1.163:5009/src/waferMap/wmcRuleGroup.json",
+      "i18n": "mu_wmc_rule_group",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/waferMap/wmcRuleGroup.json"
+    },
+    {
+      "id": "3a0e6ddc-9d64-e7dc-6058-4cec3304c69e",
+      "path": "wmcMapConvertPreview",
+      "view": "http://192.168.1.163:5009/src/waferMap/wmcMapConvertPreview.json",
+      "i18n": "mu_wmc_mapConvertPreview",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/waferMap/wmcMapConvertPreview.json"
+    },
+    {
+      "id": "3a0e6ddc-9d6b-fa50-8bff-2404238b5610",
+      "path": "wmcMapInfoHist",
+      "view": "http://192.168.1.163:5009/src/waferMap/wmcMapInfoHist.json",
+      "i18n": "mu_wmc_mapInfoHist",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/waferMap/wmcMapInfoHist.json"
+    },
+    {
+      "id": "3a0e6ddc-9bc5-6fee-3cea-869ad3d4adbe",
+      "path": "eqpParamManage",
+      "view": "http://192.168.1.163:5009/src/eqp/eqpParamManage.json",
+      "i18n": "mu_eqp_param_manage",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/eqp/eqpParamManage.json"
+    },
+    {
+      "id": "3a0e6ddc-9b37-07e3-3f71-67a75d4d2aaa",
+      "path": "eqpUpGradeList",
+      "view": "http://192.168.1.163:5009/src/3a0e6ddc-9b37-07e3-3f71-67a75d4d2aaa/20231102132339858.json",
+      "i18n": "eqp_upgrade_list",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/3a0e6ddc-9b37-07e3-3f71-67a75d4d2aaa/20231102132339858.json"
+    },
+    {
+      "id": "3a0efe07-b033-5780-9c72-eea5957d1c53",
+      "path": "/",
+      "view": "http://192.168.1.163:5009/src/3a0efe07-b033-5780-9c72-eea5957d1c53/20231124104016268.json",
+      "i18n": "查询",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/3a0efe07-b033-5780-9c72-eea5957d1c53/20231124104016268.json"
+    },
+    {
+      "id": "3a0e6ddc-9cb9-bd05-6879-4b658dc9efe5",
+      "path": "abnormalRecord",
+      "view": "http://192.168.1.163:5009/src/3a0e6ddc-9cb9-bd05-6879-4b658dc9efe5/20231116102703433.json",
+      "i18n": "mu_abnormalrecord",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/3a0e6ddc-9cb9-bd05-6879-4b658dc9efe5/20231116102703433.json"
+    },
+    {
+      "id": "3a0ee822-4573-7633-87e3-590b55bb3deb",
+      "view": "http://192.168.1.163:5009/src/3a0ee822-4573-7633-87e3-590b55bb3deb/20231116103410342.json",
+      "i18n": "submenu",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/3a0ee822-4573-7633-87e3-590b55bb3deb/20231116103410342.json"
+    },
+    {
+      "id": "3a0ee972-d58e-73c9-e322-ad68ce08667e",
+      "view": "http://192.168.1.163:5009/src/3a0ee972-d58e-73c9-e322-ad68ce08667e/20231116163810500.json",
+      "i18n": "控件-表单项",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/3a0ee972-d58e-73c9-e322-ad68ce08667e/20231116163810500.json"
+    },
+    {
+      "id": "3a0e6ddc-9cda-d277-4fdb-27e5bd499436",
+      "path": "lockRelease",
+      "view": "http://192.168.1.163:5009/src/lock/lockRelease.json",
+      "i18n": "mu_lockrelease",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/lock/lockRelease.json"
+    },
+    {
+      "id": "3a0ee974-db87-c60e-a44a-0ff8daff8298",
+      "view": "http://192.168.1.163:5009/src/3a0ee974-db87-c60e-a44a-0ff8daff8298/20231128162259467.json",
+      "i18n": "控件-功能",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/3a0ee974-db87-c60e-a44a-0ff8daff8298/20231128162259467.json"
+    },
+    {
+      "id": "3a0ee977-3cf5-66c7-3aaf-44799bf8b1c3",
+      "view": "http://192.168.1.163:5009/src/3a0ee977-3cf5-66c7-3aaf-44799bf8b1c3/20231130155919373.json",
+      "i18n": "控件-其他",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/3a0ee977-3cf5-66c7-3aaf-44799bf8b1c3/20231130155919373.json"
+    },
+    {
+      "id": "3a0ee971-30f9-3a60-a91e-f919e873e8d5",
+      "view": "http://192.168.1.163:5009/src/3a0ee971-30f9-3a60-a91e-f919e873e8d5/20231208174449093.json",
+      "i18n": "控件-数据",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/3a0ee971-30f9-3a60-a91e-f919e873e8d5/20231208174449093.json"
+    },
+    {
+      "id": "3a0f08ab-ffaa-e37d-bdd9-db9f4cde56d2",
+      "view": "http://192.168.1.163:5009/src/3a0f08ab-ffaa-e37d-bdd9-db9f4cde56d2/20231122181031692.json",
+      "i18n": "sdfsdfsdf",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/3a0f08ab-ffaa-e37d-bdd9-db9f4cde56d2/20231122181031692.json"
+    },
+    {
+      "id": "3a0f0e52-45f0-4210-d99a-6130288c6513",
+      "view": "http://192.168.1.163:5009/src/3a0f0e52-45f0-4210-d99a-6130288c6513/20231201125810472.json",
+      "i18n": "888",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/3a0f0e52-45f0-4210-d99a-6130288c6513/20231201125810472.json"
+    },
+    {
+      "id": "3a0f1180-a44b-a37d-bd74-c5d6c4ddf1c3",
+      "path": "/",
+      "view": "http://192.168.1.163:5009/src/3a0f1180-a44b-a37d-bd74-c5d6c4ddf1c3/20231204134915825.json",
+      "i18n": "属性测试",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/3a0f1180-a44b-a37d-bd74-c5d6c4ddf1c3/20231204134915825.json"
+    },
+    {
+      "id": "3a0f086c-f179-80a6-44ce-d3b9eb81409b",
+      "view": "http://192.168.1.163:5009/src/3a0f086c-f179-80a6-44ce-d3b9eb81409b/20231207151637397.json",
+      "i18n": "ttttt",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/3a0f086c-f179-80a6-44ce-d3b9eb81409b/20231207151637397.json"
+    },
+    {
+      "id": "3a0f0cf8-df61-b1e5-dae2-5fbaf7989f6d",
+      "path": "hbb-test",
+      "view": "http://192.168.1.163:5009/src/3a0f0cf8-df61-b1e5-dae2-5fbaf7989f6d/20231128163801116.json",
+      "i18n": "hbb-test",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/3a0f0cf8-df61-b1e5-dae2-5fbaf7989f6d/20231128163801116.json"
+    },
+    {
+      "id": "3a0f2103-893c-19d4-1e17-c6ad62051295",
+      "view": "http://localhost:5006/src/3a0f2103-893c-19d4-1e17-c6ad62051295/20231127134154435.json",
+      "i18n": "independent",
+      "json_url": "http://192.168.1.163:5009http://localhost:5006/src/3a0f2103-893c-19d4-1e17-c6ad62051295/20231127134154435.json"
+    },
+    {
+      "id": "3a0ca824-3c94-b4fb-3c66-e7a7fbd433cf",
+      "path": "StripDieTrace",
+      "view": "http://192.168.1.163:5009/src/strip/stripMapDieTrace.json",
+      "i18n": "mu_stripdietrace",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/strip/stripMapDieTrace.json"
+    },
+    {
+      "id": "3a0ca824-3c8d-96c1-2184-61529506a280",
+      "path": "StripLotMerge",
+      "view": "http://192.168.1.163:5009/src/strip/stripMapLotMerget.json",
+      "i18n": "mu_striplotmerge",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/strip/stripMapLotMerget.json"
+    },
+    {
+      "id": "3a0ca824-3c7a-28d6-946d-c7a1518f657a",
+      "path": "stripMapEdit",
+      "view": "http://192.168.1.163:5009/src/strip/stripMapEdit.json",
+      "i18n": "mu_stripMapEdit",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/strip/stripMapEdit.json"
+    },
+    {
+      "id": "3a0ca824-3c81-e3e4-7e58-a35e8393e63e",
+      "path": "stripSummary",
+      "view": "http://192.168.1.163:5009/src/strip/stripMapSummary.json",
+      "i18n": "mu_stripSummary",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/strip/stripMapSummary.json"
+    },
+    {
+      "id": "3a0ca824-3c88-9270-a7ae-68ef8f53fa26",
+      "path": "StripEditByLot",
+      "view": "http://192.168.1.163:5009/src/strip/stripMapEditByLot.json",
+      "i18n": "mu_stripeditbylot",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/strip/stripMapEditByLot.json"
+    },
+    {
+      "id": "3a0ca824-3c8f-f4c6-a480-49b0b7b68277",
+      "path": "StripDieId",
+      "view": "http://192.168.1.163:5009/src/strip/stripMapDieIdSearch.json",
+      "i18n": "mu_stripdieid",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/strip/stripMapDieIdSearch.json"
+    },
+    {
+      "id": "3a0ca824-3c97-7376-40b5-dd1b2be35cae",
+      "path": "StripOriginal",
+      "view": "http://192.168.1.163:5009/src/strip/stripMapOriginal.json",
+      "i18n": "mu_striporiginal",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/strip/stripMapOriginal.json"
+    },
+    {
+      "id": "3a0ca824-3c75-e205-1c08-bc225442a124",
+      "path": "stripMappingMergeOriginFile",
+      "view": "http://192.168.1.163:5009/src/strip/stripMappingMergeOriginFile.json",
+      "i18n": "stripMapping_MergeOriginFile",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/strip/stripMappingMergeOriginFile.json"
+    },
+    {
+      "id": "3a0ca824-3c7c-10c1-981f-3fcde1e12bc4",
+      "path": "StripGenerate",
+      "view": "http://192.168.1.163:5009/src/strip/stripMapGenerate.json",
+      "i18n": "mu_stripgenerate",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/strip/stripMapGenerate.json"
+    },
+    {
+      "id": "3a0ca824-3c84-ae23-8555-95f9d50bd4b8",
+      "path": "TraceList",
+      "view": "http://192.168.1.163:5009/src/strip/stripMapTraceList.json",
+      "i18n": "mu_TraceList",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/strip/stripMapTraceList.json"
+    },
+    {
+      "id": "3a0ca824-3c8a-1fb7-73ca-ff570ea1dc64",
+      "path": "StripUploadFail",
+      "view": "http://192.168.1.163:5009/src/strip/stripMapUploadFailHist.json",
+      "i18n": "mu_stripuploadfail",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/strip/stripMapUploadFailHist.json"
+    },
+    {
+      "id": "3a0ca824-3c99-3865-c14a-f7fd1bf54ab9",
+      "path": "smtDieTrace",
+      "view": "http://192.168.1.163:5009/src/strip/stripXMLDieTrace.json",
+      "i18n": "mu_smtDieTrace",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/strip/stripXMLDieTrace.json"
+    },
+    {
+      "id": "3a0ca824-3c9d-20e3-563c-a634da05bc5e",
+      "path": "rejectCode",
+      "view": "http://192.168.1.163:5009/src/strip/stripRejectCode.json",
+      "i18n": "mu_reject_code",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/strip/stripRejectCode.json"
+    },
+    {
+      "id": "3a0f44c9-4ba7-8549-47a4-72b76c9b20f9",
+      "path": "1221313123",
+      "view": "/src/schema/testxz.json",
+      "i18n": "88881",
+      "json_url": "http://192.168.1.163:5009/src/schema/testxz.json"
+    },
+    {
+      "id": "3a0ca824-3c7e-ea44-7df9-181189af00ca",
+      "path": "StripHist",
+      "view": "http://192.168.1.163:5009/src/strip/stripMapModifyRecords.json",
+      "i18n": "mu_striphist",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/strip/stripMapModifyRecords.json"
+    },
+    {
+      "id": "3a0ca824-3c86-64e0-86f0-fbdef1ecedf8",
+      "path": "stripMapDelete",
+      "view": "http://192.168.1.163:5009/src/strip/stripMapDelete.json",
+      "i18n": "mu_stripdelete",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/strip/stripMapDelete.json"
+    },
+    {
+      "id": "3a0ca824-3c9c-eca7-2218-e239c93eb12a",
+      "path": "TransferList",
+      "view": "http://192.168.1.163:5009/src/strip/stripMapTransferList.json",
+      "i18n": "mu_TransferList",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/strip/stripMapTransferList.json"
+    },
+    {
+      "id": "3a0ca824-3c73-1b63-8408-137a00f12b36",
+      "path": "StripMappingEditorOriginMap",
+      "view": "http://192.168.1.163:5009/src/strip/stripMappingEditorOriginMap.json",
+      "i18n": "tb_StripMap_Origin_modification",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/strip/stripMappingEditorOriginMap.json"
+    },
+    {
+      "id": "3a0f451d-cb34-4b63-c01c-4cac1774e850",
+      "path": "120431",
+      "view": "/src/abcdef.json",
+      "i18n": "120400",
+      "json_url": "http://192.168.1.163:5009/src/abcdef.json"
+    },
+    {
+      "id": "3a0f11a8-6f79-8993-ce75-213f0d9974fc",
+      "path": "home",
+      "view": "http://192.168.1.163:5009/src/3a0f11a8-6f79-8993-ce75-213f0d9974fc/20231207092503296.json",
+      "i18n": "lbl_first_page",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/3a0f11a8-6f79-8993-ce75-213f0d9974fc/20231207092503296.json"
+    },
+    {
+      "id": "3a0e6ddc-9baf-b3bb-6324-3afac7d03977",
+      "path": "alarmScale",
+      "view": "http://192.168.1.163:5009/src/3a0e6ddc-9baf-b3bb-6324-3afac7d03977/20231212153328587.json",
+      "i18n": "mu_alarmscale",
+      "json_url": "http://192.168.1.163:5009http://192.168.1.163:5009/src/3a0e6ddc-9baf-b3bb-6324-3afac7d03977/20231212153328587.json"
+    }
+  ],
+  "tokenClaim": {
+    "userId": "c520e40f-b873-4b5b-8a6e-234256ee0bab",
+    "userAccount": "admin",
+    "userName": "Administrator",
+    "orgId": "22d18002-1b7e-4334-8a49-ec6f74ac152a",
+    "orgName": "无锡芯享信息科技有限公司",
+    "orgFullName": "",
+    "language": "zh_CN",
+    "roleIds": "50620289-fb8a-43a4-907c-44f9f3de57a2;3a0bc58b-dd05-386b-7f1a-fe5ba808a1ce;3a0c3246-5aab-7db4-6416-7975554801fb;3a0bb0e7-e21b-fd65-d4bf-1a96a88cec00;3a0ce9fb-93dc-9764-838c-03bdf9362060;",
+    "roleNames": "管理员;MES;test0705;EAP;Admin;"
+  }
+}

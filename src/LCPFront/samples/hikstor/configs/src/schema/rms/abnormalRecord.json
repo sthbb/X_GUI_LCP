@@ -1,0 +1,269 @@
+{
+  "ctype": "c-page",
+  "toolbar": {
+    "ctype": "c-form",
+    "inline": true,
+    "body": [
+      {
+        "ctype": "c-input-select",
+        "label": "tb_eqp_type_kind",
+        "name": "EQP_TYPE",
+        "clearable": true,
+        "labelField": "ENUM_VAL",
+        "valueField": "ENUM_VAL",
+        "rules": [
+          {
+            "required": true,
+            "message": "tb_menu_cn_eqptype",
+            "trigger": "change"
+          }
+        ],
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": true,
+          "url": "/api/EqpManagement/GetAllEqpStation"
+        }
+      },
+      {
+        "ctype": "c-input-select",
+        "label": "tb_model_id",
+        "name": "MODEL_ID",
+        "clearable": true,
+        "labelField": "MODEL_ID",
+        "valueField": "MODEL_ID",
+        "rules": [
+          {
+            "required": true,
+            "message": "tb_menu_cn_modelid",
+            "trigger": "change"
+          }
+        ],
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": false,
+          "reqData": {
+            "eqpType": "${IF(ISEMPTY(EQP_TYPE),-1,EQP_TYPE)}"
+          },
+          "trackExpression": "${EQP_TYPE}",
+          "url": "/api/EqpManagement/GetAllEqpModel",
+          "repFormat": {
+            "list": "${records}"
+          }
+        }
+      },
+      {
+        "ctype": "c-input-select",
+        "label": "tb_eqp_id",
+        "name": "EQP_ID",
+        "clearable": true,
+        "labelField": "EQP_ID",
+        "valueField": "EQP_ID",
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": false,
+          "reqData": {
+            "eqpType": "${IF(ISEMPTY(EQP_TYPE),-1,EQP_TYPE)}",
+            "eqpModel": "${IF(ISEMPTY(MODEL_ID),-1,MODEL_ID)}"
+          },
+          "trackExpression": "${EQP_TYPE},${MODEL_ID}",
+          "url": "/api/EqpManagement/GetAllEqpInfo",
+          "repFormat": {
+            "list": "${records}"
+          }
+        }
+      },
+      {
+        "ctype": "c-input-select",
+        "label": "WAFER_DEFECT_REASON_CODE",
+        "name": "ABNORMAL_TYPE",
+        "clearable": true,
+        "labelField": "ABNORMAL_ID",
+        "valueField": "ABNORMAL_ID",
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": true,
+          "reqData": {},
+          "url": "/api/EqpManagement/GetAbnormalSpec"
+        }
+      },
+      {
+        "ctype": "c-datetime-select",
+        "name": "dateTimeRange",
+        "label": "frm_item_strip_modifyRecords_dateRange",
+        "dateMode": "datetimerange"
+      }
+    ],
+    "buttons": [
+      {
+        "ctype": "c-button",
+        "content": "a_Query",
+        "type": "primary",
+        "events": {
+          "click": {
+            "actions": [
+              {
+                "actionType": "toast",
+                "args": {
+                  "type": "warning",
+                  "message": "${T('tb_menu_cn_eqptype')}"
+                },
+                "expression": "${ISEMPTY(EQP_TYPE)}",
+                "stopAfterExpression": "${ISEMPTY(EQP_TYPE)}"
+              },
+              {
+                "actionType": "toast",
+                "expression": "${ISEMPTY(dateTimeRange)}",
+                "args": {
+                  "type": "warning",
+                  "message": "${T('tb_menu_pe_setime')}"
+                },
+                "stopAfterExpression": "${ISEMPTY(dateTimeRange)}"
+              },
+              {
+                "stopExpression": "${ISEMPTY(dateTimeRange)}",
+                "actionType": "component",
+                "componentId": "abnormalRecordTable",
+                "methodName": "setValue",
+                "dataMergeMode": "merge",
+                "data": {
+                  "eqpType": "${IF(ISEMPTY(EQP_TYPE),'',EQP_TYPE)}",
+                  "modelId": "${IF(ISEMPTY(MODEL_ID),'',MODEL_ID)}",
+                  "eqpId": "${IF(ISEMPTY(EQP_ID),'',EQP_ID)}",
+                  "abnormalType": "${ABNORMAL_TYPE}",
+                  "dateTimeRange": "${dateTimeRange}"
+                }
+              },
+              {
+                "actionType": "component",
+                "componentId": "abnormalRecordTable",
+                "methodName": "reload"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "ctype": "c-output-file",
+        "content": "tb_menu_exportdata",
+        "fileName": "导出文件",
+        "label": "tb_menu_exportdata",
+        "requireParams": [
+          "dateTimeRange"
+        ],
+        "type": "xlsx",
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "method": "post",
+          "init": false,
+          "reqData": {
+            "EQP_ID": "${EQP_ID}",
+            "MODEL_ID": "${MODEL_ID}",
+            "ABNORMAL_TYPE": "${ABNORMAL_TYPE}",
+            "EVENT_TIME_START": "${DATETOSTR(SPLIT(dateTimeRange,',')[0])}",
+            "EVENT_TIME_END": "${DATETOSTR(SPLIT(dateTimeRange,',')[1])}"
+          },
+          "url": "/api/EqpManagement/GetAbnormalRecordListExportData"
+        },
+        "mapField": {
+          "EQP_ID": "frm_item_eqpId",
+          "ABNORMAL_TYPE": "tb_menu_informationtype",
+          "ABNORMAL_MSG": "tb_menu_promptinformation",
+          "EQP_TYPE": "tb_eqp_type_kind",
+          "MODEL_ID": "tb_eqplv_eqptype",
+          "FAC_ID": "tb_FAC_ID",
+          "ABNORMAL_MODE": "tb_menu_systemtype",
+          "ABNORMAL_NAME": "tb_menu_excetiontype",
+          "ABNORMAL_DESC": "tb_menu_interfacetype",
+          "WORK_FLOW": "tb_menu_eventtype",
+          "EVENT_TIME": "tb_event_time"
+        }
+      }
+    ]
+  },
+  "body": [
+    {
+      "ctype": "c-crud",
+      "pageMode": "server",
+      "id": "abnormalRecordTable",
+      "columns": [
+        {
+          "type": "index",
+          "label": "tb_menu_index",
+          "align": "center",
+          "width": 60
+        },
+        {
+          "prop": "EQP_ID",
+          "label": "frm_item_eqpId"
+        },
+        {
+          "prop": "ABNORMAL_TYPE",
+          "label": "tb_menu_informationtype"
+        },
+        {
+          "prop": "ABNORMAL_MSG",
+          "label": "tb_menu_promptinformation"
+        },
+        {
+          "prop": "EQP_TYPE",
+          "label": "tb_eqp_type_kind"
+        },
+        {
+          "prop": "MODEL_ID",
+          "label": "tb_eqplv_eqptype"
+        },
+        {
+          "prop": "FAC_ID",
+          "label": "tb_FAC_ID"
+        },
+        {
+          "prop": "ABNORMAL_MODE",
+          "label": "tb_menu_systemtype"
+        },
+        {
+          "prop": "ABNORMAL_NAME",
+          "label": "tb_menu_excetiontype"
+        },
+        {
+          "prop": "ABNORMAL_DESC",
+          "label": "tb_menu_interfacetype"
+        },
+        {
+          "prop": "WORK_FLOW",
+          "label": "tb_menu_eventtype"
+        },
+        {
+          "prop": "EVENT_TIME",
+          "label": "tb_event_time"
+        }
+      ],
+      "dataSource": {
+        "ctype": "api",
+        "atype": "restful",
+        "init": false,
+        "method": "post",
+        "reqData": {
+          "EQP_TYPE": "${eqpType}",
+          "MODEL_ID": "${modelId}",
+          "EQP_ID": "${eqpId}",
+          "ABNORMAL_TYPE": "${abnormalType}",
+          "CURR_PAGE": "${currentPage}",
+          "PAGE_SIZE": "${pageSize}",
+          "EVENT_TIME_END": "${DATETOSTR(SPLIT(dateTimeRange,',')[1])}",
+          "EVENT_TIME_START": "${DATETOSTR(SPLIT(dateTimeRange,',')[0])}"
+        },
+        "repFormat": {
+          "records": "${records}",
+          "total": "${IF((records.length===0),0,records[0].TOTAL)}"
+        },
+        "trackExpression": "${currentPage},${pageSize}",
+        "url": "/api/EqpManagement/GetAbnormalRecordList"
+      }
+    }
+  ]
+}

@@ -1,0 +1,3658 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>XPlatform.WebApi</name>
+    </assembly>
+    <members>
+        <member name="T:XPlatform.WebApi.OpenAuth">
+            <summary>
+            OAuth的实体
+            </summary>
+        </member>
+        <member name="F:XPlatform.WebApi.OpenAuth.CONTENT_TYPE">
+            <summary>
+            请求的CONTENT_TYPE
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.OpenAuth.TOKEN_URL">
+            <summary>
+            获取Token的URL
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.OpenAuth.APP_KEY">
+            <summary>
+            APP_KEY
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.OpenAuth.APP_SECRET">
+            <summary>
+            APP_SECRET
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.OpenAuth.LOGIN_URL">
+             <summary>
+            登录的URL 
+             </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.OpenAuth.I18N_URL">
+            <summary>
+            APP_SECRET
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.OpenAuth.RSA_PUBLIC_KEY">
+            <summary>
+            公钥
+            </summary>
+        </member>
+        <member name="T:XPlatform.WebApi.PermissionAuthorizationHandler">
+            <summary>
+            权限验证策略鉴别
+            </summary>
+        </member>
+        <member name="M:XPlatform.WebApi.PermissionAuthorizationHandler.HandleRequirementAsync(Microsoft.AspNetCore.Authorization.AuthorizationHandlerContext,XPlatform.WebApi.PolicyRequirement)">
+            <summary>
+            相当于授权验证过滤器,不过和过滤器还是有区别, context中不带有完整HttpContext 使用时注意
+            </summary>
+            <param name="context">HandlerContext</param>
+            <param name="requirement">AddPolicy("Permission"时传入的参数</param>
+            <returns></returns>
+        </member>
+        <member name="T:XPlatform.WebApi.PolicyRequirement">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:XPlatform.WebApi.Controllers.ApiController.CreateManual(XPlatform.WebApi.Dtos.API.CreateManualApiDto)">
+            <summary>
+            新增接口 手动上传 无文件
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Controllers.ApiController.Update(XPlatform.WebApi.Dtos.API.UpdateApiDto)">
+            <summary>
+            更新接口
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Controllers.ApiController.Get(XPlatform.WebApi.Dtos.API.GetApiDetailInput)">
+            <summary>
+            获取api详情
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Controllers.ApiController.GetAll(XPlatform.WebApi.Dtos.API.GetApisInput)">
+            <summary>
+            获取api集合
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Controllers.ApiController.Delete(System.Collections.Generic.List{XPlatform.WebApi.Dtos.API.DeleteApiDto})">
+            <summary>
+            删除接口
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Controllers.ApiController.CreateApiByLink(XPlatform.WebApi.Dtos.API.CreateLinkApiDto)">
+            <summary>
+            根据openapi3.0链接地址创建接口
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Controllers.ApiController.CreateApiByFile(XPlatform.WebApi.Dtos.API.CreateFileApiDto)">
+            <summary>
+            根据openapi3.0文件创建接口
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Controllers.ApiController.ClearApiChoose(System.String)">
+            <summary>
+            清空项目接口选择
+            </summary>
+            <param name="projectId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Controllers.ApiController.SaveCommonSettings(XPlatform.WebApi.Dtos.API.SaveCommonSettingsDto)">
+            <summary>
+            保存通用设置
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Controllers.ApiController.GetCommonSettings(System.String,System.String)">
+            <summary>
+            获取通用设置
+            </summary>
+            <param name="projectId"></param>
+            <param name="apiGroupId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Controllers.ApiController.GetToken(XPlatform.WebApi.Dtos.API.GetTokenInput)">
+            <summary>
+            验证token
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Controllers.ApiController.CreateApiChooseHist(XPlatform.WebApi.Dtos.API.CreateApiChooseHistDto)">
+            <summary>
+            创建接口选择历史
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Controllers.ApiController.GetApiResponse(System.String)">
+            <summary>
+            获取接口响应
+            </summary>
+            <param name="apiId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Controllers.ApiController.CreateTestInstance(XPlatform.WebApi.Dtos.API.CreateApiTestInstanceDto)">
+            <summary>
+            创建测试用例
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Controllers.ApiController.GetTestInstance(XPlatform.WebApi.Dtos.API.GetApiTestInstanceDetailInput)">
+            <summary>
+            获取测试实例详情
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Controllers.ApiController.GetAllTestInstance(XPlatform.WebApi.Dtos.API.GetApiTestInstanceInput)">
+            <summary>
+            获取测试实例
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Controllers.ApiController.UpdateTestInstance(XPlatform.WebApi.Dtos.API.UpdateApiTestInstanceDto)">
+            <summary>
+            更新测试实例
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Controllers.ApiController.DeleteTestInstance(XPlatform.WebApi.Dtos.API.DeleteApiTestInstanceDto)">
+            <summary>
+            删除测试实例
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Controllers.ApiController.GetLastChoose(XPlatform.WebApi.Dtos.API.GetLastInstanceChooseDto)">
+            <summary>
+            获取最新测试实例选择
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Controllers.ApiController.ClearInstanceChoose(System.String)">
+            <summary>
+            清空项目接口选择
+            </summary>
+            <param name="projectId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Controllers.ApiController.InstanceTest(XPlatform.WebApi.Dtos.API.InstanceTestDto)">
+            <summary>
+            测试实例测试
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Controllers.ApiController.GetApiTestInstanceInfosAsync(System.Collections.Generic.List{System.String})">
+            <summary>
+            获取接口对应的测试实例信息
+            </summary>
+            <param name="apiIds"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Controllers.ApiController.CreateTestHistory(XPlatform.WebApi.Dtos.API.CreateInstanceTestHistDto)">
+            <summary>
+            创建测试实例对应的测试历史
+            </summary>
+            <param name="instanceId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Controllers.ApiController.GetTestHistory(System.String)">
+            <summary>
+            获取测试实例对应的测试历史
+            </summary>
+            <param name="instanceId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Controllers.ApiController.CreateApiGroup(XPlatform.WebApi.Dtos.API.CreateApiGroupDto)">
+            <summary>
+            新增接口组
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Controllers.ApiController.UpdateApiGroup(XPlatform.WebApi.Dtos.API.UpdateApiGroupDto)">
+            <summary>
+            更新接口组
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Controllers.ApiController.GetApiGroup(XPlatform.WebApi.Dtos.API.GetApiGroupDetailInput)">
+            <summary>
+            获取接口组明细
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Controllers.ApiController.GetApiGroups(XPlatform.WebApi.Dtos.API.GetApiGroupInput)">
+            <summary>
+            获取所有接口组
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Controllers.ApiController.DelApiGroup(System.Collections.Generic.List{XPlatform.WebApi.Dtos.API.DeleteApiGroupDto})">
+            <summary>
+            删除接口组
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Controllers.ApiController.GetApiGroupOptions(XPlatform.WebApi.Dtos.API.GetApiGroupOptionInput)">
+            <summary>
+            获取接口组选项
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="T:XPlatform.WebApi.Controllers.AuthController">
+            <summary>
+            权限验证相关
+            </summary>
+        </member>
+        <member name="M:XPlatform.WebApi.Controllers.AuthController.#ctor(XPlatform.WebApi.Services.TokenAuthenticationService)">
+            <summary>
+            构造函数
+            </summary>
+            <param name="authService"></param>
+        </member>
+        <member name="M:XPlatform.WebApi.Controllers.AuthController.GetI18n(System.String)">
+            <summary>
+            18n翻译
+            </summary>
+            <param name="lang"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Controllers.AuthController.GetOpenAuthLoginUrl">
+            <summary>
+            从配置文件读取OAuth登录的Url
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Controllers.AuthController.OpenAuthenticate(System.String)">
+            <summary>
+            接入DNO登录部分
+            </summary>
+            <param name="code"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Controllers.AuthController.TestGetToken(XPlatform.WebApi.Dtos.API.TestGetTokenInput)">
+             <summary>
+            第三方获取token测试
+             </summary>
+             <param name="code"></param>
+             <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Controllers.ProjectController.Get(XPlatform.WebApi.Dtos.Projects.GetProjectDetailInput)">
+            <summary>
+            获取项目详情
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Controllers.ProjectController.Delete(XPlatform.WebApi.Dtos.Projects.DeleteProjectDto)">
+            <summary>
+            删除项目
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Controllers.ProjectController.Create(XPlatform.WebApi.Dtos.Projects.CreateProjectDto)">
+            <summary>
+            新增项目
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Controllers.ProjectController.Update(XPlatform.WebApi.Dtos.Projects.UpdateProjectDto)">
+            <summary>
+            更新项目
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Controllers.ProjectController.GetAll(XPlatform.WebApi.Dtos.Projects.GetProjectInput)">
+            <summary>
+            获取项目集合
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Controllers.ProjectController.GetProjectOptions(XPlatform.WebApi.Dtos.Projects.GetProjectOptionInput)">
+            <summary>
+            获取项目选项
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Controllers.ProjectController.GetProjectInfo(System.String)">
+            <summary>
+            获取项目新增方式
+            </summary>
+            <param name="projectId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Controllers.ProjectController.CopyProject(XPlatform.WebApi.Dtos.Projects.CopyProjectDto)">
+            <summary>
+            生成项目副本
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Controllers.ProjectController.DownLoadFile(System.String)">
+            <summary>
+            下载文件
+            </summary>
+            <param name="fileName"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Controllers.ProjectController.GetByName(System.String)">
+            <summary>
+            根据名称获取项目
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.ApiCollapseDto.IsChecked">
+            <summary>
+            是否选中
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.ApiCollapseDto.Tags">
+            <summary>
+            分组
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.ApiCollapseDto.ChooseType">
+            <summary>
+            选择类型
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.ApiCollapseDto.Details">
+            <summary>
+            接口详情
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.ApiCollapseDetailDto.IsChecked">
+            <summary>
+            是否选中
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.ApiCollapseDetailDto.Path">
+            <summary>
+            API路径
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.ApiCollapseDetailDto.ReqMethod">
+            <summary>
+            请求方式
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.ApiCollapseDetailDto.IsActive">
+            <summary>
+            是否激活
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.ApiCollapseDetailDto.IsDisabled">
+            <summary>
+            是否禁用
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.ApiCollapseDetailDto.Status">
+            <summary>
+            测试状态
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.ApiCollapseDetailDto.Progress">
+            <summary>
+            测试进度
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.ApiCollapseDetailDto.AddMode">
+            <summary>
+            接口添加模式
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.ApiCollapseDetailDto.ApiGroupId">
+            <summary>
+            接口分组编号
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.ApiCollapseDetailDto.ChooseType">
+            <summary>
+            选择类型
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.ApiCollapseDetailDto.InstanceCount">
+            <summary>
+            实例数量
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.ApiCollapseDetailDto.HistInstanceCount">
+            <summary>
+            历史实例
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.ApiCollapseDetailDto.SuccessCount">
+            <summary>
+            测试成功数量
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.ApiCollapseDetailDto.FailCount">
+            <summary>
+            测试失败数量
+            </summary>
+        </member>
+        <member name="M:XPlatform.WebApi.Dtos.API.ApiCollapseDetailDto.op_Implicit(XPlatform.WebApi.Models.Api)~XPlatform.WebApi.Dtos.API.ApiCollapseDetailDto">
+            <summary>
+            将实体转成dto
+            </summary>
+            <param name="api"></param>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.ApiDetailDto.ProjectId">
+            <summary>
+            项目编号
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.ApiDetailDto.Id">
+            <summary>
+             API编号
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.ApiDetailDto.Tags">
+            <summary>
+            API分组
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.ApiDetailDto.ReqMethod">
+            <summary>
+            请求方式
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.ApiDetailDto.Path">
+            <summary>
+            API路径
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.ApiDetailDto.QueryParams">
+            <summary>
+            请求参数
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.ApiDetailDto.ContentType">
+            <summary>
+            项目描述
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.ApiDetailDto.Body">
+            <summary>
+            项目描述
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.ApiDetailDto.Response">
+            <summary>
+            响应
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.ApiDetailDto.FileParamName">
+            <summary>
+            文件上传参数名称
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.ApiDetailDto.FormData">
+            <summary>
+            表单数据
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.ApiDetailDto.AddMode">
+            <summary>
+            新增模式
+            </summary>
+        </member>
+        <member name="M:XPlatform.WebApi.Dtos.API.ApiDetailDto.op_Explicit(XPlatform.WebApi.Models.Api)~XPlatform.WebApi.Dtos.API.ApiDetailDto">
+            <summary>
+            将实体转为dto
+            </summary>
+            <param name="api"></param>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.ApiGroupCollapseDto.Id">
+            <summary>
+            分组编号
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.ApiGroupCollapseDto.IsChecked">
+            <summary>
+            是否选中
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.ApiGroupCollapseDto.Name">
+            <summary>
+            分组
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.ApiGroupCollapseDto.ChooseType">
+            <summary>
+            选择类型
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.ApiGroupCollapseDto.ApiCollapses">
+            <summary>
+            接口折叠数据
+            </summary>
+        </member>
+        <member name="M:XPlatform.WebApi.Dtos.API.ApiGroupCollapseDto.op_Implicit(XPlatform.WebApi.Models.ApiGroup)~XPlatform.WebApi.Dtos.API.ApiGroupCollapseDto">
+            <summary>
+            显示转换dto
+            </summary>
+            <param name="apiGroup"></param>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.ApiGroupDetailDto.ProjectId">
+            <summary>
+            项目编号
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.ApiGroupDetailDto.Name">
+            <summary>
+            分组名称
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.ApiGroupDetailDto.ServerProxy">
+            <summary>
+            服务代理
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.ApiGroupDetailDto.OpenApiLink">
+            <summary>
+            openapi3.0json地址
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.ApiGroupDetailDto.AddMode">
+            <summary>
+            新增方式
+            </summary>
+        </member>
+        <member name="M:XPlatform.WebApi.Dtos.API.ApiGroupDetailDto.op_Implicit(XPlatform.WebApi.Models.ApiGroup)~XPlatform.WebApi.Dtos.API.ApiGroupDetailDto">
+            <summary>
+            显示转换dto到实体
+            </summary>
+            <param name="apiGroup"></param>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.ApiReponseDto.Code">
+            <summary>
+            编码
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.ApiReponseDto.Description">
+            <summary>
+            描述
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.ApiReponseDto.Contents">
+            <summary>
+            内容
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.Content.MediaType">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.Content.ExampleValue">
+            <summary>
+            示例值
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.ApiTestDto.ProjectId">
+            <summary>
+            项目编号
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.ApiTestDto.ApiId">
+            <summary>
+            接口编号
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.ApiTestInstanceDetailDto.ApiId">
+            <summary>
+            接口Id
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.ApiTestInstanceDetailDto.Path">
+            <summary>
+            请求路径
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.ApiTestInstanceDetailDto.Name">
+            <summary>
+            实例名称
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.ApiTestInstanceDetailDto.ReqMethod">
+            <summary>
+            请求方式
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.ApiTestInstanceDetailDto.QueryParams">
+            <summary>
+            Query参数
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.ApiTestInstanceDetailDto.ContentType">
+            <summary>
+            请求头格式
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.ApiTestInstanceDetailDto.Body">
+            <summary>
+            请求体
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.ApiTestInstanceDetailDto.FilePath">
+            <summary>
+            文件路径
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.ApiTestInstanceDetailDto.FileParamName">
+            <summary>
+            上传文件参数名称
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.ApiTestInstanceDetailDto.FileList">
+            <summary>
+            上传的文件
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.ApiTestInstanceDetailDto.FormData">
+            <summary>
+            表单数据
+            </summary>
+        </member>
+        <member name="M:XPlatform.WebApi.Dtos.API.ApiTestInstanceDetailDto.op_Explicit(XPlatform.WebApi.Models.ApiTestInstance)~XPlatform.WebApi.Dtos.API.ApiTestInstanceDetailDto">
+            <summary>
+            ApiTestInstance将实体转换为dto
+            </summary>
+            <param name="instance"></param>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.ApiTestInstanceDto.ApiId">
+            <summary>
+            接口Id
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.ApiTestInstanceDto.Path">
+            <summary>
+            请求路径
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.ApiTestInstanceDto.Name">
+            <summary>
+            实例名称
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.ApiTestInstanceDto.ReqMethod">
+            <summary>
+            请求方式
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.ApiTestInstanceDto.QueryParams">
+            <summary>
+            Query参数
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.ApiTestInstanceDto.Body">
+            <summary>
+            请求体
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.ApiTestInstanceDto.FileName">
+            <summary>
+            文件
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.ApiTestInstanceDto.ContentType">
+            <summary>
+            请求头格式
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.ApiTestInstanceDto.CreateUser">
+            <summary>
+            创建用户
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.ApiTestInstanceDto.CreateTime">
+            <summary>
+            创建时间
+            </summary>
+        </member>
+        <member name="M:XPlatform.WebApi.Dtos.API.ApiTestInstanceDto.op_Explicit(XPlatform.WebApi.Models.ApiTestInstance)~XPlatform.WebApi.Dtos.API.ApiTestInstanceDto">
+            <summary>
+            ApiTestInstance将实体转换为dto
+            </summary>
+            <param name="instance"></param>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.ApiTestInstanceInfoDto.Id">
+            <summary>
+            实例编号
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.ApiTestInstanceInfoDto.ApiId">
+            <summary>
+            接口编号
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.ApiTestInstanceInfoDto.Name">
+            <summary>
+            实例名称
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.ApiTreeDto.Id">
+            <summary>
+            编号
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.ApiTreeDto.Label">
+            <summary>
+            显示文本
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.ApiTreeDto.Level">
+            <summary>
+            层级
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.ApiTreeDto.ReqMethod">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.ApiTreeDto.Children">
+            <summary>
+            子节点
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.CreateApiChooseHistDto.ProjectId">
+            <summary>
+            项目编号
+            </summary>
+        </member>
+        <!-- Badly formed XML comment ignored for member "P:XPlatform.WebApi.Dtos.API.CreateApiChooseHistDto.ApiId" -->
+        <member name="P:XPlatform.WebApi.Dtos.API.CreateApiChooseHistDto.TestStatus">
+            <summary>
+            测试状态
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.CreateApiChooseHistDto.InstanceCount">
+            <summary>
+            实例数量
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.CreateApiChooseHistDto.SuccessCount">
+            <summary>
+            测试成功数量
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.CreateApiChooseHistDto.FailCount">
+            <summary>
+            测试失败数量
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.CreateApiGroupDto.ProjectId">
+            <summary>
+            项目编号
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.CreateApiGroupDto.Name">
+            <summary>
+            分组名称
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.CreateApiGroupDto.ServerProxy">
+            <summary>
+            服务代理
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.CreateApiGroupDto.OpenApiLink">
+            <summary>
+            openapi3.0对应json链接
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.CreateApiGroupDto.OpenApiFile">
+            <summary>
+            openapi3.0对应的json文件
+            </summary>
+        </member>
+        <member name="M:XPlatform.WebApi.Dtos.API.CreateApiGroupDto.op_Implicit(XPlatform.WebApi.Dtos.API.CreateApiGroupDto)~XPlatform.WebApi.Models.ApiGroup">
+            <summary>
+            显示转换dto到实体
+            </summary>
+            <param name="dto"></param>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.CreateApiTestInstanceDto.ApiId">
+            <summary>
+            接口Id
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.CreateApiTestInstanceDto.Path">
+            <summary>
+            请求路径
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.CreateApiTestInstanceDto.Name">
+            <summary>
+            实例名称
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.CreateApiTestInstanceDto.ReqMethod">
+            <summary>
+            请求方式
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.CreateApiTestInstanceDto.QueryParams">
+            <summary>
+            Query参数
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.CreateApiTestInstanceDto.ContentType">
+            <summary>
+            请求头格式
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.CreateApiTestInstanceDto.TestFile">
+            <summary>
+            测试文件
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.CreateApiTestInstanceDto.FileParamName">
+            <summary>
+            文件上传参数名称
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.CreateApiTestInstanceDto.FormDataParams">
+            <summary>
+            表单参数
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.CreateApiTestInstanceDto.Body">
+            <summary>
+            请求体
+            </summary>
+        </member>
+        <member name="T:XPlatform.WebApi.Dtos.API.FormDataParam">
+            <summary>
+            表单参数
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.FormDataParam.ParamName">
+            <summary>
+            参数名称
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.FormDataParam.ParamType">
+            <summary>
+            参数类型
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.FormDataParam.ParamValue">
+            <summary>
+            文本值
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.FormDataParam.ParamFileValue">
+            <summary>
+            文件
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.FormDataParam.FileName">
+            <summary>
+            文件名称
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.CreateFileApiDto.ProjectId">
+            <summary>
+            项目编号
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.CreateFileApiDto.ApiFile">
+            <summary>
+            上传文件
+            </summary>
+        </member>
+        <!-- Badly formed XML comment ignored for member "P:XPlatform.WebApi.Dtos.API.CreateInstanceTestHistDto.ApiId" -->
+        <member name="P:XPlatform.WebApi.Dtos.API.CreateInstanceTestHistDto.InstanceId">
+            <summary>
+            测试实例编号
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.CreateInstanceTestHistDto.Name">
+            <summary>
+            名称
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.CreateInstanceTestHistDto.StatusCode">
+            <summary>
+            状态码
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.CreateInstanceTestHistDto.General">
+            <summary>
+            常规信息
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.CreateInstanceTestHistDto.ResponseHeader">
+            <summary>
+            响应头
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.CreateInstanceTestHistDto.RequestHeader">
+            <summary>
+            请求头
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.CreateInstanceTestHistDto.QueryParameters">
+            <summary>
+            Query参数
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.CreateInstanceTestHistDto.RequestPaylod">
+            <summary>
+            请求体
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.CreateInstanceTestHistDto.ResponseBody">
+            <summary>
+            响应体
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.CreateLinkApiDto.ProjectId">
+            <summary>
+            项目编号
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.CreateLinkApiDto.Link">
+            <summary>
+            链接
+            </summary>
+        </member>
+        <member name="T:XPlatform.WebApi.Dtos.API.CreateManualApiDto">
+            <summary>
+            手动上传接口的DTO
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.CreateManualApiDto.ProjectId">
+            <summary>
+            项目编号
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.CreateManualApiDto.ApiGroupId">
+            <summary>
+            接口组编号
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.CreateManualApiDto.Tags">
+            <summary>
+            API分组
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.CreateManualApiDto.ReqMethod">
+            <summary>
+            请求方式
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.CreateManualApiDto.Path">
+            <summary>
+            API路径
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.CreateManualApiDto.QueryParams">
+            <summary>
+            请求参数
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.CreateManualApiDto.ContentType">
+            <summary>
+            项目描述
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.CreateManualApiDto.Body">
+            <summary>
+            项目描述
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.CreateManualApiDto.AddMode">
+            <summary>
+             新增模式
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.CreateManualApiDto.FormDataParams">
+            <summary>
+            表单参数
+            </summary>
+        </member>
+        <member name="M:XPlatform.WebApi.Dtos.API.CreateManualApiDto.op_Explicit(XPlatform.WebApi.Dtos.API.CreateManualApiDto)~XPlatform.WebApi.Models.Api">
+            <summary>
+            将dto转换为实体
+            </summary>
+            <param name="dto"></param>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.DeleteApiDto.Path">
+            <summary>
+            路径
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.DeleteApiGroupDto.ChooseType">
+            <summary>
+            选择类型
+            </summary>
+        </member>
+        <member name="T:XPlatform.WebApi.Dtos.API.GetApiDetailInput">
+             <summary>
+            通过api编号获取详细信息
+             </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.GetApiGroupInput.ProjectId">
+            <summary>
+            项目项目编号
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.GetApiGroupInput.Key">
+            <summary>
+            关键字
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.GetApiGroupOptionInput.ProjectId">
+            <summary>
+            项目编号
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.GetApiGroupOptionInput.Key">
+            <summary>
+            关键字
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.GetApisInput.Key">
+            <summary>
+            搜索关键字
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.GetApisInput.ProjectId">
+            <summary>
+            项目编号
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.GetApiTestInstanceInput.ApiId">
+            <summary>
+            接口编号
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.GetApiTestInstanceInput.Key">
+            <summary>
+            关键字
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.GetLastInstanceChooseDto.ApiId">
+            <summary>
+            接口编号
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.GetTokenInput.ProjectId">
+            <summary>
+            项目编号
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.GetTokenInput.ApiGroupId">
+            <summary>
+            接口组编号
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.GetTokenInput.UserId">
+            <summary>
+            用户
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.GetTokenInput.Password">
+            <summary>
+            请求地址
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.GetTokenInput.AppKey">
+            <summary>
+            获取token对应的AppKey
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.GetTokenInput.AppSecret">
+            <summary>
+            获取token对应的AppSecret
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.GetTokenInput.ReqUrl">
+            <summary>
+            请求地址
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.InstanceTestDto.ApiId">
+            <summary>
+            接口编号
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.InstanceTestDto.InstanceId">
+            <summary>
+            实例编号
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.InstanceTestDto.UpFile">
+            <summary>
+            上传文件
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.LastApiChooseDto.ApiId">
+            <summary>
+            接口编号
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.LastApiChooseDto.TestStatus">
+            <summary>
+            测试状态
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.LastApiChooseDto.InstanceCount">
+            <summary>
+            实例数量
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.LastApiChooseDto.SuccessCount">
+            <summary>
+            测试成功数量
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.LastApiChooseDto.FailCount">
+            <summary>
+            测试失败数量
+            </summary>
+        </member>
+        <member name="M:XPlatform.WebApi.Dtos.API.LastApiChooseDto.op_Implicit(XPlatform.WebApi.Models.ApiChooseHist)~XPlatform.WebApi.Dtos.API.LastApiChooseDto">
+            <summary>
+            将实体转为dto
+            </summary>
+            <param name="hist"></param>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.SaveApiChooseDto.ProjectId">
+            <summary>
+            项目编号
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.SaveApiChooseDto.ApiInfos">
+            <summary>
+            接口编号集合
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.ApiInfo.Id">
+            <summary>
+            接口编号
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.ApiInfo.Path">
+            <summary>
+            接口路径
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.SaveCommonSettingsDto.UserId">
+            <summary>
+            用户
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.SaveCommonSettingsDto.Password">
+             <summary>
+            密码 
+             </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.SaveCommonSettingsDto.AppKey">
+            <summary>
+            获取token对应的AppKey
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.SaveCommonSettingsDto.AppSecret">
+            <summary>
+            获取token对应的AppSecret
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.SaveCommonSettingsDto.ProjectId">
+            <summary>
+            项目编号
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.SaveCommonSettingsDto.ApiGroupId">
+            <summary>
+            接口组编号
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.SaveCommonSettingsDto.ReqUrl">
+            <summary>
+            请求地址
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.SaveCommonSettingsDto.ReqHeaders">
+            <summary>
+            请求头
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.SaveCommonSettingsDto.MinioEndPoint">
+            <summary>
+            MINIO对应的url地址
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.SaveCommonSettingsDto.MinioPort">
+            <summary>
+            MINIO对应的端口
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.SaveCommonSettingsDto.MinioAccessKey">
+            <summary>
+            MINIO对应accessKey
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.SaveCommonSettingsDto.MinioSecretKey">
+            <summary>
+            MINIO对应secretKey
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.SaveCommonSettingsDto.MinioBucket">
+            <summary>
+            MINIO对应bucket
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.SettingsDetailDto.UserId">
+            <summary>
+            用户
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.SettingsDetailDto.Password">
+             <summary>
+            密码 
+             </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.SettingsDetailDto.AppKey">
+            <summary>
+            获取token对应的AppKey
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.SettingsDetailDto.AppSecret">
+            <summary>
+            获取token对应的AppSecret
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.SettingsDetailDto.ProjectId">
+            <summary>
+            项目编号
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.SettingsDetailDto.ReqUrl">
+            <summary>
+            请求地址
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.SettingsDetailDto.ReqHeaders">
+            <summary>
+            请求头
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.SettingsDetailDto.MinioEndPoint">
+            <summary>
+            MINIO对应的url地址
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.SettingsDetailDto.MinioPort">
+            <summary>
+            MINIO对应的端口
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.SettingsDetailDto.MinioAccessKey">
+            <summary>
+            MINIO对应accessKey
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.SettingsDetailDto.MinioSecretKey">
+            <summary>
+            MINIO对应secretKey
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.SettingsDetailDto.MinioBucket">
+            <summary>
+            MINIO对应bucket
+            </summary>
+        </member>
+        <member name="M:XPlatform.WebApi.Dtos.API.SettingsDetailDto.op_Explicit(XPlatform.WebApi.Models.ApiCommonSettings)~XPlatform.WebApi.Dtos.API.SettingsDetailDto">
+            <summary>
+            将通用设置实体转换为dto
+            </summary>
+            <param name="settings"></param>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.TestGetTokenInput.AppKey">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.TestGetTokenInput.AppSecret">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.TestGetTokenInput.UserId">
+            <summary>
+            用户
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.TestGetTokenInput.Password">
+            <summary>
+            密码
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.TestHistoryDto.ApiId">
+            <summary>
+            接口编号
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.TestHistoryDto.Name">
+            <summary>
+            名称
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.TestHistoryDto.StatusCode">
+            <summary>
+            响应码
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.TestHistoryDto.StausCodeText">
+            <summary>
+            响应码文本
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.TestHistoryDto.General">
+            <summary>
+            常规信息
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.TestHistoryDto.QueryParmeters">
+            <summary>
+            Query参数
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.TestHistoryDto.ResponseHeaders">
+            <summary>
+            响应头信息
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.TestHistoryDto.RequestHeaders">
+            <summary>
+            请求头信息
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.TestHistoryDto.RequestPlayload">
+            <summary>
+            负载
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.TestHistoryDto.ResponseBody">
+            <summary>
+            响应信息
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.TestHistoryDto.Active">
+            <summary>
+            是否激活
+            </summary>
+        </member>
+        <member name="M:XPlatform.WebApi.Dtos.API.TestHistoryDto.op_Implicit(XPlatform.WebApi.Models.InstanceTestHist)~XPlatform.WebApi.Dtos.API.TestHistoryDto">
+            <summary>
+            将实体转成对应的dto
+            </summary>
+            <param name="testHist"></param>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.TokenResDto.Token">
+            <summary>
+            token信息
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.TokenResDto.ExpirationTime">
+            <summary>
+            过期时间
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.UpdateApiDto.ProjectId">
+            <summary>
+            项目编号
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.UpdateApiDto.Tags">
+            <summary>
+            API分组
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.UpdateApiDto.ReqMethod">
+            <summary>
+            请求方式
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.UpdateApiDto.Path">
+            <summary>
+            API路径
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.UpdateApiDto.QueryParams">
+            <summary>
+            请求参数
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.UpdateApiDto.ContentType">
+            <summary>
+            ContentType
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.UpdateApiDto.Body">
+            <summary>
+            项目描述
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.UpdateApiDto.FormDataParams">
+            <summary>
+            表单参数
+            </summary>
+        </member>
+        <member name="M:XPlatform.WebApi.Dtos.API.UpdateApiDto.op_Explicit(XPlatform.WebApi.Dtos.API.UpdateApiDto)~XPlatform.WebApi.Models.Api">
+            <summary>
+            将dto转换为实体
+            </summary>
+            <param name="dto"></param>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.UpdateApiGroupDto.ProjectId">
+            <summary>
+            项目编号
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.UpdateApiGroupDto.Name">
+            <summary>
+            分组名称
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.UpdateApiGroupDto.ServerProxy">
+            <summary>
+            服务代理
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.UpdateApiGroupDto.OpenApiLink">
+            <summary>
+            openapi3.0对应json链接
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.UpdateApiGroupDto.OpenApiFile">
+            <summary>
+            openapi3.0对应的json文件
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.UpdateApiGroupDto.IsDelManualApi">
+            <summary>
+            是否删除手动接口
+            </summary>
+        </member>
+        <member name="M:XPlatform.WebApi.Dtos.API.UpdateApiGroupDto.op_Implicit(XPlatform.WebApi.Dtos.API.UpdateApiGroupDto)~XPlatform.WebApi.Models.ApiGroup">
+            <summary>
+            显示转换dto到实体
+            </summary>
+            <param name="dto"></param>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.UpdateApiReponseDto.ApiId">
+            <summary>
+            接口Id
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.UpdateApiReponseDto.TestHistId">
+            <summary>
+            测试历史
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.UpdateApiTestInstanceDto.ApiId">
+            <summary>
+            接口Id
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.UpdateApiTestInstanceDto.Path">
+            <summary>
+            请求路径
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.UpdateApiTestInstanceDto.Name">
+            <summary>
+            实例名称
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.UpdateApiTestInstanceDto.ReqMethod">
+            <summary>
+            请求方式
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.UpdateApiTestInstanceDto.QueryParams">
+            <summary>
+            Query参数
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.UpdateApiTestInstanceDto.ContentType">
+            <summary>
+            请求头格式
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.UpdateApiTestInstanceDto.Body">
+            <summary>
+            请求体
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.UpdateApiTestInstanceDto.TestFile">
+            <summary>
+            测试文件
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.API.UpdateApiTestInstanceDto.FormDataParams">
+            <summary>
+            表单参数
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.Base.BaseCEDto.CreateUser">
+            <summary>
+            创建人
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.Base.BaseCEDto.CreateTime">
+            <summary>
+            创建时间
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.Base.BaseCEDto.EventUser">
+            <summary>
+            事件用户
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.Base.BaseCEDto.EventTime">
+            <summary>
+            事件时间
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.Base.BaseCEDto.EventName">
+            <summary>
+            事件名称
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.Base.EntityDto`1.Id">
+            <summary>
+            编号
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.Base.IKeyInputDto.Key">
+            <summary>
+            关键字
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.Base.IPagedInputDto.CurrentPage">
+            <summary>
+            当前页
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.Base.IPagedInputDto.PageSize">
+            <summary>
+            每页条数
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.Base.OptionDto.Value">
+            <summary>
+            值
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.Base.OptionDto.Label">
+            <summary>
+            显示内容
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.Base.PagedResultDto`1.Total">
+            <summary>
+            总记录数
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.Base.PagedResultDto`1.Datas">
+            <summary>
+            数据列表
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.Base.ResOutput`1.Code">
+            <summary>
+            编码
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.Base.ResOutput`1.Msg">
+            <summary>
+             返回信息
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.Base.ResOutput`1.Data">
+            <summary>
+            返回数据
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.Projects.CopyProjectDto.ProjectId">
+            <summary>
+            项目编号
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.Projects.CopyProjectDto.CopyName">
+            <summary>
+            副本名称
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.Projects.CreateProjectDto.Name">
+            <summary>
+            项目名称
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.Projects.CreateProjectDto.Desc">
+            <summary>
+            项目描述
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.Projects.CreateProjectDto.ServerProxy">
+            <summary>
+            服务代理
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.Projects.CreateProjectDto.AddMode">
+            <summary>
+            接口添加模式
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.Projects.CreateProjectDto.ApiFile">
+            <summary>
+            上传文件
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.Projects.CreateProjectDto.IsOssConfig">
+            <summary>
+            是否配置OSS
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.Projects.CreateProjectDto.DataSourceName">
+            <summary>
+            数据源名称
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.Projects.CreateProjectDto.DataSourceDesc">
+            <summary>
+            数据源描述
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.Projects.CreateProjectDto.EndPoint">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.Projects.CreateProjectDto.Bucket">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:XPlatform.WebApi.Dtos.Projects.CreateProjectDto.op_Explicit(XPlatform.WebApi.Dtos.Projects.CreateProjectDto)~XPlatform.WebApi.Models.Project">
+            <summary>
+            将dto转换为实体
+            </summary>
+            <param name="dto"></param>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.Projects.GetProjectInput.Key">
+            <summary>
+            关键字
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.Projects.GetProjectInput.AddMode">
+            <summary>
+            新增方式
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.Projects.GetProjectInput.CurrentPage">
+            <summary>
+            当前页
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.Projects.GetProjectInput.PageSize">
+            <summary>
+            每页条数
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.Projects.GetProjectOptionInput.Key">
+            <summary>
+            关键字
+            </summary>
+        </member>
+        <member name="T:XPlatform.WebApi.Dtos.Projects.ProjectDetailDto">
+            <summary>
+            项目详情dto
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.Projects.ProjectDetailDto.Id">
+            <summary>
+            项目编号
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.Projects.ProjectDetailDto.Name">
+            <summary>
+            项目名称
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.Projects.ProjectDetailDto.Desc">
+            <summary>
+            项目描述
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.Projects.ProjectDetailDto.ServerProxy">
+            <summary>
+            服务代理
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.Projects.ProjectDetailDto.AddMode">
+            <summary>
+            接口添加模式
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.Projects.ProjectDetailDto.IsOssConfig">
+            <summary>
+            是否配置OSS
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.Projects.ProjectDetailDto.DataSourceName">
+            <summary>
+            数据源名称
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.Projects.ProjectDetailDto.DataSourceDesc">
+            <summary>
+            数据源描述
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.Projects.ProjectDetailDto.EndPoint">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.Projects.ProjectDetailDto.Bucket">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:XPlatform.WebApi.Dtos.Projects.ProjectDetailDto.op_Explicit(XPlatform.WebApi.Models.Project)~XPlatform.WebApi.Dtos.Projects.ProjectDetailDto">
+            <summary>
+            将project实体转换为dto
+            </summary>
+            <param name="project"></param>
+        </member>
+        <member name="T:XPlatform.WebApi.Dtos.Projects.ProjectDto">
+            <summary>
+            项目列表dto
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.Projects.ProjectDto.Name">
+            <summary>
+            项目名称
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.Projects.ProjectDto.Desc">
+            <summary>
+            项目描述
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.Projects.ProjectDto.ServerProxy">
+            <summary>
+            服务代理
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.Projects.ProjectDto.AddMode">
+            <summary>
+            接口添加模式
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.Projects.ProjectDto.IsOssConfig">
+            <summary>
+            是否配置OSS
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.Projects.ProjectDto.DataSourceName">
+            <summary>
+            数据源名称
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.Projects.ProjectDto.DataSourceDesc">
+            <summary>
+            数据源描述
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.Projects.ProjectDto.EndPoint">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.Projects.ProjectDto.Bucket">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.Projects.ProjectDto.CreateUser">
+            <summary>
+            创建用户
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.Projects.ProjectDto.CreateTime">
+            <summary>
+            创建时间
+            </summary>
+        </member>
+        <member name="M:XPlatform.WebApi.Dtos.Projects.ProjectDto.op_Explicit(XPlatform.WebApi.Models.Project)~XPlatform.WebApi.Dtos.Projects.ProjectDto">
+            <summary>
+            将project实体转换为dto
+            </summary>
+            <param name="project"></param>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.Projects.ProjectInfoDto.AddMode">
+            <summary>
+            新增方式
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.Projects.ProjectInfoDto.ServerProxy">
+            <summary>
+            服务代理
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.Projects.UpdateProjectDto.Id">
+            <summary>
+            项目编号
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.Projects.UpdateProjectDto.Name">
+            <summary>
+            项目名称
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.Projects.UpdateProjectDto.Desc">
+            <summary>
+            项目描述
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.Projects.UpdateProjectDto.ServerProxy">
+            <summary>
+            服务代理
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.Projects.UpdateProjectDto.AddMode">
+            <summary>
+            接口添加模式
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.Projects.UpdateProjectDto.IsOssConfig">
+            <summary>
+            是否配置OSS
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.Projects.UpdateProjectDto.DataSourceName">
+            <summary>
+            数据源名称
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.Projects.UpdateProjectDto.DataSourceDesc">
+            <summary>
+            数据源描述
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.Projects.UpdateProjectDto.EndPoint">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Dtos.Projects.UpdateProjectDto.Bucket">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:XPlatform.WebApi.Dtos.Projects.UpdateProjectDto.op_Explicit(XPlatform.WebApi.Dtos.Projects.UpdateProjectDto)~XPlatform.WebApi.Models.Project">
+            <summary>
+            将dto转换为实体
+            </summary>
+            <param name="dto"></param>
+        </member>
+        <member name="T:XPlatform.WebApi.Enums.BusinessCode">
+            <summary>
+            业务状态码
+            </summary>
+        </member>
+        <member name="F:XPlatform.WebApi.Enums.BusinessCode.Normal">
+            <summary>
+            正常
+            </summary>
+        </member>
+        <member name="F:XPlatform.WebApi.Enums.BusinessCode.Expection">
+            <summary>
+            异常
+            </summary>
+        </member>
+        <member name="F:XPlatform.WebApi.Enums.BusinessCode.BusinessException">
+            <summary>
+            业务异常
+            </summary>
+        </member>
+        <member name="T:XPlatform.WebApi.Enums.OperateEvent">
+            <summary>
+            操作事件
+            </summary>
+        </member>
+        <member name="F:XPlatform.WebApi.Enums.OperateEvent.Create">
+            <summary>
+            创建
+            </summary>
+        </member>
+        <member name="F:XPlatform.WebApi.Enums.OperateEvent.Update">
+            <summary>
+            修改
+            </summary>
+        </member>
+        <member name="F:XPlatform.WebApi.Enums.OperateEvent.Delete">
+            <summary>
+            删除
+            </summary>
+        </member>
+        <member name="T:XPlatform.WebApi.Enums.ApiAddMode">
+            <summary>
+            api新增方式
+            </summary>
+        </member>
+        <member name="F:XPlatform.WebApi.Enums.ApiAddMode.OpenApiLink">
+            <summary>
+            OpenAPI3.0链接地址
+            </summary>
+        </member>
+        <member name="F:XPlatform.WebApi.Enums.ApiAddMode.OpenApiFile">
+            <summary>
+            OpenAPI3.0文件
+            </summary>
+        </member>
+        <member name="F:XPlatform.WebApi.Enums.ApiAddMode.ManualAdd">
+            <summary>
+            手动新增
+            </summary>
+        </member>
+        <member name="T:XPlatform.WebApi.Enums.TestStatus">
+            <summary>
+            测试状态
+            </summary>
+        </member>
+        <member name="F:XPlatform.WebApi.Enums.TestStatus.None">
+            <summary>
+            未测试状态
+            </summary>
+        </member>
+        <member name="F:XPlatform.WebApi.Enums.TestStatus.Sucess">
+            <summary>
+            成功
+            </summary>
+        </member>
+        <member name="F:XPlatform.WebApi.Enums.TestStatus.Warning">
+            <summary>
+            警告
+            </summary>
+        </member>
+        <member name="F:XPlatform.WebApi.Enums.TestStatus.Error">
+            <summary>
+            错误
+            </summary>
+        </member>
+        <member name="T:XPlatform.WebApi.Enums.ChooseType">
+            <summary>
+            选择类型
+            </summary>
+        </member>
+        <member name="F:XPlatform.WebApi.Enums.ChooseType.Group">
+            <summary>
+            分组
+            </summary>
+        </member>
+        <member name="F:XPlatform.WebApi.Enums.ChooseType.Tags">
+            <summary>
+            标签
+            </summary>
+        </member>
+        <member name="F:XPlatform.WebApi.Enums.ChooseType.Api">
+            <summary>
+            接口
+            </summary>
+        </member>
+        <member name="M:XPlatform.WebApi.IServices.IApiChooseService.ClearApiChoose(System.String)">
+            <summary>
+            清空接口选择
+            </summary>
+            <param name="projectId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.IServices.IApiChooseService.GetLastChooseAsync(System.String)">
+            <summary>
+            获取项目最新选择的api接口信息
+            </summary>
+            <param name="projectId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.IServices.IApiChooseService.AddApiChooseToRedis(XPlatform.WebApi.Models.ApiChooseHist)">
+            <summary>
+            将选择历史新增到redis中
+            </summary>
+            <param name="chooseHist"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.IServices.IApiChooseService.CreateAsync(XPlatform.WebApi.Dtos.API.CreateApiChooseHistDto)">
+            <summary>
+            新增选择历史
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.IServices.IApiCommonSettingsService.SaveCommonSettingsAsync(XPlatform.WebApi.Dtos.API.SaveCommonSettingsDto)">
+            <summary>
+            通用设置
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.IServices.IApiCommonSettingsService.GetSettingsDetail(System.String,System.String)">
+            <summary>
+            获取设置详情
+            </summary>
+            <param name="projectId"></param>
+            <param name="apiGroupId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.IServices.IApiCommonSettingsService.GetTokenAsync(XPlatform.WebApi.Dtos.API.GetTokenInput)">
+            <summary>
+            获取token
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.IServices.IApiGroupService.GetApiGroupOptions(XPlatform.WebApi.Dtos.API.GetApiGroupOptionInput)">
+            <summary>
+            获取接口分组下拉列表
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.IServices.IApiService.DeleteAsync(System.Collections.Generic.List{XPlatform.WebApi.Dtos.API.DeleteApiDto})">
+            <summary>
+            批量删除接口
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.IServices.IApiService.CreateApiByLinkAsync(XPlatform.WebApi.Dtos.API.CreateLinkApiDto)">
+            <summary>
+            通过openapi3.0链接地址创建接口
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.IServices.IApiService.CreateApiByFileAsync(XPlatform.WebApi.Dtos.API.CreateFileApiDto)">
+            <summary>
+            通过openapi3.0文件创建接口
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.IServices.IApiService.InstanceTestAsync(XPlatform.WebApi.Dtos.API.InstanceTestDto)">
+            <summary>
+            实例测试
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.IServices.IApiService.GetApiResponseAsync(System.String)">
+            <summary>
+            获取接口对应的响应
+            </summary>
+            <param name="apiId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.IServices.IApiTestInstanceService.GetApiTestInstanceInfosAsync(System.Collections.Generic.List{System.String})">
+            <summary>
+            获取接口对应的测试实例信息
+            </summary>
+            <param name="apiIds"></param>
+            <returns></returns>
+        </member>
+        <member name="T:XPlatform.WebApi.IServices.ICRUDService`7">
+            <summary>
+            
+            </summary>
+            <typeparam name="C">创建dto</typeparam>
+            <typeparam name="U">更新dto</typeparam>
+            <typeparam name="D">删除dto</typeparam>
+            <typeparam name="DT">明细dto</typeparam>
+            <typeparam name="RDT">明细返回dto</typeparam>
+            <typeparam name="A">查询所有输入参数dto</typeparam>
+            <typeparam name="RA">查询所有返回dto</typeparam>
+        </member>
+        <member name="M:XPlatform.WebApi.IServices.ICRUDService`7.CreateAsync(`0)">
+            <summary>
+            新增
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.IServices.ICRUDService`7.UpdateAsync(`1)">
+            <summary>
+            修改
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.IServices.ICRUDService`7.DeleteAsync(`2)">
+            <summary>
+            删除
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.IServices.ICRUDService`7.GetAsync(`3)">
+            <summary>
+            获取详情
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.IServices.ICRUDService`7.GetAllAsync(`5)">
+            <summary>
+            查询
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <!-- Badly formed XML comment ignored for member "M:XPlatform.WebApi.IServices.IInstanceChooseService.AddInstanceChooseToRedis(System.Collections.Generic.List{XPlatform.WebApi.Models.InstanceChooseHist})" -->
+        <member name="M:XPlatform.WebApi.IServices.IInstanceChooseService.ClearInstanceFromRedis(System.String)">
+            <summary>
+            清空redis缓存
+            </summary>
+            <param name="apiId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.IServices.IInstanceChooseService.ClearInstanceChoose(System.String)">
+            <summary>
+            清空实例选择
+            </summary>
+            <param name="apiId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.IServices.IInstanceChooseService.GetLastInstanceChoose(XPlatform.WebApi.Dtos.API.GetLastInstanceChooseDto)">
+            <summary>
+            获取最新实例选择
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.IServices.IInstanceTestHistService.CreateAsync(XPlatform.WebApi.Dtos.API.CreateInstanceTestHistDto)">
+            <summary>
+            创建测试历史
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.IServices.IInstanceTestHistService.AddInstanceTestHistToRedis(System.Collections.Generic.List{XPlatform.WebApi.Models.InstanceTestHist})">
+            <summary>
+            将实例测试记录新增到redis中
+            </summary>
+            <param name="testHists"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.IServices.IInstanceTestHistService.GetTestHistory(System.String)">
+            <summary>
+            获取实例对应的测试历史
+            </summary>
+            <param name="instanceId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.IServices.IProjectService.GetProjectOptions(XPlatform.WebApi.Dtos.Projects.GetProjectOptionInput)">
+            <summary>
+            获取项目下拉列表
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.IServices.IProjectService.GetProjectInfo(System.String)">
+            <summary>
+            获取项目对应的新增模式
+            </summary>
+            <param name="projectId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.IServices.IProjectService.CopyProject(XPlatform.WebApi.Dtos.Projects.CopyProjectDto)">
+            <summary>
+            创建项目副本
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.IServices.IProjectService.GetByNameAsync(System.String)">
+            <summary> 
+            根据名称获取项目详情
+            </summary>
+            <param name="name"></param>
+            <returns></returns>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.Api.PROJECT_ID">
+            <summary>
+            项目编号
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.Api.ID">
+            <summary>
+             API编号
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.Api.TAGS">
+            <summary>
+              API分组
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.Api.REQ_METHOD">
+            <summary>
+             请求方式GET/POST/DELETE/PUT
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.Api.PATH">
+            <summary>
+             API路径
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.Api.QUERY_PARAMS">
+            <summary>
+              Query参数
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.Api.CONTENT_TYPE">
+            <summary>
+             请求头格式
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.Api.BODY">
+            <summary>
+             请求体
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.Api.ADD_MODE">
+            <summary>
+             新增模式
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.Api.RESPONSE">
+            <summary>
+            响应结构
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.Api.FILE_PARAM_NAME">
+             <summary>
+            上传文件参数名称
+             </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.Api.FORM_DATA">
+            <summary>
+            表单数据
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.Api.INSTANCE_COUNT">
+            <summary>
+            实例数量
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.ApiChooseHist.ID">
+            <summary>
+             API选择编号
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.ApiChooseHist.PROJECT_ID">
+            <summary>
+            项目编号
+            </summary>
+        </member>
+        <!-- Badly formed XML comment ignored for member "P:XPlatform.WebApi.Models.ApiChooseHist.API_ID" -->
+        <member name="P:XPlatform.WebApi.Models.ApiChooseHist.TEST_STATUS">
+            <summary>
+            测试状态
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.ApiChooseHist.INSTANCE_COUNT">
+            <summary>
+            实例数量
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.ApiChooseHist.SUCCESS_COUNT">
+            <summary>
+            成功数量
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.ApiChooseHist.FAIL_COUNT">
+            <summary>
+            失败数量
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.ApiCommonSettings.ID">
+            <summary>
+            设置编号
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.ApiCommonSettings.PROJECT_ID">
+            <summary>
+            项目编号
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.ApiCommonSettings.API_GROUP_ID">
+            <summary>
+            接口组
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.ApiCommonSettings.USER_ID">
+            <summary>
+            用户名
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.ApiCommonSettings.PASSWORD">
+            <summary>
+            密码
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.ApiCommonSettings.APP_KEY">
+            <summary>
+            获取token对应的AppKey
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.ApiCommonSettings.APP_SECRET">
+            <summary>
+            获取token对应的AppSecret
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.ApiCommonSettings.REQ_URL">
+            <summary>
+            请求地址
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.ApiCommonSettings.REQ_HEADERS">
+            <summary>
+            请求头
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.ApiCommonSettings.MINIO_END_POINT">
+            <summary>
+            MINIO对应的url地址
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.ApiCommonSettings.MINIO_PORT">
+            <summary>
+            MINIO对应的端口
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.ApiCommonSettings.MINIO_ACCESS_KEY">
+            <summary>
+            MINIO对应accessKey
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.ApiCommonSettings.MINIO_SECRET_KEY">
+            <summary>
+            MINIO对应secretKey
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.ApiCommonSettings.MINIO_BUCKET">
+            <summary>
+            MINIO对应bucket
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.ApiGroup.PROJECT_ID">
+            <summary>
+            项目编号
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.ApiGroup.ID">
+            <summary>
+             API编号
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.ApiGroup.NAME">
+            <summary>
+            分组名称
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.ApiGroup.SERVER_PROXY">
+            <summary>
+            服务代理
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.ApiGroup.ADD_MODE">
+            <summary>
+             新增模式
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.ApiGroup.OPEN_API_LINK">
+            <summary>
+            openapi3.0json地址
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.ApiTestInstance.ID">
+            <summary>
+             API编号
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.ApiTestInstance.PROJECT_ID">
+            <summary>
+            项目编号
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.ApiTestInstance.API_GROUP_ID">
+            <summary>
+            接口分组编号
+            </summary>
+        </member>
+        <!-- Badly formed XML comment ignored for member "P:XPlatform.WebApi.Models.ApiTestInstance.API_ID" -->
+        <member name="P:XPlatform.WebApi.Models.ApiTestInstance.NAME">
+            <summary>
+            实例名称
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.ApiTestInstance.PATH">
+            <summary>
+             API路径
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.ApiTestInstance.REQ_METHOD">
+            <summary>
+            请求方式
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.ApiTestInstance.QUERY_PARAMS">
+            <summary>
+            query参数
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.ApiTestInstance.CONTENT_TYPE">
+            <summary>
+             请求头格式
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.ApiTestInstance.BODY">
+            <summary>
+            请求体
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.ApiTestInstance.FILE_PATH">
+            <summary>
+            文件路径
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.ApiTestInstance.FILE_PARAM_NAME">
+             <summary>
+            上传文件参数名称
+             </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.ApiTestInstance.FORM_DATA">
+            <summary>
+            表单数据
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.Base.BaseCEModel.CREATE_USER">
+            <summary>
+            创建人
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.Base.BaseCEModel.CREATE_TIME">
+            <summary>
+            创建时间
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.Base.BaseCEModel.EVENT_USER">
+            <summary>
+            事件用户
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.Base.BaseCEModel.EVENT_TIME">
+            <summary>
+            事件时间
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.Base.BaseCEModel.EVENT_NAME">
+            <summary>
+            事件名称
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.Base.BaseCEModel.IS_DELETE">
+            <summary>
+            是否删除
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.Base.BaseGroupCEModel.API_GROUP_ID">
+            <summary>
+            接口分组编号
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.InstanceChooseHist.ID">
+            <summary>
+             测试实例选择编号
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.InstanceChooseHist.PROJECT_ID">
+            <summary>
+            项目编号
+            </summary>
+        </member>
+        <!-- Badly formed XML comment ignored for member "P:XPlatform.WebApi.Models.InstanceChooseHist.API_ID" -->
+        <member name="P:XPlatform.WebApi.Models.InstanceChooseHist.INSTANCE_ID">
+            <summary>
+            测试实例编号
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.InstanceTestHist.ID">
+            <summary>
+            测试历史编号
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.InstanceTestHist.PROJECT_ID">
+            <summary>
+            项目编号
+            </summary>
+        </member>
+        <!-- Badly formed XML comment ignored for member "P:XPlatform.WebApi.Models.InstanceTestHist.API_ID" -->
+        <member name="P:XPlatform.WebApi.Models.InstanceTestHist.INSTANCE_ID">
+            <summary>
+            实例编号
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.InstanceTestHist.NAME">
+            <summary>
+            名称
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.InstanceTestHist.STATUS_CODE">
+            <summary>
+            状态码
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.InstanceTestHist.STATUS_CODE_TEXT">
+            <summary>
+            状态码文本
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.InstanceTestHist.GENERAL">
+            <summary>
+            常规信息
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.InstanceTestHist.REPONSE_HEADER">
+            <summary>
+            响应头
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.InstanceTestHist.REQUEST_HEADER">
+            <summary>
+            请求头
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.InstanceTestHist.QUERY_PARAMETERS">
+            <summary>
+            Query参数
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.InstanceTestHist.REQUEST_PAYLOAD">
+            <summary>
+            请求体
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.InstanceTestHist.REPONSE_BODY">
+            <summary>
+            响应体
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.Project.ID">
+            <summary>
+            项目编号
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.Project.NAME">
+            <summary>
+            项目名称
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.Project.DESC">
+            <summary>
+            项目描述
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.Project.SERVER_PROXY">
+            <summary>
+            服务代理
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.Project.ADD_MODE">
+            <summary>
+             新增模式
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.Project.IS_OSS_CONFIG">
+            <summary>
+            是否配置OSS
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.Project.DATASOURCE_NAME">
+            <summary>
+            数据源名称
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.Project.DATASOURCE_DESC">
+            <summary>
+            数据源描述
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.Project.END_POINT">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Models.Project.BUCKET">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.ApiChooseService.ClearApiChoose(System.String)">
+            <summary>
+            清空接口选择
+            </summary>
+            <param name="projectId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.ApiChooseService.GetLastChooseAsync(System.String)">
+            <summary>
+            获取项目最新选择
+            </summary>
+            <param name="projectId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.ApiChooseService.AddApiChooseToRedis(XPlatform.WebApi.Models.ApiChooseHist)">
+            <summary>
+            将apiChoose新增到redis中
+            </summary>
+            <param name="chooseHists"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.ApiChooseService.GetApiChooseHistsFromDB(System.String)">
+            <summary>
+            从数据库中获取项目对应的api数据
+            </summary>
+            <param name="projectId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.ApiChooseService.GetApiChooseHistsFromRedis(System.String)">
+            <summary>
+            从redis中获取项目对应的api数据
+            </summary>
+            <param name="projectId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.ApiChooseService.CreateAsync(XPlatform.WebApi.Dtos.API.CreateApiChooseHistDto)">
+            <summary>
+            新增选择历史
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.ApiCommonSettingsService.SaveCommonSettingsAsync(XPlatform.WebApi.Dtos.API.SaveCommonSettingsDto)">
+            <summary>
+            保存通用设置
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.ApiCommonSettingsService.GetCommonSettings(System.String,System.String)">
+            <summary>
+            根据项目编号和接口组获取通用设置
+            </summary>
+            <param name="projectId"></param>
+            <param name="apiGrpuId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.ApiCommonSettingsService.UpdateSetting(XPlatform.WebApi.Models.ApiCommonSettings,XPlatform.WebApi.Dtos.API.SaveCommonSettingsDto,XPlatform.WebApi.Dtos.Base.ResOutput{System.Boolean})">
+            <summary>
+            更新设置
+            </summary>
+            <param name="settings"></param>
+            <param name="input"></param>
+            <param name="res"></param>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.ApiCommonSettingsService.GetSettingsDetail(System.String,System.String)">
+            <summary>
+            获取设置详情
+            </summary>
+            <param name="projectId"></param>
+            <param name="apiGroupId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.ApiCommonSettingsService.GetTokenAsync(XPlatform.WebApi.Dtos.API.GetTokenInput)">
+            <summary>
+            获取token
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.ApiGroupService.CreateAsync(XPlatform.WebApi.Dtos.API.CreateApiGroupDto)">
+            <summary>
+            创建接口分组
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.ApiGroupService.CreateApiByLinkAsync(TNT.Engine.TransactionHelper,System.String,System.String,System.String,System.Nullable{System.Boolean})">
+            <summary>
+            通过openapi3.0链接地址创建接口
+            </summary>
+            <param name="transHelper"></param>
+            <param name="openApiLink"></param>
+            <param name="projectId"></param>
+            <param name="apiGroupId"></param>
+            <param name="IsDelManualApi"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.ApiGroupService.CreateApiByFileAsync(TNT.Engine.TransactionHelper,Microsoft.AspNetCore.Http.IFormFile,System.String,System.String,System.Nullable{System.Boolean})">
+            <summary>
+            通过openapi3.0文件创建接口
+            </summary>
+            <param name="transHelper"></param>
+            <param name="openApiFile"></param>
+            <param name="projectId"></param>
+            <param name="apiGroupId"></param>
+            <param name="IsDelManualApi"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.ApiGroupService.ValidateOpenApiSchema(System.String)">
+            <summary>
+            验证json内容是否符合openapi3.0规范
+            </summary>
+            <param name="jsonContent"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.ApiGroupService.CreateApiByJson(TNT.Engine.TransactionHelper,System.String,System.String,System.String,XPlatform.WebApi.Enums.ApiAddMode,XPlatform.WebApi.Dtos.Base.ResOutput{System.Boolean},System.Nullable{System.Boolean})">
+            <summary>
+            根据openapiJsonx新增接口
+            </summary>
+            <param name="openapiJson"></param>
+            <param name="projectId"></param>
+            <param name="apiGroupId"></param>
+            <param name="apiAddMode"></param>
+            <param name="res"></param>
+            <param name="IsDelManualApi"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.ApiGroupService.ProcessApis(TNT.Engine.TransactionHelper,System.Collections.Generic.List{XPlatform.WebApi.Models.Api},System.Collections.Generic.IEnumerable{XPlatform.WebApi.Models.Api},XPlatform.WebApi.Dtos.Base.ResOutput{System.Boolean})">
+            <summary>
+            处理api,修改存在的记录，新增记录，删除记录，
+            </summary>
+            <param name="transHelper"></param>
+            <param name="apis"></param>
+            <param name="apiEnumerables"></param>
+            <param name="res"></param>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.ApiGroupService.GetCreateApis(System.String,XPlatform.WebApi.Enums.ApiAddMode,System.String,System.String)">
+            <summary>
+            根据openapiJson获取创建的接口对象
+            </summary>
+            <param name="openapiJson"></param>
+            <param name="apiAddMode"></param>
+            <param name="projectId"></param>
+            <param name="apiGroupId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.ApiGroupService.AddUpdTestInstance(TNT.Engine.TransactionHelper,System.Collections.Generic.List{System.String},System.Collections.Generic.Dictionary{System.String,System.Object})">
+            <summary>
+            新增测试实例更新
+            </summary>
+            <param name="transHelper"></param>
+            <param name="apiIds"></param>
+            <param name="updParams"></param>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.ApiGroupService.DelRedisTestInstance(System.Collections.Generic.List{System.String})">
+            <summary>
+            删除redis中的测试实例
+            </summary>
+            <param name="apiIds"></param>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.ApiGroupService.GetApiTestInstancesByApiIds(System.Collections.Generic.List{System.String})">
+            <summary>
+            获取测试实例
+            </summary>
+            <param name="apiIds"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.ApiGroupService.DeleteAsync(System.Collections.Generic.List{XPlatform.WebApi.Dtos.API.DeleteApiGroupDto})">
+            <summary>
+            删除接口分组
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.ApiGroupService.GetApiOrTestInstanceByGroupId``1(System.Collections.Generic.List{System.String},Nebula.Next.Common.Model.RedisKey)">
+            <summary>
+            通过接口组编号获取接口
+            </summary>
+            <param name="apiGroupIds"></param>
+            <param name="redisKey"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.ApiGroupService.DelApiOrTestInstancFromRedis``1(System.Collections.Generic.List{System.String},Nebula.Next.Common.Model.RedisKey)">
+            <summary>
+            从redis删除接口或者测试实例
+            </summary>
+            <typeparam name="T"></typeparam>
+            <param name="apiGroupIds"></param>
+            <param name="redisKey"></param>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.ApiGroupService.GetAllAsync(XPlatform.WebApi.Dtos.API.GetApiGroupInput)">
+            <summary>
+            获取接口分组列表
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.ApiGroupService.GetApiColapseDtos(XPlatform.WebApi.Dtos.Base.ResOutput{System.Collections.Generic.List{XPlatform.WebApi.Dtos.API.ApiGroupCollapseDto}},System.String,XPlatform.WebApi.Dtos.API.ApiGroupCollapseDto)">
+            <summary>
+            获取接口组对应的接口折叠数据
+            </summary>
+            <param name="res"></param>
+            <param name="apiGroupId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.ApiGroupService.GetAsync(XPlatform.WebApi.Dtos.API.GetApiGroupDetailInput)">
+            <summary> 
+            获取接口分组详情
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.ApiGroupService.UpdateAsync(XPlatform.WebApi.Dtos.API.UpdateApiGroupDto)">
+            <summary>
+            更新接口分组
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.ApiGroupService.GetApiGroupOptions(XPlatform.WebApi.Dtos.API.GetApiGroupOptionInput)">
+            <summary>
+            获取接口分组下拉列表
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.ApiGroupService.ValidateName(System.String,System.String,System.String)">
+            <summary>
+            判断接口分组名是否重复
+            </summary>
+            <param name="name"></param>
+            <param name="projectId"></param>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.ApiService.CreateAsync(XPlatform.WebApi.Dtos.API.CreateManualApiDto)">
+            <summary>
+            创建接口
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.ApiService.GetAsync(XPlatform.WebApi.Dtos.API.GetApiDetailInput)">
+            <summary> 
+            获取api详情
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.ApiService.GetAllAsync(XPlatform.WebApi.Dtos.API.GetApisInput)">
+            <summary>
+            获取接口列表
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.ApiService.GetApiCollapseDetailData(XPlatform.WebApi.Models.Api)">
+            <summary>
+            获取接口折叠详情数据
+            </summary>
+            <param name="api"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.ApiService.UpdateAsync(XPlatform.WebApi.Dtos.API.UpdateApiDto)">
+            <summary>
+            更新接口
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.ApiService.ValidatePath(System.String,System.String,System.String,System.String,System.String)">
+            <summary>
+            判断路径是否重复
+            </summary>
+            <param name="projectId">接口编号</param>
+            <param name="path">路径</param>
+            <param name="reqMethod">请求方式</param>
+            <param name="apiGroupId">接口组编号</param>
+            <param name="id">接口编号</param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.ApiService.DeleteAsync(System.Collections.Generic.List{XPlatform.WebApi.Dtos.API.DeleteApiDto})">
+            <summary>
+            删除多个接口
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.ApiService.AddUpdTestInstance(TNT.Engine.TransactionHelper,System.Collections.Generic.List{System.String},System.Collections.Generic.Dictionary{System.String,System.Object})">
+            <summary>
+            新增测试实例更新
+            </summary>
+            <param name="transHelper"></param>
+            <param name="apiIds"></param>
+            <param name="updParams"></param>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.ApiService.DelRedisTestInstance(System.Collections.Generic.List{System.String})">
+            <summary>
+            删除redis中的测试实例
+            </summary>
+            <param name="apiIds"></param>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.ApiService.GetApiTestInstancesByApiIds(System.Collections.Generic.List{System.String})">
+            <summary>
+            获取测试实例
+            </summary>
+            <param name="apiIds"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.ApiService.CreateApiByLinkAsync(XPlatform.WebApi.Dtos.API.CreateLinkApiDto)">
+            <summary>
+            通过openapi3.0链接地址创建接口
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+            <exception cref="T:System.NotImplementedException"></exception>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.ApiService.CreateApiByFileAsync(XPlatform.WebApi.Dtos.API.CreateFileApiDto)">
+            <summary>
+            通过openapi3.0文件创建接口
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+            <exception cref="T:System.NotImplementedException"></exception>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.ApiService.ValidateOpenApiSchema(System.String)">
+            <summary>
+            验证json内容是否符合openapi3.0规范
+            </summary>
+            <param name="jsonContent"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.ApiService.CreateApiByJson(System.String,System.String,XPlatform.WebApi.Enums.ApiAddMode,XPlatform.WebApi.Dtos.Base.ResOutput{System.Boolean})">
+            <summary>
+            根据openapiJsonx新增接口
+            </summary>
+            <param name="openapiJson"></param>
+            <param name="projectId"></param>
+            <param name="apiAddMode"></param>
+            <param name="res"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.ApiService.ProcessApis(TNT.Engine.TransactionHelper,System.Collections.Generic.List{XPlatform.WebApi.Models.Api},System.Collections.Generic.IEnumerable{XPlatform.WebApi.Models.Api},System.String,XPlatform.WebApi.Dtos.Base.ResOutput{System.Boolean})">
+            <summary>
+            处理api,修改存在的记录，新增记录，删除记录，
+            </summary>
+            <param name="transHelper"></param>
+            <param name="apis"></param>
+            <param name="apiEnumerables"></param>
+            <param name="projectId"></param>
+            <param name="res"></param>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.ApiService.GetCreateApis(System.String,XPlatform.WebApi.Enums.ApiAddMode)">
+            <summary>
+            根据openapiJson获取创建的接口对象
+            </summary>
+            <param name="openapiJson"></param>
+            <param name="apiAddMode"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.ApiService.ParseHeaderDictionary(System.String)">
+            <summary>
+            将请求头字符串转换为Dictionary
+            </summary>
+            <param name="headerString"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.ApiService.InstanceTestAsync(XPlatform.WebApi.Dtos.API.InstanceTestDto)">
+            <summary>
+            实例测试
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.ApiService.CloseFileStream(System.Collections.Generic.List{System.IO.FileStream})">
+            <summary>
+            关闭流
+            </summary>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.ApiService.GetCommonSettings(System.String,System.String)">
+            <summary>
+            根据项目编号和接口组获取通用设置
+            </summary>
+            <param name="projectId"></param>
+            <param name="apiGrpuId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.ApiService.TransferQueryToDicStr(System.String)">
+            <summary>
+            将query转换为dictionary然后序列化为字符串
+            </summary>
+            <param name="query"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.ApiService.GetApiResponseAsync(System.String)">
+            <summary>
+            获取接口对应的响应
+            </summary>
+            <param name="apiId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.ApiTestInstanceService.CreateAsync(XPlatform.WebApi.Dtos.API.CreateApiTestInstanceDto)">
+            <summary>
+            创建测试实例
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.ApiTestInstanceService.ValidateName(System.String,System.String,System.String)">
+            <summary>
+            判断实例名称是否重复
+            </summary>
+            <param name="name"></param>
+            <param name="projectId"></param>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.ApiTestInstanceService.GetAllAsync(XPlatform.WebApi.Dtos.API.GetApiTestInstanceInput)">
+            <summary>
+            获取测试实例
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+            <exception cref="T:System.NotImplementedException"></exception>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.ApiTestInstanceService.GetAsync(XPlatform.WebApi.Dtos.API.GetApiTestInstanceDetailInput)">
+            <summary>
+            获取测试实例详情
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+            <exception cref="T:System.NotImplementedException"></exception>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.ApiTestInstanceService.UpdateAsync(XPlatform.WebApi.Dtos.API.UpdateApiTestInstanceDto)">
+            <summary>
+            更新测试实例
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.ApiTestInstanceService.DeleteAsync(XPlatform.WebApi.Dtos.API.DeleteApiTestInstanceDto)">
+            <summary>
+            删除
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.ApiTestInstanceService.GetApiTestInstanceInfosAsync(System.Collections.Generic.List{System.String})">
+            <summary>
+            获取接口对应的测试实例信息
+            </summary>
+            <param name="apiIds"></param>
+            <returns></returns>
+        </member>
+        <member name="F:XPlatform.WebApi.Services.Base.BaseService.appSettings">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:XPlatform.WebApi.Services.Base.BaseService.apiRedisKey">
+            <summary>
+            redis键
+            </summary>
+        </member>
+        <member name="P:XPlatform.WebApi.Services.Base.BaseService.UserId">
+            <summary>
+            用户编号
+            </summary>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.Base.BaseService.EventInfoSetting``1(``0,XPlatform.WebApi.Enums.OperateEvent,System.Nullable{System.DateTime})">
+            <summary>
+            设置事件信息
+            </summary>
+            <param name="entity"></param>
+            <param name="opet"></param>
+            <param name="currentTime"></param>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.Base.BaseService.GetModelFromRedis``1(Nebula.Next.Common.Model.RedisKey,System.String)">
+            <summary>
+            从redis获取实例
+            </summary>
+            <param name="redisKey"></param>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.Base.BaseService.GetModelFromDB``1(System.String,System.String)">
+            <summary>
+            从数据库获取实例
+            </summary>
+            <param name="id"></param>
+            <param name="fieldId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.Base.BaseService.AbnormalRes``1(XPlatform.WebApi.Dtos.Base.ResOutput{``0},System.String,XPlatform.WebApi.Enums.BusinessCode,``0)">
+            <summary>
+            非正常结果返回
+            </summary>
+            <typeparam name="T"></typeparam>
+            <typeparam name="K"></typeparam>
+            <param name="res"></param>
+            <param name="code"></param>
+            <param name="msg"></param>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.Base.BaseService.AbnormalTaskRes``1(XPlatform.WebApi.Dtos.Base.ResOutput{``0},System.String,XPlatform.WebApi.Enums.BusinessCode,``0)">
+            <summary>
+            非正常结果返回(Task)
+            </summary>
+            <typeparam name="T"></typeparam>
+            <typeparam name="K"></typeparam>
+            <param name="res"></param>
+            <param name="code"></param>
+            <param name="msg"></param>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.Base.BaseService.ResSetting``1(XPlatform.WebApi.Dtos.Base.ResOutput{``0},XPlatform.WebApi.Enums.BusinessCode,System.String,``0)">
+            <summary>
+            设置响应结果
+            </summary>
+            <typeparam name="T"></typeparam>
+            <param name="res"></param>
+            <param name="code"></param>
+            <param name="msg"></param>
+            <param name="data"></param>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.Base.BaseService.ResSettingError``1(XPlatform.WebApi.Dtos.Base.ResOutput{``0},System.Exception,XPlatform.WebApi.Enums.BusinessCode,System.String,``0)">
+            <summary>
+            设置响应结果
+            </summary>
+            <typeparam name="T"></typeparam>
+            <param name="res"></param>
+            <param name="code"></param>
+            <param name="ex"></param>
+            <param name="msg"></param>
+            <param name="data"></param>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.Base.BaseService.GetModel``1(Nebula.Next.Common.Model.RedisKey,System.String,System.String)">
+            <summary>
+            获取实体
+            </summary>
+            <typeparam name="T"></typeparam>
+            <param name="redisKey"></param>
+            <param name="id"></param>
+            <param name="fieldId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.Base.BaseService.GetConfigDataPath">
+            <summary>
+            获取配置路径
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.InstanceChooseHistService.AddInstanceChooseToRedis(System.Collections.Generic.List{XPlatform.WebApi.Models.InstanceChooseHist})">
+            <summary>
+            将选择历史新增到redis中
+            </summary>
+            <param name="instanceChooseHists"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.InstanceChooseHistService.ClearInstanceChoose(System.String)">
+            <summary>
+            清空实例选择
+            </summary>
+            <param name="apiId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.InstanceChooseHistService.ClearInstanceFromRedis(System.String)">
+            <summary>
+            清空redis缓存
+            </summary>
+            <param name="apiId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.InstanceChooseHistService.GetLastInstanceChoose(XPlatform.WebApi.Dtos.API.GetLastInstanceChooseDto)">
+            <summary>
+            获取最新实例选择
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.InstanceChooseHistService.GetInstanceChooseHistsFromDB(System.String)">
+            <summary>
+            从数据库中获取api对应的选择实例
+            </summary>
+            <param name="apiId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.InstanceChooseHistService.GetInstanceChooseHistsFromRedis(System.String)">
+            <summary>
+            从redis中获取api对应的选择实例
+            </summary>
+            <param name="projectId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.InstanceTestHistService.CreateAsync(XPlatform.WebApi.Dtos.API.CreateInstanceTestHistDto)">
+            <summary>
+            创建测试历史
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.InstanceTestHistService.AddInstanceTestHistToRedis(System.Collections.Generic.List{XPlatform.WebApi.Models.InstanceTestHist})">
+            <summary>
+            将实例测试记录新增到redis中
+            </summary>
+            <param name="testHists"></param>
+            <returns></returns>
+        </member>
+        <!-- Badly formed XML comment ignored for member "M:XPlatform.WebApi.Services.InstanceTestHistService.GetTestHistory(System.String)" -->
+        <member name="M:XPlatform.WebApi.Services.ProjectService.CreateAsync(XPlatform.WebApi.Dtos.Projects.CreateProjectDto)">
+            <summary>
+            创建项目
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.ProjectService.DeleteAsync(XPlatform.WebApi.Dtos.Projects.DeleteProjectDto)">
+            <summary>
+            删除项目
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.ProjectService.GetAllAsync(XPlatform.WebApi.Dtos.Projects.GetProjectInput)">
+            <summary>
+            获取项目列表
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.ProjectService.GetAsync(XPlatform.WebApi.Dtos.Projects.GetProjectDetailInput)">
+            <summary> 
+            获取项目详情
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.ProjectService.UpdateAsync(XPlatform.WebApi.Dtos.Projects.UpdateProjectDto)">
+            <summary>
+            更新项目
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.ProjectService.ValidateName(System.String,System.String)">
+            <summary>
+            判断项目名是否重复
+            </summary>
+            <param name="name"></param>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.ProjectService.GetProjectOptions(XPlatform.WebApi.Dtos.Projects.GetProjectOptionInput)">
+            <summary>
+            获取项目下拉列表
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.ProjectService.GetProjectInfo(System.String)">
+            <summary>
+            获取项目基本信息
+            </summary>
+            <param name="projectId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.ProjectService.CopyProject(XPlatform.WebApi.Dtos.Projects.CopyProjectDto)">
+            <summary>
+            创建项目副本
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.ProjectService.GetByNameAsync(System.String)">
+            <summary> 
+            根据名称获取项目详情
+            </summary>
+            <param name="name"></param>
+            <returns></returns>
+        </member>
+        <member name="T:XPlatform.WebApi.Services.TokenAuthenticationService">
+            <summary>
+            验证用户名密码,并生成 JWT Token  
+            </summary>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.TokenAuthenticationService.#ctor(Microsoft.Extensions.Options.IOptions{Nebula.Next.Common.Model.AppSettings},Microsoft.Extensions.Options.IOptions{XPlatform.WebApi.OpenAuth})">
+            <summary>
+            增加注入的配置oauth SSO认证配置项
+            </summary>
+            <param name="settings"></param>
+            <param name="oauthSettings"></param>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.TokenAuthenticationService.GetAuthenticatedForWinform(System.String,System.String)">
+            <summary>
+            
+            </summary>
+            <param name="uid"></param>
+            <param name="permission"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.TokenAuthenticationService.GetI18nFromPlatform(System.String)">
+            <summary>
+            
+            </summary>
+            <param name="lang"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.TokenAuthenticationService.GetOpenAuthLoginUrl">
+            <summary>
+            从配置文件读取OAuth登录的Url
+            </summary>
+            <returns></returns>
+            <exception cref="T:System.NotImplementedException"></exception>
+        </member>
+        <member name="M:XPlatform.WebApi.Services.TokenAuthenticationService.GetOpenAuthTokenAndInfo(System.String)">
+            <summary>
+            获取OpenAuth的Token
+            </summary>
+            <param name="code"></param>
+            <returns></returns>
+            <exception cref="T:System.ArgumentNullException"></exception>
+        </member>
+        <member name="T:XPlatform.WebApi.Services.CustomClaimTypes">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:XPlatform.WebApi.Services.CustomClaimTypes.UserID">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:XPlatform.WebApi.Services.CustomClaimTypes.UserRole">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:XPlatform.WebApi.Services.CustomClaimTypes.UserPermission">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:XPlatform.WebApi.Utils.CommonConstants.APPLICATION_JSON">
+            <summary>
+            content-type json
+            </summary>
+        </member>
+        <member name="F:XPlatform.WebApi.Utils.CommonConstants.MULTIPART_FORM_DATA">
+            <summary>
+            content-type 文件
+            </summary>
+        </member>
+        <member name="F:XPlatform.WebApi.Utils.CommonConstants.MIN_IO">
+            <summary>
+            自定义content-type minio文件
+            </summary>
+        </member>
+        <member name="F:XPlatform.WebApi.Utils.CommonConstants.CONTENT_TYPE">
+            <summary>
+            content-type
+            </summary>
+        </member>
+        <member name="F:XPlatform.WebApi.Utils.CommonConstants.QUESTION_MARK">
+            <summary>
+            问号
+            </summary>
+        </member>
+        <member name="F:XPlatform.WebApi.Utils.CommonConstants.BOUNDARY">
+            <summary>
+            上传对应的boundary
+            </summary>
+        </member>
+        <member name="F:XPlatform.WebApi.Utils.CommonConstants.BINARY">
+            <summary>
+            二进制字符
+            </summary>
+        </member>
+        <member name="F:XPlatform.WebApi.Utils.CommonConstants.AUTHORIZATION">
+            <summary>
+            授权
+            </summary>
+        </member>
+        <member name="F:XPlatform.WebApi.Utils.CommonConstants.ARRAY">
+            <summary>
+            集合
+            </summary>
+        </member>
+        <member name="F:XPlatform.WebApi.Utils.CommonConstants.STATUS_OK">
+            <summary>
+            ok状态
+            </summary>
+        </member>
+        <member name="F:XPlatform.WebApi.Utils.CommonConstants.STATUS_OK_CODE">
+            <summary>
+            请求成功对应的状态码
+            </summary>
+        </member>
+        <member name="F:XPlatform.WebApi.Utils.CommonConstants.SUCCESS">
+            <summary>
+            成功
+            </summary>
+        </member>
+        <member name="F:XPlatform.WebApi.Utils.CommonConstants.PROJECT_NOT_EXISTS">
+            <summary>
+            项目不存在提示语
+            </summary>
+        </member>
+        <member name="F:XPlatform.WebApi.Utils.CommonConstants.API_NOT_EXISTS">
+            <summary>
+            接口不存在提示语
+            </summary>
+        </member>
+        <member name="F:XPlatform.WebApi.Utils.CommonConstants.NAME_EXISTS">
+            <summary>
+            名称已存在提示语
+            </summary>
+        </member>
+        <member name="F:XPlatform.WebApi.Utils.CommonConstants.INSTANCE_NOT_EXISTS">
+            <summary>
+            测试实例不存在提示
+            </summary>
+        </member>
+        <member name="F:XPlatform.WebApi.Utils.CommonConstants.API_REQUEST_METHOD_PATH_EXISTS">
+            <summary>
+            请求方式对应接口存在提示
+            </summary>
+        </member>
+        <member name="F:XPlatform.WebApi.Utils.CommonConstants.COMMON_SETTINGS_NOT_EXISTS">
+            <summary>
+            通用设置不存在提示
+            </summary>
+        </member>
+        <member name="F:XPlatform.WebApi.Utils.CommonConstants.FORM_DATA_TEXT">
+            <summary>
+            表单文本参数
+            </summary>
+        </member>
+        <member name="F:XPlatform.WebApi.Utils.CommonConstants.FORM_DATA_FILE">
+            <summary>
+            表单文件参数
+            </summary>
+        </member>
+        <member name="F:XPlatform.WebApi.Utils.CommonConstants.FORM_DATA_PARA_NAME">
+            <summary>
+            表单参数名称
+            </summary>
+        </member>
+        <member name="F:XPlatform.WebApi.Utils.CommonConstants.FORM_DATA_PARA_TYPE">
+            <summary>
+            表单参数类型
+            </summary>
+        </member>
+        <member name="F:XPlatform.WebApi.Utils.CommonConstants.API_GROUP_EXISTS">
+            <summary>
+            接口分组不存在提示语
+            </summary>
+        </member>
+        <member name="F:XPlatform.WebApi.Utils.CommonConstants.API_GROUP_NOT_EXISTS">
+            <summary>
+            接口分组不存在提示语
+            </summary>
+        </member>
+        <member name="F:XPlatform.WebApi.Utils.CommonConstants.ADD_MODE_NOT_MATE">
+            <summary>
+            接口分组模式对应内容不存在提示
+            </summary>
+        </member>
+        <member name="F:XPlatform.WebApi.Utils.CommonConstants.ALL">
+            <summary>
+            全部
+            </summary>
+        </member>
+        <member name="M:XPlatform.WebApi.Utils.FormDataParamsUtil.FormDataProcess(System.String,System.Collections.Generic.List{XPlatform.WebApi.Dtos.API.FormDataParam})">
+            <summary>
+            处理表单参数
+            </summary>
+            <param name="configDataPath"></param>
+            <param name="formDataParams"></param>
+        </member>
+        <member name="M:XPlatform.WebApi.Utils.FormDataParamsUtil.SaveFile(Microsoft.AspNetCore.Http.IFormFile,System.String,System.String)">
+            <summary>
+            保存文件
+            </summary>
+            <param name="upFile"></param>
+            <param name="configDataPath"></param>
+            <param name="oldFilePath"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Utils.FormDataParamsUtil.ProcessHisFile(System.String,System.String,System.Collections.Generic.List{XPlatform.WebApi.Dtos.API.FormDataParam})">
+            <summary>
+            处理历史文件，文件改变则删除历史图片
+            </summary>
+            <param name="configDataPath"></param>
+            <param name="hisFormData"></param>
+            <param name="currentFormData"></param>
+        </member>
+        <member name="M:XPlatform.WebApi.Utils.JsonHelper.GetJsonStr(Newtonsoft.Json.JsonWriter,Newtonsoft.Json.Linq.JToken)">
+            <summary>
+            根据json获取json对应的基本结构
+            </summary>
+            <param name="writer"></param>
+            <param name="sourceToken"></param>
+        </member>
+        <member name="M:XPlatform.WebApi.Utils.JsonHelper.GetMultipartFormDataJsonStr(Newtonsoft.Json.JsonWriter,Newtonsoft.Json.Linq.JToken)">
+            <summary>
+            根据multipart/form-data返回的json获取表单参数对应的定制化数组json格式
+            </summary>
+            <param name="writer"></param>
+            <param name="sourceToken"></param>
+        </member>
+        <member name="M:XPlatform.WebApi.Utils.JsonHelper.writeProperty(Newtonsoft.Json.Linq.JToken,Newtonsoft.Json.JsonWriter,Newtonsoft.Json.Linq.JToken)">
+            <summary>
+            写属性
+            </summary>
+            <param name="token"></param>
+            <param name="writer"></param>
+            <param name="tokenFirst"></param>
+        </member>
+        <member name="M:XPlatform.WebApi.Utils.OpenApiBodyJsonHelper.GenerateJsonStr(System.Collections.Generic.IDictionary{System.String,Microsoft.OpenApi.Models.OpenApiSchema})">
+            <summary>
+            生成请求体字符串
+            </summary>
+            <param name="properties"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XPlatform.WebApi.Utils.OpenApiBodyJsonHelper.AddStringValue(System.Text.StringBuilder,System.Char,System.Char,System.String,System.Object,System.Boolean)">
+            <summary>
+            新增json值
+            </summary>
+            <param name="jsonBuilder"></param>
+            <param name="beginStr"></param>
+            <param name="endStr"></param>
+            <param name="commaStr"></param>
+            <param name="value"></param>
+        </member>
+        <member name="M:XPlatform.WebApi.Utils.OpenApiBodyJsonHelper.AddBoolAndIntValue``1(System.Text.StringBuilder,System.String,``0,System.Boolean)">
+            <summary>
+            添加bool和int值
+            </summary>
+            <typeparam name="T"></typeparam>
+            <param name="jsonBuilder"></param>
+            <param name="commaStr"></param>
+            <param name="value"></param>
+            <param name="isAddCommaStr"></param>
+        </member>
+        <member name="M:XPlatform.WebApi.Utils.OpenApiBodyJsonHelper.AddJsonValue(System.Text.StringBuilder,System.Char,System.Char,System.String,System.String,System.String,Microsoft.OpenApi.Models.OpenApiSchema,System.Boolean)">
+            <summary>
+            新增json值
+            </summary>
+            <param name="jsonBuilder"></param>
+            <param name="beginStr"></param>
+            <param name="endStr"></param>
+            <param name="commaStr"></param>
+            <param name="valueType"></param>
+            <param name="valueFormat"></param>
+            <param name="value"></param>
+            <param name="isAddCommaStr"></param>
+        </member>
+        <member name="M:Program.GetPublicCreds(System.String)">
+            <summary>
+            生成非对称解密签名凭证
+            </summary>
+            <param name="rsaPublicKey"></param>
+            <returns></returns>
+        </member>
+    </members>
+</doc>

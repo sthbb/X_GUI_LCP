@@ -1,0 +1,9 @@
+@import "./color.scss";
+@import "../common/mixin.scss";
+@import "./extra";
+html.xnebula, .c-theme-contain-preview.xnebula {
+  @include set-common-theme();
+}
+@include set-extal-theme(html,xnebula);
+@include set-extal-theme(#{'.c-theme-contain-preview'},xnebula);
+

@@ -1,0 +1,305 @@
+{
+  "ctype": "c-page",
+  "toolbar": {
+    "ctype": "c-form",
+    "inline": true,
+    "body": [
+      {
+        "ctype": "c-input-select",
+        "name": "facId",
+        "label": "tb_FAC_ID",
+        "clearable": true,
+        "labelField": "label",
+        "valueField": "value",
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": true,
+          "url": "/api/Common/GetFactory"
+        }
+      }
+    ],
+    "buttons": [
+      {
+        "ctype": "c-button",
+        "content": "a_Query",
+        "type": "primary",
+        "events": {
+          "click": {
+            "actions": [
+              {
+                "actionType": "component",
+                "componentId": "XTable",
+                "methodName": "setValue",
+                "dataMergeMode": "merge",
+                "data": {
+                  "facId": "${facId}"
+                }
+              },
+              {
+                "actionType": "component",
+                "componentId": "XTable",
+                "methodName": "reload"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "ctype": "c-button",
+        "content": "a_add",
+        "events": {
+          "click": {
+            "actions": [
+              {
+                "actionType": "dialog",
+                "dialog": {
+                  "id": "addDialog",
+                  "title": "tb_menu_edit",
+                  "body": [
+                    {
+                      "ctype": "c-form",
+                      "submitApi": {
+                        "atype": "restful",
+                        "method": "post",
+                        "url": "/api/EqpManagement/SaveOrUpdateFACTORY",
+                        "reqData": {
+                          "FAC_ID": "${FAC_ID}",
+                          "FAC_DESC": "${FAC_DESC}",
+                          "FAC_TYPE": "${FAC_TYPE}",
+                          "SITE_ID": "${SITE_ID}"
+                        }
+                      },
+                      "body": [
+                        {
+                          "ctype": "c-input-text",
+                          "name": "FAC_ID",
+                          "label": "FAC_ID_Label",
+                          "rules": [
+                            {
+                              "required": true,
+                              "message": "tb_menu_ne_",
+                              "trigger": "blur"
+                            }
+                          ]
+                        },
+                        {
+                          "ctype": "c-input-text",
+                          "name": "FAC_DESC",
+                          "label": "DESC_Label"
+                        },
+                        {
+                          "ctype": "c-input-text",
+                          "name": "FAC_TYPE",
+                          "label": "FAC_TYPE_Label"
+                        },
+                        {
+                          "ctype": "c-input-text",
+                          "name": "SITE_ID",
+                          "label": "SITE_ID_Label"
+                        }
+                      ],
+                      "buttons": [
+                        {
+                          "ctype": "c-action",
+                          "content": "btn_save",
+                          "actionType": "submit",
+                          "outputVar": "submitData",
+                          "message": "${evt.data.submitData.data.message}",
+                          "type": "primary",
+                          "close": true,
+                          "reload": "XTable"
+                        },
+                        {
+                          "ctype": "c-action",
+                          "content": "btn_cancel",
+                          "actionType": "closeDialog"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "body": [
+    {
+      "id": "XTable",
+      "ctype": "c-crud",
+      "pageMode": "client",
+      "sortable": true,
+      "columns": [
+        {
+          "type": "index",
+          "label": "tb_menu_index",
+          "align": "center",
+          "width": 60,
+          "fixed": "left"
+        },
+        {
+          "prop": "FAC_ID",
+          "label": "FAC_ID_Label",
+          "align": "center",
+          "fixed": "left",
+          "minWidth": 110
+        },
+        {
+          "prop": "FAC_DESC",
+          "align": "center",
+          "label": "DESC_Label",
+          "fixed": "left"
+        },
+        {
+          "prop": "FAC_TYPE",
+          "align": "center",
+          "label": "FAC_TYPE_Label",
+          "fixed": "left",
+          "minWidth": 110
+        },
+        {
+          "prop": "SITE_ID",
+          "align": "center",
+          "label": "SITE_ID_Label",
+          "fixed": "left",
+          "minWidth": 110
+        },
+        {
+          "prop": "EVENT_NAME",
+          "align": "center",
+          "label": "tb_event_name"
+        },
+        {
+          "prop": "EVENT_TIME",
+          "label": "EVENT_TIME_Label",
+          "minWidth": 110
+        },
+        {
+          "prop": "EVENT_USER",
+          "label": "EVENT_USER_Label",
+          "align": "center",
+          "minWidth": 110
+        },
+        {
+          "prop": "Operation",
+          "label": "a_action",
+          "minWidth": 180,
+          "align": "center",
+          "fixed": "right",
+          "render": [
+            {
+              "ctype": "c-button",
+              "title": "tb_menu_edit",
+              "icon": "Edit",
+              "text": true,
+              "events": {
+                "click": {
+                  "actions": [
+                    {
+                      "actionType": "dialog",
+                      "dialog": {
+                        "title": "tb_menu_edit",
+                        "id": "editdialog",
+                        "body": [
+                          {
+                            "ctype": "c-form",
+                            "submitApi": {
+                              "atype": "restful",
+                              "method": "post",
+                              "url": "/api/EqpManagement/SaveOrUpdateFACTORY",
+                              "reqData": {
+                                "FAC_ID": "${FAC_ID}",
+                                "FAC_DESC": "${FAC_DESC}",
+                                "FAC_TYPE": "${FAC_TYPE}",
+                                "SITE_ID": "${SITE_ID}"
+                              }
+                            },
+                            "body": [
+                              {
+                                "ctype": "c-input-text",
+                                "name": "FAC_ID",
+                                "label": "FAC_ID_Label",
+                                "disabled": true,
+                                "rules": [
+                                  {
+                                    "required": true,
+                                    "message": "tb_menu_ne_",
+                                    "trigger": "blur"
+                                  }
+                                ]
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "FAC_DESC",
+                                "label": "DESC_Label"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "FAC_TYPE",
+                                "label": "FAC_TYPE_Label"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "SITE_ID",
+                                "label": "SITE_ID_Label"
+                              },
+                              {
+                                "ctype": "c-action",
+                                "content": "btn_save",
+                                "actionType": "submit",
+                                "close": true,
+                                "reload": "XTable"
+                              },
+                              {
+                                "ctype": "c-action",
+                                "content": "btn_cancel",
+                                "actionType": "closeDialog"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "ctype": "c-action",
+              "title": "a_del",
+              "icon": "Delete",
+              "text": true,
+              "actionType": "ajax",
+              "outputVar": "result",
+              "message": "${evt.data.result.data.message}",
+              "api": {
+                "method": "post",
+                "atype": "restful",
+                "reqData": {
+                  "FAC_ID": "${FAC_ID}"
+                },
+                "url": "/api/EqpManagement/DeleteFACTORY"
+              },
+              "confirm": {
+                "message": "${T('tb_menu_del_data')}"
+              },
+              "reload": "XTable"
+            }
+          ]
+        }
+      ],
+      "dataSource": {
+        "ctype": "api",
+        "atype": "restful",
+        "method": "get",
+        "reqData": {
+          "facID": "${facId}"
+        },
+        "url": "/api/EqpManagement/GetAllFacID"
+      }
+    }
+  ]
+}

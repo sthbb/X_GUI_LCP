@@ -1,0 +1,502 @@
+{
+  "ctype": "c-page",
+  "id":"parseRecipeContain",
+  "data": {
+    "eqpType": "WireBond"
+  },
+  "toolbar": {
+    "ctype": "c-form",
+    "inline": true,
+    "body": [
+      {
+        "ctype": "c-input-select",
+        "label": "tb_eqp_type_kind",
+        "name": "eqpType",
+        "clearable": true,
+        "labelField": "ENUM_ID",
+        "valueField": "ENUM_VAL",
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": true,
+          "autoRefresh": false,
+          "url": "/api/EqpManagement/GetAllEqpStation"
+        }
+      },
+      {
+        "ctype": "c-input-select",
+        "label": "tb_model_id",
+        "name": "modelId",
+        "clearable": true,
+        "labelField": "MODEL_ID",
+        "valueField": "MODEL_ID",
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": true,
+          "autoRefresh": true,
+          "reqData": {
+            "eqpType": "${eqpType}"
+          },
+          "repFormat": {
+            "list": "${records}"
+          },
+          "trackExpression": "${eqpType}",
+          "url": "/api/EqpManagement/GetAllEqpModel"
+        }
+      },
+      {
+        "ctype": "c-input-select",
+        "label": "tb_eqp_id",
+        "name": "eqpId",
+        "clearable": true,
+        "labelField": "EQP_ID",
+        "valueField": "EQP_ID",
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": false,
+          "autoRefresh": true,
+          "reqData": {
+            "eqpType": "${eqpType}",
+            "eqpModel": "${modelId}"
+          },
+          "repFormat": {
+            "list": "${records}"
+          },
+          "trackExpression": "${modelId}",
+          "url": "/api/EqpManagement/GetAllEqpInfo"
+        }
+      },
+      {
+        "ctype": "c-input-text",
+        "label": "tb_recipe_id",
+        "name": "recipeId"
+      }
+    ],
+    "buttons": [
+      {
+        "ctype": "c-button",
+        "content": "a_Query",
+        "type": "primary",
+        "events": {
+          "click": {
+            "actions": [
+              {
+                "actionType": "component",
+                "componentId": "parseRecipe",
+                "methodName": "setValue",
+                "dataMergeMode": "merge",
+                "data": {
+                  "eqpType": "${eqpType}",
+                  "modelId": "${modelId}",
+                  "eqpId": "${eqpId}",
+                  "recipeId": "${recipeId}"
+                }
+              },
+              {
+                "actionType": "component",
+                "componentId": "parseRecipe",
+                "methodName": "reload"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "ctype": "c-action",
+        "actionType": "reset",
+        "content": "btn_reset"
+      }
+    ]
+  },
+  "body": [
+    {
+      "ctype": "c-grid",
+      "valign": "top",
+      "columns": [
+        {
+          "body": [
+            {
+              "ctype": "c-container",
+              "body": "program_name",
+              "class": "m-b-20"
+            },
+            {
+              "id": "parseRecipe",
+              "ctype": "c-crud",
+              "pageMode": "server",
+              "events": {
+                "rowclick": {
+                  "actions": [
+                    {
+                      "actionType": "component",
+                      "componentId": "paramsTemp",
+                      "methodName": "setValue",
+                      "dataMergeMode": "merge",
+                      "data": {
+                        "RECIPE_ID": "${evt.event.RECIPE_ID}",
+                        "EQP_ID": "${evt.event.EQP_ID}",
+                        "MODEL_ID": "${evt.event.MODEL_ID}",
+                        "PROD_TYPE": "${evt.event.PROD_TYPE}",
+                        "RECIPE_VER": "${evt.event.RECIPE_VER}"
+                      }
+                    },
+                    {
+                      "actionType": "component",
+                      "componentId": "paramsTemp",
+                      "methodName": "reload"
+                    }
+                  ]
+                }
+              },
+              "columns": [
+                {
+                  "type": "index",
+                  "label": "tb_menu_index",
+                  "align": "center",
+                  "width": 60
+                },
+                {
+                  "prop": "RECIPE_ID",
+                  "align": "center",
+                  "label": "tb_recipe_id"
+                },
+                {
+                  "prop": "PROD_TYPE",
+                  "align": "center",
+                  "label": "tb_prod_type"
+                },
+                {
+                  "prop": "MODEL_ID",
+                  "align": "center",
+                  "label": "tb_model_id"
+                },
+                {
+                  "prop": "EQP_ID",
+                  "align": "center",
+                  "label": "tb_eqp_id"
+                },
+                {
+                  "prop": "RECIPE_VER",
+                  "align": "center",
+                  "label": "tb_recipe_ver"
+                },
+                {
+                  "prop": "UPDATE_TIME",
+                  "align": "center",
+                  "label": "tb_update_time"
+                },
+                {
+                  "prop": "Operation",
+                  "align": "center",
+                  "width": "140",
+                  "fixed":"right",
+                  "label": "a_action",
+                  "render": [
+                    {
+                      "ctype": "c-button",
+                      "content": "btn_edit",
+                      "text": true,
+                      "events": {
+                        "click": {
+                          "actions": [
+                            {
+                              "actionType": "dialog",
+                              "dialog": {
+                                "title": "edit_program_name",
+                                "body": [
+                                  {
+                                    "ctype": "c-form",
+                                    "labelWidth": 100,
+                                    "submitApi": {
+                                      "atype": "restful",
+                                      "method": "post",
+                                      "reqData": {
+                                        "newData": "${newData}",
+                                        "oldData": "${oldData}"
+                                      },
+                                      "url": "/api/Ppc/UpdateWbRecipeName"
+                                    },
+                                    "body": [
+                                      {
+                                        "ctype": "custom-update-recipe"
+                                      }
+                                    ],
+                                    "buttons": [
+                                      {
+                                        "ctype": "c-button",
+                                        "content": "btn_save",
+                                        "type": "primary",
+                                        "actionType": "submit",
+                                        "events": {
+                                          "click": {
+                                            "actions": [
+                                              {
+                                                "ctype": "c-action",
+                                                "actionType": "ajax",
+                                                "api": {
+                                                  "atype": "restful",
+                                                  "method": "post",
+                                                  "reqData": {
+                                                    "newData": "${newData}",
+                                                    "oldData": "${oldData}"
+                                                  },
+                                                  "url": "/api/Ppc/UpdateWbRecipeName"
+                                                },
+                                                "outputVar": "updateData"
+                                              },
+                                              {
+                                                "actionType": "component",
+                                                "componentId": "parseRecipeContain",
+                                                "methodName": "setValue",
+                                                "dataMergeMode": "merge",
+                                                "data": {
+                                                  "data": {
+                                                    "IsOk": "${evt.data.updateData.data.IsOk}",
+                                                    "Msg": "${evt.data.updateData.data.Msg}"
+                                                  }
+                                                }
+                                              },
+                                              {
+                                                "actionType":"toast",
+                                                "args":{
+                                                  "type": "${IF(data.IsOk,'success','warning')}",
+                                                  "message":"${data.Msg}"
+                                                }
+                                              },
+                                              {
+                                                "actionType": "submit",
+                                                "reload": "parseRecipe"
+                                              },
+                                              {
+                                                "actionType": "closeDialog"
+                                              }
+                                            ]
+                                          }
+                                        }
+                                      },
+                                      {
+                                        "ctype": "c-action",
+                                        "content": "a_cancel",
+                                        "actionType": "closeDialog"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              ],
+              "dataSource": {
+                "ctype": "api",
+                "atype": "restful",
+                "init": false,
+                "sendOn": true,
+                "method": "get",
+                "reqData": {
+                  "eqpType": "${eqpType}",
+                  "modelId": "${modelId}",
+                  "eqpId": "${eqpId}",
+                  "recipeId": "${recipeId}",
+                  "Page": "${currentPage}",
+                  "Size": "${pageSize}"
+                },
+                "repFormat": {
+                  "total": "${RecordsTotal}",
+                  "records": "${List}"
+                },
+                "trackExpression": "${currentPage},${pageSize}",
+                "url": "/api/Ppc/GetWBRecipeNameList"
+              }
+            }
+          ]
+        },
+        {
+          "body": [
+            {
+              "ctype": "c-container",
+              "body": "params_temp",
+              "class": "m-b-20"
+            },
+            {
+              "id": "paramsTemp",
+              "ctype": "c-crud",
+              "pageMode": "client",
+              "sortable": true,
+              "columns": [
+                {
+                  "type": "index",
+                  "label": "tb_menu_index",
+                  "align": "center",
+                  "width": 60
+                },
+                {
+                  "prop": "PARA_ID",
+                  "align": "center",
+                  "label": "tb_PARAMETER_ID"
+                },
+                {
+                  "prop": "PARA_GROUP",
+                  "align": "center",
+                  "label": "tb_PARAMETER_GROUP_ID"
+                },
+                {
+                  "prop": "PARA_TYPE",
+                  "align": "center",
+                  "label": "tb_PARA_TYPE"
+                },
+                {
+                  "prop": "PARA_NAME",
+                  "align": "center",
+                  "label": "tb_menu_paraname"
+                },
+                {
+                  "prop": "TARGET",
+                  "align": "center",
+                  "label": "tb_PARAMETER_VALUE"
+                },
+                {
+                  "prop": "LOWER_LIMIT",
+                  "align": "center",
+                  "label": "tb_PARAMETER_MIN"
+                },
+                {
+                  "prop": "UPPER_LIMIT",
+                  "align": "center",
+                  "label": "tb_PARAMETER_MAX"
+                },
+                {
+                  "prop": "PARA_UNITS",
+                  "align": "center",
+                  "label": "tb_PARAMETER_UNITS"
+                },
+                {
+                  "prop": "PARA_ATTR",
+                  "align": "center",
+                  "label": "tb_PARAMETER_ATTR"
+                },
+                {
+                  "prop": "PARA_MODE",
+                  "align": "center",
+                  "label": "tb_menu_paramode"
+                },
+                {
+                  "prop": "PRIORITY",
+                  "align": "center",
+                  "label": "tb_menu_priority"
+                },
+                {
+                  "prop": "Operation",
+                  "align": "center",
+                  "width": "140",
+                  "label": "a_action",
+                  "render": [
+                    {
+                      "ctype": "c-button",
+                      "content": "btn_edit",
+                      "text": true,
+                      "events": {
+                        "click": {
+                          "actions": [
+                            {
+                              "actionType": "dialog",
+                              "dialog": {
+                                "title": "edit_params_temp",
+                                "body": [
+                                  {
+                                    "ctype": "c-form",
+                                    "submitApi": {
+                                      "atype": "restful",
+                                      "method": "post",
+                                      "reqData": {
+                                        "CUST_ID": "${CUST_ID}",
+                                        "EQP_ID": "${EQP_ID}",
+                                        "LOWER_LIMIT": "${LOWER_LIMIT}",
+                                        "MODEL_ID": "${MODEL_ID}",
+                                        "PARA_ATTR": "${PARA_ATTR}",
+                                        "PARA_GROUP": "${PARA_GROUP}",
+                                        "PARA_ID": "${PARA_ID}",
+                                        "PARA_MODE": "${PARA_MODE}",
+                                        "PARA_NAME": "${PARA_NAME}",
+                                        "PARA_TYPE": "${PARA_TYPE}",
+                                        "PARA_UNITS": "${PARA_UNITS}",
+                                        "PRIORITY": "${PRIORITY}",
+                                        "PROC_PKG_ID": "${PROC_PKG_ID}",
+                                        "PROD_ID": "${PROD_ID}",
+                                        "PROD_TYPE": "${PROD_TYPE}",
+                                        "RECIPE_ID": "${RECIPE_ID}",
+                                        "RECIPE_VER": "${RECIPE_VER}",
+                                        "TARGET": "${TARGET}",
+                                        "TOTAL": "${TOTAL}",
+                                        "UPDATE_TIME": "${UPDATE_TIME}",
+                                        "UPDATE_USER": "${UPDATE_USER}",
+                                        "UPPER_LIMIT": "${UPPER_LIMIT}"
+                                      },
+                                      "url": "/api/Ppc/ConvertWbRecipeDataToBinary"
+                                    },
+                                    "body": [
+                                      {
+                                        "ctype": "c-input-number",
+                                        "name": "TARGET",
+                                        "label": "tb_PARAMETER_VALUE"
+                                      }
+                                    ],
+                                    "buttons": [
+                                      {
+                                        "ctype": "c-action",
+                                        "content": "btn_save",
+                                        "type": "primary",
+                                        "actionType": "submit",
+                                        "reload": "paramsTemp",
+                                        "close": true
+                                      },
+                                      {
+                                        "ctype": "c-action",
+                                        "content": "a_cancel",
+                                        "actionType": "closeDialog"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              ],
+              "dataSource": {
+                "ctype": "api",
+                "atype": "restful",
+                "init": false,
+                "sendOn": true,
+                "method": "post",
+                "reqData": {
+                  "RECIPE_ID": "${RECIPE_ID}",
+                  "EQP_ID": "${EQP_ID}",
+                  "MODEL_ID": "${MODEL_ID}",
+                  "PROD_TYPE": "${PROD_TYPE}",
+                  "RECIPE_VER": "${RECIPE_VER}"
+                },
+                "repFormat": {
+                  "total": "${RecordsTotal}",
+                  "records": "${List}"
+                },
+                "trackExpression": "${currentPage},${pageSize}",
+                "url": "/api/Ppc/ParseWbRecipeData"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

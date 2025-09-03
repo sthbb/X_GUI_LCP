@@ -1,0 +1,15 @@
+.c-ace-editor{
+    .el-form-item__label{
+        line-height: 19px;
+    }
+    .ace-sqlserver, .ace_gutter .ace_gutter-layer{
+        background-color: var(--el-bg-color);
+        color: var(--el-text-color-regular);
+    }
+    .ace-sqlserver .ace_marker-layer .ace_active-line, .ace-sqlserver .ace_gutter-active-line{
+        background-color: var(--el-border-color);
+    }
+    .ace_scrollbar {
+        display: none !important;
+    }
+}

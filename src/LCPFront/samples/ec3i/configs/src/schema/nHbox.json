@@ -1,0 +1,44 @@
+{
+  "ctype": "c-page",
+  "body": [
+    {
+      "ctype": "c-n-hbox",
+      "gap": "lg",
+      "valign":"bottom",
+      "align":"right",
+      "body": [
+        {
+          "className": "b-a lter",
+          "ctype":"tpl",
+          "tpl":"我是一个小小小小鸟,想要飞却怎么也飞不高。啊...啊啊..."
+        },
+        {
+          "className": "b-a bg-dark",
+          "ctype":"tpl",
+          "tpl":"小白兔，白了又白。两只耳朵领起来, 蹦蹦跳跳割韭菜。略...略略..."
+        }
+      ]
+    },
+    {
+      "ctype": "c-n-hbox",
+      "gap": "xs",
+      "body": [
+          {
+            "className": "b-a lter",
+            "ctype":"tpl",
+            "tpl":"xxxxxxx--------我是一个小小小小鸟,想要飞却怎么也飞不高。啊...啊啊..."
+          },
+          {
+            "className": "b-a bg-dark",
+            "ctype":"tpl",
+            "tpl":"xxxxxxx--------小白兔，白了又白。两只耳朵领起来, 蹦蹦跳跳割韭菜。略...略略..."
+          },
+          {
+            "className": "b-a bg-dark",
+            "ctype":"tpl",
+            "tpl":"xxxxxxx--------小白兔，白了又白。两只耳朵领起来, 蹦蹦跳跳割韭菜。略...略略..."
+          }
+        ]
+    }
+  ]
+}

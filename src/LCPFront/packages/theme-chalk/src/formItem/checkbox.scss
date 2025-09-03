@@ -1,0 +1,24 @@
+.c-checkbox {
+  &.block-box{
+    .el-form-item__content{
+      display: block;
+    }
+  }
+  .m-r-30{
+    margin-right: 30px;
+  }
+  .vertical-align {
+    display: grid;
+  }
+
+  .main-box {
+    display: flex;
+  }
+
+  .sub-box {
+    display: flex;
+    width: 100px;
+    flex: 1;
+    height: auto;
+  }
+}

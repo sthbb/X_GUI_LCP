@@ -1,0 +1,281 @@
+{
+    "ctype": "c-page",
+    "data": {
+        "EQP_TYPE": "DieBond",
+        "FAC_ID": "CZHY-C",
+        "dateTimeRange": [
+            "2020-01-01 00:00:00",
+            "2023-12-30 00:00:00"
+        ],
+        "setAction": "EnableRecipe"
+    },
+    "toolbar": {
+        "ctype": "c-form",
+        "inline": true,
+        "body": [
+            {
+                "ctype": "c-input-select",
+                "label": "tb_menu_eqpfactory1",
+                "name": "FAC_ID",
+                "clearable": true,
+                "labelField": "label",
+                "valueField": "value",
+                "dataSource": {
+                    "ctype": "api",
+                    "atype": "restful",
+                    "init": true,
+                    "sendOn": false,
+                    "url": "/api/Common/GetFactory"
+                }
+            },
+            {
+                "ctype": "c-input-select",
+                "label": "tb_eqp_type_kind",
+                "name": "EQP_TYPE",
+                "clearable": true,
+                "labelField": "label",
+                "valueField": "value",
+                "dataSource": {
+                    "ctype": "api",
+                    "atype": "restful",
+                    "init": true,
+                    "sendOn": false,
+                    "url": "/api/Common/GetEqpType"
+                }
+            },
+            {
+                "ctype": "c-input-select",
+                "label": "tb_model_id",
+                "name": "MODEL_ID",
+                "clearable": true,
+                "labelField": "label",
+                "valueField": "value",
+                "dataSource": {
+                    "ctype": "api",
+                    "atype": "restful",
+                    "init": false,
+                    "sendOn": true,
+                    "reqData": {
+                        "facId": "${IF(ISEMPTY(FAC_ID),-1,FAC_ID)}",
+                        "eqpType": "${IF(ISEMPTY(EQP_TYPE),-1,EQP_TYPE)}"
+                    },
+                    "trackExpression": "${FAC_ID},${EQP_TYPE}",
+                    "url": "/api/Common/GetEqpModelByTypeByFacId"
+                }
+            },
+            {
+                "ctype": "c-radio",
+                "name": "A",
+                "label": "tb_menu_querytype",
+                "clearable": true,
+                "labelField": "tb_menu_eqpalarm",
+                "valueField": "tb_menu_eqpalarm"
+            },
+            {
+                "ctype": "c-datetime-select",
+                "name": "dateTimeRange",
+                "label": "frm_item_strip_modifyRecords_dateRange",
+                "dateMode": "datetimerange"
+            }
+        ],
+        "buttons": [
+            {
+                "ctype": "c-button",
+                "type": "primary",
+                "content": "a_Query",
+                "events": {
+                    "click": {
+                        "actions": [
+                            {
+                                "actionType": "component",
+                                "componentId": "ALARMCOUNTDATA",
+                                "methodName": "setValue",
+                                "dataMergeMode": "merge",
+                                "data": {
+                                    "facId": "${FAC_ID}",
+                                    "step": "${EQP_TYPE}",
+                                    "mctype": "${MODEL_ID}",
+                                    "startTime": "${ DATETOSTR(SPLIT(dateTimeRange,',')[0])}",
+                                    "endTime": "${ DATETOSTR(SPLIT(dateTimeRange,',')[1])}"
+                                }
+                            },
+                            {
+                                "actionType": "component",
+                                "componentId": "ALARMCOUNTDATA",
+                                "methodName": "reload"
+                            },
+                            {
+                                "actionType": "component",
+                                "componentId": "EQPALARMDATA",
+                                "methodName": "setValue",
+                                "dataMergeMode": "merge",
+                                "data": {
+                                    "facId": "${FAC_ID}",
+                                    "step": "${EQP_TYPE}",
+                                    "mctype": "${MODEL_ID}",
+                                    "startTime": "${ DATETOSTR(SPLIT(dateTimeRange,',')[0])}",
+                                    "endTime": "${ DATETOSTR(SPLIT(dateTimeRange,',')[1])}"
+                                }
+                            },
+                            {
+                                "actionType": "component",
+                                "componentId": "EQPALARMDATA",
+                                "methodName": "reload"
+                            },
+                            {
+                                "actionType": "component",
+                                "componentId": "RECIPEPARACHECKNGDATA",
+                                "methodName": "setValue",
+                                "dataMergeMode": "merge",
+                                "data": {
+                                    "facId": "${FAC_ID}",
+                                    "step": "${EQP_TYPE}",
+                                    "mctype": "${MODEL_ID}",
+                                    "startTime": "${ DATETOSTR(SPLIT(dateTimeRange,',')[0])}",
+                                    "endTime": "${ DATETOSTR(SPLIT(dateTimeRange,',')[1])}"
+                                }
+                            },
+                            {
+                                "actionType": "component",
+                                "componentId": "RECIPEPARACHECKNGDATA",
+                                "methodName": "reload"
+                            }
+                        ]
+                    }
+                }
+            },
+            {
+                "ctype": "c-output-file",
+                "name": "outputFile",
+                "content": "tb_menu_exportdata",
+                "fileName": "tb_menu_dataexport",
+                "label": "tb_menu_dataexport",
+                "type": "csv",
+                "dataSource": {
+                    "ctype": "api",
+                    "atype": "restful",
+                    "method": "get",
+                    "init": true,
+                    "reqData": {
+                        "facId": "${FAC_ID}",
+                        "step": "${EQP_TYPE}",
+                        "mctype": "${MODEL_ID}",
+                        "startTime": "${ DATETOSTR(SPLIT(dateTimeRange,',')[0])}",
+                        "endTime": "${ DATETOSTR(SPLIT(dateTimeRange,',')[1])}"
+                    },
+                    "url": "/api/Ept/GetAlarmReportList"
+                }
+            }
+        ]
+    },
+    "body": [
+        {
+            "id": "ALARMCOUNTDATA",
+            "ctype": "c-crud",
+            "columns": [
+                {
+                    "prop": "ALARM_ID",
+                    "label": "tb_alarm_id"
+                },
+                {
+                    "prop": "ALARM_TEXT",
+                    "label": "tb_menu_Alarmdetails"
+                },
+                {
+                    "prop": "ALARM_COUNT",
+                    "label": "tb_menu_alarms"
+                }
+            ],
+            "dataSource": {
+                "ctype": "api",
+                "atype": "restful",
+                "init": false,
+                "sendOn": true,
+                "method": "get",
+                "reqData": {
+                    "facId": "${facId}",
+                    "step": "${step}",
+                    "mctype": "${mctype}",
+                    "startTime": "${ startTime}",
+                    "endTime": "${ endTime}"
+                },
+                "repFormat": {
+                    "records": "${ALARMCOUNTDATA}"
+                },
+                "url": "/api/Ept/GetAlarmReportRequest"
+            }
+        },
+        {
+            "id": "EQPALARMDATA",
+            "ctype": "c-crud",
+            "columns": [
+                {
+                    "prop": "MODEL_ID",
+                    "label": "tb_model_id"
+                },
+                {
+                    "prop": "EQP_ID",
+                    "label": "frm_item_eqpId"
+                },
+                {
+                    "prop": "ALARM_COUNT",
+                    "label": "tb_menu_alarms"
+                }
+            ],
+            "dataSource": {
+                "ctype": "api",
+                "atype": "restful",
+                "init": false,
+                "sendOn": true,
+                "method": "get",
+                "reqData": {
+                    "facId": "${facId}",
+                    "step": "${step}",
+                    "mctype": "${mctype}",
+                    "startTime": "${ startTime}",
+                    "endTime": "${ endTime}"
+                },
+                "repFormat": {
+                    "records": "${EQPALARMDATA}"
+                },
+                "url": "/api/Ept/GetAlarmReportRequest"
+            }
+        },
+        {
+            "id": "RECIPEPARACHECKNGDATA",
+            "ctype": "c-crud",
+            "columns": [
+                {
+                    "prop": "RECIPE_ID",
+                    "label": "tb_menu_ProgramName"
+                },
+                {
+                    "prop": "MODEL_ID",
+                    "label": "frm_item_eqpId"
+                },
+                {
+                    "prop": "ALARM_COUNT",
+                    "label": "tb_menu_alarms"
+                }
+            ],
+            "dataSource": {
+                "ctype": "api",
+                "atype": "restful",
+                "init": false,
+                "sendOn": true,
+                "method": "get",
+                "reqData": {
+                    "facId": "${facId}",
+                    "step": "${step}",
+                    "mctype": "${mctype}",
+                    "startTime": "${ startTime}",
+                    "endTime": "${ endTime}"
+                },
+                "repFormat": {
+                    "records": "${RECIPEPARACHECKNGDATA}"
+                },
+                "url": "/api/Ept/GetAlarmReportRequest"
+            }
+        }
+    ]
+}

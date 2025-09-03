@@ -1,0 +1,225 @@
+{
+  "ctype": "c-page",
+  "toolbar": [
+    {
+      "ctype": "c-form",
+      "inline": true,
+      "body": [
+        {
+          "ctype": "c-input-text",
+          "label": "frm_item_wafer_history_waferId",
+          "name": "WaferId",
+          "rules": [
+            {
+              "required": true,
+              "message": "alert_wafer_map_history_001",
+              "trigger": "change"
+            }
+          ],
+          "defaultValue": "W7NC9UG"
+        },
+        {
+          "ctype": "c-input-text",
+          "label": "frm_item_wafer_history_custId",
+          "name": "CustId",
+          "rules": [
+            {
+              "required": true,
+              "message": "alert_wafer_map_waferMapView_002",
+              "trigger": "change"
+            }
+          ],
+          "defaultValue": "LSN"
+        }
+      ],
+      "buttons": [
+        {
+          "ctype": "c-button",
+          "content": "a_Query",
+          "type": "primary",
+          "events": {
+            "click": {
+              "actions": [
+                {
+                  "actionType": "toast",
+                  "args": {
+                    "type": "warning",
+                    "message": "${T('alert_wafer_map_history_001')}"
+                  },
+                  "expression": "${ISEMPTY(WaferId)}",
+                  "stopAfterExpression": "${ISEMPTY(WaferId)}"
+                },
+                {
+                  "actionType": "toast",
+                  "args": {
+                    "type": "warning",
+                    "message": "${T('alert_wafer_map_waferMapView_002')}"
+                  },
+                  "expression": "${ISEMPTY(CustId)}",
+                  "stopAfterExpression": "${ISEMPTY(CustId)}"
+                },
+                {
+                  "actionType": "component",
+                  "componentId": "xTable",
+                  "methodName": "setValue",
+                  "dataMergeMode": "merge",
+                  "data": {
+                    "WaferId": "${WaferId}",
+                    "CustId": "${CustId}"
+                  }
+                },
+                {
+                  "actionType": "component",
+                  "componentId": "xTable",
+                  "methodName": "reload"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ctype": "c-form",
+      "id": "displayForm",
+      "inline": true,
+      "body": [
+        {
+          "ctype": "c-input-text",
+          "label": "frm_item_wafer_history_rowCt",
+          "name": "ROWCT",
+          "disabled": true
+        },
+        {
+          "ctype": "c-input-text",
+          "label": "frm_item_wafer_history_colCt",
+          "name": "COLCT",
+          "disabled": true
+        },
+        {
+          "ctype": "c-input-text",
+          "label": "frm_item_wafer_history_prdCt",
+          "name": "PRDCT",
+          "disabled": true
+        }
+      ]
+    }
+  ],
+  "body": [
+    {
+      "id": "xTable",
+      "ctype": "c-crud",
+      "pageMode": "server",
+      "events": {
+        "rowclick": {
+          "actions": [
+            {
+              "actionType": "component",
+              "componentId": "displayForm",
+              "methodName": "setValue",
+              "data": {
+                "ROWCT": "${evt.event.ROWCT}",
+                "COLCT": "${evt.event.COLCT}",
+                "PRDCT": "${evt.event.PRDCT}"
+              }
+            }
+          ]
+        }
+      },
+      "columns": [
+        {
+          "type": "index",
+          "label": "tb_menu_index",
+          "align": "center",
+          "width": 60
+        },
+        {
+          "prop": "WAFER_ID",
+          "label": "tb_wafer_history_waferId"
+        },
+        {
+          "prop": "CUST_ID",
+          "label": "tb_wafer_history_custId"
+        },
+        {
+          "prop": "EQP_ID",
+          "label": "tb_wafer_history_eqpId"
+        },
+        {
+          "prop": "FNLOC",
+          "label": "tb_wafer_history_fnLoc"
+        },
+        {
+          "prop": "ORLOC",
+          "label": "tb_wafer_history_orLoc"
+        },
+        {
+          "prop": "PRAXI",
+          "label": "tb_wafer_history_praxi"
+        },
+        {
+          "prop": "BCEQU",
+          "label": "tb_wafer_history_bcequ"
+        },
+        {
+          "prop": "NULBC",
+          "label": "tb_wafer_history_nulbc"
+        },
+        {
+          "prop": "ROWCT",
+          "label": "tb_wafer_history_rowCt"
+        },
+        {
+          "prop": "COLCT",
+          "label": "tb_wafer_history_colCt"
+        },
+        {
+          "prop": "PRDCT",
+          "label": "tb_wafer_history_prdCt"
+        },
+        {
+          "prop": "LOT_ID",
+          "label": "tb_wafer_history_lotId"
+        },
+        {
+          "prop": "DEVICE_ID",
+          "label": "tb_wafer_history_devuceId"
+        },
+        {
+          "prop": "MAPFILE_ID",
+          "label": "tb_wafer_history_mapFileId"
+        },
+        {
+          "prop": "EVENT_USER",
+          "label": "tb_wafer_history_eventUser"
+        },
+        {
+          "prop": "EVENT_NAME",
+          "label": "tb_wafer_history_eventName"
+        },
+        {
+          "prop": "EVENT_TIME",
+          "label": "tb_strip_sum_eventTime"
+        }
+      ],
+      "dataSource": {
+        "ctype": "api",
+        "atype": "restful",
+        "init": false,
+        "sendOn": "${AND(!ISEMPTY(WaferId),!ISEMPTY(CustId))}",
+        "method": "get",
+        "reqData": {
+          "WaferId": "${WaferId}",
+          "CustId": "${CustId}",
+          "start": "${currentPage}",
+          "pageSize": "${pageSize}"
+        },
+        "repFormat": {
+          "total": "${recordsFiltered}",
+          "records": "${list}"
+        },
+        "url": "/api/WaferMap/QueryWaferMapHistory"
+      }
+    }
+  ]
+}

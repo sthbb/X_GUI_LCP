@@ -1,0 +1,93 @@
+{
+  "ctype": "c-page",
+  "body": [
+    {
+      "ctype": "c-n-grid",
+      "valign": "middle",
+      "align":"left",
+      "gap": "sm",
+      "grids": [
+        {
+          "lg": 3,
+          "md": 4,
+          "sm": 6,
+          "xs":12,
+          "xl":12,
+          "valign": "top",
+          "style":{
+            "backgroundColor":"red",
+            "color":"white",
+            "fontSize":"20",
+            "padding":"20px"
+          },
+          "body":[
+           {
+            "ctype":"tpl",
+            "tpl":"第一栏"
+           }
+          ]
+        },
+        {
+          "lg": 3,
+          "md": 4,
+          "sm": 6,
+          "xs":12,
+          "xl":12,
+          "valign": "top",
+          "style":{
+            "backgroundColor":"pink",
+            "color":"white",
+            "fontSize":"20",
+            "padding":"20px"
+          },
+          "body":[
+            {
+             "ctype":"tpl",
+             "tpl":"第二栏"
+            }
+          ]
+        },
+        {
+          "lg": 3,
+          "md": 4,
+          "sm": 6,
+          "xs":12,
+          "xl":12,
+          "valign": "top",
+          "style":{
+            "backgroundColor":"blueviolet",
+            "color":"white",
+            "fontSize":"20",
+            "padding":"20px"
+          },
+          "body":[
+            {
+             "ctype":"tpl",
+             "tpl":"第三栏"
+            }
+          ]
+        },
+        {
+          "lg": 3,
+          "md": 4,
+          "sm": 6,
+          "xs":12,
+          "xl":12,
+          "valign": "top",
+          "style":{
+            "backgroundColor":"blue",
+            "color":"white",
+            "fontSize":"20",
+            "padding":"20px"
+          },
+          "body":[
+            {
+             "ctype":"tpl",
+             "tpl":"第四栏"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

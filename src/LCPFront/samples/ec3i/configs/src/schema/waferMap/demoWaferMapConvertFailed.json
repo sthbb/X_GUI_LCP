@@ -1,0 +1,139 @@
+{
+    "ctype": "c-page",
+    "toolbar": {
+        "ctype": "c-form",
+        "inline": true,
+        "body": [
+            {
+                "ctype": "c-input-text",
+                "name": "waferId",
+                "label": "tb_wafer_history_waferId"
+            },
+            {
+                "ctype": "c-input-text",
+                "name": "failedPath",
+                "label": "tb_wmc_fail_path"
+            },
+            {
+                "ctype": "c-input-number",
+                "label": "tb_wmc_fail_count",
+                "name": "failedCount"
+            },
+            {
+                "ctype": "c-button-toolbar",
+                "body": [
+                    {
+                        "ctype": "c-button",
+                        "content": "a_Query",
+                        "events": {
+                            "click": {
+                                "actions": [
+                                    {
+                                        "actionType": "component",
+                                        "componentId": "XTable",
+                                        "methodName": "setValue",
+                                        "dataMergeMode": "merge",
+                                        "data": {
+                                            "waferId": "${waferId}",
+                                            "failedPath": "${failedPath}",
+                                            "failedCount": "${failedCount}"
+                                        }
+                                    },
+                                    {
+                                        "actionType": "component",
+                                        "componentId": "XTable",
+                                        "methodName": "reload"
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "ctype": "c-action",
+                        "actionType": "reset",
+                        "content": "btn_reset"
+                    }
+                ]
+            }
+        ]
+    },
+    "body":[
+        {
+            "id": "XTable",
+            "ctype": "c-crud",
+            "pageMode": "server",
+            "columns": [
+                {
+                    "type": "index",
+                    "label": "tb_menu_index",
+                    "align": "center",
+                    "width": 60
+                },
+                {
+                    "align": "center",
+                    "prop": "WAFER_ID",
+                    "label": "tb_wafer_history_waferId"
+                },
+                {
+                    "align": "center",
+                    "prop": "CUST_ID",
+                    "label": "tb_cust_id"
+                    
+                },
+                {
+                    "align": "center",
+                    "prop": "MAPFILE_ID",
+                    "label": "tb_wmc_mapfile_id"
+                },
+                {
+                    "align": "center",
+                    "prop": "FAILED_PATH",
+                    "label": "tb_wmc_fail_path"
+                },
+                {
+                    "align": "center",
+                    "prop": "FAILED_TIME",
+                    "label": "tb_wmc_fail_time"
+                },
+                {
+                    "align": "center",
+                    "prop": "FAILED_REG_ID",
+                    "label": "tb_wmc_fail_reg_id"
+                },
+                {
+                    "align": "center",
+                    "prop": "FAILED_REG_DETAIL",
+                    "label": "tb_wmc_fail_reg_detail"
+                },
+                {
+                    "align": "center",
+                    "prop": "FAILED_COUNT",
+                    "label": "tb_wmc_fail_count"
+                },
+                {
+                    "align": "center",
+                    "prop": "FAILED_LEVEL",
+                    "label": "tb_wmc_fail_level"
+                }
+            ],
+            "dataSource": {
+                "atype": "restful",
+                "method": "get",
+                "init": true,
+                "reqData": {
+                    "waferId": "${waferId|default:undefined}",
+                    "failedPath": "${failedPath|default:undefined}",
+                    "failedCount": "${failedCount|default:undefined}",
+                    "Page": "${currentPage|default:1}",
+                    "Size": "${pageSize|default:10}"
+                },
+                "repFormat": {
+                    "total": "${RecordsTotal}",
+                    "records": "${List}"
+                },
+                "trackExpression": "${currentPage},${pageSize}",
+                "url": "/api/WmcModify/GetAllWmcFailedHistory"
+            }
+        }
+    ]
+}

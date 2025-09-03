@@ -1,0 +1,358 @@
+{
+  "ctype": "c-page",
+  "toolbar": {
+    "ctype": "c-form",
+    "inline": true,
+    "body": [
+      {
+        "ctype": "c-input-select",
+        "label": "tb_eqp_type_kind",
+        "name": "EQP_TYPE",
+        "clearable": true,
+        "labelField": "ENUM_VAL",
+        "valueField": "ENUM_VAL",
+        "rules": [
+          {
+            "required": true,
+            "message": "tb_menu_cn_eqptype",
+            "trigger": "change"
+          }
+        ],
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": true,
+          "url": "/api/EqpManagement/GetAllEqpStation"
+        }
+      },
+      {
+        "ctype": "c-input-select",
+        "label": "tb_model_id",
+        "name": "MODEL_ID",
+        "clearable": true,
+        "labelField": "MODEL_ID",
+        "valueField": "MODEL_ID",
+        "rules": [
+          {
+            "required": true,
+            "message": "tb_menu_cn_modelid",
+            "trigger": "change"
+          }
+        ],
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": false,
+          "reqData": {
+            "eqpType": "${IF(ISEMPTY(EQP_TYPE),-1,EQP_TYPE)}"
+          },
+          "trackExpression": "${EQP_TYPE}",
+          "url": "/api/EqpManagement/GetAllEqpModel",
+          "repFormat": {
+            "list": "${records}"
+          }
+        }
+      },
+      {
+        "ctype": "c-input-select",
+        "label": "tb_eqp_id",
+        "name": "EQP_ID",
+        "clearable": true,
+        "labelField": "EQP_ID",
+        "valueField": "EQP_ID",
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": false,
+          "reqData": {
+            "eqpType": "${IF(ISEMPTY(EQP_TYPE),-1,EQP_TYPE)}",
+            "eqpModel": "${IF(ISEMPTY(MODEL_ID),-1,MODEL_ID)}"
+          },
+          "trackExpression": "${MODEL_ID}",
+          "url": "/api/EqpManagement/GetAllEqpInfo",
+          "repFormat": {
+            "list": "${records}"
+          }
+        }
+      },
+      {
+        "ctype": "c-datetime-select",
+        "name": "dateTimeRange",
+        "label": "frm_item_strip_modifyRecords_dateRange"
+      }
+    ],
+    "buttons": [
+      {
+        "ctype": "c-button",
+        "content": "a_Query",
+        "type": "primary",
+        "events": {
+          "click": {
+            "actions": [
+              {
+                "actionType": "toast",
+                "args": {
+                  "type": "warning",
+                  "message": "${T('tb_menu_cn_eqptype')}"
+                },
+                "expression": "${ISEMPTY(EQP_TYPE)}",
+                "stopAfterExpression": "${ISEMPTY(EQP_TYPE)}"
+              },
+              {
+                "actionType": "toast",
+                "args": {
+                  "type": "warning",
+                  "message": "${T('tb_menu_cn_modelid')}"
+                },
+                "expression": "${ISEMPTY(MODEL_ID)}",
+                "stopAfterExpression": "${ISEMPTY(MODEL_ID)}"
+              },
+              {
+                "actionType": "toast",
+                "expression": "${ISEMPTY(dateTimeRange)}",
+                "args": {
+                  "type": "warning",
+                  "message": "${T('tb_menu_pe_setime')}"
+                },
+                "stopAfterExpression": "${ISEMPTY(dateTimeRange)}"
+              },
+              {
+                "stopExpression": "${ISEMPTY(dateTimeRange)}",
+                "actionType": "component",
+                "componentId": "xTable",
+                "methodName": "setValue",
+                "dataMergeMode": "merge",
+                "data": {
+                  "eqpId": "${IF(ISEMPTY(EQP_ID),'',EQP_ID)}",
+                  "modelId": "${IF(ISEMPTY(MODEL_ID),'',MODEL_ID)}",
+                  "eventTimeEnd": "${ DATETOSTR(SPLIT(dateTimeRange,',')[1])}",
+                  "eventTimeStart": "${ DATETOSTR(SPLIT(dateTimeRange,',')[0])}"
+                }
+              },
+              {
+                "actionType": "component",
+                "componentId": "xTable",
+                "methodName": "reload"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "body": [
+    {
+      "id": "xTable",
+      "ctype": "c-crud",
+      "pageMode": "client",
+      "sortable": true,
+      "columns": [
+        {
+          "fixed": "left",
+          "type": "index",
+          "label": "tb_menu_index",
+          "align": "center",
+          "width": 60
+        },
+        {
+          "prop": "EQP_ID",
+          "fixed": "left",
+          "label": "frm_item_eqpId"
+        },
+        {
+          "prop": "EVENT_TIME",
+          "label": "tb_event_time"
+        },
+        {
+          "prop": "EQP_DESC",
+          "label": "tb_addeqp_eqpdesc"
+        },
+        {
+          "prop": "MODEL_ID",
+          "label": "tb_type_id"
+        },
+        {
+          "prop": "EQP_STATE",
+          "label": "tb_eqp_state"
+        },
+        {
+          "prop": "CONTROL_STATE",
+          "label": "tb_control_state"
+        },
+        {
+          "prop": "HOLD_CODE",
+          "label": "tb_hold_code"
+        },
+        {
+          "prop": "HOLD_ACTION",
+          "label": "tb_hold_action"
+        },
+        {
+          "prop": "HOLD_DESC",
+          "label": "tb_hold_desc"
+        },
+        {
+          "prop": "ALARM_ID",
+          "label": "tb_alarm_id"
+        },
+        {
+          "prop": "ALARM_LEVEL",
+          "label": "tb_alarm_level"
+        },
+        {
+          "prop": "ALARM_TEXT",
+          "label": "tb_alarm_text"
+        },
+        {
+          "prop": "LOT_ID",
+          "label": "tb_strip_sum_lotId"
+        },
+        {
+          "prop": "ITEM_TYPE",
+          "label": "tb_project_type"
+        },
+        {
+          "prop": "ITEM_ID",
+          "label": "tb_eqp_project_num"
+        },
+        {
+          "prop": "Operation",
+          "align": "center",
+          "label": "a_action",
+          "fixed": "right",
+          "minWidth": 100,
+          "render": [
+            {
+              "ctype": "c-button",
+              "content": "mu_lockrelease",
+              "events": {
+                "click": {
+                  "actions": [
+                    {
+                      "actionType": "dialog",
+                      "dialog": {
+                        "title": "btn_recipe_setting_unlock",
+                        "body": [
+                          {
+                            "ctype": "c-form",
+                            "submitApi": {
+                              "atype": "restful",
+                              "method": "get",
+                              "url": "/api/InterLockManagement/ReleaseEqpHoldInfo",
+                              "reqData": {
+                                "modelId": "${MODEL_ID}",
+                                "eqpId": "${EQP_ID}",
+                                "holdCode": "${HOLD_CODE}",
+                                "alarmId": "${ALARM_ID}",
+                                "rootCause": "${ROOT_CAUSE}"
+                              }
+                            },
+                            "body": [
+                              {
+                                "ctype": "c-input-text",
+                                "name": "MODEL_ID",
+                                "label": "tb_type_id"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "EQP_ID",
+                                "label": "frm_item_eqpId",
+                                "rules": [
+                                  {
+                                    "required": true,
+                                    "message": "tb_validator_eqp_id",
+                                    "trigger": "change"
+                                  }
+                                ]
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "EQP_DESC",
+                                "label": "tb_addeqp_eqpdesc"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "EQP_STATE",
+                                "label": "tb_eqp_state"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "CONTROL_STATE",
+                                "label": "tb_control_state"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "HOLD_CODE",
+                                "label": "tb_hold_code",
+                                "rules": [
+                                  {
+                                    "required": true,
+                                    "message": "msg_enum_001",
+                                    "trigger": "change"
+                                  }
+                                ]
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "ALARM_ID",
+                                "label": "tb_alarm_id"
+                              },
+                              {
+                                "ctype": "c-input-textarea",
+                                "name": "ROOT_CAUSE",
+                                "label": "tb_unlock_reason",
+                                "rules": [
+                                  {
+                                    "required": true,
+                                    "message": "alert_lock_input_reason",
+                                    "trigger": "change"
+                                  }
+                                ],
+                                "autosize": {
+                                  "minRows": 3,
+                                  "maxRows": 6
+                                }
+                              }
+                            ],
+                            "buttons": [
+                              {
+                                "ctype": "c-action",
+                                "content": "btn_save",
+                                "type": "primary",
+                                "actionType": "submit",
+                                "close": true,
+                                "reload": "xTable"
+                              },
+                              {
+                                "ctype": "c-action",
+                                "actionType": "closeDialog",
+                                "content": "btn_cancel"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "dataSource": {
+        "ctype": "api",
+        "atype": "restful",
+        "init": false,
+        "method": "get",
+        "reqData": {
+          "modelId": "${modelId}",
+          "eqpId": "${eqpId}",
+          "eventTimeEnd": "${eventTimeEnd}",
+          "eventTimeStart": "${eventTimeStart}"
+        },
+        "url": "/api/InterLockManagement/GetHoldList"
+      }
+    }
+  ]
+}

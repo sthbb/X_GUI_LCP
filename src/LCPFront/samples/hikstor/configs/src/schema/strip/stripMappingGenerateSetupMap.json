@@ -1,0 +1,381 @@
+{
+  "id": "pg",
+  "ctype": "c-page",
+  "toolbar": [
+    {
+      "id": "searchForm",
+      "ctype": "c-form",
+      "inline": true,
+      "body": [
+        {
+          "ctype": "c-input-text",
+          "label": "tb_eqp_id",
+          "name": "eqpId"
+        },
+        {
+          "ctype": "c-input-text",
+          "label": "frm_item_strip_edit_stripId",
+          "name": "stripId",
+          "defaultValue": "SETUP",
+          "disabled": true
+        },
+        {
+          "ctype": "c-button-toolbar",
+          "body": [
+            {
+              "ctype": "c-button",
+              "content": "a_Query",
+              "type": "primary",
+              "events": {
+                "click": {
+                  "actions": [
+                    {
+                      "actionType": "toast",
+                      "args": {
+                        "message": "${t('tb_menu_pe_eqpid')}",
+                        "type": "warning"
+                      },
+                      "expression": "${ISEMPTY(eqpId)}",
+                      "stopAfterExpression": "${ISEMPTY(eqpId)}"
+                    },
+                    {
+                      "ctype": "c-action",
+                      "actionType": "ajax",
+                      "api": {
+                        "atype": "restful",
+                        "reqData": {
+                          "stripId": "${stripId +'-'+eqpId}"
+                        },
+                        "url": "/api/StripMap/GetStripMapByStripIdFormStripMap"
+                      },
+                      "outputVar": "stripInfo"
+                    },
+                    {
+                      "actionType": "component",
+                      "componentId": "strip",
+                      "methodName": "setValue",
+                      "dataMergeMode": "override",
+                      "data": {
+                        "stripMapData": {
+                          "stripId": "${evt.data.stripInfo.data.list[0].STRIP_ID}",
+                          "cellGrades": "${evt.data.stripInfo.data.list[0].CELL_GRADES}",
+                          "row": "${evt.data.stripInfo.data.list[0].ROWS}",
+                          "column": "${evt.data.stripInfo.data.list[0].COLUMNS}",
+                          "block": "${evt.data.stripInfo.data.list[0].BLOCK}",
+                          "colormapping": {
+                            "0": "FFFF00",
+                            "R": "FF0000"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "actionType": "component",
+                      "componentId": "searchForm",
+                      "methodName": "setValue",
+                      "data": {
+                        "rows": "${evt.data.stripInfo.data.list[0].ROWS}",
+                        "columns": "${evt.data.stripInfo.data.list[0].COLUMNS}",
+                        "block": "${evt.data.stripInfo.data.list[0].BLOCK}"
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ctype": "tpl",
+          "tpl": "<br>"
+        },
+        {
+          "ctype": "c-input-number",
+          "label": "frm_strip_genarate_row",
+          "name": "rows",
+          "min": 1
+        },
+        {
+          "ctype": "c-input-number",
+          "label": "frm_strip_genarate_col",
+          "name": "columns",
+          "min": 1
+        },
+        {
+          "ctype": "c-input-number",
+          "label": "frm_strip_genarate_block",
+          "name": "block",
+          "min": 1
+        },
+        {
+          "ctype": "c-button-toolbar",
+          "body": [
+            {
+              "ctype": "c-button",
+              "content": "frm_item_strip_generate_gnrt",
+              "type": "primary",
+              "events": {
+                "click": {
+                  "actions": [
+                    {
+                      "actionType": "toast",
+                      "args": {
+                        "message": "${t('tb_menu_pe_eqpid')}",
+                        "type": "warning"
+                      },
+                      "expression": "${ISEMPTY(eqpId)}",
+                      "stopAfterExpression": "${ISEMPTY(eqpId)}"
+                    },
+                    {
+                      "actionType": "toast",
+                      "args": {
+                        "message": "${t('tb_rows_not_empty')}",
+                        "type": "warning"
+                      },
+                      "expression": "${ISEMPTY(rows)}",
+                      "stopAfterExpression": "${ISEMPTY(rows)}"
+                    },
+                    {
+                      "actionType": "toast",
+                      "args": {
+                        "message": "${t('tb_colunms_notempty')}",
+                        "type": "warning"
+                      },
+                      "expression": "${ISEMPTY(columns)}",
+                      "stopAfterExpression": "${ISEMPTY(columns)}"
+                    },
+                    {
+                      "actionType": "toast",
+                      "args": {
+                        "message": "${t('tb_strip_block_notempty')}",
+                        "type": "warning"
+                      },
+                      "expression": "${ISEMPTY(block)}",
+                      "stopAfterExpression": "${ISEMPTY(block)}"
+                    },
+                    {
+                      "actionType": "component",
+                      "componentId": "strip",
+                      "methodName": "setValue",
+                      "dataMergeMode": "override",
+                      "data": {
+                        "isNew": true,
+                        "stripMapData": {
+                          "stripId": "${stripId +'-'+eqpId}",
+                          "cellGrades": "${GENERATESTRIP(rows,columns,block,0)}",
+                          "row": "${rows}",
+                          "column": "${columns}",
+                          "block": "${block}",
+                          "colormapping": {
+                            "0": "FFFF00",
+                            "R": "FF0000"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ctype": "tpl",
+          "tpl": "<br>"
+        },
+        {
+          "ctype": "c-flex",
+          "justify": "space-between",
+          "alignItems": "center",
+          "items": [
+            {
+              "body": [
+                {
+                  "ctype": "c-input-select",
+                  "name": "defectCode",
+                  "label": "frm_item_strip_edit_defectCode",
+                  "options": [
+                    {
+                      "value": "0",
+                      "label": "DUMMY"
+                    },
+                    {
+                      "value": "R",
+                      "label": "REJECT"
+                    }
+                  ]
+                },
+                {
+                  "ctype": "c-button-toolbar",
+                  "body": [
+                    {
+                      "ctype": "c-button",
+                      "type": "success",
+                      "content": "frm_item_strip_edit_mdf",
+                      "events": {
+                        "click": {
+                          "actions": [
+                            {
+                              "actionType": "component",
+                              "componentId": "strip",
+                              "methodName": "ConfigUpdate",
+                              "args": {
+                                "code": "${defectCode}"
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "ctype": "c-button",
+                      "type": "danger",
+                      "content": "frm_item_strip_edit_mdfAll",
+                      "events": {
+                        "click": {
+                          "actions": [
+                            {
+                              "actionType": "component",
+                              "componentId": "strip",
+                              "methodName": "ConfigUpdateAll",
+                              "args": {
+                                "code": "${defectCode}"
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "ctype": "c-button",
+                      "type": "info",
+                      "content": "frm_item_strip_edit_restore",
+                      "events": {
+                        "click": {
+                          "actions": [
+                            {
+                              "actionType": "component",
+                              "componentId": "strip",
+                              "methodName": "configRestore"
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "ctype": "c-button",
+                      "type": "primary",
+                      "content": "frm_item_strip_edit_save",
+                      "events": {
+                        "click": {
+                          "actions": [
+                            {
+                              "actionType": "component",
+                              "componentId": "strip",
+                              "methodName": "ConfigSave",
+                              "outputVar": "newStripInfo"
+                            },
+                            {
+                              "ctype": "c-action",
+                              "actionType": "ajax",
+                              "api": {
+                                "method": "post",
+                                "atype": "restful",
+                                "reqData": {
+                                  "STRIP_ID": "${stripId +'-'+eqpId}",
+                                  "CELL_GRADES": "${evt.data.newStripInfo}",
+                                  "ROWS": "${rows}",
+                                  "COLUMNS": "${columns}",
+                                  "BLOCK": "${block}"
+                                },
+                                "url": "/api/StripMap/CreateStripForTest"
+                              },
+                              "confirm": {
+                                "message": "确认保存数据？"
+                              }
+                            },
+                            {
+                              "ctype": "c-action",
+                              "actionType": "ajax",
+                              "api": {
+                                "atype": "restful",
+                                "reqData": {
+                                  "stripId": "${stripId +'-'+eqpId}"
+                                },
+                                "url": "/api/StripMap/GetStripMapByStripIdFormStripMap"
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "className": "flex-box m-b-20",
+              "body": [
+                {
+                  "ctype": "c-tag",
+                  "name": "tag1",
+                  "displayMode": "status",
+                  "defaultValue": "DUMMY",
+                  "style": {
+                    "border": "1px solid black",
+                    "margin-right": "5px",
+                    "height": "30px",
+                    "line-height": "30px",
+                    "float": "right",
+                    "background-color": "yellow"
+                  }
+                },
+                {
+                  "ctype": "c-tag",
+                  "name": "tag2",
+                  "displayMode": "status",
+                  "defaultValue": "X-OUT",
+                  "style": {
+                    "border": "1px solid black",
+                    "margin-right": "5px",
+                    "height": "30px",
+                    "line-height": "30px",
+                    "float": "right",
+                    "background-color": "#1e90ff"
+                  }
+                },
+                {
+                  "ctype": "c-tag",
+                  "name": "tag3",
+                  "displayMode": "status",
+                  "defaultValue": "REJECT",
+                  "style": {
+                    "border": "1px solid black",
+                    "margin-right": "5px",
+                    "height": "30px",
+                    "line-height": "30px",
+                    "float": "right",
+                    "background-color": "red"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "body": [
+    {
+      "id": "strip",
+      "ctype": "c-strip",
+      "name": "strip",
+      "ww": 20,
+      "hh": 20,
+      "gap": 2,
+      "isShowGoldEdge": true,
+      "isCross": false,
+      "isOffSetOne": true
+    }
+  ]
+}

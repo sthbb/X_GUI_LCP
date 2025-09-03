@@ -1,0 +1,26 @@
+.c-theme-setting {
+  height: 100%;
+  display: flex;
+  background:var(--el-bg-color);
+  .c-main{
+    background-color: var(--theme-bg-layout);
+  }
+  .c-theme-setting-preview {
+    flex: 1;
+    overflow: hidden;
+  }
+  .c-theme-setting-select {
+    margin-left: 16px;
+  }
+  &.c-theme-contain-preview{
+    .el-input__wrapper:hover{
+      box-shadow: 0 0 0 1px var(--el-text-color-disabled) inset;
+    }
+    .el-checkbox__inner, .el-radio__inner, .el-input-number__increase, .el-input-number__decrease{
+      &.is-disabled{
+        color: var(--el-border-color);
+      }
+      border-color: var(--el-border-color);
+    }
+  }
+}

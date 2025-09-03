@@ -1,0 +1,11 @@
+<svg width="250" height="250" xmlns="http://www.w3.org/2000/svg">
+ <g>
+  <title>Layer 0</title>
+  <g id="svg_1">
+   <rect height="250" width="250" y="0" x="0" stroke-width="1" fill=" #ffffff" stroke="rgb(0, 0, 0)" stroke-dasharray="30px" id="svg_2" fill-opacity="0"/>
+   <rect height="250" width="50" y="0" x="200" fill=" #cccccc" stroke-width="0.5" stroke="rgb(80, 80, 80)" id="svg_2"/>
+   <line x1="200" y1="0" x2="250" y2="250" stroke=" rgb(120, 120, 120)" id="svg_3"/>
+   <line x1="200" y1="250" x2="250" y2="0" stroke=" rgb(120, 120, 120)" id="svg_4"/>
+  </g>
+ </g>
+</svg>

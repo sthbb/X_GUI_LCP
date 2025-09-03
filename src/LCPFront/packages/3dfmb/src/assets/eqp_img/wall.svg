@@ -1,0 +1,7 @@
+<svg width="250" height="250" xmlns="http://www.w3.org/2000/svg">
+ <g>
+    <rect id="svg_2" stroke="rgb(120, 120, 120)" stroke-width="0.5" fill=" #cccccc" x="0" y="0" width="250" height="50"/>
+    <line id="svg_3" stroke=" rgb(120, 120, 120)" y2="50" x2="250" y1="0" x1="0"/>
+    <line id="svg_4" stroke=" rgb(120, 120, 120)" y2="0" x2="250" y1="50" x1="0"/>
+ </g>
+</svg>

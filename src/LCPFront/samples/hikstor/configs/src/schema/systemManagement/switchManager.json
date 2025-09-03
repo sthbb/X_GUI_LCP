@@ -1,0 +1,307 @@
+{
+  "ctype": "c-page",
+  "toolbar": {
+    "ctype": "c-form",
+    "inline": true,
+    "body": [
+      {
+        "ctype": "c-input-text",
+        "name": "switchId",
+        "label": "switch_id"
+      },
+      {
+        "ctype": "c-input-text",
+        "name": "switchName",
+        "label": "switch_name"
+      }
+    ],
+    "buttons": [
+      {
+        "ctype": "c-button",
+        "content": "a_Query",
+        "type": "primary",
+        "events": {
+          "click": {
+            "actions": [
+              {
+                "actionType": "component",
+                "componentId": "XTable",
+                "methodName": "setValue",
+                "dataMergeMode": "merge",
+                "data": {
+                  "switchId": "${switchId}",
+                  "switchName": "${switchName}"
+                }
+              },
+              {
+                "actionType": "component",
+                "componentId": "XTable",
+                "methodName": "reload"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "ctype": "c-button",
+        "content": "btn_reset",
+        "events": {
+          "click": {
+            "actions": [
+              {
+                "actionType": "reset"
+              },
+              {
+                "actionType": "component",
+                "componentId": "XTable",
+                "methodName": "setValue",
+                "dataMergeMode": "merge",
+                "data": {
+                  "switchId": "${switchId}",
+                  "switchName": "${switchName}"
+                }
+              },
+              {
+                "actionType": "component",
+                "componentId": "XTable",
+                "methodName": "reload"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "ctype": "c-button",
+        "content": "a_add",
+        "reload": "XTable",
+        "events": {
+          "click": {
+            "actions": [
+              {
+                "actionType": "dialog",
+                "dialog": {
+                  "title": "添加",
+                  "body": [
+                    {
+                      "ctype": "c-form",
+                      "submitApi": {
+                        "atype": "restful",
+                        "method": "post",
+                        "url": "/api/SystemManagement/SaveSwitchConfig",
+                        "reqData": {
+                          "SwitchId": "${SwitchId}",
+                          "SwitchName": "${SwitchName}",
+                          "SwitchDesc": "${SwitchDesc}"
+                        }
+                      },
+                      "body": [
+                        {
+                          "ctype": "c-input-text",
+                          "name": "SwitchId",
+                          "label": "switch_id",
+                          "rules": [
+                            {
+                              "required": true,
+                              "message": "switch_id_required",
+                              "trigger": "blur"
+                            }
+                          ]
+                        },
+                        {
+                          "ctype": "c-input-text",
+                          "name": "SwitchName",
+                          "label": "switch_name",
+                          "rules": [
+                            {
+                              "required": true,
+                              "message": "switch_name_required",
+                              "trigger": "blur"
+                            }
+                          ]
+                        },
+                        {
+                          "ctype": "c-input-text",
+                          "name": "SwitchDesc",
+                          "label": "switch_desc",
+                          "maxlength": 25
+                        }
+                      ],
+                      "buttons": [
+                        {
+                          "ctype": "c-action",
+                          "content": "保存",
+                          "type": "primary",
+                          "actionType": "submit",
+                          "close": true,
+                          "reload": "XTable"
+                        },
+                        {
+                          "ctype": "c-action",
+                          "actionType": "closeDialog",
+                          "content": "btn_cancel"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "body": [
+    {
+      "id": "XTable",
+      "ctype": "c-crud",
+      "pageMode": "client",
+      "sortable": true,
+      "columns": [
+        {
+          "type": "index",
+          "label": "tb_menu_index",
+          "align": "center",
+          "width": 60,
+          "fixed": "left"
+        },
+        {
+          "prop": "SwitchId",
+          "label": "switch_id"
+        },
+        {
+          "prop": "SwitchName",
+          "label": "switch_name"
+        },
+        {
+          "prop": "SwitchDesc",
+          "label": "switch_desc"
+        },
+        {
+          "prop": "CreateTime",
+          "label": "tb_create_time"
+        },
+        {
+          "prop": "CreateUser",
+          "label": "create_user"
+        },
+        {
+          "prop": "Operation",
+          "label": "操作",
+          "align": "center",
+          "width": 180,
+          "fixed": "right",
+          "render": [
+            {
+              "ctype": "c-button",
+              "content": "修改",
+              "events": {
+                "click": {
+                  "actions": [
+                    {
+                      "actionType": "dialog",
+                      "dialog": {
+                        "title": "修改",
+                        "body": [
+                          {
+                            "ctype": "c-form",
+                            "submitApi": {
+                              "atype": "restful",
+                              "method": "post",
+                              "url": "/api/SystemManagement/SaveSwitchConfig",
+                              "reqData": {
+                                "SwitchId": "${SwitchId}",
+                                "SwitchName": "${SwitchName}",
+                                "SwitchDesc": "${SwitchDesc}"
+                              }
+                            },
+                            "body": [
+                              {
+                                "ctype": "c-input-text",
+                                "name": "SwitchId",
+                                "label": "switch_id",
+                                "disabled": true,
+                                "rules": [
+                                  {
+                                    "required": true,
+                                    "message": "switch_id_required",
+                                    "trigger": "blur"
+                                  }
+                                ]
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "SwitchName",
+                                "label": "switch_name",
+                                "rules": [
+                                  {
+                                    "required": true,
+                                    "message": "switch_name_required",
+                                    "trigger": "blur"
+                                  }
+                                ]
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "SwitchDesc",
+                                "label": "switch_desc",
+                                "maxlength": 25
+                              }
+                            ],
+                            "buttons": [
+                              {
+                                "ctype": "c-action",
+                                "content": "保存",
+                                "type": "primary",
+                                "actionType": "submit",
+                                "close": true,
+                                "reload": "XTable"
+                              },
+                              {
+                                "ctype": "c-action",
+                                "actionType": "closeDialog",
+                                "content": "btn_cancel"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "ctype": "c-action",
+              "content": "删除",
+              "actionType": "ajax",
+              "reload": "XTable",
+              "api": {
+                "method": "get",
+                "atype": "restful",
+                "reqData": {
+                  "switchId": "${SwitchId}"
+                },
+                "url": "/api/SystemManagement/DelSwitchConfig"
+              },
+              "confirm": {
+                "message": "${T('tb_menu_del_data')}"
+              }
+            }
+          ]
+        }
+      ],
+      "dataSource": {
+        "ctype": "api",
+        "atype": "restful",
+        "init": false,
+        "method": "get",
+        "reqData": {
+          "switchId": "${switchId}",
+          "switchName": "${switchName}"
+        },
+        "url": "/api/SystemManagement/GetSwitchConfigs"
+      }
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+    "ctype": "c-page",
+    "body": [
+        {
+            "ctype": "c-dropdowm-button",
+            "name": "下拉菜单",
+            "buttons": [
+                {
+                    "label": "RD",
+                    "icon": "vxe-icon-chart-radar",
+                    "children": [
+                        {
+                            "ctype": "c-button",
+                            "label": "前端FE"
+                        },
+                        {
+                            "ctype": "c-button",
+                            "label": "后端RD"
+                        }
+                    ]
+                },
+                {
+                    "label": "QA",
+                    "icon": "fa fa-user",
+                    "children": [
+                        {
+                            "ctype": "button",
+                            "label": "测试QA"
+                        },
+                        {
+                            "ctype": "button",
+                            "label": "交付测试DQA",
+                            "disabled": true
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "ctype": "c-dropdowm-button",
+            "name": "下拉菜单",
+            "buttons": [
+                {
+                    "label": "按钮1",
+                    "icon": "fa fa-user"
+                },
+                {
+                    "label": "按钮2",
+                    "icon": "fa fa-user"
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,23 @@
+{
+  "name": "lcpfront",
+  "private": true,
+  "scripts": {
+    "workspaces:list": "pnpm ls -r --depth -1 --long --parseable"
+  },
+  "workspaces": [
+    "packages/*",
+    "xplatform",
+    "samples/**",
+    "docs"
+  ],
+  "version": "1.0.0",
+  "main": "index.js",
+  "license": "MIT",
+  "packageManager": "pnpm@8.5.1",
+  "devDependencies": {
+    "gulp": "^4.0.2"
+  },
+  "dependencies": {
+    "xlsx": "^0.18.5"
+  }
+}

@@ -1,0 +1,338 @@
+{
+  "ctype": "c-page",
+  "toolbar": {
+    "ctype": "c-form",
+    "inline": true,
+    "body": [
+      {
+        "ctype": "c-input-select",
+        "label": "tb_eqp_type_kind",
+        "name": "EQP_TYPE",
+        "clearable": true,
+        "labelField": "ENUM_VAL",
+        "valueField": "ENUM_VAL",
+        "rules": [
+          {
+            "required": true,
+            "message": "tb_menu_cn_eqptype",
+            "trigger": "change"
+          }
+        ],
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": true,
+          "url": "/api/EqpManagement/GetAllEqpStation"
+        }
+      },
+      {
+        "ctype": "c-input-select",
+        "label": "tb_model_id",
+        "name": "MODEL_ID",
+        "clearable": true,
+        "labelField": "MODEL_ID",
+        "valueField": "MODEL_ID",
+        "rules": [
+          {
+            "required": true,
+            "message": "tb_menu_cn_modelid",
+            "trigger": "change"
+          }
+        ],
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": false,
+          "reqData": {
+            "eqpType": "${IF(ISEMPTY(EQP_TYPE),-1,EQP_TYPE)}"
+          },
+          "trackExpression": "${EQP_TYPE}",
+          "url": "/api/EqpManagement/GetAllEqpModel",
+          "repFormat": {
+            "list": "${records}"
+          }
+        }
+      },
+      {
+        "ctype": "c-input-select",
+        "label": "tb_eqp_id",
+        "name": "EQP_ID",
+        "clearable": true,
+        "labelField": "EQP_ID",
+        "valueField": "EQP_ID",
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": false,
+          "reqData": {
+            "eqpType": "${IF(ISEMPTY(EQP_TYPE),-1,EQP_TYPE)}",
+            "eqpModel": "${IF(ISEMPTY(MODEL_ID),-1,MODEL_ID)}"
+          },
+          "trackExpression": "${EQP_TYPE},${MODEL_ID}",
+          "url": "/api/EqpManagement/GetAllEqpInfo",
+          "repFormat": {
+            "list": "${records}"
+          }
+        }
+      },
+      {
+        "ctype": "c-input-select",
+        "label": "frm_item_recipe_download_recipeIds",
+        "name": "RECIPE_ID",
+        "clearable": true,
+        "labelField": "RECIPE_ID",
+        "valueField": "RECIPE_ID",
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": false,
+          "reqData": {
+            "modelId": "${IF(ISEMPTY(MODEL_ID),-1,MODEL_ID)}"
+          },
+          "trackExpression": "${MODEL_ID}",
+          "url": "/api/EqpManagement/GetRecipeIDList"
+        }
+      },
+      {
+        "ctype": "c-input-text",
+        "label": "frm_item_recipeVer",
+        "name": "RECIPE_VER"
+      },
+      {
+        "ctype": "c-input-select",
+        "label": "tb_menu_inspectionresults",
+        "name": "IS_RESULT",
+        "clearable": true,
+        "labelField": "label",
+        "valueField": "value",
+        "options": [
+          {
+            "label": "tb_menu_unqualified",
+            "value": "N"
+          },
+          {
+            "label": "tb_menu_qualified",
+            "value": "Y"
+          }
+        ]
+      },
+      {
+        "ctype": "c-datetime-select",
+        "label": "frm_item_strip_original_dateRange",
+        "name": "dateTimeRange"
+      }
+    ],
+    "buttons": [
+      {
+        "ctype": "c-button",
+        "type": "primary",
+        "content": "a_Query",
+        "events": {
+          "click": {
+            "actions": [
+              {
+                "actionType": "toast",
+                "args": {
+                  "type": "warning",
+                  "message": "${T('tb_menu_cn_eqptype')}"
+                },
+                "expression": "${ISEMPTY(EQP_TYPE)}",
+                "stopAfterExpression": "${ISEMPTY(EQP_TYPE)}"
+              },
+              {
+                "actionType": "toast",
+                "args": {
+                  "type": "warning",
+                  "message": "${T('tb_menu_cn_modelid')}"
+                },
+                "expression": "${ISEMPTY(MODEL_ID)}",
+                "stopAfterExpression": "${ISEMPTY(MODEL_ID)}"
+              },
+              {
+                "actionType": "toast",
+                "expression": "${ISEMPTY(dateTimeRange)}",
+                "args": {
+                  "type": "warning",
+                  "message": "${T('tb_menu_pe_setime')}"
+                },
+                "stopAfterExpression": "${ISEMPTY(dateTimeRange)}"
+              },
+              {
+                "stopExpression": "${ISEMPTY(dateTimeRange)}",
+                "actionType": "component",
+                "componentId": "xTable",
+                "methodName": "setValue",
+                "dataMergeMode": "merge",
+                "data": {
+                  "modelId": "${MODEL_ID}",
+                  "isResult": "${IF(ISEMPTY(IS_RESULT),'',IS_RESULT)}",
+                  "eqpId": "${IF(ISEMPTY(EQP_ID),'ALL',EQP_ID)}",
+                  "recipeId": "${RECIPE_ID}",
+                  "recipeVer": "${RECIPE_VER}",
+                  "EVENT_TIME_START": "${DATETOSTR(SPLIT(dateTimeRange,',')[0])}",
+                  "EVENT_TIME_END": "${DATETOSTR(SPLIT(dateTimeRange,',')[1])}"
+                }
+              },
+              {
+                "actionType": "component",
+                "componentId": "xTable",
+                "methodName": "reload"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "ctype": "c-output-file",
+        "content": "tb_menu_exportdata",
+        "fileName": "导出文件",
+        "name": "outputFile",
+        "label": "tb_menu_dataexport",
+        "type": "xlsx",
+        "requireParams": [
+          "dateTimeRange"
+        ],
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "method": "post",
+          "init": false,
+          "reqData": {
+            "EQP_ID": "${EQP_ID}",
+            "MODEL_ID": "${MODEL_ID}",
+            "IS_RESULT": "${IS_RESULT}",
+            "RECIPE_ID": "${RECIPE_ID}",
+            "RECIPE_VER": "${RECIPE_VER}",
+            "EVENT_TIME_START": "${DATETOSTR(SPLIT(dateTimeRange,',')[0])}",
+            "EVENT_TIME_END": "${DATETOSTR(SPLIT(dateTimeRange,',')[1])}"
+          },
+          "url": "/api/EqpManagement/GetRecipeParaCheckHistListExportData"
+        },
+        "mapField": {
+          "RECIPE_ID": "tb_recipe_id",
+          "PARA_ID": "tb_menu_paraid",
+          "PARA_MODE": "tb_menu_paramode",
+          "LOWER_LIMIT": "tb_menu_lowerlimit",
+          "UPPER_LIMIT": "tb_menu_upperlimit",
+          "TARGET": "tb_menu_target",
+          "EVENT_TIME": "tb_event_time",
+          "PARA_TYPE": "tb_enum_id",
+          "RECIPE_VER": "frm_item_recipeVer",
+          "EQP_TYPE": "tb_eqplv_eqptype",
+          "MODEL_ID": "tb_type_id",
+          "EQP_ID": "frm_item_eqpId",
+          "PARA_GROUP": "tb_menu_parametergroup",
+          "PARA_UNITS": "tb_menu_parameterunit",
+          "PROD_TYPE": "frm_item_recipe_download_prodType",
+          "EVENT_NAME": "tb_event_name"
+        }
+      }
+    ]
+  },
+  "body": [
+    {
+      "id": "xTable",
+      "ctype": "c-crud",
+      "pageMode": "server",
+      "columns": [
+        {
+          "type": "index",
+          "label": "tb_menu_index",
+          "align": "center",
+          "width": 60
+        },
+        {
+          "prop": "RECIPE_ID",
+          "label": "tb_recipe_id"
+        },
+        {
+          "prop": "PARA_ID",
+          "label": "tb_menu_paraid"
+        },
+        {
+          "prop": "PARA_MODE",
+          "label": "tb_menu_paramode"
+        },
+        {
+          "prop": "LOWER_LIMIT",
+          "label": "tb_menu_lowerlimit"
+        },
+        {
+          "prop": "UPPER_LIMIT",
+          "label": "tb_menu_upperlimit"
+        },
+        {
+          "prop": "CURR_VAL",
+          "label": "tb_menu_currval"
+        },
+        {
+          "prop": "TARGET",
+          "label": "tb_menu_target"
+        },
+        {
+          "prop": "EVENT_TIME",
+          "label": "tb_event_time"
+        },
+        {
+          "prop": "PARA_TYPE",
+          "label": "tb_enum_id"
+        },
+        {
+          "prop": "RECIPE_VER",
+          "label": "frm_item_recipeVer"
+        },
+        {
+          "prop": "EQP_TYPE",
+          "label": "tb_eqplv_eqptype"
+        },
+        {
+          "prop": "MODEL_ID",
+          "label": "tb_type_id"
+        },
+        {
+          "prop": "EQP_ID",
+          "label": "frm_item_eqpId"
+        },
+        {
+          "prop": "PARA_GROUP",
+          "label": "tb_menu_parametergroup"
+        },
+        {
+          "prop": "PARA_UNITS",
+          "label": "tb_menu_parameterunit"
+        },
+        {
+          "prop": "PROD_TYPE",
+          "label": "frm_item_recipe_download_prodType"
+        },
+        {
+          "prop": "EVENT_NAME",
+          "label": "tb_event_name"
+        }
+      ],
+      "dataSource": {
+        "ctype": "api",
+        "atype": "restful",
+        "init": false,
+        "method": "post",
+        "reqData": {
+          "MODEL_ID": "${modelId}",
+          "IS_RESULT": "${isResult}",
+          "EQP_ID": "${eqpId}",
+          "RECIPE_ID": "${recipeId}",
+          "RECIPE_VER": "${recipeVer}",
+          "RN": "${currentPage}",
+          "PAGE_COUNT": "${pageSize}",
+          "EVENT_TIME_END": "${EVENT_TIME_END}",
+          "EVENT_TIME_START": "${EVENT_TIME_START}"
+        },
+        "repFormat": {
+          "total": "${IF((records.length===0),0,records[0].TOTAL)}",
+          "records": "${records}"
+        },
+        "trackExpression": "${currentPage},${pageSize}",
+        "url": "/api/EqpManagement/GetRecipeParaCheckHistList"
+      }
+    }
+  ]
+}

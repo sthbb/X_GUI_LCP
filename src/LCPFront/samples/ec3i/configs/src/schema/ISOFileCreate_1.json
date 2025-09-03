@@ -1,0 +1,575 @@
+{
+  "id": "createPage",
+  "ctype": "c-page",
+  "toolbar": [
+    {
+      "ctype": "c-form",
+      "inline": true,
+      "body": [
+        {
+          "ctype": "c-container",
+          "inline": true,
+          "body": [
+            {
+              "ctype": "c-input-select",
+              "label": "tb_l_no",
+              "name": "searchLNO",
+              "clearable": true,
+              "labelField": "label",
+              "valueField": "value",
+              "dataSource": {
+                "ctype": "api",
+                "atype": "restful",
+                "init": true,
+                "url": "/api/ISOFileManagement/GetAllLNoBySubMap"
+              }
+            },
+            {
+              "ctype": "c-input-select",
+              "label": "tb_m_no",
+              "name": "searchMNO",
+              "clearable": true,
+              "labelField": "label",
+              "valueField": "value",
+              "dataSource": {
+                "ctype": "api",
+                "atype": "restful",
+                "init": true,
+                "url": "/api/ISOFileManagement/GetAllMNoBySubMap?lNo=${searchLNO}"
+              }
+            },
+            {
+              "ctype": "c-input-select",
+              "label": "tb_s_no",
+              "name": "searchSNO",
+              "clearable": true,
+              "labelField": "label",
+              "valueField": "value",
+              "dataSource": {
+                "ctype": "api",
+                "atype": "restful",
+                "init": true,
+                "url": "/api/ISOFileManagement/GetAllSNoBySubMap?lNo=${searchLNO}&mNo=${searchMNO}"
+              }
+            }
+          ]
+        },
+        {
+          "ctype": "c-container",
+          "inline": true,
+          "body": [
+            {
+              "ctype": "c-input-text",
+              "name": "searchAttachID",
+              "label": "tb_attach_id"
+            },
+            {
+              "ctype": "c-input-text",
+              "name": "searchTitleName",
+              "label": "tb_title_name"
+            },
+            {
+              "ctype": "c-input-select",
+              "name": "searchStatus",
+              "label": "tb_file_status",
+              "clearable": true,
+              "labelField": "label",
+              "valueField": "value",
+              "dataSource": {
+                "ctype": "api",
+                "atype": "restful",
+                "init": true,
+                "url": "/api/SelectOption/getApprovalStatus"
+              }
+            },
+            {
+              "ctype": "c-checkboxs",
+              "name": "isApplySelf",
+              "labelField": "label",
+              "labelValue": "value",
+              "options": [
+                {
+                  "label": "c_applySelf",
+                  "value": "Y"
+                }
+              ],
+              "events": {
+                "change": {
+                  "actions": [
+                    {
+                      "actionType": "component",
+                      "componentId": "fileCreateTable",
+                      "methodName": "setValue",
+                      "dataMergeMode": "merge",
+                      "data": {
+                        "isSelf": "${isApplySelf[0]}",
+                        "lNo": "${searchLNO}",
+                        "mNo": "${searchMNO}",
+                        "sNo": "${searchSNO}",
+                        "fileId": "${searchAttachID}",
+                        "titleName": "${searchTitleName}",
+                        "fileStatus": "${searchStatus}"
+                      }
+                    },
+                    {
+                      "actionType": "component",
+                      "componentId": "fileCreateTable",
+                      "methodName": "reload"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ctype": "c-container",
+          "inline": true,
+          "body": [
+            {
+              "ctype": "c-button-toolbar",
+              "body": [
+                {
+                  "ctype": "c-button",
+                  "icon": "search",
+                  "content": "a_Query",
+                  "events": {
+                    "click": {
+                      "actions": [
+                        {
+                          "actionType": "component",
+                          "componentId": "fileCreateTable",
+                          "methodName": "setValue",
+                          "dataMergeMode": "merge",
+                          "data": {
+                            "isSelf": "${isApplySelf[0]}",
+                            "lNo": "${searchLNO}",
+                            "mNo": "${searchMNO}",
+                            "sNo": "${searchSNO}",
+                            "fileId": "${searchAttachID}",
+                            "titleName": "${searchTitleName}",
+                            "fileStatus": "${searchStatus}"
+                          }
+                        },
+                        {
+                          "actionType": "component",
+                          "componentId": "fileCreateTable",
+                          "methodName": "reload"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "ctype": "c-action",
+                  "icon": "MagicStick",
+                  "content": "a_Reset",
+                  "actionType": "reset"
+                },
+                {
+                  "ctype": "tpl",
+                  "tpl": "&nbsp;&nbsp;"
+                },
+                {
+                  "ctype": "c-button",
+                  "icon": "search",
+                  "content": "a_add",
+                  "events": {
+                    "click": {
+                      "actions": [
+                        {
+                          "actionType": "dialog",
+                          "dialog": {
+                            "title": "tb_isoFileCreate_title01",
+                            "body": {
+                              "ctype": "custom-file-dialog",
+                              "dialogFlag": "0",
+                              "parentTable": "fileCreateTable"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "ctype": "tpl",
+                  "tpl": "&nbsp;&nbsp;"
+                },
+                {
+                  "ctype": "c-button",
+                  "icon": "position",
+                  "content": "tg_submit",
+                  "visible": false,
+                  "events": {
+                    "click": {
+                      "actions": [
+                        {
+                          "actionType": "component",
+                          "componentId": "fileCreateTable",
+                          "methodName": "getSingleSelection",
+                          "outputVar": "selectRow"
+                        },
+                        {
+                          "expression": "${!evt.data.selectRow}",
+                          "actionType": "toast",
+                          "args": {
+                            "message": "请选择至少一条记录",
+                            "type": "warning"
+                          }
+                        },
+                        {
+                          "stopExpression": "${!evt.data.selectRow}",
+                          "expression": "${evt.data.selectRow.FILE_STATUS!='Created' || evt.data.selectRow.PACKAGE_ID==''}",
+                          "actionType": "toast",
+                          "args": {
+                            "message": "选择要执行标准文件必须为'新增文件'状态 ！",
+                            "type": "warning"
+                          }
+                        },
+                        {
+                          "stopExpression": "${!evt.data.selectRow || evt.data.selectRow.FILE_STATUS!='Created' || evt.data.selectRow.PACKAGE_ID==''}",
+                          "expression": "${evt.data.selectRow && evt.data.selectRow.FILE_STATUS=='Created' && evt.data.selectRow.PACKAGE_ID!=''}",
+                          "actionType": "component",
+                          "methodName": "setValue",
+                          "componentId": "createPage",
+                          "data": {
+                            "selectedRow": "${evt.data.selectRow}",
+                            "selPackageId": "${evt.data.selectRow.PACKAGE_ID}"
+                          }
+                        },
+                        {
+                          "actionType": "dialog",
+                          "dialog": {
+                            "title": "提交审核",
+                            "body": {
+                              "ctype": "custom-bpmstart-button",
+                              "parentTable": "fileCreateTable"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "body": [
+    {
+      "id": "fileCreateTable",
+      "ctype": "c-crud",
+      "pageMode": "server",
+      "columns": [
+        {
+          "type": "index",
+          "label": "tb_menu_index",
+          "align": "center",
+          "width": 60
+        },
+        {
+          "prop": "PACKAGE_ID",
+          "label": "tb_file_id",
+          "align": "center",
+          "visible": false
+        },
+        {
+          "prop": "ATTACH_ID",
+          "align": "center",
+          "label": "tb_attach_id",
+          "width": 180
+        },
+        {
+          "prop": "VERSION",
+          "align": "center",
+          "label": "tb_version",
+          "minWidth": 80
+        },
+        {
+          "prop": "TITLE_NAME",
+          "align": "center",
+          "label": "tb_title_name",
+          "width": 120
+        },
+        {
+          "prop": "FILE_STATUS",
+          "align": "center",
+          "label": "tb_file_status",
+          "visible": false
+        },
+        {
+          "prop": "FILE_STATUS_STR",
+          "align": "center",
+          "label": "tb_file_status",
+          "width": 120
+        },
+        {
+          "prop": "L_NO",
+          "align": "center",
+          "label": "tb_l_no",
+          "visible": false
+        },
+        {
+          "prop": "L_NO_STR",
+          "align": "center",
+          "label": "tb_l",
+          "width": 120
+        },
+        {
+          "prop": "M_NO",
+          "align": "center",
+          "label": "tb_m_no",
+          "visible": false
+        },
+        {
+          "prop": "M_NO_STR",
+          "align": "center",
+          "label": "tb_m",
+          "width": 130
+        },
+        {
+          "prop": "S_NO",
+          "align": "center",
+          "label": "tb_s_no",
+          "visible": false
+        },
+        {
+          "prop": "S_NO_STR",
+          "align": "center",
+          "label": "tb_s",
+          "width": 130
+        },
+        {
+          "prop": "SECU_LEVEL_STR",
+          "align": "center",
+          "label": "tb_secu_level",
+          "width": 120
+        },
+        {
+          "prop": "EVENT_MSG",
+          "align": "center",
+          "label": "tb_apply_information",
+          "width": 160
+        },
+        {
+          "prop": "APPLY_DEPT_ID",
+          "align": "center",
+          "label": "tb_apply_dept_id",
+          "visible": false
+        },
+        {
+          "prop": "APPLY_DEPT_NAME",
+          "align": "center",
+          "label": "tb_apply_dept_id",
+          "width": 180
+        },
+        {
+          "prop": "APPLY_USER_ID",
+          "align": "center",
+          "label": "tb_apply_user_id",
+          "visible": false
+        },
+        {
+          "prop": "APPLY_USER_NAME",
+          "align": "center",
+          "label": "tb_apply_user",
+          "width": 120
+        },
+        {
+          "prop": "APPROVAL_NO",
+          "align": "center",
+          "label": "tb_approval_no",
+          "visible": false,
+          "width": 200
+        },
+        {
+          "prop": "PROC_NO",
+          "align": "center",
+          "label": "tb_proc_no",
+          "visible": false,
+          "width": 200
+        },
+        {
+          "prop": "REPEAL_PROC_NO",
+          "align": "center",
+          "label": "tb_repeal_proc_no",
+          "visible": false,
+          "width": 200
+        },
+        {
+          "prop": "UPPER_ATTACH_ID",
+          "align": "center",
+          "label": "tb_upper_file",
+          "visible": false
+        },
+        {
+          "prop": "FAC_ID",
+          "align": "center",
+          "label": "tb_fac_id",
+          "width": 100
+        },
+        {
+          "prop": "CREATE_TIME",
+          "align": "center",
+          "label": "tb_create_time",
+          "width": 180,
+          "formatter": "['formatDate', 'yyyy-MM-dd HH:mm:ss']"
+        },
+        {
+          "prop": "CREATE_USER",
+          "align": "center",
+          "label": "tb_create_user",
+          "width": 100
+        },
+        {
+          "prop": "EVENT",
+          "align": "center",
+          "label": "tb_event",
+          "visible": false,
+          "width": 120
+        },
+        {
+          "prop": "EVENT_TIME",
+          "align": "center",
+          "label": "tb_event_time",
+          "visible": false,
+          "width": 180,
+          "formatter": "['formatDate', 'yyyy-MM-dd HH:mm:ss']"
+        },
+        {
+          "prop": "EVENT_USER",
+          "align": "center",
+          "label": "tb_event_user",
+          "visible": false,
+          "width": 100
+        },
+        {
+          "prop": "EVENT_KEY",
+          "align": "center",
+          "label": "tb_event_key",
+          "visible": false
+        },
+        {
+          "prop": "Operation",
+          "align": "center",
+          "label": "a_action",
+          "minWidth": 220,
+          "fixed": "right",
+          "render": [
+            {
+              "ctype": "c-button",
+              "icon": "view",
+              "type": "text",
+              "title": "btn_preview",
+              "events": {
+                "click": {
+                  "actions": [
+                    {
+                      "actionType": "dialog",
+                      "dialog": {
+                        "title": "btn_preview",
+                        "body": {
+                          "ctype": "custom-file-dialog",
+                          "dialogFlag": "2",
+                          "parentTable": "fileCreateTable"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "ctype": "c-button",
+              "icon": "edit",
+              "type": "text",
+              "title": "btn_edit",
+              "disabled": "${FILE_STATUS!='Created' || curUser.tokenClaim.userId!=APPLY_USER_ID}",
+              "events": {
+                "click": {
+                  "actions": [
+                    {
+                      "actionType": "dialog",
+                      "dialog": {
+                        "title": "tb_isoFileCreate_title02",
+                        "body": {
+                          "ctype": "custom-file-dialog",
+                          "dialogFlag": "1",
+                          "parentTable": "fileCreateTable"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "ctype": "c-action",
+              "icon": "delete",
+              "type": "text",
+              "disabled": "${FILE_STATUS!='Created' || curUser.tokenClaim.userId!=APPLY_USER_ID}",
+              "title": "btn_del",
+              "actionType": "ajax",
+              "api": {
+                "atype": "restful",
+                "method": "post",
+                "reqData": {
+                  "ATTACH_ID": "${ATTACH_ID}",
+                  "EVENT_MSG": "${EVENT_MSG}",
+                  "PACKAGE_ID": "${PACKAGE_ID}",
+                  "VERSION": "A"
+                },
+                "url": "/api/ISOFileManagement/DelFileUpload"
+              },
+              "reload": "fileCreateTable",
+              "confirm": {
+                "message": "确定删除选中记录？"
+              }
+              
+            },
+            {
+              "ctype": "c-button",
+              "icon": "Operation",
+              "type": "text",
+              "title": "approval_progress",
+              "disabled": "${!PROC_NO}",
+              "events": {
+                "click": {
+                  "actions": [
+                    {
+                      "actionType": "dialog",
+                      "dialog": {
+                        "title": "流程追踪",
+                        "body": {
+                          "dialogFlag": "1",
+                          "ctype": "c-bpm-traceP"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "dataSource": {
+        "ctype": "api",
+        "atype": "restful",
+        "init": true,
+        "sendOn": true,
+        "method": "get",
+        "repFormat": {
+          "records": "${data}",
+          "&": "$$"
+        },
+        "trackExpression": "${currentPage},${pageSize}",
+        "url": "/api/ISOFileManagement/GetAllFileUpload?isSelf=${isSelf}&lNo=${lNo}&mNo=${mNo}&sNo=${sNo}&fileId=${fileId}&titleName=${titleName}&version=A&fileStatus=${fileStatus}&page=${currentPage}&size=${pageSize}"
+      }
+    }
+  ]
+}

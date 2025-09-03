@@ -1,0 +1,36 @@
+{
+  "ctype": "c-page",
+  "data": {
+    "style": {
+      "color": "red"
+    },
+    "a": "zhangsan",
+    "b": "lisi",
+    "color": "red"
+  },
+  "body": [
+    {
+      "ctype": "c-wrapper",
+      "size": "md",
+      "className": "test",
+      "style": {
+        "color": "${color}"
+      },
+      "body": [
+        {
+          "ctype": "c-tabs",
+          "tabs": [
+            {
+              "title": "${a},${b}",
+              "tab": "Content 1"
+            },
+            {
+              "title": "Tab 2",
+              "tab": "Content 2"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

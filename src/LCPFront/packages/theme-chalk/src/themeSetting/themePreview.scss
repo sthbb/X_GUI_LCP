@@ -1,0 +1,15 @@
+.c-theme-preview {
+  height: 100%;
+  .c-preview-container {
+    height: 100%;
+    overflow-y: auto;
+    display: flex;
+    .c-preview-sidebar {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .c-preview-content-box {
+      width: calc(100% - 200px);
+    }
+  }
+}

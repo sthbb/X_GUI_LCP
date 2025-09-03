@@ -1,0 +1,336 @@
+{
+  "ctype": "c-page",
+  "toolbar": {
+    "ctype": "c-form",
+    "labelWidth": 104,
+    "inline": true,
+    "body": [
+      {
+        "ctype": "c-input-select",
+        "name": "EQP_TYPE",
+        "label": "frm_item_recipe_upload_eqpType",
+        "clearable": true,
+        "labelField": "ENUM_ID",
+        "valueField": "ENUM_VAL",
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": true,
+          "url": "/api/EqpManagement/GetAllEqpStation"
+        }
+      },
+      {
+        "ctype": "c-input-select",
+        "name": "MODEL_ID",
+        "label": "tb_addeqp_modelid",
+        "clearable": true,
+        "labelField": "MODEL_ID",
+        "valueField": "MODEL_ID",
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": false,
+          "trackExpression": "${EQP_TYPE}",
+          "reqData": {
+            "eqpType": "${EQP_TYPE}"
+          },
+          "url": "/api/EqpManagement/GetAllEqpModel"
+        }
+      },
+      {
+        "ctype": "c-input-select",
+        "name": "EQP_ID",
+        "label": "frm_item_eqpId",
+        "clearable": true,
+        "labelField": "EQP_ID",
+        "valueField": "EQP_ID",
+        "dataSource": {
+          "ctype": "api",
+          "atype": "restful",
+          "init": false,
+          "trackExpression": "${MODEL_ID}",
+          "reqData": {
+            "eqpType": "${EQP_TYPE}",
+            "eqpModel": "${MODEL_ID}"
+          },
+          "url": "/api/EqpManagement/GetAllEqpInfo"
+        }
+      },
+      {
+        "ctype": "c-input-text",
+        "name": "PROD_TYPE",
+        "label": "PROD_TYPE"
+      },
+      {
+        "ctype": "c-input-text",
+        "name": "RECIPE_ID",
+        "label": "tb_menu_recipeid"
+      },
+      {
+        "ctype": "c-input-text",
+        "name": "LOGICAL_ID",
+        "label": "tb_menu_logicalid",
+        "label-width": 120
+      }
+    ],
+    "buttons": [
+      {
+        "ctype": "c-button",
+        "content": "a_Query",
+        "type": "primary",
+        "events": {
+          "click": {
+            "actions": [
+              {
+                "actionType": "component",
+                "componentId": "XTable",
+                "methodName": "setValue",
+                "dataMergeMode": "merge",
+                "data": {
+                  "eqpId": "${EQP_ID}",
+                  "modelId": "${MODEL_ID}",
+                  "PROD_TYPE": "${PROD_TYPE}",
+                  "recipeId": "${RECIPE_ID}",
+                  "logicalId": "${LOGICAL_ID}"
+                }
+              },
+              {
+                "actionType": "component",
+                "componentId": "XTable",
+                "methodName": "reload"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "ctype": "c-action",
+        "actionType": "reset",
+        "content": "重置"
+      }
+    ]
+  },
+  "body": [
+    {
+      "id": "XTable",
+      "ctype": "c-crud",
+      "pageMode": "server",
+      "columns": [
+        {
+          "type": "index",
+          "label": "tb_menu_index",
+          "align": "center",
+          "width": 60,
+          "fixed": "left"
+        },
+        {
+          "prop": "MODEL_ID",
+          "label": "tb_addeqp_modelid",
+          "fixed": "left"
+        },
+        {
+          "prop": "EQP_ID",
+          "label": "frm_item_recipe_upload_eqpId",
+          "fixed": "left"
+        },
+        {
+          "prop": "RECIPE_ID",
+          "label": "tb_menu_recipeid",
+          "fixed": "left"
+        },
+        {
+          "prop": "LOGICAL_ID",
+          "label": "tb_menu_logicalid",
+          "fixed": "left"
+        },
+        {
+          "prop": "PHYSICAL_ID",
+          "label": "tb_menu_physicalid"
+        },
+        {
+          "prop": "SEQUENCE_NAME",
+          "label": "CHAMBER"
+        },
+        {
+          "prop": "PRIORITY",
+          "label": "tb_menu_priority"
+        },
+        {
+          "prop": "UPDATE_USER",
+          "label": "tb_menu_updateuser"
+        },
+        {
+          "prop": "REMARK",
+          "label": "tb_menu_eventaction"
+        },
+        {
+          "prop": "UPDATE_TIME",
+          "label": "tb_event_time"
+        },
+        {
+          "prop": "EVENT_USER",
+          "label": "EVENT_USER_Label"
+        },
+        {
+          "prop": "SEQUENCE",
+          "label": "SEQUENCE"
+        },
+        {
+          "prop": "Operation",
+          "label": "a_action",
+          "width": 100,
+          "fixed": "right",
+          "align": "center",
+          "render": [
+            {
+              "ctype": "c-button",
+              "content": "tb_menu_edit",
+              "events": {
+                "click": {
+                  "actions": [
+                    {
+                      "actionType": "dialog",
+                      "dialog": {
+                        "title": "tb_menu_edit",
+                        "body": [
+                          {
+                            "ctype": "c-form",
+                            "labelWidth": 120,
+                            "data": {
+                              "&": "$$",
+                              "sequence": "${SPLIT(SEQUENCE,',')}"
+                            },
+                            "submitApi": {
+                              "atype": "restful",
+                              "method": "post",
+                              "url": "/api/Recipe/SaveRecipeChamber",
+                              "reqData": {
+                                "MODEL_ID": "${MODEL_ID}",
+                                "EQP_ID": "${EQP_ID}",
+                                "PROD_TYPE": "${PROD_TYPE}",
+                                "RECIPE_ID": "${RECIPE_ID}",
+                                "LOGICAL_ID": "${LOGICAL_ID}",
+                                "PHYSICAL_ID": "${PHYSICAL_ID}",
+                                "SEQUENCE": "${JOIN(sequence,',')}",
+                                "PRIORITY": "${PRIORITY}",
+                                "CHAMBER_LIST": "${sequence}"
+                              }
+                            },
+                            "body": [
+                              {
+                                "ctype": "c-input-text",
+                                "name": "MODEL_ID",
+                                "label": "tb_menu_modelid",
+                                "disabled": true,
+                                "rules": [
+                                  {
+                                    "required": true,
+                                    "message": "tb_menu_ne_",
+                                    "trigger": "blur"
+                                  }
+                                ]
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "EQP_ID",
+                                "disabled": true,
+                                "label": "tb_menu_eqpid"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "RECIPE_ID",
+                                "disabled": true,
+                                "label": "tb_menu_recipeid"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "LOGICAL_ID",
+                                "disabled": true,
+                                "label": "tb_menu_logicalid"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "PHYSICAL_ID",
+                                "disabled": true,
+                                "label": "tb_menu_physicalid"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "PHYSICAL_ID",
+                                "disabled": true,
+                                "label-width": 120,
+                                "label": "tb_menu_physicalid"
+                              },
+                              {
+                                "ctype": "c-input-select",
+                                "multiple": true,
+                                "name": "sequence",
+                                "label": "SEQUENCE",
+                                "labelField": "CHAMBER_ID",
+                                "valueField": "CHAMBER_ID",
+                                "init": true,
+                                "dataSource": {
+                                  "ctype": "api",
+                                  "atype": "restful",
+                                  "init": true,
+                                  "reqData": {
+                                    "eqpId": "${EQP_ID}"
+                                  },
+                                  "url": "/api/Recipe/GetChamberListByEqpId"
+                                }
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "PRIORITY",
+                                "label": "tb_menu_priority"
+                              }
+                            ],
+                            "buttons": [
+                              {
+                                "ctype": "c-action",
+                                "content": "保存",
+                                "type": "primary",
+                                "actionType": "submit",
+                                "close": true,
+                                "reload": "XTable"
+                              },
+                              {
+                                "ctype": "c-action",
+                                "actionType": "closeDialog",
+                                "content": "btn_cancel"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "dataSource": {
+        "ctype": "api",
+        "atype": "restful",
+        "init": false,
+        "method": "post",
+        "reqData": {
+          "EQP_ID": "${eqpId}",
+          "MODEL_ID": "${modelId}",
+          "PROD_TYPE": "${PROD_TYPE}",
+          "RECIPE_ID": "${recipeId}",
+          "LOGICAL_ID": "${logicalId}",
+          "CURR_PAGE": "${currentPage}",
+          "PAGE_SIZE": "${pageSize}"
+        },
+        "repFormat": {
+          "total": "${recordsTotal}",
+          "records": "${list}"
+        },
+        "url": "/api/Recipe/GetEqpRecipeChamberList"
+      }
+    }
+  ]
+}

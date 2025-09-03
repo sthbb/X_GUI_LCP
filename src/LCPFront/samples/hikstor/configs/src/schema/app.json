@@ -1,0 +1,752 @@
+{
+  "ctype": "c-router-app",
+  "auth": {
+    "loginUrlApi": "/api/Auth/GetOpenAuthLoginUrl",
+    "tokenApi": "/api/Auth/OpenAuthenticate"
+  },
+  "pages": [
+    {
+      "id": "0",
+      "label": "Hikstor",
+      "subs": [
+        {
+          "id": "0-1",
+          "label": "EPT-设备报告状态",
+          "schemaUrl": "src/schema/reportManage/recipeReport.json"
+        },
+        {
+          "id": "0-2",
+          "label": "EPT-设备作业展示",
+          "schemaUrl": "src/schema/reportManage/topTenAlarmRecord.json"
+        },
+        {
+          "id": "0-3",
+          "label": "MDM-设备信息建模",
+          "schemaUrl": "src/schema/reportManage/eqpAlarmRecord.json"
+        },
+        {
+          "id": "0-4",
+          "label": "MDM-CHAMBER建模",
+          "schemaUrl": "src/schema/reportManage/OEEReport.json"
+        },
+        {
+          "id": "0-5",
+          "label": "MDM-PORT信息建模",
+          "schemaUrl": "src/schema/reportManage/eqpOEEquery.json"
+        },
+        {
+          "id": "0-6",
+          "label": "MDM-WarmUp建模",
+          "schemaUrl": "src/schema/reportManage/programComparison.json"
+        },
+        {
+          "id": "0-7",
+          "label": "Recipe管理-Recipe上传",
+          "schemaUrl": "src/schema/reportManage/timingDiagram.json"
+        },
+        {
+          "id": "0-8",
+          "label": "Recipe管理-Recipe审核",
+          "schemaUrl": "src/schema/reportManage/AbnormalCrlReport.json"
+        },
+        {
+          "id": "0-9",
+          "label": "履历-Recipe履历",
+          "schemaUrl": "src/schema/reportManage/eqpLockStatus.json"
+        },
+        {
+          "id": "0-10",
+          "label": "履历-参数比对履历",
+          "schemaUrl": "/src/schema/Hiks_resume/paramCheckHist.json"
+        },
+        {
+          "id": "0-11",
+          "label": "履历-参数管理履历",
+          "schemaUrl": "/src/schema/Hiks_resume/recipeManagementHistory.json"
+        },
+        {
+          "id": "0-12",
+          "label": "履历-报警履历",
+          "schemaUrl": "/src/schema/Hiks_resume/alarmHist.json"
+        },
+        {
+          "id": "0-13",
+          "label": "系统管理-菜单管理",
+          "schemaUrl": "src/schema/reportManage/outputStateAnalysis.json"
+        },
+        {
+          "id": "0-14",
+          "label": "系统管理-枚举配置",
+          "schemaUrl": "src/schema/reportManage/outputStateAnalysis.json"
+        },
+        {
+          "id": "0-15",
+          "label": "系统管理-程序审核人员分配",
+          "schemaUrl": "src/schema/reportManage/outputStateAnalysis.json"
+        },
+        {
+          "id": "0-16",
+          "label": "系统管理-用户组管理",
+          "schemaUrl": "src/schema/reportManage/outputStateAnalysis.json"
+        },
+        {
+          "id": "0-17",
+          "label": "系统管理-用户管理",
+          "schemaUrl": "src/schema/reportManage/outputStateAnalysis.json"
+        },
+        {
+          "id": "0-18",
+          "label": "系统管理-多语言管理",
+          "schemaUrl": "/src/schema/Hiks_systemMgnt/i18nManagement.json"
+        },
+        {
+          "id": "0-19",
+          "label": "系统管理-日志管理",
+          "schemaUrl": "src/schema/Hiks_systemMgnt/logManagement.json"
+        }
+      ]
+    },
+    {
+      "id": "1",
+      "label": "首页",
+      "entry": true,
+      "closable": false,
+      "schema": {
+        "ctype": "c-page",
+        "data": {
+          "a": "8888"
+        },
+        "body": [
+          {
+            "ctype": "tpl",
+            "tpl": "${t('a_Query')}"
+          },
+          {
+            "ctype": "c-action",
+            "actionType": "prompt",
+            "content": "弹出确认框"
+          },
+          {
+            "ctype": "c-action",
+            "actionType": "link",
+            "content": "连接",
+            "args": {
+              "href": "/dashboard/6666",
+              "query": {
+                "a": "${a}"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "2",
+      "label": "报表管理",
+      "subs": [
+        {
+          "id": "2-1",
+          "label": "Recipe报表",
+          "schemaUrl": "src/schema/reportManage/recipeReport.json"
+        },
+        {
+          "id": "2-2",
+          "label": "Top10报警记录",
+          "schemaUrl": "src/schema/reportManage/topTenAlarmRecord.json"
+        },
+        {
+          "id": "2-200",
+          "label": "Top10报警记录-1",
+          "schemaUrl": "src/schema/reportManage/topTenAlarmRecord copy.json"
+        },
+        {
+          "id": "2-3",
+          "label": "设备报警记录",
+          "schemaUrl": "src/schema/reportManage/eqpAlarmRecord.json"
+        },
+        {
+          "id": "2-4",
+          "label": "OEE报表",
+          "schemaUrl": "src/schema/reportManage/OEEReport.json"
+        },
+        {
+          "id": "2-5",
+          "label": "设备OEE查询",
+          "schemaUrl": "src/schema/reportManage/eqpOEEquery.json"
+        },
+        {
+          "id": "2-6",
+          "label": "程序参数对比",
+          "schemaUrl": "src/schema/reportManage/programComparison.json"
+        },
+        {
+          "id": "2-7",
+          "label": "时序图",
+          "schemaUrl": "src/schema/reportManage/timingDiagram.json"
+        },
+        {
+          "id": "2-70",
+          "label": "时序图-1",
+          "schemaUrl": "src/schema/reportManage/timingDiagram copy.json"
+        },
+        {
+          "id": "2-8",
+          "label": "异常卡控报表",
+          "schemaUrl": "src/schema/reportManage/AbnormalCrlReport.json"
+        },
+        {
+          "id": "2-9",
+          "label": "设备锁机状态",
+          "schemaUrl": "src/schema/reportManage/eqpLockStatus.json"
+        },
+        {
+          "id": "2-10",
+          "label": "绿灯率记录",
+          "schemaUrl": "src/schema/reportManage/greenRateRecord.json"
+        },
+        {
+          "id": "2-11",
+          "label": "产出报表分析",
+          "schemaUrl": "src/schema/reportManage/outputStateAnalysis.json"
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "label": "看板"
+    },
+    {
+      "id": "4",
+      "label": "设备管理",
+      "subs": [
+        {
+          "id": "4-10000",
+          "label": "测试用0",
+          "schemaUrl": "/src/schema/demo9.json"
+        },
+        {
+          "id": "4-10001",
+          "label": "测试用1",
+          "schemaUrl": "/src/schema/demo8.json"
+        },
+        {
+          "id": "4-10002",
+          "label": "测试用2",
+          "schemaUrl": "/src/schema/demo1.json"
+        },
+        {
+          "id": "4-10003",
+          "label": "测试用3",
+          "schemaUrl": "/src/schema/demo2.json"
+        },
+        {
+          "id": "4-10005",
+          "label": "测试用888",
+          "schemaUrl": "/src/schema/demo888.json"
+        },
+        {
+          "id": "4-10006",
+          "label": "CformatViewer",
+          "schemaUrl": "/src/schema/CformatViewer.json"
+        },
+        {
+          "id": "4-1",
+          "label": "mu_eqpinfo",
+          "url": "/dashboard/6666",
+          "schemaUrl": "/src/schema/eqp/eqpInfo.json"
+        },
+        {
+          "id": "4-2",
+          "label": "mu_eqpmodel",
+          "schemaUrl": "/src/schema/eqp/eqpModel.json"
+        },
+        {
+          "id": "4-3",
+          "label": "EPT_HIS_INFO_Menu",
+          "schemaUrl": "/src/schema/eqp/eqpStateHist.json"
+        },
+        {
+          "id": "4-4",
+          "label": "eqp_upgrade_list",
+          "schemaUrl": "/src/schema/eqp/eqpUpGradeList.json"
+        },
+        {
+          "id": "4-5",
+          "label": "mu_alarmreport",
+          "schemaUrl": "/src/schema/eqp/alarmHist.json"
+        },
+        {
+          "id": "4-6",
+          "label": "mu_param_mgmt",
+          "schemaUrl": "/src/schema/eqp/eqpParam.json"
+        },
+        {
+          "id": "4-8",
+          "label": "mu_facid",
+          "schemaUrl": "/src/schema/eqp/facIdManage.json"
+        },
+        {
+          "id": "4-9",
+          "label": "mu_eqptype",
+          "schemaUrl": "/src/schema/eqp/eqpTypeManage.json"
+        },
+        {
+          "id": "4-10",
+          "label": "mu_eqpStationInfo",
+          "schemaUrl": "/src/schema/eqp/eqpStationInfo.json"
+        },
+        {
+          "id": "4-11",
+          "label": "mu_paramgroup",
+          "schemaUrl": "/src/schema/eqp/paramGroup.json"
+        },
+        {
+          "id": "4-12",
+          "label": "mu_ovenparam",
+          "schemaUrl": "/src/schema/eqp/ovenParam.json"
+        },
+        {
+          "id": "4-13",
+          "label": "mu_alarmscale",
+          "schemaUrl": "/src/schema/eqp/alarmScale.json"
+        },
+        {
+          "id": "4-14",
+          "label": "mu_paramscale",
+          "schemaUrl": "/src/schema/eqp/paramScale.json"
+        },
+        {
+          "id": "4-15",
+          "label": "mu_paramscale_FAB",
+          "schemaUrl": "/src/schema/eqp/paramScaleFenCe.json"
+        },
+        {
+          "id": "4-16",
+          "label": "mu_eqp_param_manage",
+          "schemaUrl": "/src/schema/eqp/eqpParamManage.json"
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "label": "StripMap管理",
+      "subs": [
+        {
+          "id": "5-2",
+          "label": "tb_StripMap_Origin_modification",
+          "schemaUrl": "/src/schema/strip/stripMappingEditorOriginMap.json"
+        },
+        {
+          "id": "5-3",
+          "label": "stripMapping_MergeOriginFile",
+          "schemaUrl": "/src/schema/strip/stripMappingMergeOriginFile.json"
+        },
+        {
+          "id": "5-4",
+          "label": "tb_stripMap_origin_binding",
+          "schemaUrl": "/src/schema/strip/stripMappingMergeStripFile.json"
+        },
+        {
+          "id": "5-5",
+          "label": "mu_stripMapEdit",
+          "schemaUrl": "/src/schema/strip/stripMapEdit.json"
+        },
+        {
+          "id": "5-6",
+          "label": "mu_stripgenerate",
+          "schemaUrl": "/src/schema/strip/stripMapGenerate.json"
+        },
+        {
+          "id": "5-7",
+          "label": "mu_striphist",
+          "schemaUrl": "/src/schema/strip/stripMapModifyRecords.json"
+        },
+        {
+          "id": "5-8",
+          "label": "mu_stripSummary",
+          "schemaUrl": "/src/schema/strip/stripMapSummary.json"
+        },
+        {
+          "id": "5-9",
+          "label": "mu_TraceList",
+          "schemaUrl": "/src/schema/strip/stripMapTraceList.json"
+        },
+        {
+          "id": "5-10",
+          "label": "mu_stripdelete",
+          "schemaUrl": "/src/schema/strip/stripMapDelete.json"
+        },
+        {
+          "id": "5-11",
+          "label": "mu_stripeditbylot",
+          "schemaUrl": "/src/schema/strip/stripMapEditByLot.json"
+        },
+        {
+          "id": "5-12",
+          "label": "mu_stripuploadfail",
+          "schemaUrl": "/src/schema/strip/stripMapUploadFailHist.json"
+        },
+        {
+          "id": "5-13",
+          "label": "mu_striplotmerge",
+          "schemaUrl": "/src/schema/strip/stripMapLotMerget.json"
+        },
+        {
+          "id": "5-14",
+          "label": "mu_stripdieid",
+          "schemaUrl": "/src/schema/strip/stripMapDieIdSearch.json"
+        },
+        {
+          "id": "5-15",
+          "label": "tb_stripMappingGenerateSetupMap",
+          "schemaUrl": "/src/schema/strip/stripMappingGenerateSetupMap.json"
+        },
+        {
+          "id": "5-16",
+          "label": "mu_stripdietrace",
+          "schemaUrl": "/src/schema/strip/stripMapDieTrace.json"
+        },
+        {
+          "id": "5-17",
+          "label": "mu_striporiginal",
+          "schemaUrl": "/src/schema/strip/stripMapOriginal.json"
+        },
+        {
+          "id": "5-18",
+          "label": "mu_smtDieTrace",
+          "schemaUrl": "/src/schema/strip/stripXMLDieTrace.json"
+        },
+        {
+          "id": "5-19",
+          "label": "mu_reject_code",
+          "schemaUrl": "/src/schema/strip/stripRejectCode.json"
+        },
+        {
+          "id": "5-20",
+          "label": "mu_TransferList",
+          "schemaUrl": "/src/schema/strip/stripMapTransferList.json"
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "label": "Wafer管理",
+      "subs": [
+        {
+          "id": "6-1",
+          "label": "waferMap历史记录",
+          "schemaUrl": "/src/schema/wafer/WMMWaferMapHistory.json"
+        },
+        {
+          "id": "6-2",
+          "label": "E-MAP WI",
+          "schemaUrl": "/src/schema/wafer/WMMEwiView.json"
+        },
+        {
+          "id": "6-2-1",
+          "label": "E-MAP WI - 自定义",
+          "schemaUrl": "/src/schema/wafer/eMapCustom.json"
+        },
+        {
+          "id": "6-3",
+          "label": "color_wafer",
+          "schemaUrl": "/src/schema/wafer/colorSet.json"
+        },
+        {
+          "id": "6-4",
+          "label": "waferMap预览",
+          "schemaUrl": "/src/schema/wafer/WMMWaferMapPreview.json"
+        },
+        {
+          "id": "6-4-2",
+          "label": "waferMap预览-自定义页面",
+          "schemaUrl": "/src/schema/wafer/WMMWaferMapPreviewSecond.json"
+        },
+        {
+          "id": "6-5",
+          "label": "waferMap清单查询",
+          "schemaUrl": "/src/schema/wafer/WMMWaferMapListSearch.json"
+        },
+        {
+          "id": "6-5-2",
+          "label": "waferMap清单查询-自定义页面",
+          "schemaUrl": "/src/schema/wafer/WMMWaferMapListSearchSecond.json"
+        },
+        {
+          "id": "6-6",
+          "label": "waferMap查询",
+          "schemaUrl": "/src/schema/wafer/WMMWaferMapSearch.json"
+        },
+        {
+          "id": "6-6-2",
+          "label": "waferMap查询-自定义页面",
+          "schemaUrl": "/src/schema/wafer/WMMWaferMapSearchSecond.json"
+        },
+        {
+          "id": "6-7",
+          "label": "waferMap编辑",
+          "schemaUrl": "/src/schema/wafer/WMMWaferMapEdit.json"
+        },
+        {
+          "id": "6-7-2",
+          "label": "waferMap编辑-自定义页面",
+          "schemaUrl": "/src/schema/wafer/WMMWaferMapEditSecond.json"
+        },
+        {
+          "id": "6-8",
+          "label": "waferMap旋转",
+          "schemaUrl": "/src/schema/wafer/WMMWaferMapSpin.json"
+        },
+        {
+          "id": "6-8-2",
+          "label": "waferMap旋转-自定义页面",
+          "schemaUrl": "/src/schema/wafer/WMMWaferMapSpinSecond.json"
+        },
+        {
+          "id": "6-9",
+          "label": "waferMap合并",
+          "schemaUrl": "/src/schema/wafer/WMMWaferMapMerge.json"
+        },
+        {
+          "id": "6-9-2",
+          "label": "waferMap合并-自定义页面",
+          "schemaUrl": "/src/schema/wafer/WMMWaferMapMergeSecond.json"
+        },
+        {
+          "id": "6-10",
+          "label": "wafer实时作业展示",
+          "schemaUrl": "/src/schema/wafer/WMMWaferRealTimeOpe.json"
+        },
+        {
+          "id": "6-10-2",
+          "label": "wafer实时作业展示-自定义页面",
+          "schemaUrl": "/src/schema/wafer/WMMWaferRealTimeOpeSecond.json"
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "label": "配方操作",
+      "subs": [
+        {
+          "id": "7-1",
+          "label": "配方下载",
+          "schemaUrl": "/src/schema/recipe/recipeDownload.json"
+        },
+        {
+          "id": "7-3",
+          "label": "程序审核",
+          "schemaUrl": "/src/schema/recipe/recipeApprove.json"
+        },
+        {
+          "id": "7-2",
+          "label": "配方版本下载",
+          "schemaUrl": "/src/schema/recipe/recipeDownloadByVer.json"
+        },
+        {
+          "id": "7-4",
+          "label": "配方上传",
+          "schemaUrl": "/src/schema/recipe/recipeUpload.json"
+        },
+        {
+          "id": "7-3-1",
+          "label": "byOffFile",
+          "url": "/dashboard/byOffFile",
+          "schemaUrl": "/src/schema/recipe/byOffFile.json"
+        },
+        {
+          "id": "7-3-2",
+          "label": "recipeApproveConfirm",
+          "url": "/dashboard/recipeApproveConfirm",
+          "schemaUrl": "/src/schema/recipe/recipeApproveConfirm.json"
+        },
+        {
+          "id": "7-3-3",
+          "label": "threeAuditSelect",
+          "url": "/dashboard/threeAuditSelect",
+          "schemaUrl": "/src/schema/recipe/threeAuditSelect.json"
+        },
+        {
+          "id": "7-5",
+          "label": "mu_recipe_view",
+          "schemaUrl": "/src/schema/rms/RecipeView.json"
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "label": "配方履历",
+      "subs": [
+        {
+          "id": "8-1",
+          "label": "卡控拦截记录",
+          "schemaUrl": "/src/schema/rms/abnormalRecord.json"
+        },
+        {
+          "id": "8-2",
+          "label": "参数检验履历",
+          "schemaUrl": "/src/schema/rms/paramCheckHist.json"
+        },
+        {
+          "id": "8-3",
+          "label": "配方下载履历",
+          "schemaUrl": "/src/schema/rms/recipeDownloadHistory.json"
+        },
+        {
+          "id": "8-4",
+          "label": "配方设置履历",
+          "schemaUrl": "/src/schema/rms/recipeSettingHistory.json"
+        },
+        {
+          "id": "8-5",
+          "label": "配方上传履历",
+          "schemaUrl": "/src/schema/rms/recipeUploadHistory.json"
+        },
+        {
+          "id": "8-6",
+          "label": "参数管理履历",
+          "schemaUrl": "/src/schema/rms/recipeManagementHistory.json"
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "label": "锁定管理",
+      "subs": [
+        {
+          "id": "10-1",
+          "label": "解除锁定",
+          "schemaUrl": "/src/schema/lock/lockRelease.json"
+        },
+        {
+          "id": "10-2",
+          "label": "锁定历史记录",
+          "schemaUrl": "/src/schema/lock/eqpHoldHistory.json"
+        },
+        {
+          "id": "10-3",
+          "label": "重复报警锁机管理",
+          "schemaUrl": "/src/schema/lock/AlarmRepeatLockConfig.json"
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "label": "系统管理",
+      "subs": [
+        {
+          "id": "11-1",
+          "label": "系统配色",
+          "schemaUrl": "/src/schema/systemManagement/theme.json"
+        },
+        {
+          "id": "11-2",
+          "label": "多语言",
+          "schemaUrl": "/src/schema/systemManagement/i18nManagement.json"
+        },
+        {
+          "id": "11-4",
+          "label": "enumParaConfig",
+          "schemaUrl": "/src/schema/systemManagement/enumParaConfig.json"
+        },
+        {
+          "id": "11-5",
+          "label": "mu_log_mgmt",
+          "schemaUrl": "/src/schema/systemManagement/logManagement.json"
+        },
+        {
+          "id": "11-6",
+          "label": "switch_manager",
+          "schemaUrl": "/src/schema/systemManagement/switchManager.json"
+        },
+        {
+          "id": "11-9",
+          "label": "审核人员管理",
+          "schemaUrl": "/src/schema/systemManagement/recipeApproval.json"
+        },
+        {
+          "id": "11-10",
+          "label": "三级审核",
+          "schemaUrl": "/src/schema/systemManagement/threeAudit.json"
+        },
+        {
+          "id": "11-11",
+          "label": "待办事项",
+          "schemaUrl": "/src/schema/systemManagement/taskList.json"
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "label": "WaferMap转换器",
+      "subs": [
+        {
+          "id": "12-1",
+          "label": "规则库",
+          "schemaUrl": "/src/schema/waferMap/wmcRule.json"
+        },
+        {
+          "id": "12-2",
+          "label": "规则维护界面&履历",
+          "schemaUrl": "/src/schema/waferMap/wmcRuleGroup.json"
+        },
+        {
+          "id": "12-3",
+          "label": "MAP转换页面(预览)",
+          "schemaUrl": "/src/schema/waferMap/wmcMapConvertPreview.json"
+        },
+        {
+          "id": "12-4",
+          "label": "MAP信息查询",
+          "schemaUrl": "/src/schema/waferMap/wmcMapInfo.json"
+        },
+        {
+          "id": "12-5",
+          "label": "MAP变更履历",
+          "schemaUrl": "/src/schema/waferMap/wmcMapInfoHist.json"
+        },
+        {
+          "id": "12-6",
+          "label": "MAP变更失败履历",
+          "schemaUrl": "/src/schema/waferMap/demoWaferMapConvertFailed.json"
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "label": "PPC管理",
+      "subs": [
+        {
+          "id": "13-1",
+          "label": "建模PPC配置",
+          "schemaUrl": "/src/schema/ppc/ppcSetting.json"
+        },
+        {
+          "id": "13-2",
+          "label": "程序内容修改",
+          "schemaUrl": "/src/schema/ppc/parseRecipe.json"
+        },
+        {
+          "id": "13-3",
+          "label": "WB报警采集",
+          "schemaUrl": "/src/schema/ppc/wbAlarm.json"
+        },
+        {
+          "id": "13-4",
+          "label": "建模参数比对履历",
+          "schemaUrl": "/src/schema/ppc/recipeCompareHis.json"
+        },
+        {
+          "id": "13-5",
+          "label": "ppc手动校验",
+          "schemaUrl": "/src/schema/ppc/ppcManualVaild.json"
+        },
+        {
+          "id": "13-6",
+          "label": "WB配方上传",
+          "schemaUrl": "/src/schema/ppc/wbRecipeUpload.json"
+        }
+      ]
+    }
+  ]
+}

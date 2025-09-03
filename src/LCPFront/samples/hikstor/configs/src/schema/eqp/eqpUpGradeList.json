@@ -1,0 +1,565 @@
+{
+  "ctype": "c-page",
+  "toolbar": [
+    {
+      "ctype": "c-form",
+      "inline": true,
+      "body": [
+        {
+          "ctype": "c-input-select",
+          "label": "tb_eqp_type_kind",
+          "name": "EQP_TYPE",
+          "clearable": true,
+          "labelField": "EQP_TYPE",
+          "valueField": "EQP_TYPE",
+          "rules": [
+            {
+              "required": true,
+              "message": "tb_menu_cn_eqptype",
+              "trigger": "change"
+            }
+          ],
+          "dataSource": {
+            "ctype": "api",
+            "atype": "restful",
+            "init": true,
+            "autoRefresh": false,
+            "url": "/api/EqpManagement/GetPartEqpStation",
+            "repFormat": {
+              "list": "${records}"
+            }
+          }
+        },
+        {
+          "ctype": "c-input-select",
+          "label": "tb_model_id",
+          "name": "MODEL_ID",
+          "clearable": true,
+          "labelField": "MODEL_ID",
+          "valueField": "MODEL_ID",
+          "rules": [
+            {
+              "required": true,
+              "message": "tb_menu_cn_modelid",
+              "trigger": "change"
+            }
+          ],
+          "dataSource": {
+            "ctype": "api",
+            "atype": "restful",
+            "init": false,
+            "autoRefresh": true,
+            "reqData": {
+              "eqpType": "${IF(ISEMPTY(EQP_TYPE),-1,EQP_TYPE)}"
+            },
+            "trackExpression": "${EQP_TYPE}",
+            "url": "/api/EqpManagement/GetAllEqpModel",
+            "repFormat": {
+              "list": "${records}"
+            }
+          }
+        },
+        {
+          "ctype": "c-input-select",
+          "label": "tb_eqp_id",
+          "name": "eqpId",
+          "clearable": true,
+          "labelField": "EQP_ID",
+          "valueField": "EQP_ID",
+          "dataSource": {
+            "ctype": "api",
+            "atype": "restful",
+            "init": false,
+            "autoRefresh": true,
+            "reqData": {
+              "eqpType": "${IF(ISEMPTY(EQP_TYPE),-1,EQP_TYPE)}",
+              "eqpModel": "${IF(ISEMPTY(MODEL_ID),-1,MODEL_ID)}"
+            },
+            "trackExpression": "${MODEL_ID}",
+            "url": "/api/EqpManagement/GetAllEqpInfo",
+            "repFormat": {
+              "list": "${records}"
+            }
+          }
+        },
+        {
+          "ctype": "c-input-select",
+          "label": "tb_soft_version",
+          "name": "SOFT_VERSION",
+          "clearable": true,
+          "labelField": "SOFT_VERSION",
+          "valueField": "SOFT_VERSION",
+          "dataSource": {
+            "ctype": "api",
+            "atype": "restful",
+            "init": false,
+            "autoRefresh": true,
+            "reqData": {
+              "modelId": "${IF(ISEMPTY(MODEL_ID),-1,MODEL_ID)}",
+              "eqpId": "${IF(ISEMPTY(eqpId),'',eqpId)}"
+            },
+            "trackExpression": "${eqpId},${MODEL_ID}",
+            "url": "/api/EqpManagement/GetPartSoftVersion",
+            "repFormat": {
+              "list": "${records}"
+            }
+          }
+        }
+      ],
+      "buttons": [
+        {
+          "ctype": "c-button",
+          "content": "a_Query",
+          "events": {
+            "click": {
+              "actions": [
+                {
+                  "actionType": "toast",
+                  "args": {
+                    "type": "warning",
+                    "message": "${T('tb_menu_cn_eqptype')}"
+                  },
+                  "expression": "${ISEMPTY(EQP_TYPE)}",
+                  "stopAfterExpression": "${ISEMPTY(EQP_TYPE)}"
+                },
+                {
+                  "actionType": "component",
+                  "componentId": "eqpLatestUpgrade",
+                  "methodName": "setValue",
+                  "dataMergeMode": "merge",
+                  "data": {
+                    "EQP_TYPE": "${EQP_TYPE}",
+                    "eqpId": "${eqpId}",
+                    "MODEL_ID": "${MODEL_ID}",
+                    "softVersion": "${SOFT_VERSION}"
+                  }
+                },
+                {
+                  "actionType": "component",
+                  "componentId": "eqpLatestUpgrade",
+                  "methodName": "reload"
+                },
+                {
+                  "actionType": "component",
+                  "componentId": "eqpUpgradeHist",
+                  "methodName": "setValue",
+                  "dataMergeMode": "merge",
+                  "data": {
+                    "EQP_TYPE": "${EQP_TYPE}",
+                    "eqpId": "${eqpId}",
+                    "MODEL_ID": "${MODEL_ID}",
+                    "softVersion": "${SOFT_VERSION}"
+                  }
+                },
+                {
+                  "actionType": "component",
+                  "componentId": "eqpUpgradeHist",
+                  "methodName": "reload"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ctype": "c-form",
+      "inline": true,
+      "body": [
+        {
+          "ctype": "c-input-text",
+          "name": "upgradeDesc",
+          "label": "tb_upgrade_desc"
+        }
+      ],
+      "buttons": [
+        {
+          "ctype": "c-button",
+          "content": "tb_batch_updates",
+          "events": {
+            "click": {
+              "actions": [
+                {
+                  "actionType": "component",
+                  "componentId": "eqpLatestUpgrade",
+                  "methodName": "getTableData",
+                  "outputVar": "tableData"
+                },
+                {
+                  "expression": "${evt.data.tableData.length<=0}",
+                  "actionType": "toast",
+                  "args": {
+                    "message": "${T('tb_no_data_please')}",
+                    "type": "warning"
+                  }
+                },
+                {
+                  "stopExpression": "${evt.data.tableData.length<=0}",
+                  "actionType": "component",
+                  "componentId": "eqpLatestUpgrade",
+                  "methodName": "getSelectionRows",
+                  "outputVar": "selectedRow"
+                },
+                {
+                  "expression": "${evt.data.selectedRow.length<=0}",
+                  "actionType": "toast",
+                  "args": {
+                    "message": "${T('tb_select_recode')}",
+                    "type": "warning"
+                  },
+                  "stopAfterExpression": "${evt.data.selectedRow.length<=0}"
+                },
+                {
+                  "actionType": "toast",
+                  "expression": "${ISEMPTY(upgradeDesc)}",
+                  "args": {
+                    "message": "${T('tb_upgrade_desc_cannot_empty')}",
+                    "type": "warning"
+                  }
+                },
+                {
+                  "stopExpression": "${ISEMPTY(upgradeDesc)}",
+                  "actionType": "ajax",
+                  "api": {
+                    "method": "post",
+                    "atype": "restful",
+                    "init": false,
+                    "reqData": {
+                      "list": "${ARRAYMAP(evt.data.selectedRow, item =>MERGE(item, { EQP_UPGRADE_DESC: upgradeDesc }))}"
+                    },
+                    "url": "/api/EqpManagement/batchUpdateEqpUpgradeHist"
+                  }
+                },
+                {
+                  "actionType": "component",
+                  "componentId": "eqpUpgradeHist",
+                  "methodName": "reload"
+                },
+                {
+                  "actionType": "component",
+                  "componentId": "eqpLatestUpgrade",
+                  "methodName": "reload"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "body": [
+    {
+      "id": "eqpLatestUpgrade",
+      "ctype": "c-crud",
+      "pageMode": "client",
+      "sortable": true,
+      "columns": [
+        {
+          "type": "selection"
+        },
+        {
+          "type": "index",
+          "label": "tb_menu_index",
+          "align": "center",
+          "width": 60
+        },
+        {
+          "prop": "EQP_ID",
+          "align": "center",
+          "label": "frm_item_eqpId"
+        },
+        {
+          "prop": "SOFT_VERSION",
+          "align": "center",
+          "label": "tb_version"
+        },
+        {
+          "prop": "EQP_UPGRADE_DESC",
+          "align": "center",
+          "label": "tb_upgrade_desc"
+        },
+        {
+          "prop": "APPROVE_STATE",
+          "align": "center",
+          "visible": false,
+          "label": "frm_item_approveState"
+        },
+        {
+          "prop": "EVENT_USER",
+          "align": "center",
+          "label": "tb_wafer_history_eventUser"
+        },
+        {
+          "prop": "EVENT_NAME",
+          "align": "center",
+          "label": "tb_wafer_history_eventName"
+        },
+        {
+          "prop": "EVENT_TIME",
+          "align": "center",
+          "label": "tb_wafer_history_eventTime"
+        },
+        {
+          "prop": "Operation",
+          "fixed": "right",
+          "align": "center",
+          "width": "150px",
+          "label": "a_action",
+          "render": [
+            {
+              "ctype": "c-button",
+              "title": "btn_approve",
+              "icon": "Share",
+              "text": true,
+              "events": {
+                "click": {
+                  "actions": [
+                    {
+                      "actionType": "dialog",
+                      "dialog": {
+                        "title": "btn_approve",
+                        "body": [
+                          {
+                            "ctype": "c-form",
+                            "labelWidth": 84,
+                            "submitApi": {
+                              "atype": "restful",
+                              "method": "post",
+                              "reqData": {
+                                "EQP_UPGRADE_DESC": "${EQP_UPGRADE_DESC}",
+                                "EVENT_NAME": "EqpVersionChanged",
+                                "EVENT_TIME": "${EVENT_TIME}",
+                                "EVENT_USER": "${EVENT_USER}",
+                                "EQP_ID": "${EQP_ID}",
+                                "SOFT_VERSION": "${SOFT_VERSION}",
+                                "TIME_KEY": "${TIME_KEY}",
+                                "isLock": false
+                              },
+                              "url": "/api/EqpManagement/updateEqpUpgradeHist"
+                            },
+                            "body": [
+                              {
+                                "ctype": "c-input-text",
+                                "name": "TIME_KEY",
+                                "disabled": true,
+                                "label": "TIME_KEY_Label"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "EQP_ID",
+                                "disabled": true,
+                                "label": "frm_item_eqpId"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "SOFT_VERSION",
+                                "disabled": true,
+                                "label": "tb_version"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "APPROVE_STATE",
+                                "disabled": true,
+                                "label": "frm_item_approveState"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "EQP_UPGRADE_DESC",
+                                "label": "tb_upgrade_desc",
+                                "rules": [
+                                  {
+                                    "required": true,
+                                    "message": "tb_upgrade_desc_cannot_empty",
+                                    "trigger": "change"
+                                  }
+                                ]
+                              }
+                            ],
+                            "buttons": [
+                              {
+                                "ctype": "c-action",
+                                "type": "primary",
+                                "content": "btn_save",
+                                "actionType": "submit",
+                                "reload": "eqpLatestUpgrade",
+                                "close": true
+                              },
+                              {
+                                "ctype": "c-action",
+                                "content": "btn_cancel",
+                                "actionType": "closeDialog"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "ctype": "c-button",
+              "icon": "Lock",
+              "text": true,
+              "title": "tb_locked",
+              "events": {
+                "click": {
+                  "actions": [
+                    {
+                      "actionType": "dialog",
+                      "dialog": {
+                        "title": "tb_locked",
+                        "body": [
+                          {
+                            "ctype": "c-form",
+                            "labelWidth": 84,
+                            "submitApi": {
+                              "atype": "restful",
+                              "method": "post",
+                              "reqData": {
+                                "EQP_UPGRADE_DESC": "${EQP_UPGRADE_DESC}",
+                                "EVENT_NAME": "EqpVersionChanged",
+                                "EVENT_TIME": "${EVENT_TIME}",
+                                "EVENT_USER": "${EVENT_USER}",
+                                "EQP_ID": "${EQP_ID}",
+                                "SOFT_VERSION": "${SOFT_VERSION}",
+                                "TIME_KEY": "${TIME_KEY}",
+                                "isLock": true
+                              },
+                              "url": "/api/EqpManagement/updateEqpUpgradeHist"
+                            },
+                            "body": [
+                              {
+                                "ctype": "c-input-text",
+                                "name": "TIME_KEY",
+                                "disabled": true,
+                                "label": "TIME_KEY_Label"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "EQP_ID",
+                                "disabled": true,
+                                "label": "frm_item_eqpId"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "SOFT_VERSION",
+                                "disabled": true,
+                                "label": "tb_version"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "APPROVE_STATE",
+                                "disabled": true,
+                                "label": "frm_item_approveState"
+                              },
+                              {
+                                "ctype": "c-input-text",
+                                "name": "EQP_UPGRADE_DESC",
+                                "label": "tb_upgrade_desc",
+                                "rules": [
+                                  {
+                                    "required": true,
+                                    "message": "tb_upgrade_desc_cannot_empty",
+                                    "trigger": "change"
+                                  }
+                                ]
+                              }
+                            ],
+                            "buttons": [
+                              {
+                                "ctype": "c-action",
+                                "type": "primary",
+                                "content": "btn_save",
+                                "actionType": "submit",
+                                "reload": "eqpLatestUpgrade",
+                                "close": true
+                              },
+                              {
+                                "ctype": "c-action",
+                                "content": "btn_cancel",
+                                "actionType": "closeDialog"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "dataSource": {
+        "ctype": "api",
+        "atype": "restful",
+        "init": false,
+        "method": "get",
+        "reqData": {
+          "modelId": "${IF(ISEMPTY(MODEL_ID),-1,MODEL_ID)}",
+          "eqpId": "${eqpId}",
+          "softVersion": "${softVersion}"
+        },
+        "trackExpression": "${eqpId},${MODEL_ID},${softVersion}",
+        "url": "/api/EqpManagement/GetEQPLatestUpgrade"
+      }
+    },
+    {
+      "id": "eqpUpgradeHist",
+      "ctype": "c-crud",
+      "pageMode": "client",
+      "sortable": true,
+      "columns": [
+        {
+          "prop": "EQP_ID",
+          "align": "center",
+          "label": "frm_item_eqpId"
+        },
+        {
+          "prop": "SOFT_VERSION",
+          "align": "center",
+          "label": "tb_version"
+        },
+        {
+          "prop": "EQP_UPGRADE_DESC",
+          "align": "center",
+          "label": "tb_upgrade_desc"
+        },
+        {
+          "prop": "APPROVE_STATE",
+          "align": "center",
+          "label": "frm_item_approveState"
+        },
+        {
+          "prop": "EVENT_USER",
+          "align": "center",
+          "label": "tb_wafer_history_eventUser"
+        },
+        {
+          "prop": "EVENT_NAME",
+          "align": "center",
+          "label": "tb_wafer_history_eventName"
+        },
+        {
+          "prop": "EVENT_TIME",
+          "align": "center",
+          "label": "tb_wafer_history_eventTime"
+        }
+      ],
+      "dataSource": {
+        "ctype": "api",
+        "atype": "restful",
+        "init": false,
+        "method": "get",
+        "reqData": {
+          "modelId": "${IF(ISEMPTY(MODEL_ID),-1,MODEL_ID)}",
+          "eqpId": "${eqpId}"
+        },
+        "url": "/api/EqpManagement/GetEQPUpgradeHist"
+      }
+    }
+  ]
+}
